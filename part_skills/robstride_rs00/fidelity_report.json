@@ -1,0 +1,619 @@
+{
+  "G0_step_is_code": {
+    "max_sym_diff_mm3": 1.0,
+    "method": "step_roundtrip_boolean_xor",
+    "pass": true,
+    "solids": 1,
+    "status": "verified",
+    "sym_diff_mm3": 0.0,
+    "volume_mm3": 127911.09348655348
+  },
+  "G1_containment": {
+    "frac": 0.986075,
+    "max_outside_mm": 1.8500149547091191,
+    "note": "points in filled model voxels are certified within 0.090 mm; max_outside_mm is the exact distance of the remaining (uncertified, not-inside) points",
+    "pass": true,
+    "worst_regions": [
+      {
+        "center_mm": [
+          22.515,
+          -3.447,
+          -45.867
+        ],
+        "count": 10
+      },
+      {
+        "center_mm": [
+          22.415,
+          -4.559,
+          -45.474
+        ],
+        "count": 10
+      },
+      {
+        "center_mm": [
+          -22.321,
+          -0.45,
+          -45.346
+        ],
+        "count": 10
+      },
+      {
+        "center_mm": [
+          0.498,
+          -0.465,
+          -2.5
+        ],
+        "count": 9
+      },
+      {
+        "center_mm": [
+          22.386,
+          1.415,
+          -43.695
+        ],
+        "count": 9
+      },
+      {
+        "center_mm": [
+          -25.614,
+          -1.554,
+          -45.525
+        ],
+        "count": 9
+      },
+      {
+        "center_mm": [
+          22.414,
+          1.44,
+          -45.876
+        ],
+        "count": 9
+      },
+      {
+        "center_mm": [
+          24.505,
+          -1.504,
+          -46.311
+        ],
+        "count": 8
+      }
+    ]
+  },
+  "G2_no_bloat": {
+    "excluded_frac": 0.0,
+    "frac": 0.8935333333333333,
+    "pass": true,
+    "worst_regions": [
+      {
+        "center_mm": [
+          -17.486,
+          -7.665,
+          -47.551
+        ],
+        "count": 20
+      },
+      {
+        "center_mm": [
+          22.462,
+          7.687,
+          -47.61
+        ],
+        "count": 17
+      },
+      {
+        "center_mm": [
+          19.457,
+          -3.314,
+          -48.2
+        ],
+        "count": 17
+      },
+      {
+        "center_mm": [
+          16.529,
+          3.466,
+          -41.466
+        ],
+        "count": 17
+      },
+      {
+        "center_mm": [
+          -16.531,
+          6.533,
+          -41.634
+        ],
+        "count": 17
+      },
+      {
+        "center_mm": [
+          -27.174,
+          -3.553,
+          -44.528
+        ],
+        "count": 17
+      },
+      {
+        "center_mm": [
+          20.543,
+          8.632,
+          -40.635
+        ],
+        "count": 17
+      },
+      {
+        "center_mm": [
+          23.603,
+          7.693,
+          -41.764
+        ],
+        "count": 16
+      }
+    ]
+  },
+  "G3_iou": {
+    "iou": 0.7350433743810437,
+    "model_only_mm3": 34050.16400000001,
+    "pass": true,
+    "pitch_mm": 0.1,
+    "ref_only_mm3": 152.14700000000005
+  },
+  "G4_holes": {
+    "holes": {
+      "rotor_mount_1": {
+        "model": {
+          "axis_error_mm": 2.137387237199917e-07,
+          "diameter_error_mm": -0.00048558951555044416,
+          "free_axis": true,
+          "ok": true,
+          "pass": true,
+          "radius_fit_mm": 1.2497572052422248,
+          "radius_median_mm": 1.2497086767560739
+        },
+        "pass": true,
+        "reference": {
+          "axis_error_mm": 4.293001435034038e-05,
+          "diameter_error_mm": -0.0004862274079613371,
+          "free_axis": true,
+          "ok": true,
+          "pass": true,
+          "radius_fit_mm": 1.2497568862960193,
+          "radius_median_mm": 1.2497085591532264
+        }
+      },
+      "rotor_mount_2": {
+        "model": {
+          "axis_error_mm": 6.881136239615909e-17,
+          "diameter_error_mm": -0.00048542065803314216,
+          "free_axis": true,
+          "ok": true,
+          "pass": true,
+          "radius_fit_mm": 1.2497572896709834,
+          "radius_median_mm": 1.2497086596139977
+        },
+        "pass": true,
+        "reference": {
+          "axis_error_mm": 7.449738878359011e-09,
+          "diameter_error_mm": -0.0004856456647002183,
+          "free_axis": true,
+          "ok": true,
+          "pass": true,
+          "radius_fit_mm": 1.24975717716765,
+          "radius_median_mm": 1.2497086195345604
+        }
+      },
+      "rotor_mount_3": {
+        "model": {
+          "axis_error_mm": 2.137387232759025e-07,
+          "diameter_error_mm": -0.00048558951555000007,
+          "free_axis": true,
+          "ok": true,
+          "pass": true,
+          "radius_fit_mm": 1.249757205242225,
+          "radius_median_mm": 1.2497086767560743
+        },
+        "pass": true,
+        "reference": {
+          "axis_error_mm": 4.296694419192343e-05,
+          "diameter_error_mm": -0.0004861668719868817,
+          "free_axis": true,
+          "ok": true,
+          "pass": true,
+          "radius_fit_mm": 1.2497569165640066,
+          "radius_median_mm": 1.2497085591532264
+        }
+      },
+      "rotor_mount_4": {
+        "model": {
+          "axis_error_mm": 2.137387232759025e-07,
+          "diameter_error_mm": -0.00048558951555088825,
+          "free_axis": true,
+          "ok": true,
+          "pass": true,
+          "radius_fit_mm": 1.2497572052422246,
+          "radius_median_mm": 1.2497086767560743
+        },
+        "pass": true,
+        "reference": {
+          "axis_error_mm": 4.292573557188768e-05,
+          "diameter_error_mm": -0.00048622135623510587,
+          "free_axis": true,
+          "ok": true,
+          "pass": true,
+          "radius_fit_mm": 1.2497568893218824,
+          "radius_median_mm": 1.2497085591532264
+        }
+      },
+      "rotor_mount_5": {
+        "model": {
+          "axis_error_mm": 6.881136239615909e-17,
+          "diameter_error_mm": -0.00048542065803314216,
+          "free_axis": true,
+          "ok": true,
+          "pass": true,
+          "radius_fit_mm": 1.2497572896709834,
+          "radius_median_mm": 1.2497086596139977
+        },
+        "pass": true,
+        "reference": {
+          "axis_error_mm": 7.449739022260767e-09,
+          "diameter_error_mm": -0.0004856456646997742,
+          "free_axis": true,
+          "ok": true,
+          "pass": true,
+          "radius_fit_mm": 1.2497571771676501,
+          "radius_median_mm": 1.2497086195345604
+        }
+      },
+      "rotor_mount_6": {
+        "model": {
+          "axis_error_mm": 2.137387232759025e-07,
+          "diameter_error_mm": -0.00048558951555044416,
+          "free_axis": true,
+          "ok": true,
+          "pass": true,
+          "radius_fit_mm": 1.2497572052422248,
+          "radius_median_mm": 1.2497086767560739
+        },
+        "pass": true,
+        "reference": {
+          "axis_error_mm": 4.296694419236751e-05,
+          "diameter_error_mm": -0.0004861668719859935,
+          "free_axis": true,
+          "ok": true,
+          "pass": true,
+          "radius_fit_mm": 1.249756916564007,
+          "radius_median_mm": 1.2497085591532264
+        }
+      },
+      "stator_front_1": {
+        "model": {
+          "axis_error_mm": 2.1200217040943966e-16,
+          "diameter_error_mm": -0.0004860503027939167,
+          "free_axis": true,
+          "ok": true,
+          "pass": true,
+          "radius_fit_mm": 1.249756974848603,
+          "radius_median_mm": 1.2497081392080838
+        },
+        "pass": true,
+        "reference": {
+          "axis_error_mm": 3.1687805644548105e-16,
+          "diameter_error_mm": -0.0004860503027939167,
+          "free_axis": true,
+          "ok": true,
+          "pass": true,
+          "radius_fit_mm": 1.249756974848603,
+          "radius_median_mm": 1.2497081392080838
+        }
+      },
+      "stator_front_2": {
+        "model": {
+          "axis_error_mm": 3.4404940833137007e-07,
+          "diameter_error_mm": -0.00048542218131641945,
+          "free_axis": true,
+          "ok": true,
+          "pass": true,
+          "radius_fit_mm": 1.2497572889093418,
+          "radius_median_mm": 1.2497086197330827
+        },
+        "pass": true,
+        "reference": {
+          "axis_error_mm": 3.538418211841099e-05,
+          "diameter_error_mm": -0.0004858696128051676,
+          "free_axis": true,
+          "ok": true,
+          "pass": true,
+          "radius_fit_mm": 1.2497570651935974,
+          "radius_median_mm": 1.2497085735298876
+        }
+      },
+      "stator_front_3": {
+        "model": {
+          "axis_error_mm": 3.4404940833137007e-07,
+          "diameter_error_mm": -0.00048542218131641945,
+          "free_axis": true,
+          "ok": true,
+          "pass": true,
+          "radius_fit_mm": 1.2497572889093418,
+          "radius_median_mm": 1.2497086197330827
+        },
+        "pass": true,
+        "reference": {
+          "axis_error_mm": 3.538418211841099e-05,
+          "diameter_error_mm": -0.0004858696128051676,
+          "free_axis": true,
+          "ok": true,
+          "pass": true,
+          "radius_fit_mm": 1.2497570651935974,
+          "radius_median_mm": 1.2497085735298876
+        }
+      },
+      "stator_front_4": {
+        "model": {
+          "axis_error_mm": 2.1200217040943966e-16,
+          "diameter_error_mm": -0.0004860503027939167,
+          "free_axis": true,
+          "ok": true,
+          "pass": true,
+          "radius_fit_mm": 1.249756974848603,
+          "radius_median_mm": 1.2497081392080838
+        },
+        "pass": true,
+        "reference": {
+          "axis_error_mm": 1.9693131908427856e-16,
+          "diameter_error_mm": -0.0004860503027943608,
+          "free_axis": true,
+          "ok": true,
+          "pass": true,
+          "radius_fit_mm": 1.2497569748486028,
+          "radius_median_mm": 1.2497081392080838
+        }
+      },
+      "stator_front_5": {
+        "model": {
+          "axis_error_mm": 3.4404940856096423e-07,
+          "diameter_error_mm": -0.00048542218131730763,
+          "free_axis": true,
+          "ok": true,
+          "pass": true,
+          "radius_fit_mm": 1.2497572889093413,
+          "radius_median_mm": 1.2497086197330831
+        },
+        "pass": true,
+        "reference": {
+          "axis_error_mm": 3.538418211813269e-05,
+          "diameter_error_mm": -0.0004858696128056117,
+          "free_axis": true,
+          "ok": true,
+          "pass": true,
+          "radius_fit_mm": 1.2497570651935972,
+          "radius_median_mm": 1.2497085735298876
+        }
+      },
+      "stator_front_6": {
+        "model": {
+          "axis_error_mm": 3.4404940856096423e-07,
+          "diameter_error_mm": -0.00048542218131730763,
+          "free_axis": true,
+          "ok": true,
+          "pass": true,
+          "radius_fit_mm": 1.2497572889093413,
+          "radius_median_mm": 1.2497086197330831
+        },
+        "pass": true,
+        "reference": {
+          "axis_error_mm": 3.5384182118045164e-05,
+          "diameter_error_mm": -0.00048586961280427943,
+          "free_axis": true,
+          "ok": true,
+          "pass": true,
+          "radius_fit_mm": 1.2497570651935979,
+          "radius_median_mm": 1.2497085735298876
+        }
+      },
+      "stator_rear_1": {
+        "model": {
+          "axis_error_mm": 2.437049238320124e-07,
+          "diameter_error_mm": -0.00048587694340751497,
+          "free_axis": true,
+          "ok": true,
+          "pass": true,
+          "radius_fit_mm": 1.2497570615282962,
+          "radius_median_mm": 1.2497084043081312
+        },
+        "pass": true,
+        "reference": {
+          "axis_error_mm": 4.084395402567818e-05,
+          "diameter_error_mm": -0.0004858872820703297,
+          "free_axis": true,
+          "ok": true,
+          "pass": true,
+          "radius_fit_mm": 1.2497570563589648,
+          "radius_median_mm": 1.249708651243246
+        }
+      },
+      "stator_rear_2": {
+        "model": {
+          "axis_error_mm": 2.4370491023098055e-07,
+          "diameter_error_mm": -0.0004858769434070709,
+          "free_axis": true,
+          "ok": true,
+          "pass": true,
+          "radius_fit_mm": 1.2497570615282965,
+          "radius_median_mm": 1.249708404308131
+        },
+        "pass": true,
+        "reference": {
+          "axis_error_mm": 4.084395402585406e-05,
+          "diameter_error_mm": -0.00048588728206944154,
+          "free_axis": true,
+          "ok": true,
+          "pass": true,
+          "radius_fit_mm": 1.2497570563589653,
+          "radius_median_mm": 1.249708651243246
+        }
+      },
+      "stator_rear_3": {
+        "model": {
+          "axis_error_mm": 2.437049093749175e-07,
+          "diameter_error_mm": -0.00048587694340751497,
+          "free_axis": true,
+          "ok": true,
+          "pass": true,
+          "radius_fit_mm": 1.2497570615282962,
+          "radius_median_mm": 1.249708404308131
+        },
+        "pass": true,
+        "reference": {
+          "axis_error_mm": 4.084395402589575e-05,
+          "diameter_error_mm": -0.0004858872820703297,
+          "free_axis": true,
+          "ok": true,
+          "pass": true,
+          "radius_fit_mm": 1.2497570563589648,
+          "radius_median_mm": 1.249708651243246
+        }
+      },
+      "stator_rear_4": {
+        "model": {
+          "axis_error_mm": 2.4370492426546204e-07,
+          "diameter_error_mm": -0.00048587694340751497,
+          "free_axis": true,
+          "ok": true,
+          "pass": true,
+          "radius_fit_mm": 1.2497570615282962,
+          "radius_median_mm": 1.2497084043081312
+        },
+        "pass": true,
+        "reference": {
+          "axis_error_mm": 4.0843954025837146e-05,
+          "diameter_error_mm": -0.0004858872820703297,
+          "free_axis": true,
+          "ok": true,
+          "pass": true,
+          "radius_fit_mm": 1.2497570563589648,
+          "radius_median_mm": 1.2497086512432467
+        }
+      }
+    },
+    "pass": true
+  },
+  "G5_spec_brep": {
+    "declared": 16,
+    "declared_non_mounting": [
+      "rotor_center_pilot",
+      "rotor_center_inner_relief",
+      "rotor_dowel_1",
+      "rotor_dowel_2",
+      "rotor_dowel_3",
+      "stator_front_dowel_1",
+      "stator_front_dowel_2"
+    ],
+    "keepout_solids_parity": {
+      "extra": [],
+      "mismatches": [],
+      "missing": [],
+      "pass": true
+    },
+    "missing_in_brep": [],
+    "non_mounting_not_seen_by_verifier": [],
+    "pass": true,
+    "undeclared_bores": [],
+    "verifier_points": 23
+  },
+  "G6_openings": {
+    "connectors": {
+      "power_can_port_neg_x": {
+        "model": {
+          "exit_clear_mm": null,
+          "exit_hit": false,
+          "exit_unobstructed": true,
+          "hit": true,
+          "pass": true,
+          "required_mm": 6.5,
+          "travel_mm": 7.0
+        },
+        "pass": true,
+        "reference": {
+          "exit_clear_mm": null,
+          "exit_hit": false,
+          "exit_unobstructed": true,
+          "hit": true,
+          "pass": true,
+          "required_mm": 6.5,
+          "travel_mm": 7.0
+        }
+      },
+      "power_can_port_pos_x": {
+        "model": {
+          "exit_clear_mm": null,
+          "exit_hit": false,
+          "exit_unobstructed": true,
+          "hit": true,
+          "pass": true,
+          "required_mm": 6.5,
+          "travel_mm": 7.0001
+        },
+        "pass": true,
+        "reference": {
+          "exit_clear_mm": null,
+          "exit_hit": false,
+          "exit_unobstructed": true,
+          "hit": true,
+          "pass": true,
+          "required_mm": 6.5,
+          "travel_mm": 7.0001
+        }
+      }
+    },
+    "pass": true
+  },
+  "G7_completeness": {
+    "pass": true,
+    "problems": []
+  },
+  "inputs_sha256": {
+    "reference:https://raw.githubusercontent.com/RobStride/Product_Information/main/Product%20Literature/CAN2.0/RS00/RS00-20261030.stp": "161ddbd84d04e7fa2731b0fb9a656e1c3a16cbcaba605d93f8805373cfc2c8c0",
+    "robstride_rs00.py": "e3b9445b6c4633a60055c590302a0977c2e37331acc57cf205ff8ea36125ed35",
+    "robstride_rs00_spec.json": "7d1a2155ab210489793e6ae4ec37ddfcb20423bf3e28e287479ea3ef07e5ec80"
+  },
+  "key": "robstride_rs00",
+  "model": {
+    "bbox_max": [
+      28.5,
+      28.498,
+      1.0
+    ],
+    "bbox_min": [
+      -28.5,
+      -28.498,
+      -51.1
+    ],
+    "faces": 192,
+    "solids": 1,
+    "volume_mm3": 127911.09348655348,
+    "watertight": true
+  },
+  "pass": true,
+  "reference_bbox": {
+    "max": [
+      28.5,
+      28.499,
+      1.0
+    ],
+    "min": [
+      -28.5,
+      -28.498,
+      -51.1
+    ]
+  },
+  "schema": "agentic_cad.library_fidelity/v1",
+  "thresholds": {
+    "contain_frac": 0.98,
+    "eps_mm": 0.1,
+    "iou_min": 0.7,
+    "iou_pitch_mm": 0.1,
+    "no_bloat_frac": 0.88
+  }
+}

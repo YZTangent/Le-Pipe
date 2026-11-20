@@ -1,0 +1,231 @@
+{
+  "part_name": "mgn9c_linear_guide",
+  "category": "hardware",
+  "subcategory": "miniature_linear_guideway",
+  "manufacturer": "HIWIN Technologies Corp. / Misumi Configurable COTS",
+  "part_number": "MGN9C-Z0-HM / MGN9R-180 (HIWIN Stock MGN9R-175 / MGN9R-195)",
+  "source": "Official HIWIN MG Series Miniature Linear Guideways Technical Information Catalog (MGN9C & MGN9R)",
+  "source_datasheet": "HIWIN Linear Guideway Technical Information — MG Series (Miniature Linear Guideway), MGN9C Standard Block + MGN9R Rail",
+  "verified": true,
+  "verification_status": "DATASHEET_VERIFIED",
+  "verified_date": "2026-11-11",
+  "dimensions": {
+    "assembly_height_H_mm": 10.0,
+    "carriage_bottom_clearance_H1_mm": 2.0,
+    "reference_edge_offset_N_mm": 5.5,
+    "rail_width_WR_mm": 9.0,
+    "rail_height_HR_mm": 6.5,
+    "rail_counterbore_D_mm": 6.0,
+    "rail_counterbore_depth_h_mm": 3.5,
+    "rail_web_thickness_mm": 3.0,
+    "rail_bolt_thru_hole_d_mm": 3.5,
+    "rail_hole_pitch_P_mm": 20.0,
+    "rail_hiwin_standard_end_margin_E_mm": 7.5,
+    "rail_default_length_mm": 180.0,
+    "rail_default_end_margin_E_mm": 10.0,
+    "rail_hiwin_stock_lengths_mm": [
+      55.0,
+      75.0,
+      95.0,
+      115.0,
+      135.0,
+      155.0,
+      175.0,
+      195.0,
+      215.0,
+      235.0,
+      255.0,
+      275.0,
+      295.0
+    ],
+    "rail_configurable_cots_lengths_mm": [
+      100.0,
+      120.0,
+      140.0,
+      150.0,
+      160.0,
+      180.0,
+      200.0,
+      220.0,
+      250.0,
+      300.0
+    ],
+    "carriage_width_W_mm": 20.0,
+    "carriage_overall_length_L_mm": 28.9,
+    "carriage_steel_body_length_L1_mm": 18.9,
+    "carriage_endcap_length_each_mm": 5.0,
+    "carriage_hole_pitch_width_B_mm": 15.0,
+    "carriage_hole_edge_offset_B1_mm": 2.5,
+    "carriage_hole_pitch_length_C_mm": 10.0,
+    "carriage_thread_size": "M3",
+    "carriage_thread_depth_l_mm": 3.0,
+    "carriage_lube_hole_Gn_mm": 1.4,
+    "carriage_lube_hole_offset_H2_mm": 1.8,
+    "max_rail_housing_shoulder_height_mm": 1.7,
+    "max_rail_housing_corner_fillet_r1_mm": 0.2,
+    "max_block_jaw_shoulder_height_mm": 3.0,
+    "max_block_jaw_corner_fillet_r2_mm": 0.3,
+    "internal_rail_channel_lateral_clearance_mm": 0.25,
+    "internal_rail_channel_top_clearance_mm": 0.3,
+    "overall_envelope_mm": [
+      180.0,
+      20.0,
+      10.0
+    ]
+  },
+  "physical_dimensions": {
+    "body_length_mm": 180.0,
+    "body_width_mm": 20.0,
+    "body_height_mm": 10.0,
+    "rail_width_mm": 9.0,
+    "rail_height_mm": 6.5,
+    "carriage_length_mm": 28.9,
+    "carriage_steel_length_mm": 18.9,
+    "carriage_width_mm": 20.0,
+    "carriage_bottom_z_mm": 2.0,
+    "carriage_top_z_mm": 10.0,
+    "overall_envelope_mm": [
+      180.0,
+      20.0,
+      10.0
+    ]
+  },
+  "mounting_interface": {
+    "rail_mount": {
+      "hole_count_at_175_or_180mm": 9,
+      "hole_count_at_195_or_200mm": 10,
+      "hole_pitch_x_mm": 20.0,
+      "hole_coordinates_xy_175_or_180mm": [
+        [-80.0, 0.0],
+        [-60.0, 0.0],
+        [-40.0, 0.0],
+        [-20.0, 0.0],
+        [0.0, 0.0],
+        [20.0, 0.0],
+        [40.0, 0.0],
+        [60.0, 0.0],
+        [80.0, 0.0]
+      ],
+      "thru_hole_diameter_mm": 3.5,
+      "counterbore_diameter_mm": 6.0,
+      "counterbore_depth_mm": 3.5,
+      "screw_head_seat_z_mm": 3.0,
+      "screw_size": "M3",
+      "recommended_screw": "M3x8 SHCS",
+      "receiving_retention": "M3 brass heat-set insert (5.0 mm engagement into 5.7 mm insert / 6.2 mm bore)"
+    },
+    "carriage_mount": {
+      "hole_count": 4,
+      "hole_spacing_x_C_mm": 10.0,
+      "hole_spacing_y_B_mm": 15.0,
+      "hole_coordinates_local_xy_mm": [
+        [-5.0, -7.5],
+        [-5.0, 7.5],
+        [5.0, -7.5],
+        [5.0, 7.5]
+      ],
+      "mounting_plane_z_mm": 10.0,
+      "screw_size": "M3",
+      "tapped_hole_depth_mm": 3.0,
+      "max_screw_engagement_mm": 2.9,
+      "recommended_screw_engagement_mm": 2.6,
+      "printed_jaw_clearance_hole_mm": 3.4
+    },
+    "hole_count": 4,
+    "hole_diameter_mm": 3.0,
+    "hole_spacing_x_mm": 10.0,
+    "hole_spacing_y_mm": 15.0,
+    "screw_size": "M3",
+    "recommended_pilot_hole_mm": 3.4,
+    "captive_nut_size": "M3-0.5"
+  },
+  "mounting_pattern": {
+    "hole_count": 4,
+    "hole_diameter_mm": 3.0,
+    "hole_spacing_x_mm": 10.0,
+    "hole_spacing_y_mm": 15.0,
+    "fastener_size": "M3",
+    "max_engagement_depth_mm": 3.0,
+    "rail_pitch_x_mm": 20.0,
+    "rail_fastener_size": "M3x8"
+  },
+  "shaft_spec": {
+    "type": "linear_guideway_rail",
+    "standard": "HIWIN MGN9R Gothic-Arch 2-Row Recirculating Ball Profile Rail",
+    "rail_width_mm": 9.0,
+    "rail_height_mm": 6.5,
+    "assembly_height_mm": 10.0,
+    "travel_axis": "X",
+    "max_single_carriage_stroke_180mm_mm": 151.1,
+    "symmetric_dual_carriage_stroke_per_jaw_180mm_mm": 50.0
+  },
+  "mass_and_inertia": {
+    "carriage_mass_g": 16.0,
+    "carriage_mass_kg": 0.016,
+    "rail_mass_kg_per_m": 0.38,
+    "rail_175mm_mass_g": 66.5,
+    "rail_180mm_mass_g": 68.4,
+    "rail_195mm_mass_g": 74.1,
+    "rail_200mm_mass_g": 76.0,
+    "mass_g": 100.4,
+    "mass_kg": 0.1004,
+    "center_of_mass_mm": [0.0, 0.0, 4.6]
+  },
+  "mass_g": 100.4,
+  "electrical_specs": {
+    "operating_voltage_v": 0.0,
+    "stall_torque_kg_cm": 0.0,
+    "stall_torque_nm": 0.0,
+    "no_load_speed_sec_60deg": 0.0,
+    "dynamic_load_rating_C_N": 1860.0,
+    "static_load_rating_C0_N": 2550.0,
+    "static_roll_moment_MR_Nm": 11.76,
+    "static_pitch_moment_MP_Nm": 7.35,
+    "static_yaw_moment_MY_Nm": 7.35,
+    "mujoco": {
+      "joint_type": "slide",
+      "axis": [1, 0, 0],
+      "damping": 1.5,
+      "frictionloss": 0.15
+    }
+  },
+  "electrical_and_dynamic_specs": {
+    "dynamic_load_rating_C_N": 1860.0,
+    "static_load_rating_C0_N": 2550.0,
+    "static_roll_moment_MR_Nm": 11.76,
+    "static_pitch_moment_MP_Nm": 7.35,
+    "static_yaw_moment_MY_Nm": 7.35,
+    "mujoco": {
+      "joint_type": "slide",
+      "axis": [1, 0, 0],
+      "damping": 1.5,
+      "frictionloss": 0.15
+    }
+  },
+  "connectors": [
+    {
+      "connector_type": "Axial Carriage Slide-On & End-Cap Grease Port (Gn = Ø1.4 mm) Service Corridor",
+      "exit_face": "+X / -X rail ends (lube port at Z = 8.2 mm)",
+      "location_mm": [90.0, 0.0, 8.2],
+      "insertion_vector": [1.0, 0.0, 0.0],
+      "plug_overmold_dimensions_mm": [12.0, 20.0, 8.2],
+      "required_radial_clearance_mm": 0.3,
+      "required_wire_bend_radius_mm": 0.0,
+      "requires_egress_fillet_r_mm": 1.0
+    }
+  ],
+  "cad_integration": {
+    "module_path": "lib/mgn9c_linear_guide.py",
+    "skill_path": "part_skills/mgn9c_linear_guide/SKILL.md",
+    "solid_function": "mgn9c_linear_guide(length_mm=180.0, carriage_x_positions=(-40.0, 40.0))",
+    "rail_function": "mgn9_rail(length_mm=180.0, end_margin_mm=None)",
+    "carriage_function": "mgn9c_carriage(local_top_origin=False)",
+    "rail_mount_holes_function": "mgn9_rail_mount_holes(length_mm=180.0, end_margin_mm=None)",
+    "carriage_mount_holes_function": "mgn9c_carriage_mount_holes(carriage_x=0.0)",
+    "rail_slot_cutter_function": "cutout_mgn9_rail_slot(length_mm=180.0, clearance=0.12, depth_mm=1.2)",
+    "cutout_function": "cutout_mgn9c_linear_guide(clearance=0.2, connector_clearance=0.0, length_mm=180.0)",
+    "default_clearance_mm": 0.2,
+    "default_connector_clearance_mm": 0.0,
+    "recommended_connector_clearance_mm": 1.0
+  }
+}

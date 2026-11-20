@@ -1,0 +1,34 @@
+{
+  "project_name": "robstride_piper_arm",
+  "project_title": "RobStride AgileX-PiPER-Layout 6-DOF + 100mm Crank-Slider Gripper 3D-Printed Robotic Arm",
+  "owner_experience": {
+    "printer": {
+      "model": "Prusa CORE One L",
+      "build_volume_mm": [300, 300, 330],
+      "nozzle_mm": 0.4,
+      "multi_material": false
+    },
+    "materials_approved": ["PETG"],
+    "fastener_kits": [
+      "k1_kozelo_1305",
+      "k1_kozelo_1080",
+      "k5_ruthex_m2_m5_box",
+      "k6_oeg_1000"
+    ],
+    "hardware_inventory": [],
+    "approved_extra": [],
+    "poses": [
+      "home_upright",
+      "extended_reach",
+      "folded_stowed",
+      "gripper_open_100mm",
+      "service_access"
+    ],
+    "service_tasks": [
+      "mount_base_pedestal",
+      "tighten_joint_flanges",
+      "route_can_power_daisy_chain",
+      "lubricate_gripper_rail_and_replace_jaw"
+    ]
+  }
+}

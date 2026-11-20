@@ -1,0 +1,127 @@
+"""Skeleton parameters and joint frames for robstride_piper_arm_v2.
+
+World frame: Z up, arm reaches along +X, J2/J3/J5 pitch axes along Y.
+Every link frame has its long direction along local +Z.
+All lengths in mm, angles in degrees.
+
+Every spacing below is derived from what has to fit in it. Nothing is carried from v1.
+"""
+
+from build123d import Location, Pos, Rot
+
+# --- Actuator envelopes (from lib/ models; origin = stator front face, +Z = output side)
+RS00_R, RS00_BODY_L, RS00_ROTOR_H = 28.5, 51.1, 1.0
+RS10P_R, RS10P_BODY_L, RS10P_ROTOR_H = 28.5, 59.1, 1.5
+EL05_R, EL05_BODY_L = 23.0, 44.0  # rotor face flush with stator face
+
+# --- Printed-part allowances the spacings are built from
+WALL = 4.0  # structural wall between two motors (10 perimeters at 0.4 mm)
+SADDLE = 3.0  # thin cradle wall under a motor barrel
+RUN_CLEAR = 1.5  # air gap between parts that move past each other
+RS_HUB_WEB = 6.0  # printed web bolted to an RS00 / RS10P rotor
+EL05_HUB_WEB = 7.0  # printed web bolted to an EL05 rotor (M4x10, thread limit 2.7 mm)
+EL05_REAR_CLEAR = 1.0  # air behind an EL05 rear cap
+
+# --- Link lengths (owner-specified)
+UPPER_ARM_L = 220.0  # J2 axis -> J3 axis
+FOREARM_L = UPPER_ARM_L  # J3 axis -> J5 axis; equal to the upper arm so J5 sits directly over J2 at rest
+
+# --- J1: RS00, vertical, rotor up, standing on the base floor
+BASE_FLOOR = 6.0
+J1_STATOR_Z = BASE_FLOOR + RS00_BODY_L  # 57.1
+J1_ROTOR_Z = J1_STATOR_Z + RS00_ROTOR_H  # 58.1
+# Turret = hub web on the J1 rotor + saddle under the J2 barrel.
+J2_AXIS_Z = J1_ROTOR_Z + RS_HUB_WEB + SADDLE + RS10P_R  # 95.6
+
+# --- J2 / J3: RS10P across the link, overall length centred on Y = 0, rotor on -Y
+RS10P_STATOR_Y = -((RS10P_BODY_L + RS10P_ROTOR_H) / 2.0 - RS10P_ROTOR_H)  # -28.8
+
+# --- J4: RS00 forearm roll, at the WRIST end of the forearm (owner decision 2026-11-20).
+# The forearm body is fixed to the elbow; only the wrist rolls, bolted to J4's output with
+# no second support. Wrist bracket = hub web on the J4 rotor + saddle under the J5 barrel.
+# Nothing wraps the J4 motor: it is held from behind and the wrist bolts to its output.
+# In front of J4: a 5 mm printed ring on the stator face (forearm_j4_front) with its M3 heads
+# (3 mm tall) sunk flush, then running clearance, then the wrist bracket. A separate spacer disc on the rotor carries the bracket at that height.
+J4_FRONT_T = 5.0  # ring on the J4 stator face
+J4_HEAD_PROUD = 0.0  # screw heads above the ring (sunk flush)
+J4_SPACER_T = J4_FRONT_T + J4_HEAD_PROUD + RUN_CLEAR - RS00_ROTOR_H  # 5.5, spacer on the rotor face
+J4_BRACKET_BASE_T = 5.0  # wrist bracket floor, on top of the spacer
+J4_TO_J5 = J4_SPACER_T + J4_BRACKET_BASE_T + SADDLE + RS00_R  # 42.0, J4 rotor face -> J5 axis
+J4_ROTOR_Z = FOREARM_L - J4_TO_J5  # 178.0 along the forearm from J3
+J4_STATOR_Z = J4_ROTOR_Z - RS00_ROTOR_H  # 177.0; motor body runs back to 125.9
+
+# --- Elbow offset (owner decision: in-plane, PiPER-style, so the arm can fold).
+# The forearm axis is shifted perpendicular to itself, in the plane of motion, so that at
+# q3 = 180 the forearm lies flat on the front of the upper arm. Sized for a flat fold:
+# room for a motor-sized lobe on each link (J5 lies over J2 when folded) plus air.
+ELBOW_OFFSET = (RS10P_R + WALL) + RUN_CLEAR + (RS00_R + WALL)  # 66.5
+
+# --- J5: RS00 wrist pitch, across the forearm, overall length centred on Y = 0, rotor on -Y
+J5_STATOR_Y = -((RS00_BODY_L + RS00_ROTOR_H) / 2.0 - RS00_ROTOR_H)  # -25.05
+WRIST_BRACKET_HX = 30.0  # half width of the wrist bracket, walls and floor alike (owner: 60 mm throughout)
+# Radius swept by the wrist bracket's floor corners as J4 rolls. The ring and legs of the
+# forearm's front J4 piece use the same radius, so the bracket's corners stay flush with it.
+J4_SEAT_R = ((WRIST_BRACKET_HX**2 + (RS00_BODY_L + J5_STATOR_Y) ** 2) ** 0.5) - J4_BRACKET_BASE_T  # 34.7
+
+# --- J6: EL05 tool roll, in line, right after the J5 barrel.
+# Between the J5 barrel and J6's rear cap: 3.5 mm of air (the J5 bracket's lobes swing
+# through it) and the 6 mm bridge of the carrier that J6's rear cap bolts to.
+J6_BRIDGE_T = 6.0
+J6_GAP_TO_J5 = 3.5 + J6_BRIDGE_T  # 9.5
+J6_FACE_Z = RS00_R + J6_GAP_TO_J5 + EL05_BODY_L  # 82.0 along the tool axis from J5
+
+# --- Gripper: EL05 in line with the tool axis, right behind the J6 output
+# Between them (owner decision, after the reBot-DevArm gripper connector): a disc on the J6 rotor
+# and a plain ring on the gripper motor's rear cap that slips over the disc; screws go in from
+# the side through the ring into hex nuts held near the disc's centre.
+GRIP_BOSS_H = 1.0  # boss on the J6 rotor; keeps the disc off J6's fixed front face
+GRIP_DISC_R = 16.5  # disc radius; the ring's wall (16.65 .. 23) then carries the gripper motor's rear screws
+GRIP_FIT = 0.15  # air between the disc and the ring
+GRIP_GAP_TO_J6 = 11.5  # J6 output face to the gripper motor's rear cap = top of the ring
+GRIP_MOTOR_CLOCK = 8.0  # deg: gripper motor turned about its axis so its rear screws fall at 45/135/225/315
+GRIP_FACE_Z = GRIP_GAP_TO_J6 + EL05_BODY_L  # 55.5 from the J6 output face
+CRANK_GAP_EST = 14.0  # ESTIMATE until the gripper is designed: crank web + rod + clearance
+RAIL_PLANE_Z = GRIP_FACE_Z + CRANK_GAP_EST
+JAW_L = 70.0  # owner: 70 is enough (Maker Arm is 83)
+JAW_OPEN_MM = 105.0  # owner: at least 105 (Maker Arm opens 104.8)
+
+J5_AXIS_TO_RAIL = J6_FACE_Z + RAIL_PLANE_Z  # 148.0
+
+POSES = {
+    # q2 = 0 is upper arm straight up; q3 = 0 is forearm in line with the upper arm.
+    "home": dict(q1=0, q2=0, q3=90, q4=0, q5=0, q6=0),
+    "reach": dict(q1=0, q2=90, q3=0, q4=0, q5=0, q6=0),
+    "work": dict(q1=30, q2=30, q3=80, q4=0, q5=40, q6=0),
+    "wrist_up": dict(q1=0, q2=0, q3=90, q4=0, q5=-90, q6=0),
+    "wrist_down": dict(q1=0, q2=0, q3=90, q4=0, q5=90, q6=0),
+    "rolled": dict(q1=0, q2=0, q3=90, q4=90, q5=60, q6=90),
+    "folded": dict(q1=0, q2=0, q3=180, q4=0, q5=0, q6=0),
+    # Upper arm laid back horizontal, forearm folded flat on top of it, pointing forward.
+    "rest": dict(q1=0, q2=-90, q3=180, q4=0, q5=0, q6=0),
+}
+
+
+def frames(q1=0.0, q2=0.0, q3=0.0, q4=0.0, q5=0.0, q6=0.0) -> dict[str, Location]:
+    """Link frames. Lk is the frame that moves with joint k's output."""
+    l1 = Rot(0, 0, q1)
+    l2 = l1 * Pos(0, 0, J2_AXIS_Z) * Rot(0, q2, 0)
+    l3 = l2 * Pos(0, 0, UPPER_ARM_L) * Rot(0, q3, 0)
+    l3f = l3 * Pos(-ELBOW_OFFSET, 0, 0)  # forearm axis, offset from the J3 axis
+    l4 = l3f * Pos(0, 0, J4_ROTOR_Z) * Rot(0, 0, q4)
+    l5 = l4 * Pos(0, 0, J4_TO_J5) * Rot(0, q5, 0)
+    l6 = l5 * Pos(0, 0, J6_FACE_Z) * Rot(0, 0, q6)
+    return {"L0": Location(), "L1": l1, "L2": l2, "L3": l3, "L3F": l3f, "L4": l4, "L5": l5, "L6": l6}
+
+
+def motor_mounts(f: dict[str, Location]) -> dict[str, Location]:
+    """Placement of each actuator's own origin (stator front face, +Z out)."""
+    to_neg_y = Rot(90, 0, 0)  # motor +Z -> link -Y
+    return {
+        "rs00_j1": f["L0"] * Pos(0, 0, J1_STATOR_Z),
+        "rs10p_j2": f["L1"] * Pos(0, RS10P_STATOR_Y, J2_AXIS_Z) * to_neg_y,
+        "rs10p_j3": f["L2"] * Pos(0, RS10P_STATOR_Y, UPPER_ARM_L) * to_neg_y,
+        "rs00_j4": f["L3F"] * Pos(0, 0, J4_STATOR_Z),
+        "rs00_j5": f["L4"] * Pos(0, J5_STATOR_Y, J4_TO_J5) * to_neg_y,
+        "el05_j6": f["L5"] * Pos(0, 0, J6_FACE_Z),
+        "el05_grip": f["L6"] * Pos(0, 0, GRIP_FACE_Z) * Rot(0, 0, GRIP_MOTOR_CLOCK),
+    }

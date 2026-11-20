@@ -1,0 +1,2 @@
+0245316c05cb3e8d900f35e70c08e2e18e36731e
+https://github.com/makermods-robotics/maker-arm-sdk (Apache-2.0)

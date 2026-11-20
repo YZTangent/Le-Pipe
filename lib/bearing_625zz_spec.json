@@ -1,0 +1,120 @@
+{
+  "schema": "agentic_cad.library_part/v1",
+  "part_name": "bearing_625zz",
+  "category": "bearing",
+  "manufacturer": "SKF / NSK / DIN 625-1 Standard",
+  "part_number": "625ZZ",
+  "model_numbers": [
+    "625ZZ",
+    "625-2Z",
+    "625"
+  ],
+  "source": "DIN 625-1 / ISO 15 / SKF 625-2Z Miniature Deep-Groove Ball Bearing Datasheet",
+  "source_datasheet": "DIN 625-1 / ISO 15 / SKF 625-2Z Miniature Deep-Groove Ball Bearing Datasheet",
+  "verified": true,
+  "verification_status": "DATASHEET_VERIFIED",
+  "verified_date": "2026-10-14",
+  "vendored_from": "lib/bearing_625zz.py",
+  "vendored_at": "2026-11-11T15:02:00Z",
+  "dimensions": {
+    "bore_diameter_mm": 5.0,
+    "outer_diameter_mm": 16.0,
+    "width_mm": 5.0,
+    "inner_ring_shoulder_diameter_mm": 7.5,
+    "outer_ring_shoulder_diameter_mm": 13.5,
+    "skf_inner_shoulder_d1_mm": 8.4,
+    "skf_outer_recess_D2_mm": 13.22,
+    "shaft_abutment_da_min_mm": 7.4,
+    "shaft_abutment_da_max_mm": 8.3,
+    "housing_abutment_Da_max_mm": 13.6,
+    "shield_recess_mm": 0.4,
+    "edge_fillet_r_mm": 0.3,
+    "overall_envelope_mm": [
+      16.0,
+      16.0,
+      5.0
+    ]
+  },
+  "physical_dimensions": {
+    "bore_diameter_mm": 5.0,
+    "outer_diameter_mm": 16.0,
+    "width_mm": 5.0,
+    "inner_ring_shoulder_diameter_mm": 7.5,
+    "outer_ring_shoulder_diameter_mm": 13.5,
+    "skf_inner_shoulder_d1_mm": 8.4,
+    "skf_outer_recess_D2_mm": 13.22,
+    "shaft_abutment_da_min_mm": 7.4,
+    "shaft_abutment_da_max_mm": 8.3,
+    "housing_abutment_Da_max_mm": 13.6,
+    "shield_recess_mm": 0.4,
+    "edge_fillet_r_mm": 0.3,
+    "overall_envelope_mm": [
+      16.0,
+      16.0,
+      5.0
+    ]
+  },
+  "mounting_interface": {
+    "shaft_nominal_diameter_mm": 5.0,
+    "printed_axle_snug_diameter_mm": 4.85,
+    "printed_axle_slip_diameter_mm": 4.8,
+    "fork_axle_hole_snug_diameter_mm": 5.1,
+    "fork_axle_hole_clearance_diameter_mm": 5.3,
+    "inner_ring_shim_boss_max_od_mm": 7.2,
+    "axial_shim_clearance_per_side_mm": 0.6,
+    "passive_roller_radial_clearance_mm": 1.2,
+    "stationary_housing_pocket_clearance_mm": 0.15,
+    "housing_abutment_shoulder_id_mm": 13.8,
+    "fastener_size": "M5 or 5.0mm dowel/printed pin"
+  },
+  "mounting_holes": [],
+  "mounting_spec": {
+    "mounting_type": "cradle pocket / housing pocket with clamped inner-ring shim and outer-ring lip (no screw holes)",
+    "as_molded_hole_diameter_mm": 5.0,
+    "hole_count": 1
+  },
+  "shaft_spec": {
+    "type": "bore",
+    "standard": "ISO 15 / DIN 625-1 5mm cylindrical bore",
+    "bore_diameter_mm": 5.0,
+    "bore_depth_mm": 5.0,
+    "shaft_offset_x_mm": 0.0,
+    "shaft_offset_y_mm": 0.0
+  },
+  "mass_and_inertia": {
+    "mass_g": 5.0,
+    "mass_kg": 0.005,
+    "center_of_mass_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "mass_g": 5.0,
+  "mechanical_ratings": {
+    "dynamic_load_rating_n": 1140.0,
+    "static_load_rating_n": 380.0,
+    "fatigue_load_limit_n": 16.0,
+    "reference_speed_rpm": 95000,
+    "limiting_speed_rpm": 48000,
+    "nsk_dynamic_load_rating_n": 1730.0,
+    "nsk_static_load_rating_n": 670.0,
+    "shield_type": "ZZ / 2Z (double non-contact metal shields)"
+  },
+  "connectors": [],
+  "cad_integration": {
+    "module_path": "lib/bearing_625zz.py",
+    "skill_path": "part_skills/bearing_625zz/SKILL.md",
+    "solid_function": "bearing_625zz()",
+    "cutout_function": "cutout_bearing_625zz(clearance=0.15, connector_clearance=0.0)",
+    "helper_functions": [
+      "cutout_bearing_625zz_roller(radial_clearance=1.2, axial_clearance=0.6, slot_drop=6.0, connector_clearance=0.0)"
+    ],
+    "default_clearance_mm": 0.15,
+    "default_connector_clearance_mm": 0.0,
+    "recommended_connector_clearance_mm": 1.0,
+    "helper_calls": [
+      "cutout_bearing_625zz_roller"
+    ]
+  }
+}

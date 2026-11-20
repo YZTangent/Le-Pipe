@@ -1,0 +1,75 @@
+{
+  "part_name": "mgn9c_carriage",
+  "category": "hardware",
+  "subcategory": "miniature_linear_guideway_carriage",
+  "manufacturer": "HIWIN Technologies Corp.",
+  "part_number": "MGN9C-Z0-HM",
+  "source": "Official HIWIN MG Series Miniature Linear Guideways Technical Information Catalog (MGN9C Standard Block)",
+  "source_datasheet": "HIWIN Linear Guideway Technical Information — MG Series (Miniature Linear Guideway), MGN9C Standard Block",
+  "verified": true,
+  "verification_status": "DATASHEET_VERIFIED",
+  "verified_date": "2026-11-11",
+  "bounding_box_mm": [
+    28.9,
+    20.0,
+    8.0
+  ],
+  "dimensions": {
+    "carriage_overall_length_L_mm": 28.9,
+    "carriage_steel_body_length_L1_mm": 18.9,
+    "carriage_width_W_mm": 20.0,
+    "carriage_bottom_clearance_H1_mm": 2.0,
+    "assembly_height_H_mm": 10.0,
+    "carriage_hole_pitch_width_B_mm": 15.0,
+    "carriage_hole_pitch_length_C_mm": 10.0,
+    "carriage_thread_size": "M3",
+    "carriage_thread_depth_l_mm": 3.0
+  },
+  "mounting_spec": {
+    "bolt_designation": "M3",
+    "as_molded_hole_diameter_mm": 2.5,
+    "bracket_clearance_hole_diameter_mm": 3.4,
+    "hole_pitch_x_mm": 10.0,
+    "hole_pitch_y_mm": 15.0,
+    "hole_count": 4
+  },
+  "mounting_holes": [
+    {"id": "carr_m3_0", "diameter_mm": 2.5, "nominal_dia_mm": 3.0, "thread": "M3x0.5", "type": "tapped", "location_mm": [-5.0, -7.5, 10.0], "axis": [0.0, 0.0, -1.0], "depth_mm": 3.0, "datasheet_thread_depth_mm": 3.0},
+    {"id": "carr_m3_1", "diameter_mm": 2.5, "nominal_dia_mm": 3.0, "thread": "M3x0.5", "type": "tapped", "location_mm": [-5.0, 7.5, 10.0], "axis": [0.0, 0.0, -1.0], "depth_mm": 3.0, "datasheet_thread_depth_mm": 3.0},
+    {"id": "carr_m3_2", "diameter_mm": 2.5, "nominal_dia_mm": 3.0, "thread": "M3x0.5", "type": "tapped", "location_mm": [5.0, -7.5, 10.0], "axis": [0.0, 0.0, -1.0], "depth_mm": 3.0, "datasheet_thread_depth_mm": 3.0},
+    {"id": "carr_m3_3", "diameter_mm": 2.5, "nominal_dia_mm": 3.0, "thread": "M3x0.5", "type": "tapped", "location_mm": [5.0, 7.5, 10.0], "axis": [0.0, 0.0, -1.0], "depth_mm": 3.0, "datasheet_thread_depth_mm": 3.0}
+  ],
+  "mounting_interface": {
+    "hole_count": 4,
+    "hole_diameter_mm": 2.5,
+    "hole_spacing_x_mm": 10.0,
+    "hole_spacing_y_mm": 15.0,
+    "hole_coordinates_local_xy_mm": [
+      [-5.0, -7.5],
+      [-5.0, 7.5],
+      [5.0, -7.5],
+      [5.0, 7.5]
+    ],
+    "mounting_plane_z_mm": 10.0,
+    "screw_size": "M3",
+    "tapped_hole_depth_mm": 3.0,
+    "max_screw_engagement_mm": 2.9,
+    "recommended_screw_engagement_mm": 2.6,
+    "printed_jaw_clearance_hole_mm": 3.4
+  },
+  "mass_g": 16.0,
+  "mass_and_inertia": {
+    "mass_g": 16.0,
+    "mass_kg": 0.016,
+    "center_of_mass_mm": [0.0, 0.0, 6.2]
+  },
+  "cad_integration": {
+    "module_path": "lib/mgn9c_linear_guide.py",
+    "skill_path": "part_skills/mgn9c_linear_guide/SKILL.md",
+    "solid_function": "mgn9c_carriage()",
+    "cutout_function": "cutout_mgn9c_linear_guide(clearance=0.2, connector_clearance=0.0, length_mm=180.0)",
+    "default_clearance_mm": 0.2,
+    "default_connector_clearance_mm": 0.0,
+    "recommended_connector_clearance_mm": 1.0
+  }
+}

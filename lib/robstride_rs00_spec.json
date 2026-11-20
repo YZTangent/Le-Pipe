@@ -1,0 +1,1015 @@
+{
+  "schema": "agentic_cad.library_part/v1",
+  "part_name": "robstride_rs00",
+  "name": "RobStride RS00 (Lingzu RS00 / RobStride 00) 14 Nm 48 V quasi-direct-drive BLDC robotic actuator (10:1 planetary reducer, integrated FOC driver, dual 14-bit absolute magnetic encoders, dual XT30 2+2 CAN daisy-chain ports)",
+  "category": "actuator",
+  "manufacturer": "RobStride Dynamics (Beijing Lingzu Shidai Technology Co., Ltd.)",
+  "part_number": "RS00",
+  "manufacturer_part_number": "RS00",
+  "model_numbers": [
+    "RS00",
+    "ROBSTRIDE 00",
+    "RS00-CAN2.0",
+    "RS00-CANFD"
+  ],
+  "source": "RobStride Official GitHub Product_Information (RS00-20261030.stp + RS00User Manual260713.pdf + RS00 Manual CN v1.1 261009)",
+  "source_datasheet": "https://github.com/RobStride/Product_Information/tree/main/Product%20Literature/CAN2.0/RS00",
+  "verified": true,
+  "verification_status": "STEP_AND_DATASHEET_VERIFIED",
+  "verified_date": "2026-11-11",
+  "frame": {
+    "origin": "center of the front stator mounting flange datum plane (z = 0.0 mm) on the output rotation axis",
+    "x": "orthogonal radial axis aligned with front stator M3 mounting holes 1 (0 deg) and 4 (180 deg) and with the two diametrically opposed AMASS XT30PB(2+2)-M power+CAN daisy-chain ports (+X and -X)",
+    "y": "orthogonal radial axis completing the right-handed frame; output rotor M3 mounting holes 2 and 5 lie on the Y axis at (0.0, +/-13.5, +1.0)",
+    "z": "along the output rotation axis, +Z outward into the driven load; rotating 35.0 mm output rotor flange stands +1.0 mm proud at z = +1.0 mm while the 57.0 mm stator and FOC driver housing extends from z = 0.0 mm to z = -51.1 mm",
+    "units": "mm"
+  },
+  "bounding_box_mm": {
+    "min": [
+      -28.5,
+      -28.5,
+      -51.1
+    ],
+    "max": [
+      28.5,
+      28.5,
+      1.0
+    ]
+  },
+  "dimensions": {
+    "body_outer_diameter_mm": 57.0,
+    "stator_housing_length_mm": 51.1,
+    "rotor_flange_diameter_mm": 35.0,
+    "rotor_protrusion_mm": 1.0,
+    "total_axial_length_mm": 52.1,
+    "overall_envelope_mm": [
+      57.0,
+      57.0,
+      52.1
+    ]
+  },
+  "physical_dimensions": {
+    "body_outer_diameter_mm": 57.0,
+    "stator_housing_length_mm": 51.1,
+    "rotor_flange_diameter_mm": 35.0,
+    "rotor_protrusion_mm": 1.0,
+    "total_axial_length_mm": 52.1,
+    "overall_envelope_mm": [
+      57.0,
+      57.0,
+      52.1
+    ]
+  },
+  "body": {
+    "outer_diameter_mm": 57.0,
+    "overall_length_mm": 52.1,
+    "stator_length_mm": 51.1,
+    "rotor_flange_diameter_mm": 35.0,
+    "rotor_protrusion_mm": 1.0,
+    "rotor_face_z_mm": 1.0,
+    "stator_front_face_z_mm": 0.0,
+    "stator_rear_face_z_mm": -51.1,
+    "housing_material": "CNC-machined anodized aluminum alloy housing with steel 10:1 planetary reducer"
+  },
+  "mass_g": 310.0,
+  "mass_and_inertia": {
+    "mass_g": 310.0,
+    "mass_tolerance_g": 3.0,
+    "mass_kg": 0.31,
+    "center_of_mass_mm": [
+      0.0,
+      0.0,
+      -24.5
+    ]
+  },
+  "outputs": [
+    {
+      "id": "main_rotor_output",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "origin_mm": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "flange": {
+        "outer_diameter_mm": 35.0,
+        "mating_face_z_mm": 1.0,
+        "outer_bevel_mm": 0.2,
+        "pilot_bore_diameter_mm": 9.5,
+        "pilot_bore_depth_mm": 3.5,
+        "bolt_circle_dia_mm": 27.0,
+        "hole_count": 6,
+        "hole_angles_deg": [
+          30.0,
+          90.0,
+          150.0,
+          210.0,
+          270.0,
+          330.0
+        ],
+        "hole_thread": "M3x0.5",
+        "max_thread_engagement_mm": 5.0,
+        "dowel_bolt_circle_dia_mm": 24.46,
+        "dowel_hole_count": 3,
+        "dowel_hole_diameter_mm": 3.0,
+        "dowel_hole_depth_mm": 3.8,
+        "dowel_angles_deg": [
+          0.0,
+          120.0,
+          240.0
+        ]
+      },
+      "rotation_limits_deg": {
+        "min": -720.0,
+        "max": 720.0,
+        "mechanical_stop": false,
+        "control_modes": "RobStride private CAN protocol, MIT dynamic impedance mode, and CANopen (PP, CSP, Velocity, Current/Torque)"
+      },
+      "swept_volume": {
+        "keepout": "rotor_flange_swept",
+        "kind": "cylinder",
+        "center_mm": [
+          0.0,
+          0.0,
+          -1.5
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "radius_mm": 17.5,
+        "height_mm": 2.5
+      }
+    }
+  ],
+  "shaft_spec": {
+    "type": "flange",
+    "standard": "35.0 mm QDD output rotor flange with 9.5 mm center pilot bore, 6x M3 on 27.0 mm BCD, and 3x 3.0 mm dowels on 24.46 mm BCD",
+    "outer_diameter_mm": 35.0,
+    "pilot_bore_diameter_mm": 9.5,
+    "pilot_bore_depth_mm": 3.5,
+    "protrusion_above_stator_mm": 1.0,
+    "bolt_circle_diameter_mm": 27.0,
+    "hole_count": 6,
+    "retaining_screw": "M3"
+  },
+  "mounting_interface": {
+    "stator_front_bcd_mm": 50.0,
+    "stator_front_hole_count": 6,
+    "stator_front_dowel_count": 2,
+    "stator_front_dowel_diameter_mm": 3.0,
+    "stator_rear_bcd_mm": 38.0,
+    "stator_rear_hole_count": 4,
+    "rotor_bcd_mm": 27.0,
+    "rotor_hole_count": 6,
+    "screw_size": "M3",
+    "bracket_bolt_clearance_hole_mm": 3.4,
+    "stator_front_center_clearance_bore_min_mm": 37.0
+  },
+  "mounting_pattern": {
+    "hole_count": 6,
+    "bolt_circle_diameter_mm": 50.0,
+    "fastener_size": "M3",
+    "bracket_bolt_clearance_hole_mm": 3.4,
+    "max_thread_engagement_front_mm": 5.0,
+    "max_thread_engagement_rear_mm": 4.0,
+    "max_thread_engagement_rotor_mm": 5.0
+  },
+  "mounting_spec": {
+    "bolt_designation": "M3",
+    "bracket_bolt_clearance_diameter_mm": 3.4,
+    "stator_front_bolt_circle_dia_mm": 50.0,
+    "stator_front_hole_count": 6,
+    "stator_front_hole_angles_deg": [
+      0.0,
+      60.0,
+      120.0,
+      180.0,
+      240.0,
+      300.0
+    ],
+    "stator_front_max_thread_depth_mm": 5.0,
+    "stator_front_dowel_bcd_mm": 50.0,
+    "stator_front_dowel_diameter_mm": 3.0,
+    "stator_front_dowel_angles_deg": [
+      -15.0,
+      165.0
+    ],
+    "stator_rear_bolt_circle_dia_mm": 38.0,
+    "stator_rear_hole_count": 4,
+    "stator_rear_hole_angles_deg": [
+      45.0,
+      135.0,
+      225.0,
+      315.0
+    ],
+    "stator_rear_max_thread_depth_mm": 4.0,
+    "rotor_bolt_circle_dia_mm": 27.0,
+    "rotor_hole_count": 6,
+    "rotor_hole_angles_deg": [
+      30.0,
+      90.0,
+      150.0,
+      210.0,
+      270.0,
+      330.0
+    ],
+    "rotor_max_thread_depth_mm": 5.0
+  },
+  "mounting_holes": [
+    {
+      "id": "stator_front_1",
+      "diameter_mm": 2.5,
+      "nominal_dia_mm": 3.0,
+      "thread": "M3x0.5",
+      "type": "tapped",
+      "location_mm": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "depth_mm": 5.0,
+      "max_screw_engagement_mm": 5.0,
+      "fastener": "m3_shcs"
+    },
+    {
+      "id": "stator_front_2",
+      "diameter_mm": 2.5,
+      "nominal_dia_mm": 3.0,
+      "thread": "M3x0.5",
+      "type": "tapped",
+      "location_mm": [
+        12.5,
+        21.6506,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "depth_mm": 5.0,
+      "max_screw_engagement_mm": 5.0,
+      "fastener": "m3_shcs"
+    },
+    {
+      "id": "stator_front_3",
+      "diameter_mm": 2.5,
+      "nominal_dia_mm": 3.0,
+      "thread": "M3x0.5",
+      "type": "tapped",
+      "location_mm": [
+        -12.5,
+        21.6506,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "depth_mm": 5.0,
+      "max_screw_engagement_mm": 5.0,
+      "fastener": "m3_shcs"
+    },
+    {
+      "id": "stator_front_4",
+      "diameter_mm": 2.5,
+      "nominal_dia_mm": 3.0,
+      "thread": "M3x0.5",
+      "type": "tapped",
+      "location_mm": [
+        -25.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "depth_mm": 5.0,
+      "max_screw_engagement_mm": 5.0,
+      "fastener": "m3_shcs"
+    },
+    {
+      "id": "stator_front_5",
+      "diameter_mm": 2.5,
+      "nominal_dia_mm": 3.0,
+      "thread": "M3x0.5",
+      "type": "tapped",
+      "location_mm": [
+        -12.5,
+        -21.6506,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "depth_mm": 5.0,
+      "max_screw_engagement_mm": 5.0,
+      "fastener": "m3_shcs"
+    },
+    {
+      "id": "stator_front_6",
+      "diameter_mm": 2.5,
+      "nominal_dia_mm": 3.0,
+      "thread": "M3x0.5",
+      "type": "tapped",
+      "location_mm": [
+        12.5,
+        -21.6506,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "depth_mm": 5.0,
+      "max_screw_engagement_mm": 5.0,
+      "fastener": "m3_shcs"
+    },
+    {
+      "id": "stator_rear_1",
+      "diameter_mm": 2.5,
+      "nominal_dia_mm": 3.0,
+      "thread": "M3x0.5",
+      "type": "tapped",
+      "location_mm": [
+        13.435,
+        13.435,
+        -51.1
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "depth_mm": 3.9,
+      "max_screw_engagement_mm": 4.0,
+      "fastener": "m3_shcs"
+    },
+    {
+      "id": "stator_rear_2",
+      "diameter_mm": 2.5,
+      "nominal_dia_mm": 3.0,
+      "thread": "M3x0.5",
+      "type": "tapped",
+      "location_mm": [
+        -13.435,
+        13.435,
+        -51.1
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "depth_mm": 3.9,
+      "max_screw_engagement_mm": 4.0,
+      "fastener": "m3_shcs"
+    },
+    {
+      "id": "stator_rear_3",
+      "diameter_mm": 2.5,
+      "nominal_dia_mm": 3.0,
+      "thread": "M3x0.5",
+      "type": "tapped",
+      "location_mm": [
+        -13.435,
+        -13.435,
+        -51.1
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "depth_mm": 3.9,
+      "max_screw_engagement_mm": 4.0,
+      "fastener": "m3_shcs"
+    },
+    {
+      "id": "stator_rear_4",
+      "diameter_mm": 2.5,
+      "nominal_dia_mm": 3.0,
+      "thread": "M3x0.5",
+      "type": "tapped",
+      "location_mm": [
+        13.435,
+        -13.435,
+        -51.1
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "depth_mm": 3.9,
+      "max_screw_engagement_mm": 4.0,
+      "fastener": "m3_shcs"
+    },
+    {
+      "id": "rotor_mount_1",
+      "diameter_mm": 2.5,
+      "nominal_dia_mm": 3.0,
+      "thread": "M3x0.5",
+      "type": "tapped",
+      "location_mm": [
+        11.6913,
+        6.75,
+        1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "depth_mm": 5.8,
+      "max_screw_engagement_mm": 5.0,
+      "fastener": "m3_shcs"
+    },
+    {
+      "id": "rotor_mount_2",
+      "diameter_mm": 2.5,
+      "nominal_dia_mm": 3.0,
+      "thread": "M3x0.5",
+      "type": "tapped",
+      "location_mm": [
+        0.0,
+        13.5,
+        1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "depth_mm": 5.8,
+      "max_screw_engagement_mm": 5.0,
+      "fastener": "m3_shcs"
+    },
+    {
+      "id": "rotor_mount_3",
+      "diameter_mm": 2.5,
+      "nominal_dia_mm": 3.0,
+      "thread": "M3x0.5",
+      "type": "tapped",
+      "location_mm": [
+        -11.6913,
+        6.75,
+        1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "depth_mm": 5.8,
+      "max_screw_engagement_mm": 5.0,
+      "fastener": "m3_shcs"
+    },
+    {
+      "id": "rotor_mount_4",
+      "diameter_mm": 2.5,
+      "nominal_dia_mm": 3.0,
+      "thread": "M3x0.5",
+      "type": "tapped",
+      "location_mm": [
+        -11.6913,
+        -6.75,
+        1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "depth_mm": 5.8,
+      "max_screw_engagement_mm": 5.0,
+      "fastener": "m3_shcs"
+    },
+    {
+      "id": "rotor_mount_5",
+      "diameter_mm": 2.5,
+      "nominal_dia_mm": 3.0,
+      "thread": "M3x0.5",
+      "type": "tapped",
+      "location_mm": [
+        0.0,
+        -13.5,
+        1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "depth_mm": 5.8,
+      "max_screw_engagement_mm": 5.0,
+      "fastener": "m3_shcs"
+    },
+    {
+      "id": "rotor_mount_6",
+      "diameter_mm": 2.5,
+      "nominal_dia_mm": 3.0,
+      "thread": "M3x0.5",
+      "type": "tapped",
+      "location_mm": [
+        11.6913,
+        -6.75,
+        1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "depth_mm": 5.8,
+      "max_screw_engagement_mm": 5.0,
+      "fastener": "m3_shcs"
+    }
+  ],
+  "non_mounting_bores": [
+    {
+      "id": "rotor_center_pilot",
+      "diameter_mm": 9.5,
+      "nominal_dia_mm": 9.5,
+      "location_mm": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "depth_mm": 3.4,
+      "reason": "Concentric 9.5 mm center pilot bore in the 35.0 mm output rotor flange"
+    },
+    {
+      "id": "rotor_center_inner_relief",
+      "diameter_mm": 4.0,
+      "nominal_dia_mm": 4.0,
+      "location_mm": [
+        0.0,
+        0.0,
+        -2.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "depth_mm": 0.4,
+      "reason": "Concentric 4.0 mm inner relief step at the bottom of the 9.5 mm output rotor pilot bore (z = -2.5 to -3.0 mm)"
+    },
+    {
+      "id": "rotor_dowel_1",
+      "diameter_mm": 3.0,
+      "nominal_dia_mm": 3.0,
+      "location_mm": [
+        12.23,
+        0.0,
+        1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "depth_mm": 3.6,
+      "reason": "Unthreaded 3.0 mm locating dowel pin bore on 24.46 mm output rotor circle (0 deg)"
+    },
+    {
+      "id": "rotor_dowel_2",
+      "diameter_mm": 3.0,
+      "nominal_dia_mm": 3.0,
+      "location_mm": [
+        -6.115,
+        10.5915,
+        1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "depth_mm": 3.6,
+      "reason": "Unthreaded 3.0 mm locating dowel pin bore on 24.46 mm output rotor circle (120 deg)"
+    },
+    {
+      "id": "rotor_dowel_3",
+      "diameter_mm": 3.0,
+      "nominal_dia_mm": 3.0,
+      "location_mm": [
+        -6.115,
+        -10.5915,
+        1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "depth_mm": 3.6,
+      "reason": "Unthreaded 3.0 mm locating dowel pin bore on 24.46 mm output rotor circle (240 deg)"
+    },
+    {
+      "id": "stator_front_dowel_1",
+      "diameter_mm": 3.0,
+      "nominal_dia_mm": 3.0,
+      "location_mm": [
+        24.1481,
+        -6.4705,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "depth_mm": 4.8,
+      "reason": "Unthreaded 3.0 mm (+0.04/+0.02) precision locating dowel bore on 50.0 mm front stator BCD (-15 deg)"
+    },
+    {
+      "id": "stator_front_dowel_2",
+      "diameter_mm": 3.0,
+      "nominal_dia_mm": 3.0,
+      "location_mm": [
+        -24.1481,
+        6.4705,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "depth_mm": 4.8,
+      "reason": "Unthreaded 3.0 mm (+0.04/+0.02) precision locating dowel bore on 50.0 mm front stator BCD (165 deg)"
+    }
+  ],
+  "fasteners": [
+    {
+      "id": "m3_shcs",
+      "thread": "M3x0.5",
+      "screw": "ISO 4762 / DIN 912 socket head cap screw M3 (select screw length = bracket thickness + 3.5 to 5.0 mm engagement on front stator or rotor, or + 3.0 to 3.8 mm on rear cap)",
+      "length_mm": 8.0,
+      "head": {
+        "style": "socket_cap",
+        "diameter_mm": 5.5,
+        "height_mm": 3.0
+      },
+      "engagement": "Front stator (z = 0.0 mm, 50.0 mm BCD) and output rotor (z = +1.0 mm, 27.0 mm BCD) allow up to 5.0 mm screw penetration; rear driver cap (z = -51.1 mm, 38.0 mm BCD) allows up to 4.0 mm screw penetration. Never exceed thread depth.",
+      "driver": "2.5 mm hex key (tool access bore >= 8.0 mm for M3 SHCS head)"
+    }
+  ],
+  "connectors": [
+    {
+      "id": "power_can_port_pos_x",
+      "connector_type": "AMASS XT30PB(2+2)-M.G.B",
+      "type": "AMASS XT30PB(2+2)-M.G.B integrated 2-pin DC bus power + 2-pin CAN 2.0/CAN-FD male receptacle recessed in +X side window",
+      "mating_part": "AMASS XT30(2+2)-F.G.B female harness plug",
+      "exit_face": "+X (radial side window near rear driver cap, z in [-48.2, -40.5] mm)",
+      "location_mm": [
+        27.1032,
+        0.567,
+        -44.7931
+      ],
+      "insertion_vector": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "pinout": [
+        "VBAT+: 24-60 V DC positive supply (48 V nominal)",
+        "GND: DC supply ground",
+        "CAN-L: CAN bus low differential line",
+        "CAN-H: CAN bus high differential line"
+      ],
+      "mouth": {
+        "center_mm": [
+          27.1032,
+          -1.183,
+          -44.7931
+        ],
+        "insert_axis": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "insertion_depth_mm": 6.5,
+        "kind": "open",
+        "opening_mm": {
+          "width": 12.5,
+          "height": 4.3
+        },
+        "opening_center_mm": [
+          27.1032,
+          0.567,
+          -44.7931
+        ],
+        "note": "center_mm sits on the clear plug insertion axis midway between the two gold power pins inside the +X XT30PB(2+2)-M shroud"
+      },
+      "keepout": [
+        "power_can_pos_x_plug",
+        "power_can_pos_x_cable"
+      ]
+    },
+    {
+      "id": "power_can_port_neg_x",
+      "connector_type": "AMASS XT30PB(2+2)-M.G.B",
+      "type": "AMASS XT30PB(2+2)-M.G.B integrated 2-pin DC bus power + 2-pin CAN 2.0/CAN-FD male daisy-chain receptacle recessed in -X side window",
+      "mating_part": "AMASS XT30(2+2)-F.G.B female harness plug",
+      "exit_face": "-X (diametrically opposite radial daisy-chain window near rear driver cap, z in [-48.2, -40.5] mm)",
+      "location_mm": [
+        -27.2009,
+        -0.5903,
+        -44.7931
+      ],
+      "insertion_vector": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "pinout": [
+        "VBAT+: 24-60 V DC positive daisy-chain bus",
+        "GND: DC supply ground daisy-chain bus",
+        "CAN-L: CAN bus low differential daisy-chain line",
+        "CAN-H: CAN bus high differential daisy-chain line"
+      ],
+      "mouth": {
+        "center_mm": [
+          -27.2009,
+          1.1597,
+          -44.7931
+        ],
+        "insert_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "insertion_depth_mm": 6.5,
+        "kind": "open",
+        "opening_mm": {
+          "width": 12.5,
+          "height": 4.3
+        },
+        "opening_center_mm": [
+          -27.2009,
+          -0.5903,
+          -44.7931
+        ],
+        "note": "center_mm sits on the clear plug insertion axis midway between the two gold power pins inside the -X XT30PB(2+2)-M shroud"
+      },
+      "keepout": [
+        "power_can_neg_x_plug",
+        "power_can_neg_x_cable"
+      ]
+    }
+  ],
+  "keepouts": [
+    {
+      "id": "power_can_pos_x_plug",
+      "kind": "box",
+      "box_min_mm": [
+        20.1,
+        -7.2,
+        -48.3
+      ],
+      "box_max_mm": [
+        36.5,
+        8.3,
+        -41.3
+      ],
+      "reason": "Mated AMASS XT30(2+2)-F.G.B harness plug housing seated in the +X side receptacle and protruding 8.0 mm past the 57.0 mm barrel",
+      "applies_when": "always when +X port is mated"
+    },
+    {
+      "id": "power_can_pos_x_cable",
+      "kind": "box",
+      "box_min_mm": [
+        36.5,
+        -5.5,
+        -48.0
+      ],
+      "box_max_mm": [
+        48.5,
+        6.5,
+        -41.6
+      ],
+      "reason": "12.0 mm straight DC power and CAN cable egress zone exiting +X before first harness bend",
+      "applies_when": "cable connected to +X port"
+    },
+    {
+      "id": "power_can_neg_x_plug",
+      "kind": "box",
+      "box_min_mm": [
+        -36.6,
+        -8.3,
+        -48.3
+      ],
+      "box_max_mm": [
+        -20.2,
+        7.2,
+        -41.3
+      ],
+      "reason": "Mated AMASS XT30(2+2)-F.G.B daisy-chain harness plug housing seated in the -X side receptacle and protruding 8.1 mm past the 57.0 mm barrel",
+      "applies_when": "always when -X daisy-chain port is mated"
+    },
+    {
+      "id": "power_can_neg_x_cable",
+      "kind": "box",
+      "box_min_mm": [
+        -48.6,
+        -6.5,
+        -48.0
+      ],
+      "box_max_mm": [
+        -36.6,
+        5.5,
+        -41.6
+      ],
+      "reason": "12.0 mm straight DC power and CAN cable egress zone exiting -X before first harness bend",
+      "applies_when": "cable connected to -X daisy-chain port"
+    },
+    {
+      "id": "rotor_flange_swept",
+      "kind": "cylinder",
+      "center_mm": [
+        0.0,
+        0.0,
+        -1.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius_mm": 17.5,
+      "height_mm": 2.5,
+      "reason": "Swept volume of the rotating 35.0 mm output rotor flange (z = -1.5 to +1.0 mm, standing 1.0 mm proud of the z = 0.0 mm front stator face); front stator mounting brackets must bore >= 37.0 mm",
+      "applies_when": "always"
+    }
+  ],
+  "electrical": {
+    "rated_voltage_v": 48.0,
+    "operating_voltage_range_v": [
+      24.0,
+      60.0
+    ],
+    "gear_ratio": "10:1",
+    "pole_count": 28,
+    "rated_torque_nm": 5.0,
+    "rated_stall_torque_no_heatsink_nm": 3.6,
+    "peak_torque_nm": 14.0,
+    "rated_test_speed_rpm": 100.0,
+    "no_load_speed_rpm": 315.0,
+    "max_control_speed_rad_s": 33.0,
+    "no_load_current_arms": 0.5,
+    "rated_phase_current_apk": 4.7,
+    "peak_phase_current_apk": 15.5,
+    "torque_constant_nm_per_arms": 1.48,
+    "back_emf_vrms_per_krpm": 9.5,
+    "encoder": "Dual 14-bit single-turn absolute magnetic encoders (motor + output tracking)",
+    "interfaces": [
+      "CAN 2.0 / CAN-FD (1 Mbps default; RobStride private protocol, MIT impedance mode, and CANopen DS402)"
+    ],
+    "protections": [
+      "over-voltage (60 V)",
+      "under-voltage (12 V)",
+      "three-phase over-current",
+      "over-temperature (145 C winding limit, 135 C warning)",
+      "stall overload protection",
+      "power-off anti-backdrive surge damping"
+    ]
+  },
+  "electrical_specs": {
+    "operating_voltage_v": 48.0,
+    "voltage_range_v": [
+      24.0,
+      60.0
+    ],
+    "rated_torque_nm": 5.0,
+    "stall_torque_nm": 14.0,
+    "no_load_speed_rpm": 315.0,
+    "mujoco": {
+      "actuator_type": "position",
+      "kp": 120.0,
+      "damping": 2.0,
+      "forcerange": [
+        -14.0,
+        14.0
+      ]
+    }
+  },
+  "electrical_and_dynamic_specs": {
+    "operating_voltage_v": 48.0,
+    "voltage_range_v": [
+      24.0,
+      60.0
+    ],
+    "rated_torque_nm": 5.0,
+    "peak_torque_nm": 14.0,
+    "no_load_speed_rpm": 315.0,
+    "mujoco": {
+      "actuator_type": "position",
+      "kp": 120.0,
+      "damping": 2.0,
+      "forcerange": [
+        -14.0,
+        14.0
+      ]
+    }
+  },
+  "design_notes": [
+    "Origin (0, 0, 0) lies at the front stator mounting datum (z = 0.0 mm). The 35.0 mm output rotor flange protrudes +1.0 mm to z = +1.0 mm: any stationary front stator plate MUST bore at least 37.0 mm concentrically so the rotating rotor never rubs.",
+    "Drill printed M3 clearance holes to 3.4 mm (STATOR_MOUNT_BOLT_CLEARANCE_D / ROTOR_MOUNT_BOLT_CLEARANCE_D), never the 2.5 mm tap-drill bore modeled in the STEP.",
+    "Strictly enforce screw penetration limits: <= 5.0 mm on the front stator (50.0 mm BCD) and output rotor (27.0 mm BCD), and <= 4.0 mm on the rear driver cap (38.0 mm BCD).",
+    "Dual AMASS XT30PB(2+2)-M receptacles exit radially on both +X and -X near the rear cap (z in [-48.2, -40.5] mm). Pass connector_clearance >= 1.5 mm to cutout_robstride_rs00() when enclosing the rear barrel and fillet cable window edges to R >= 1.5 mm (Rule 2C)."
+  ],
+  "reference": {
+    "url": "https://raw.githubusercontent.com/RobStride/Product_Information/main/Product%20Literature/CAN2.0/RS00/RS00-20261030.stp",
+    "sha256": "161ddbd84d04e7fa2731b0fb9a656e1c3a16cbcaba605d93f8805373cfc2c8c0",
+    "transform_4x4": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        -5.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "description": "Official RobStride RS00 3D STEP model RS00-20261030.stp from RobStride/Product_Information (3 solids: main housing + rotor and two side-recessed AMASS XT30PB(2+2)-M.G.B connectors). Vendor coordinates orient the output rotor toward -Z with the front stator mounting datum at z = -5.0 mm and rotor face at z = -6.0 mm; transform_4x4 applies a 180 deg rotation about X and -5.0 mm Z translation so the front stator mounting datum lies at (0, 0, 0) with +Z outward through the +1.0 mm output rotor flange."
+  },
+  "cad_integration": {
+    "module_path": "lib/robstride_rs00.py",
+    "skill_path": "part_skills/robstride_rs00/SKILL.md",
+    "function": "build_robstride_rs00",
+    "solid_function": "robstride_rs00()",
+    "cutout_function": "cutout_robstride_rs00",
+    "default_clearance_mm": 0.3,
+    "default_connector_clearance_mm": 0.0,
+    "recommended_connector_clearance_mm": 1.5,
+    "helpers": [
+      "build_robstride_rs00",
+      "robstride_rs00",
+      "cutout_robstride_rs00",
+      "robstride_rs00_stator_mount_holes",
+      "robstride_rs00_stator_dowel_holes",
+      "robstride_rs00_rotor_mount_holes",
+      "robstride_rs00_rotor_dowel_holes",
+      "robstride_rs00_mount_holes",
+      "mounting_hole_locations",
+      "keepout_solids"
+    ],
+    "fidelity_report_path": "part_skills/robstride_rs00/fidelity_report.json"
+  },
+  "provenance": {
+    "body.*, bounding_box_mm, dimensions.*, outputs[main_rotor_output].flange.*, mounting_holes[*], non_mounting_bores[*], connectors[*].mouth": "Measured directly on the official RobStride RS00 3D STEP model RS00-20261030.stp (sha256 161ddbd84d04e7fa2731b0fb9a656e1c3a16cbcaba605d93f8805373cfc2c8c0) and cross-verified against the 2D engineering drawing in RS00User Manual260713.pdf section 1.1 and RS00 CN Manual v1.1 261009 section 1.1 (57 mm OD, 51 +/- 1 mm stator body length, 1 mm proud 35 mm rotor flange, 6xM3 + 2x3.0H7 on 50.0 mm front stator BCD, 4xM3x4 on 38.0 mm rear BCD, 6xM3x5 on 27.0 mm rotor BCD + 3x3.0 on 24.46 mm rotor BCD).",
+    "name, manufacturer, part_number, mass_g, electrical.*, connectors[*].type/mating_part/pinout": "RobStride RS00 official User Manual sections 1.2-1.4 and 2.1-2.3 (48 V nominal, 24-60 V operating range, 5 N.m rated torque at 100 rpm with 90x85 mm heatsink, 3.6 N.m continuous stall without heatsink, 14 N.m peak torque, 315 rpm no-load speed, 10:1 planetary reduction, 310 +/- 3 g mass, dual 14-bit encoders, AMASS XT30PB(2+2)-M.G.B board receptacles and XT30(2+2)-F.G.B mating plugs).",
+    "fasteners[m3_shcs], mounting_spec.bracket_bolt_clearance_diameter_mm": "ISO 4762 M3 socket head cap screw (dk 5.5 mm, k 3.0 mm, 2.5 mm hex drive) and ISO 273 medium clearance hole (3.4 mm for M3).",
+    "keepouts[power_can_pos_x_plug/cable, power_can_neg_x_plug/cable]": "AMASS XT30(2+2)-F.G.B mated housing envelope plus 12.0 mm straight wire bundle allowance on both +X and -X daisy-chain ports."
+  },
+  "fidelity": {
+    "simplified": true,
+    "simplification_reason": "Reconstructs the RobStride RS00 outer housing, +1.0 mm proud 35.0 mm output rotor flange with 3 weight-relief pockets and stepped 9.5 mm / 4.0 mm center pilot bore, all 16 M3 mounting bores, all 5 precision 3.0 mm dowel bores, factory perimeter screw recesses, and both side-recessed AMASS XT30PB(2+2)-M.G.B shrouds with contact pins as a single closed watertight B-Rep solid (solids == 1), sealing the rear side connector windows with interior walls where the 3-solid vendor STEP opens into 11 internal hollow motor, gearbox, and PCB cavity shells.",
+    "thresholds": {
+      "contain_frac": 0.98,
+      "no_bloat_frac": 0.88,
+      "iou_min": 0.7
+    }
+  }
+}

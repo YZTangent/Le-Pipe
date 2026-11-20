@@ -1,0 +1,81 @@
+{
+  "part_name": "mgn9_rail",
+  "category": "hardware",
+  "subcategory": "miniature_linear_guideway_rail",
+  "manufacturer": "HIWIN Technologies Corp. / Misumi Configurable COTS",
+  "part_number": "MGN9R-180 (HIWIN Stock MGN9R-175 / MGN9R-195)",
+  "source": "Official HIWIN MG Series Miniature Linear Guideways Technical Information Catalog (MGN9R Rail)",
+  "source_datasheet": "HIWIN Linear Guideway Technical Information — MG Series (Miniature Linear Guideway), MGN9R Rail",
+  "verified": true,
+  "verification_status": "DATASHEET_VERIFIED",
+  "verified_date": "2026-11-11",
+  "bounding_box_mm": [
+    180.0,
+    9.0,
+    6.5
+  ],
+  "dimensions": {
+    "rail_length_mm": 180.0,
+    "rail_width_WR_mm": 9.0,
+    "rail_height_HR_mm": 6.5,
+    "rail_counterbore_D_mm": 6.0,
+    "rail_counterbore_depth_h_mm": 3.5,
+    "rail_web_thickness_mm": 3.0,
+    "rail_bolt_thru_hole_d_mm": 3.5,
+    "rail_hole_pitch_P_mm": 20.0,
+    "rail_default_end_margin_E_mm": 10.0
+  },
+  "mounting_spec": {
+    "bolt_designation": "M3",
+    "as_molded_hole_diameter_mm": 3.5,
+    "bracket_clearance_hole_diameter_mm": 3.4,
+    "hole_pitch_x_mm": 20.0,
+    "hole_pitch_y_mm": 0.0,
+    "hole_count": 9
+  },
+  "mounting_holes": [
+    {"id": "rail_m3_0", "diameter_mm": 3.5, "nominal_dia_mm": 3.0, "type": "counterbore", "location_mm": [-80.0, 0.0, 3.0], "axis": [0.0, 0.0, -1.0], "depth_mm": 3.0},
+    {"id": "rail_m3_1", "diameter_mm": 3.5, "nominal_dia_mm": 3.0, "type": "counterbore", "location_mm": [-60.0, 0.0, 3.0], "axis": [0.0, 0.0, -1.0], "depth_mm": 3.0},
+    {"id": "rail_m3_2", "diameter_mm": 3.5, "nominal_dia_mm": 3.0, "type": "counterbore", "location_mm": [-40.0, 0.0, 3.0], "axis": [0.0, 0.0, -1.0], "depth_mm": 3.0},
+    {"id": "rail_m3_3", "diameter_mm": 3.5, "nominal_dia_mm": 3.0, "type": "counterbore", "location_mm": [-20.0, 0.0, 3.0], "axis": [0.0, 0.0, -1.0], "depth_mm": 3.0},
+    {"id": "rail_m3_4", "diameter_mm": 3.5, "nominal_dia_mm": 3.0, "type": "counterbore", "location_mm": [0.0, 0.0, 3.0], "axis": [0.0, 0.0, -1.0], "depth_mm": 3.0},
+    {"id": "rail_m3_5", "diameter_mm": 3.5, "nominal_dia_mm": 3.0, "type": "counterbore", "location_mm": [20.0, 0.0, 3.0], "axis": [0.0, 0.0, -1.0], "depth_mm": 3.0},
+    {"id": "rail_m3_6", "diameter_mm": 3.5, "nominal_dia_mm": 3.0, "type": "counterbore", "location_mm": [40.0, 0.0, 3.0], "axis": [0.0, 0.0, -1.0], "depth_mm": 3.0},
+    {"id": "rail_m3_7", "diameter_mm": 3.5, "nominal_dia_mm": 3.0, "type": "counterbore", "location_mm": [60.0, 0.0, 3.0], "axis": [0.0, 0.0, -1.0], "depth_mm": 3.0},
+    {"id": "rail_m3_8", "diameter_mm": 3.5, "nominal_dia_mm": 3.0, "type": "counterbore", "location_mm": [80.0, 0.0, 3.0], "axis": [0.0, 0.0, -1.0], "depth_mm": 3.0}
+  ],
+  "mounting_interface": {
+    "hole_count": 9,
+    "hole_diameter_mm": 3.5,
+    "hole_pitch_x_mm": 20.0,
+    "hole_coordinates_xy_mm": [
+      [-80.0, 0.0],
+      [-60.0, 0.0],
+      [-40.0, 0.0],
+      [-20.0, 0.0],
+      [0.0, 0.0],
+      [20.0, 0.0],
+      [40.0, 0.0],
+      [60.0, 0.0],
+      [80.0, 0.0]
+    ],
+    "screw_head_seat_z_mm": 3.0,
+    "screw_size": "M3",
+    "recommended_screw": "M3x8 SHCS"
+  },
+  "mass_g": 68.4,
+  "mass_and_inertia": {
+    "mass_g": 68.4,
+    "mass_kg": 0.0684,
+    "center_of_mass_mm": [0.0, 0.0, 3.25]
+  },
+  "cad_integration": {
+    "module_path": "lib/mgn9c_linear_guide.py",
+    "skill_path": "part_skills/mgn9c_linear_guide/SKILL.md",
+    "solid_function": "mgn9_rail()",
+    "cutout_function": "cutout_mgn9_rail_slot(length_mm=180.0, clearance=0.12, depth_mm=1.2)",
+    "default_clearance_mm": 0.12,
+    "default_connector_clearance_mm": 0.0,
+    "recommended_connector_clearance_mm": 1.0
+  }
+}

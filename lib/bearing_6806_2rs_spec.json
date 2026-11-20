@@ -1,0 +1,113 @@
+{
+  "part_name": "bearing_6806_2rs",
+  "category": "bearing",
+  "subcategory": "thin_section_deep_groove_ball_bearing",
+  "manufacturer": "SKF / NSK / ISO 15 Standard",
+  "part_number": "6806-2RS / 61806-2RS1 / 6806DDU",
+  "source": "ISO 15:2017 / DIN 625-1 Dimension Series 18 & SKF 61806-2RS1 / NSK 6806DDU Technical Datasheet",
+  "source_datasheet": "ISO 15:2017 / DIN 625-1 Dimension Series 18 & SKF 61806-2RS1 / NSK 6806DDU Technical Datasheet",
+  "verified": true,
+  "verification_status": "DATASHEET_VERIFIED",
+  "verified_date": "2026-10-13",
+  "vendored_from": "lib/bearing_6806_2rs.py",
+  "vendored_at": "2026-11-11T15:02:00Z",
+  "coordinate_system": {
+    "origin": "(0, 0, 0) at bottom axial face center (X=0, Y=0, Z=0.0 mm)",
+    "datum_plane_z0": "Bottom axial face of inner and outer races (Z = 0.0 mm)",
+    "axis_z": "+Z along rotation centerline from bottom face (Z = 0.0 mm) to top face (Z = +7.0 mm)"
+  },
+  "dimensions": {
+    "bore_diameter_d_mm": 30.0,
+    "outer_diameter_D_mm": 42.0,
+    "width_B_mm": 7.0,
+    "inner_race_shoulder_d1_mm": 33.7,
+    "outer_race_shoulder_D1_mm": 38.3,
+    "outer_race_seal_recess_D2_mm": 39.4,
+    "corner_chamfer_r_min_mm": 0.3,
+    "overall_envelope_mm": [
+      42.0,
+      42.0,
+      7.0
+    ]
+  },
+  "physical_dimensions": {
+    "bore_diameter_d_mm": 30.0,
+    "outer_diameter_D_mm": 42.0,
+    "width_B_mm": 7.0,
+    "inner_race_shoulder_d1_mm": 33.7,
+    "outer_race_shoulder_D1_mm": 38.3,
+    "outer_race_seal_recess_D2_mm": 39.4,
+    "corner_chamfer_r_min_mm": 0.3,
+    "overall_envelope_mm": [
+      42.0,
+      42.0,
+      7.0
+    ]
+  },
+  "mounting_holes": [],
+  "mounting_spec": {
+    "mounting_type": "cradle pocket / housing pocket with clamped outer-race cap and inner-race shaft shoulder (no screw holes)",
+    "as_molded_hole_diameter_mm": 30.0,
+    "hole_count": 1
+  },
+  "mounting_interface": {
+    "fit_type": "Outer race stationary in housing pocket; inner race rotating on hollow shaft column",
+    "shaft_abutment_da_min_mm": 32.0,
+    "shaft_abutment_da_max_mm": 33.2,
+    "housing_abutment_Da_min_mm": 38.8,
+    "housing_abutment_Da_max_mm": 40.0,
+    "max_corner_fillet_ra_max_mm": 0.3,
+    "fdm_housing_press_bore_mm": 42.1,
+    "fdm_housing_slip_bore_mm": 42.3,
+    "fdm_shaft_snug_od_mm": 29.9,
+    "fdm_shaft_slip_od_mm": 29.8
+  },
+  "load_and_speed_ratings": {
+    "dynamic_load_rating_Cr_kN": 4.7,
+    "dynamic_load_rating_Cr_N": 4700.0,
+    "static_load_rating_C0r_kN": 3.65,
+    "static_load_rating_C0r_N": 3650.0,
+    "limiting_speed_rpm": 9500,
+    "seal_type": "2RS dual acrylonitrile-butadiene rubber (NBR) contact seals"
+  },
+  "mass_and_inertia": {
+    "mass_g": 26.0,
+    "mass_kg": 0.026,
+    "center_of_mass_mm": [
+      0.0,
+      0.0,
+      3.5
+    ]
+  },
+  "mass_g": 26.0,
+  "connectors": [
+    {
+      "connector_type": "Central hollow-shaft wire harness / capsule slip-ring axial pass-through",
+      "exit_face": "-Z / +Z central axial bore (inside BEARING_6806_ID = 30.0 mm)",
+      "location_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "insertion_vector": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "recommended_central_harness_bore_mm": 24.0,
+      "housing_outer_race_lip_clearance_bore_mm": 38.8,
+      "required_radial_clearance_mm": 1.0,
+      "requires_egress_fillet_r_mm": 1.0
+    }
+  ],
+  "cad_integration": {
+    "module_path": "lib/bearing_6806_2rs.py",
+    "skill_path": "part_skills/bearing_6806_2rs/SKILL.md",
+    "solid_function": "bearing_6806_2rs()",
+    "cutout_function": "cutout_bearing_6806_2rs(clearance=0.15, connector_clearance=0.0, through_bore_d=None)",
+    "default_clearance_mm": 0.15,
+    "default_connector_clearance_mm": 0.0,
+    "recommended_connector_clearance_mm": 1.0,
+    "wire_exit_min_fillet_r_mm": 1.0
+  }
+}
