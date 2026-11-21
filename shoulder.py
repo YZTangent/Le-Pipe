@@ -125,10 +125,15 @@ def turret_fork():
     y_out = FORK_IN + FORK_WALL_T
     part = Pos(0, 0, (Z_FLOOR0 + Z_FLOOR1) / 2) * Box(2 * FORK_HX, 2 * y_out, P.TURRET_FLOOR_T)
     for s, lobe in ((-1, FORK_LOBE_DRIVE), (1, FORK_LOBE_PIVOT)):
-        hull = K._hull(W._arc(0, 0, lobe) + [(-FORK_HX, Z_FLOOR0), (FORK_HX, Z_FLOOR0)])
+        # Full width up to the floor's top, then straight to the round end: the wall's edge meets the floor's
+        # edge and the inside fillet ends flush with it (before: the taper started at the underside, which
+        # left a ledge on the floor and the fillet's end sticking out past the wall).
+        corners = [(sx * FORK_HX, z) for sx in (-1, 1) for z in (Z_FLOOR0, Z_FLOOR1)]
+        hull = K._hull(W._arc(0, 0, lobe) + corners)
         outline = Polygon(*hull, align=None) + Circle(lobe)
         part = part + K._prism(outline, s * FORK_IN, s * y_out)
-        part = part + W._fillet_x(FORK_HX, s * FORK_IN, Z_FLOOR1, FORK_IN_FILLET, -s, 1)
+        # The fillet is cut to the wall's own outline, so its ends follow the wall's sloping edges.
+        part = part + (W._fillet_x(FORK_HX, s * FORK_IN, Z_FLOOR1, FORK_IN_FILLET, -s, 1) & K._prism(outline, -y_out, y_out))
         d = FORK_OUT_CHAMFER * math.sqrt(2)  # outside lower corner, 45 deg like the J5 carrier
         part = part - Pos(0, s * y_out, Z_FLOOR0) * Rot(45, 0, 0) * Box(2 * FORK_HX + 2, d, d)
     for x, y in _ring(6, 13.5, 30):  # J1 rotor: 6 x M3 on a 27 mm circle, heads sunk 1 mm below the floor

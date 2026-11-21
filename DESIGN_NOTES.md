@@ -309,6 +309,11 @@ commit 60eb749.
     6 mm floor (L_PLUG_H is still the 10 mm estimate); here 2.2 mm is left under it. The upper
     washer bears on the fork's flat underside. Rotor screws M3x16, heads sunk 4 mm, 4.5 mm into
     the rotor.
+  - turret_fork walls (owner, on the render: "fix this weird geometry"): each wall is now the floor's full
+    57 mm wide up to the floor's top and tapers to its round end from there, and the inside fillet is cut
+    to the wall's outline. Before, the taper started at the fork's underside, so the wall met the floor
+    1.5 mm inside the floor's edge (1 mm on main, with the 6 mm floor): a ledge at each of the four wall
+    ends, with the fillet's square end sticking out on it. main still has it.
   - J2 axis height 104.6 mm (99.1 on main).
   - Checked: arm.py, all 8 poses clear with the three bearing rings in the list (skeleton_check.txt).
     Looked at renders/j1thrust_*.png (section through the stack, exploded, sleeve from above).
