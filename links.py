@@ -9,13 +9,13 @@ Link frame: long direction +Z, joint (pitch) axis along Y, thickness along X.
 Each body is a hollow box, ribbed inside. Its +X face (the one tucked between the two
 links when the arm is folded) has a flat lid set inside the rounded edges, screwed into inserts.
 Cable openings: both end walls, plus two slots in the lid and two in the opposite face.
-Screws: M3 inserts in the body for the plate screws; countersunk M4 into each RS10P's stator
+Screws: M3 through the body's wall into hex nuts in pockets inside it, for the plate screws; countersunk M4 into each RS10P's stator
 (motor plates), countersunk M3 into its rear cap (pivot plates), M4 into the J3 rotor (elbow).
 """
 
 import math
 
-from build123d import Box, Circle, Cone, Cylinder, Polygon, Pos, Rectangle, RectangleRounded, Rot, Solid, extrude
+from build123d import Box, Circle, Cone, Cylinder, Polygon, Pos, Rectangle, RectangleRounded, RegularPolygon, Rot, Solid, extrude
 
 import params as P
 
@@ -39,19 +39,23 @@ FA_OVERLAP = 40.0
 # edges are the tails and nothing stands proud of the body.
 DT_H, DT_ROOT = 4.0, 10.0  # pin height and width where it leaves the plate; 45 deg flanks, so 18 mm at its tip (owner: bigger; was 3 / 8 / 14)
 DT_FIT = 0.15  # air between the pin and the socket, on every face
-INSERT_R, INSERT_L = 2.0, 8.0  # hole for an M3 heat-set insert in the body, under each plate screw
+# Plate screws (owner, 2026-11-21): M3 through the body's side wall into a hex nut pushed into a
+# pocket from inside the body. No heat-set inserts.
+NUT_AF, NUT_H = 5.7, 3.0  # pocket for an M3 hex nut (5.5 across flats, 2.4 thick): across flats, depth
 M4_R, M4_CSK_R = 2.2, 4.2  # countersunk (flat head) M4: through hole, head
 M3_CSK_R = 3.2  # countersunk M3 head
 M4_HEAD_R, M4_HEAD_SINK = 3.8, 4.2  # M4 cap head sunk flush
-SCREW_R, SCREW_X, SCREW_END = 1.7, 13.5, 6.0  # x = 13.5: beside the dovetail's socket (was 11)
+# x = 13.5: beside the dovetail's socket (was 11). 7.5 from the seat's ends (was 6): the nut then clears the body's end wall.
+SCREW_R, SCREW_X, SCREW_END = 1.7, 13.5, 7.5
 REAR_RELIEF = P.RS10P_STATOR_Y + P.RS10P_BODY_L + P.RS10P_STATOR_Y  # 1.5: pocket in the pivot plate; the motor's rear cap seats on its floor (was 2.5, 1 mm of air)
 
 # --- Hollow body
 WALL_T = 4.0  # floor, lid top, end walls, side walls away from the plates
-PLATE_WALL = 9.5  # least side wall behind a plate seat (4.15 mm dovetail socket, 8 mm insert holes)
+PLATE_WALL = 9.5  # least side wall behind a plate seat (4.15 mm dovetail socket outside, 3 mm nut pockets inside)
 LID_MARGIN = 1.0  # lid edge to the start of the waist's rounded edge
 LID_LIP = 2.0  # ledge the lid panel rests on, all round
 LID_END = 6.0  # lid stops this far from each end of the body
+LID_SCREW_END = 14.0  # end lid screws, from the lid's end: their bosses sit between the two rows of plate-screw nuts
 SLOT_W, SLOT_L, SLOT_FROM_END = 14.0, 24.0, 16.0  # cable slots: start at the end wall (4..28 mm from the end)
 UA_WAIST_W = 46.0  # upper arm body width in the middle (ends stay UA_BODY_W)
 FA_WAIST_W = 41.0  # forearm body width in the middle (ends stay FA_BODY_W)
@@ -217,7 +221,7 @@ def _body(half_w, waist_half, z0, z1, zones, wide=(), end_open=(True, True)):
     different width, or (a, b, half_width, (z, z)) to also move its two rows of plate screws. wide: full-width stretches with no seat. Everything else is
     the waist: a TAPER long S-curve from each wider neighbour, straight between. Only the
     outside follows that outline: the cavity and the lid are plain rectangles. The plates lie on the body's own side faces (no recess); each seat has
-    the dovetail's socket, open at the body's end, and four insert holes, on both sides.
+    the dovetail's socket, open at the body's end, and four screw holes with nut pockets, on both sides.
     """
     add = lambda acc, s: s if acc is None else acc + s
     marks = [(zn[0], zn[1], "zone") + 2 * ((zn[2] if len(zn) > 2 else half_w),) for zn in zones]  # seat = the body's face
@@ -257,15 +261,12 @@ def _body(half_w, waist_half, z0, z1, zones, wide=(), end_open=(True, True)):
                 outer = add(outer, _round_solid(za, zb, HALF_T, wa, BEVEL))
             else:
                 outer = add(outer, Solid.make_loft([_round_wire(z, HALF_T, w, BEVEL) for z, w in _blend(za, zb, wa, wb)]))
-    for a, b, kind, hw, st in layout:  # dovetail socket and insert holes on both sides of each seat
+    for a, b, kind, hw, st in layout:  # dovetail socket on both sides of each seat
         if kind != "zone":
             continue
         za, zb = (a - 1 if a == z0 else a), (b + 1 if b == z1 else b)  # open at the body's end, blind at the other
         for s in (-1, 1):
             outer = outer - _dt_pin(s, st, za, zb, DT_FIT)
-            for x in (-SCREW_X, SCREW_X):
-                for z in screw_z[a]:
-                    outer = outer - _cyl_y(INSERT_R, s * (st - INSERT_L), s * (st + 1), x, z)
 
     # Cavity: one plain prism end to end, as wide as the waist allows (owner, 2026-11-21: the
     # inside is a rectangle; all the extra width at the plate seats is solid wall for the
@@ -333,9 +334,22 @@ def _body(half_w, waist_half, z0, z1, zones, wide=(), end_open=(True, True)):
 
     # Lid screws: one pair at each end, one pair at the middle of each waist, all on one line each side.
     lid_screw_y = lid_half - 4.0
-    for z in [lz0 + 6, lz1 - 6] + [(a + b) / 2 for a, b, kind, hw, st in layout if kind == "waist"]:
+    for z in [lz0 + LID_SCREW_END, lz1 - LID_SCREW_END] + [(a + b) / 2 for a, b, kind, hw, st in layout if kind == "waist"]:
         lid_screw(lid_screw_y, z, hw_waist)
 
+    # Plate screws: through hole in the side wall and a hex pocket for the nut in the wall's inside face.
+    # Cut last, after the ribs and bosses, so none of them is put back in a nut's way.
+    nut = RegularPolygon(NUT_AF / math.sqrt(3), 6)
+    for a, b, kind, hw, st in layout:
+        if kind != "zone":
+            continue
+        y_in = min(hw_waist, st - PLATE_WALL)  # inside face of the wall behind this seat
+        for s in (-1, 1):
+            for x in (-SCREW_X, SCREW_X):
+                for z in screw_z[a]:
+                    body = body - _cyl_y(SCREW_R, s * (y_in - 1), s * (st + 1), x, z)
+                    # Cut from 3 mm in front of the wall, so nothing inside (a floor spine at the J4 seat) stands in the nut's way.
+                    body = body - _prism(Pos(x, z) * nut, s * (y_in - 3), s * (y_in + NUT_H))
     # Cable slots near each end, in the lid and in the floor opposite it.
     for z in (z0 + SLOT_FROM_END, z1 - SLOT_FROM_END):
         lid = lid - _slot_x(HALF_T - WALL_T / 2, WALL_T + 2, z, SLOT_W, SLOT_L, SLOT_CORNER_R)
@@ -406,8 +420,8 @@ J4_JOINT_T = 6.0  # end plate between the body and the J4 motor's rear cap
 J4_JOINT_OV = 36.0  # how far its two legs run along the body
 J4_JOINT_X = HW  # 17, half width of the two panels: the flat part of the body's side face
 J4_JOINT_BLEND = 7.0  # length under the disc over which each panel changes from the disc's cylinder to flat
-ELBOW_LOBE_DRIVE = 21.0  # elbow drive plate: round end, 42 mm (the six M4 heads on the J3 rotor need 35)
-ELBOW_LOBE_BEARING = 17.0  # elbow bearing plate: round end just bigger than the 608 bearing (22 mm)
+ELBOW_LOBE_DRIVE = 23.0  # elbow drive plate: round end, 46 mm (the six M4 heads on the J3 rotor need 35; owner: a little bigger than 42)
+ELBOW_LOBE_BEARING = 19.0  # elbow bearing plate: round end, 38 mm, round the 608 bearing (22 mm); was 34
 ELBOW_BEARING_T = 8.0  # thickness round the 608 (7 mm bearing + lip); the rest of the plate stays PLATE_T
 J4_JOINT_FILLET = 4.0  # (historic) the upper panel screws sit this much further from the disc
 

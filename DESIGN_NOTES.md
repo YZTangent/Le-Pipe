@@ -205,7 +205,7 @@ they illustrate. If a render blocks a merge, move it aside and put it back; do n
   (renders/dovetail_*.png); (2) commit 36533bd, tail flush on the body between two channels, two
   hooked ribs on the plate, elbow drive plate with a 37 mm round end (renders/dovetail2_*.png):
   owner meant it the other way round, "the body is the 2 wings/tails on the side and the block
-  is one pin". What stands (renders/dovetail3_*.png):
+  is one pin". What stands (renders/dovetail3_*.png, then dovetail4_*.png with the nut pockets):
   - S-curves are 25 mm long (16 was too short; full length left no straight waist, owner: "a
     straight part in the centre is still important"). Upper arm: 25 curve, 20 straight, 25 curve.
     Forearm: 25 curve, 27.4 straight to the J4 seat. Same half-cosine shape.
@@ -215,13 +215,14 @@ they illustrate. If a render blocks a merge, move it aside and put it back; do n
     all be load bearing / part of the dovetail"): the cavity is one plain 38 mm wide prism end to
     end; only the outside follows the S-curve. Side wall 4 mm at the waist, 9.8 mm at the plate
     seats. Exception: the forearm's J4 seat sits on the waist's own 46 mm, so there the cavity
-    steps in to 27 mm (9.5 mm wall for the 4.15 mm socket and the 8 mm insert holes). The lid is
+    steps in to 27 mm (9.5 mm wall for the 4.15 mm socket and the 3 mm nut pockets). The lid is
     a plain 32 mm wide rectangle (it followed the outline before, which showed as a curved edge
     inside), its screws on one line each side. Each lid screw has a boss under the lid, 9 mm deep
     with a 45 deg underside down to the side wall, instead of a full-height column: a column on
     the new screw line would have narrowed the cable opening in the end wall to 16 mm. The end
     bosses still stand in front of that opening's two lid-side corners (a triangle about 7 mm
-    wide and up to 10 mm tall each); the rest of the 30 x 26 opening is clear.
+    wide and up to 10 mm tall each); the rest of the 30 x 26 opening is clear. The end lid screws
+    are 20 mm from the body's ends (were 12), between the two rows of plate-screw nuts.
   - No recess under the plates (owner: seen from the end the body is a plain rounded rectangle,
     nothing proud; the plates meet the body along the line where the rounded edge ends). The body
     is therefore 57.6 mm wide at its ends, not 60: the plates' seat plane is fixed by the RS10P's
@@ -235,9 +236,15 @@ they illustrate. If a render blocks a merge, move it aside and put it back; do n
     both ends of the forearm) less 0.15. The body has the matching undercut socket cut into its side face, 0.15 mm clear on
     every face (untested in print), open at the body's end and blind at the other. The body's
     two overhanging edges are the tails; nothing stands proud of the body.
-  - Plate screws: still 4 per plate (owner), at x = +/-13.5 (were 11) beside the socket; 2.14 mm of
-    body between the socket and each insert hole, 1.8 mm of plate outside each screw hole. The bodies now have the insert holes: 4 mm
-    across, 8 mm deep, under every plate screw (M3 heat-set; insert not chosen).
+  - Plate screws: still 4 per plate (owner), at x = +/-13.5 (were 11) beside the socket, 7.5 mm
+    from the seat's ends (were 6); rows 30 mm apart on the upper arm, 21 mm on the elbow, 17 mm on
+    the J4 legs. Owner: no heat-set inserts; each M3 goes through the body's side wall into a hex
+    nut pushed into a pocket from inside the body. Pocket: 5.7 mm across flats, 3 mm deep; wall
+    left under the nut 6.8 mm (upper arm, elbow), 6.5 mm (J4). 2.44 mm of body between the socket
+    and each screw hole, 1.8 mm of plate outside each screw hole. The 7.5 mm keeps the end nuts
+    clear of the body's end wall; the pockets are cut last and from 3 mm in front of the wall, so
+    the floor spine at the J4 seat is notched where it stood in two nuts' way. Nuts are loose
+    until the screw catches them.
   - Motor screws (were not modelled): motor plates, 6 x M4 into the RS10P stator (51 mm circle),
     countersunk flat heads, because only 1.5 mm separates the plate from the fork wall / elbow
     plate that swings past it; 4.0 mm of plate under the cone. Pivot plates, 4 x M3 countersunk
@@ -252,8 +259,9 @@ they illustrate. If a render blocks a merge, move it aside and put it back; do n
     as the J4 joint's legs; the pad under it has that same outline. Its screw rows are 24 mm
     apart (were 33, against 20 on the J4 legs next to them; the upper arm plates keep 45 mm and
     33). The elbow seat on the forearm body is 36 mm too, so the forearm's straight waist is
-    27.4 mm. This shortens the joint that carries the J3 torque; not load-checked. Drive plate's
-    round end: 42 mm, as before.
+    27.4 mm. This shortens the joint that carries the J3 torque; not load-checked. Round ends (owner:
+    "just a little bit bigger"): 46 mm on the drive plate (was 42), 38 mm on the bearing plate
+    (was 34). Read as the round ends, not the screw recesses; owner to confirm.
   - forearm_j4_joint: each leg is a flat panel throughout; over the last 7 mm a cone trims its
     outer corners to the disc's circle (was a loft, which cannot be built on the wider seat).
   - Assembly: plates go on along the link from the body's end. At each end of the upper arm the
@@ -263,10 +271,8 @@ they illustrate. If a render blocks a merge, move it aside and put it back; do n
     corner), dovetail_check.py / .txt (each plate: 0 overlap seated and every 5 mm while drawn
     off, overlap when pushed 1 mm along +/-X or +/-Y; a pin down every screw passes through the
     plate's hole and into the body's or the motor's hole). Both are scripts written for this
-    change.   - Thin spot: at the forearm's J4 end the lid screw's insert hole and the plate screws' insert
-    holes pass 1 mm from each other.
-  - Not done: nothing here is sized for load (pin, socket edges, 3 mm under the M3 countersinks); print
-    fit and print orientation not tried; screws and inserts are holes only, no hardware list; no
+    change.   - Not done: nothing here is sized for load (pin, socket edges, 3 mm under the M3 countersinks); print
+    fit and print orientation not tried; screws and nuts are holes and pockets only, no hardware list; no
     STL export of the bodies or plates.
 
 ## Open

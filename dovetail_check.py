@@ -6,7 +6,8 @@ socket is cut into the body's face, nothing proud of the body):
 - overlap when seated: must be 0;
 - overlap with the seated plate pushed 1 mm along +/-X and +/-Y: must be > 0 (the socket holds it).
 Screws: a pin down the axis of every screw must pass through its hole in the plate and into the
-hole it screws into (body insert hole, motor's tapped hole) without touching either part.
+hole it screws into (through the body's wall to its nut pocket, motor's tapped hole) without
+touching either part; a nut-sized disc must sit in each pocket.
 """
 import sys
 
@@ -63,12 +64,14 @@ JOINTS = [
 
 tip = links.DT_ROOT + 2 * links.DT_H
 socket_half = tip / 2 + links.DT_FIT * (1 + 2**0.5)
-wall = links.SCREW_X - links.INSERT_R - socket_half
+wall = links.SCREW_X - links.SCREW_R - socket_half
+nut_to_socket = links.PLATE_WALL - links.NUT_H - (links.DT_H + links.DT_FIT)
 out.append(
     f"pin (plate): {links.DT_H:.1f} mm tall, {links.DT_ROOT:.1f} mm wide where it leaves the plate, {tip:.1f} mm at its tip, 45 deg flanks; "
     f"socket (body): {links.DT_FIT:.2f} mm clear on every face, {2 * socket_half:.2f} mm at its widest, {links.DT_H + links.DT_FIT:.2f} mm deep"
 )
-expect(wall >= 1.5, f"body left between the socket and each insert hole beside it: {wall:.2f} mm (at least 1.5)")
+expect(wall >= 1.5, f"body left between the socket and each screw hole beside it: {wall:.2f} mm (at least 1.5)")
+expect(nut_to_socket >= 2.0, f"thinnest wall: nut pocket floor to socket floor, measured through the wall, {nut_to_socket:.2f} mm (at least 2.0)")
 
 for plate_name, group, body_name, sign, length, sides, seat, screw_xz in JOINTS:
     plate, body = group[plate_name], group[body_name]
@@ -82,8 +85,13 @@ for plate_name, group, body_name, sign, length, sides, seat, screw_xz in JOINTS:
         v = ov(Pos(*move) * plate, body)
         expect(v > 1.0, f"{plate_name}: pushed 1 mm along {axis}, overlap {v:.1f} mm3 (must be > 0)")
     for s in sides:  # plate screws: M3 through the plate into the body's insert holes
-        pin = pins(1.5, s * (seat - links.INSERT_L + 1), s * (seat + 4), screw_xz)
-        expect(ov(pin, plate) < TOL and ov(pin, body) < TOL, f"{plate_name}: 4 plate screws on the {'+' if s > 0 else '-'}Y side, pin vs plate {ov(pin, plate):.3f}, vs body {ov(pin, body):.3f} mm3")
+        y_in = min(links.UA_WAIST_W / 2 - links.WALL_T, seat - links.PLATE_WALL)  # inside face of the body's wall
+        pin = pins(1.5, s * (y_in - 2), s * (seat + 4), screw_xz)  # the screw: plate, wall, out into the cavity
+        nuts = pins(2.75, s * (y_in - 2), s * (y_in + 2.4), screw_xz)  # an M3 nut (5.5 across flats) seated in its pocket
+        expect(
+            ov(pin, plate) < TOL and ov(pin, body) < TOL and ov(nuts, body) < TOL,
+            f"{plate_name}: 4 plate screws on the {'+' if s > 0 else '-'}Y side, pin vs plate {ov(pin, plate):.3f}, vs body {ov(pin, body):.3f}, nut vs body {ov(nuts, body):.3f} mm3",
+        )
 
 # Motors. Upper arm frame: RS10P across the link at J2 (z = 0) and J3 (z = L), rotor on -Y.
 motor = Pos(0, P.RS10P_STATOR_Y, 0) * Rot(90, 0, 0) * robstride_rs10p()
