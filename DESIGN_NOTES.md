@@ -143,6 +143,7 @@ they illustrate. If a render blocks a merge, move it aside and put it back; do n
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
   rectangular one): J2's and J3's body-facing plugs point at the body's end wall, outside its cable opening;
   the pivot plate is 5 mm thick at the clamp screw's insert; rest contact (J5 bracket on the
-  shoulder) not re-checked; no mated plugs in the clash list; nothing sized or load-checked.
+  shoulder) is missing: 5.5 mm gap when folded, see rest_contact.txt (6.95 mm before this change;
+  elbow offset 66.5 - 32.5 plate end - 28.5 bracket end). Owner: fix on a later branch; no mated plugs in the clash list; nothing sized or load-checked.
 - Forearm: elbow bracket (66.5 mm offset) -> body -> J4 motor mount. Wrist bracket on J4's
   output carrying the J5 motor. To be designed.
