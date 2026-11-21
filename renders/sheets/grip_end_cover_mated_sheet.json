@@ -1,0 +1,99 @@
+{
+  "status": "ok",
+  "name": "grip_end_cover_mated",
+  "sheet": "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/gripper-mechanism/renders/sheets/grip_end_cover_mated_sheet.png",
+  "tiles": [
+    "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/gripper-mechanism/renders/sheets/grip_end_cover_mated_1_iso.png",
+    "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/gripper-mechanism/renders/sheets/grip_end_cover_mated_2_side.png",
+    "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/gripper-mechanism/renders/sheets/grip_end_cover_mated_3_top.png"
+  ],
+  "views": [
+    {
+      "name": "iso",
+      "azimuth": 35.0,
+      "elevation": 25.0,
+      "ortho": false
+    },
+    {
+      "name": "side",
+      "azimuth": 0.0,
+      "elevation": 0.0,
+      "ortho": true
+    },
+    {
+      "name": "top",
+      "azimuth": 0.0,
+      "elevation": 89.0,
+      "ortho": true
+    }
+  ],
+  "parts": [
+    {
+      "label": "grip_carrier",
+      "role": "primary",
+      "color": "#5B8DBE",
+      "edge_color": "#1F2D3D"
+    },
+    {
+      "label": "mgn7_rail",
+      "role": "primary",
+      "color": "#5B8DBE",
+      "edge_color": "#1F2D3D"
+    },
+    {
+      "label": "mgn7c_carriage_a",
+      "role": "primary",
+      "color": "#5B8DBE",
+      "edge_color": "#1F2D3D"
+    },
+    {
+      "label": "grip_jaw_block_a",
+      "role": "primary",
+      "color": "#5B8DBE",
+      "edge_color": "#1F2D3D"
+    },
+    {
+      "label": "grip_finger_a",
+      "role": "primary",
+      "color": "#5B8DBE",
+      "edge_color": "#1F2D3D"
+    },
+    {
+      "label": "grip_pad_a",
+      "role": "primary",
+      "color": "#5B8DBE",
+      "edge_color": "#1F2D3D"
+    },
+    {
+      "label": "grip_end_cover_a",
+      "role": "primary",
+      "color": "#5B8DBE",
+      "edge_color": "#1F2D3D"
+    }
+  ],
+  "counts": {
+    "primary": 7,
+    "context": 0,
+    "mate": 0,
+    "keepout": 0
+  },
+  "background": "#FFFFFF",
+  "tessellation": {
+    "mode": "fast",
+    "tolerance_mm": 0.05,
+    "angular_tolerance_rad": 0.12,
+    "context_tolerance_mm": null,
+    "context_angular_tolerance_rad": null,
+    "feature_angle_deg": 25.0,
+    "mesh_cache_hits": 7,
+    "parts_meshed": 7
+  },
+  "load": "selective load",
+  "timings_s": {
+    "load_s": 4.56,
+    "tessellate_s": 0.48,
+    "render_s": 1.26
+  },
+  "warnings": [],
+  "output_dir": "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/gripper-mechanism/renders/sheets"
+}

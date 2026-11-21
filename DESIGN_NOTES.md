@@ -138,6 +138,33 @@ they illustrate. If a render blocks a merge, move it aside and put it back; do n
   - L-shaped plugs (owner). L_PLUG_H = 10 mm is an estimate until the owner measures one; it
     sizes the trough in the fork floor for J2's outward-facing plug.
 - All plate outline corners are rounded (6 mm).
+- 2026-11-21, gripper mechanism (owner, PROTOTYPE, print-and-try; gripper_mech.py, check and
+  views in gripper_mech_view.py): best-effort copy of the Maker Arm gripper as measured from its
+  meshes. v1's gripper research is not used.
+  - Layout as on the Maker Arm: grip_carrier = ring on the gripper motor's front face (8 x M3
+    countersunk) + one arm each side carrying the rail; the rail bridges the crank; the two rods
+    lie beside the rail at rail height. (A plate under the rail was discussed and dropped once
+    the Maker Arm's carrier was measured.) Rail seat is 12.6 mm past the motor face
+    (params.CRANK_GAP_EST still says 14: not updated here).
+  - Rail: MGN7, 160 mm, one MGN7C carriage per jaw, as on the Maker Arm (owner: go to MGN9 only if
+    it fails). HIWIN static pitch rating 2.84 N.m per carriage = about 35 N of grip at the
+    fingertips; the linkage gives 29 N (mid stroke) to 57-59 N (ends) at 1.8 N.m, so the gripper
+    torque needs a firmware cap (about 1.1 N.m for fingertip grips near closed). lib model of the
+    rail is from memory of the catalogue, not checked.
+  - Crank and rods are not in the Maker Arm meshes; worked out: crank pin radius 30.5, rods 42.5,
+    rod pin 16 mm beside the rail, 119 deg of crank for 0..105 mm. Crank swings 72 mm across.
+    Two 683ZZ per rod eye, M3 pins: my picks.
+  - Jaws: block on the carriage + finger, 70 mm (Maker Arm 80). Finger (owner, several rounds):
+    gripping face as wide as the block (40 mm) narrowing to a 20 mm tip, 4 mm thick at the tip;
+    full-width foot with rounded corners (nothing else on the finger is rounded); 25 mm spine with
+    an 11 mm slot down its back; back slope straight from tip to foot; four M3 through the foot in
+    the open corners beside the spine (no access bores); 2 mm rubber pad across the full width of
+    the tip, 12 mm tall, flush with the face.
+  - grip_end_cover (owner): TPU, pushed onto each arm end, two 1.9 mm ribs snap into grooves in the
+    arm; outside edges rounded 3 mm, the faces towards the mechanism square; the jaw block lands
+    flat on it at full open. Fits (0.1 mm, rib height) untested.
+  - Not done: printability, strength, hex nut pockets (round placeholders), hardware list, the
+    gripper in arm.py.
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
