@@ -1,0 +1,51 @@
+# Le-Pipe
+
+A 3D-printed 6-axis robot arm with RobStride actuators, a spherical wrist and a slider-crank parallel gripper.
+
+![Le-Pipe in its home pose](renders/arm_home_iso_front.png)
+
+**Status:** design in progress. This is CAD only so far; fits and strength are untested.
+
+## Specs
+
+| | |
+|---|---|
+| Layout | 6 joints plus gripper: base yaw, shoulder pitch, elbow pitch, then a spherical wrist (roll-pitch-roll) |
+| Actuators | RobStride RS00 at J1, J4, J5; RS10P at J2, J3; EL05 at J6 and the gripper |
+| Upper arm | 220 mm (J2 axis to J3 axis) |
+| Forearm | 220 mm (J3 axis to J5 axis), with a 66.5 mm elbow offset |
+| Wrist to fingertips | 236.1 mm (J5 axis to fingertips) |
+| Reach | about 680 mm from the shoulder axis to the fingertips, fully extended |
+| Gripper | Parallel-jaw, double slider-crank on an MGN7 linear rail; 105 mm opening, 70 mm fingers |
+| Material | PETG |
+
+## Gallery
+
+| Working pose | Full reach |
+|---|---|
+| ![Working pose](renders/arm_work_iso.png) | ![Full reach](renders/arm_reach_iso.png) |
+
+| Folded flat | Gripper open |
+|---|---|
+| ![Folded flat](renders/arm_rest_iso.png) | ![Gripper open](renders/arm_home_gripper_open_iso.png) |
+
+| Side | Top |
+|---|---|
+| ![Side view](renders/arm_home_front.png) | ![Top view](renders/arm_home_top.png) |
+
+## Design highlights
+
+- **Folds flat.** The forearm is offset 66.5 mm from the elbow axis, in the plane of motion, so it lies flat on the upper arm when folded.
+- **Tray-and-plate links.** Each link body is a hollow, ribbed tray with a screw-on lid and cable openings at both ends. Printed side plates carry the motors and bearings; the bodies never touch the actuators.
+- **Roll motor at the wrist.** The forearm roll motor (J4) sits at the wrist end of the forearm, so the forearm body is fixed to the elbow and only the wrist turns.
+- **Two-bracket wrist.** Two U-shaped brackets hold the pitch and roll motors, so all three wrist axes meet at one point.
+- **One motor, two jaws.** A crank on the gripper motor drives both jaws through a pair of rods; the jaws ride on a single linear rail.
+
+## Build it
+
+The arm is written in Python with [build123d](https://github.com/gumyr/build123d).
+
+- `arm.py` builds the whole arm. Run on its own, it also checks every pose in `params.py` for parts cutting into each other and writes the result to `skeleton_check.txt`.
+- `params.py` holds every dimension and the joint frames.
+- `exports/stl/` has STLs of the wrist parts exported so far.
+- `DESIGN_NOTES.md` records each design decision in order.
