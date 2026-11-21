@@ -92,6 +92,10 @@ Decisions made with the owner, in order. Numbers live in `params.py`.
   Rail: MGN7, 160 mm. Jaws: 70 mm long, opening at
   least 105 mm. arm.py checks the J6 motor without its rotor pins (the motor models do not
   turn their rotors; roll_check.py shows the pins are the only overlap when J6 is rolled).
+- Gripper joint (2026-11-20, owner): hex nuts 1.8 mm from the axis (three M3 nuts would touch
+  at 1.6), side screws M3x18. The disc has four scallops in its rim so the ring's four
+  rear-cap screw heads clear it by 0.65 mm (before: zero room). joint_check.py models those
+  heads and counts the disc's M4 and pin holes.
 - All plate outline corners are rounded (6 mm).
 
 ## Open
