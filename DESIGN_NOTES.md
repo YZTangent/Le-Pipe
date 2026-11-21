@@ -96,6 +96,16 @@ Decisions made with the owner, in order. Numbers live in `params.py`.
   at 1.6), side screws M3x18. The disc has four scallops in its rim so the ring's four
   rear-cap screw heads clear it by 0.65 mm (before: zero room). joint_check.py models those
   heads and counts the disc's M4 and pin holes.
+- 2026-11-21 (owner; supersedes the two-C J4 mount and the 60 mm bracket above):
+  - forearm_j4_front (ring and legs round J4) is removed; J4 is held by its rear cap only.
+    wrist_j4_spacer is back to 1 mm; J4 output to J5 axis is 37.5 mm.
+  - Wrist bracket: same shape, 57 mm wide instead of 60 (0.5 mm rim outside the stator
+    screw recesses).
+  - forearm_j4_joint: a 57 mm disc on J4's rear cap; two flat panels (34 wide, 6.7 thick) on
+    the body's side faces; under the disc each panel starts as a slice of the disc's cylinder
+    and blends to flat over 7 mm.
+  - Elbow plates: the round end at J3 is 42 mm (drive side, output is 35) and 50 mm (bearing
+    side, 6806 is 42) instead of 65 mm.
 - All plate outline corners are rounded (6 mm).
 
 ## Open

@@ -318,16 +318,13 @@ ELBOW_IN = UA_SEAT + PLATE_T + P.RUN_CLEAR  # 36.3, inner face of the elbow plat
 ELBOW_OV = 45.0
 J4_JOINT_T = 6.0  # end plate between the body and the J4 motor's rear cap
 J4_JOINT_OV = 36.0  # how far its two legs run along the body
-J4_JOINT_X = 20.0  # half width; the whole piece is one U section extruded across this width
+J4_JOINT_X = HW  # 17, half width of the two panels: the flat part of the body's side face
+J4_JOINT_BLEND = 7.0  # length under the disc over which each panel changes from the disc's cylinder to flat
+ELBOW_LOBE_DRIVE = 21.0  # elbow drive plate: round end just bigger than the J3 output (35 mm)
+ELBOW_LOBE_BEARING = 25.0  # elbow bearing plate: round end just bigger than the 6806 bearing (42 mm)
 J4_JOINT_FILLET = 4.0  # inside corner chamfer of the U; the body end has the matching chamfer
-J4_JOINT_OUTER = 6.0  # outside corner chamfer of the U
 PAD_CHAMFER = 4.0  # the pad meets the plate through a 45 deg slope this tall
 FOOT_R = 10.0  # corner radius of the plate's foot over the pad
-J4_SIDE_CLEAR = 0.2  # air between the J4 motor's barrel and the legs beside it
-J4_RING_HX = P.WRIST_BRACKET_HX  # half width of the ring across its flats: 60 mm, same as the wrist bracket
-J4_FRONT_BLEND = 16.0  # length over which the front legs change from curved shell to flat plate
-J4_HEAD_SINK = 3.2  # head recesses in the ring (M3 cap heads, 3 mm tall)
-J4_LEG_SINK = 2.4  # head recesses in the front legs' flat part
 
 
 def _hull(points):
@@ -353,7 +350,7 @@ def _xz_wire(y, x0, x1, z0, z1):
     return face.faces()[0].outer_wire()
 
 
-def _elbow_plate(s):
+def _elbow_plate(s, lobe_r):
     """Dog-leg plate on side s: round lobe on the J3 axis tapering straight down to a
     rounded foot over the forearm body's side face (teardrop outline)."""
     e, ov, g = P.ELBOW_OFFSET, ELBOW_OV, PAD_CHAMFER
@@ -363,7 +360,7 @@ def _elbow_plate(s):
     ]
     fx, fz0, fz1 = HW + g - FOOT_R, -g + FOOT_R, z1 + g - FOOT_R  # centres of the foot's corners
     foot = arc(-fx, fz0, FOOT_R) + arc(fx, fz0, FOOT_R) + arc(fx, fz1, FOOT_R) + arc(-fx, fz1, FOOT_R)
-    sketch = Polygon(*_hull(arc(e, 0, R_LOBE) + foot), align=None) + Pos(e, 0) * Circle(R_LOBE)
+    sketch = Polygon(*_hull(arc(e, 0, lobe_r) + foot), align=None) + Pos(e, 0) * Circle(lobe_r)
     plate = _prism(sketch, s * ELBOW_IN, s * (ELBOW_IN + PLATE_T))
     y_mid = ELBOW_IN - g
     pad = Pos(0, s * (UA_SEAT + y_mid) / 2, z1 / 2) * Box(2 * HW, y_mid - UA_SEAT, z1)
@@ -380,66 +377,32 @@ def _elbow_plate(s):
 
 
 def _j4_joint(z_end, seat):
-    """Small U-shaped piece: flat plate bolted to the J4 motor's rear cap, two legs on the
-    body's side faces. Constant U section across its width, so it prints on its side with
-    every layer running continuously round the corners."""
-    t, ov, hx, r = J4_JOINT_T, J4_JOINT_OV, J4_JOINT_X, J4_JOINT_FILLET
-    y_out = P.RS00_R + J4_SIDE_CLEAR  # level with the barrel; the front piece's flat legs lie on these
-    lt = y_out - seat
-    joint = Pos(0, 0, z_end + t / 2) * Box(2 * hx, 2 * y_out, t)  # corners chamfered below
+    """Forearm body to J4: a 57 mm disc on the J4 motor's rear cap and two flat panels on the
+    body's side faces. Right under the disc each panel is the slice of the disc's own cylinder
+    outside the seat; over J4_JOINT_BLEND it changes to a flat panel tangent to that cylinder."""
+    t, ov, w, r, R = J4_JOINT_T, J4_JOINT_OV, J4_JOINT_X, J4_JOINT_FILLET, P.RS00_R
+    z_blend, z_low = z_end - J4_JOINT_BLEND, z_end - ov
+    flat_sec = Pos(0, (seat + R) / 2) * Rectangle(2 * w, R - seat)
+    arc_sec = Circle(R) & flat_sec
+    leg = loft([Pos(0, 0, z_blend) * flat_sec.faces()[0], Pos(0, 0, z_end) * arc_sec.faces()[0]])
+    leg = leg + Pos(0, 0, z_low) * extrude(flat_sec, z_blend - z_low)
+    leg = _round_corners(leg, [(-w, z_low, -1, -1), (w, z_low, 1, -1)])
+    joint = _cyl_z(R, z_end, z_end + t) + leg + Rot(0, 0, 180) * leg
     for s in (-1, 1):
-        joint = joint + Pos(0, s * (seat + lt / 2), z_end - ov / 2) * Box(2 * hx, lt, ov)
         # Inside corner: 45 deg fill that nests exactly against the body's chamfered end corner.
-        corner = Pos(0, s * (seat - r / 2), z_end - r / 2) * Box(2 * hx, r, r)
+        corner = Pos(0, s * (seat - r / 2), z_end - r / 2) * Box(2 * w, r, r)
         d = r * math.sqrt(2)
-        joint = joint + (corner - Pos(0, s * (seat - r), z_end - r) * Rot(45, 0, 0) * Box(2 * hx + 2, d, d))
-        # Outside corner stays square: it sits in the corner between the motor's rear face and the front piece's leg.
+        joint = joint + (corner - Pos(0, s * (seat - r), z_end - r) * Rot(45, 0, 0) * Box(2 * w + 2, d, d))
         joint = joint + Pos(0, s * (seat - KEY_D / 2), z_end - ov / 2) * Box(KEY_W, KEY_D, ov - 2 * KEY_END)
         for x in (-SCREW_X, SCREW_X):
             for z in (z_end - ov + SCREW_END, z_end - SCREW_END - r):
-                joint = joint - _cyl_y(SCREW_R, s * (seat - 1), s * (y_out + 1), x, z)
+                joint = joint - _cyl_y(SCREW_R, s * (seat - 1), s * (R + 1), x, z)
     for k in range(4):  # RS00 rear cap: 4 x M3 on a 38 mm circle; heads sit flush on the body side
         ang = math.radians(45 + 90 * k)
         x, y = 19.0 * math.cos(ang), 19.0 * math.sin(ang)
         joint = joint - Pos(x, y, z_end + t / 2) * Cylinder(SCREW_R, t + 2)
         joint = joint - Pos(x, y, z_end + 1.6) * Cylinder(3.0, 3.2)
-    return _round_corners(
-        joint, [(sx * hx, z, sx, sz) for sx in (-1, 1) for z, sz in ((z_end - ov, -1), (z_end + t, 1))]
-    )
-
-
-def _j4_front(z_end):
-    """C-shaped piece over the J4 motor's output face: a round ring bolted to the stator front
-    (6 x M3) and two legs down the motor's +/-Y sides. Ring and upper legs share one outer
-    cylinder (radius J4_SEAT_R, the circle the wrist bracket's corners sweep) and hug the
-    barrel. Over the last J4_FRONT_BLEND mm of the motor each leg lofts from that curved shell
-    to a flat plate, which then lies on the rear joint's leg."""
-    zf, zt = P.J4_STATOR_Z, P.J4_STATOR_Z + P.J4_FRONT_T
-    z_rear = P.J4_STATOR_Z - P.RS00_BODY_L
-    z_blend = z_rear + J4_FRONT_BLEND
-    z_low = z_end - J4_JOINT_OV
-    R, r_in, w = P.J4_SEAT_R, P.RS00_R + J4_SIDE_CLEAR, J4_JOINT_X
-    arc_sec = (Circle(R) - Circle(r_in)) & (Pos(0, R) * Rectangle(2 * w, 2 * R))  # curved section, +Y side
-    flat_sec = Pos(0, (r_in + R) / 2) * Rectangle(2 * w, R - r_in)  # flat section, tangent to the cylinder
-    leg = Pos(0, 0, z_blend) * extrude(arc_sec, zf - z_blend)
-    leg = leg + loft([Pos(0, 0, z_rear) * flat_sec.faces()[0], Pos(0, 0, z_blend) * arc_sec.faces()[0]])
-    leg = leg + Pos(0, 0, z_low) * extrude(flat_sec, z_rear - z_low)
-    leg = _round_corners(leg, [(-w, z_low, -1, -1), (w, z_low, 1, -1)])
-    # Ring: round on the two leg sides, cut flat on the two open sides just outside the screw recesses.
-    ring = _cyl_z(R, zf, zt) & (Pos(0, 0, (zf + zt) / 2) * Box(2 * J4_RING_HX, 4 * R, zt - zf))
-    part = ring + leg + Rot(0, 0, 180) * leg
-    part = part - _cyl_z(19.0, zf - 1, zt + 1)  # rotor and spacer pass through
-    for k in range(6):  # J4 stator front: 6 x M3 on a 50 mm circle, heads sunk flush
-        ang = math.radians(60 * k)
-        x, y = 25 * math.cos(ang), 25 * math.sin(ang)
-        part = part - _cyl_z(SCREW_R, zf - 1, zt + 1).moved(Pos(x, y, 0))
-        part = part - _cyl_z(3.0, zt - J4_HEAD_SINK, zt + 1).moved(Pos(x, y, 0))
-    for s in (-1, 1):  # same four body screws per side as the rear joint, through both
-        for x in (-SCREW_X, SCREW_X):
-            for z in (z_end - J4_JOINT_OV + SCREW_END, z_end - SCREW_END - J4_JOINT_FILLET):
-                part = part - _cyl_y(SCREW_R, s * (r_in - 1), s * (R + 1), x, z)
-                part = part - _cyl_y(3.0, s * (R - J4_LEG_SINK), s * (R + 1), x, z)
-    return part
+    return joint
 
 
 def forearm_parts(explode: float = 0.0) -> list:
@@ -463,10 +426,10 @@ def forearm_parts(explode: float = 0.0) -> list:
     for s in (-1, 1):  # chamfer the body's end corners so the joint's inside fillet has room
         body = body - Pos(0, s * j4_seat, z_end) * Rot(45, 0, 0) * Box(BODY_T + 2, c * math.sqrt(2), c * math.sqrt(2))
     joint = _j4_joint(z_end, j4_seat)
-    drive = _elbow_plate(-1)
+    drive = _elbow_plate(-1, ELBOW_LOBE_DRIVE)
     rotor_y = P.RS10P_STATOR_Y - P.RS10P_ROTOR_H
     drive = drive + _cyl_y(17.0, -ELBOW_IN, rotor_y, e, 0.0)  # hub reaching the J3 rotor
-    bearing = _elbow_plate(1)
+    bearing = _elbow_plate(1, ELBOW_LOBE_BEARING)
     bearing = bearing - _cyl_y(21.12, ELBOW_IN - 1, ELBOW_IN + PLATE_T + 1, e, 0.0)  # 6806 seat
 
     out = lambda s: Pos(0, s * explode, 0)
@@ -476,5 +439,4 @@ def forearm_parts(explode: float = 0.0) -> list:
         ("forearm_plate_j3_drive", out(-1) * drive, "DarkOrange"),
         ("forearm_plate_j3_bearing", out(1) * bearing, "Goldenrod"),
         ("forearm_j4_joint", Pos(0, 0, explode) * joint, "DarkOrange"),
-        ("forearm_j4_front", Pos(0, 0, 2 * explode) * _j4_front(z_end), "Goldenrod"),
     ]

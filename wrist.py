@@ -23,8 +23,8 @@ Y_POS = Y_NEG + P.RS00_BODY_L  # +26.05, J5 rear cap
 # --- J5 U-bracket (frame: z = 0 at the J4 rotor face, J5 axis along Y at z = J4_TO_J5)
 WALL_T = 8.0  # -Y wall on J5's front face; thick enough to sink M3 heads
 WALL_POS_T = 6.0  # +Y wall on J5's rear cap
-BR_LOBE = P.WRIST_BRACKET_HX  # 30, wall lobe radius (J5 stator bolts are on r = 25)
-BR_BASE_HX = P.WRIST_BRACKET_HX  # floor half width: same 60 mm as the walls, straight sides
+BR_LOBE = P.WRIST_BRACKET_HX  # 28.5, wall lobe radius (J5 stator bolts on r = 25: 0.5 mm rim outside their recesses)
+BR_BASE_HX = P.WRIST_BRACKET_HX  # floor half width: same 57 mm as the walls, straight sides
 BR_EDGE_BEVEL = 1.0  # 45 deg bevel round the outer outline of each wall
 J4_SPACER_T = P.J4_SPACER_T  # separate spacer disc between the J4 rotor and the bracket's flat underside
 BR_SEAT_H = 20.0  # height of the 45 deg cone that rounds the four lower corners
