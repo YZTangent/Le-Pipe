@@ -409,6 +409,33 @@ commit 60eb749.
     floor covers it. Not checked either: that the camera's rear threads are 20 mm apart, and their depth.
   - Not done: nothing sized for load (tongues are 5.7 mm thick cantilevers; the four plate screws are all behind the
     cup); print orientation and fits untried; no STL export; no cable route.
+- 2026-11-21, EXPERIMENT, branch explore/j4-elbow-thrust-bearing (owner; not merged; would replace "J4 moved to
+  the wrist end", 2026-11-20). J4 back at the elbow end of the forearm, the forearm turning on J4's rotor and leaning
+  on a thrust bearing on J4's front face. Shape draft only: nothing sized for load, no print fits, no hardware list.
+  - Owner decisions: AXK3552 needle thrust bearing (35 x 52 x 2) with two AS3552 washers; it sits on a printed PETG
+    cap screwed to J4's stator face with the six front M3 cap screws, heads flush under the bearing (nothing runs on
+    the motor itself); J4 held by its rear cap, on a part that takes the elbow plates' dovetail + 4 screws.
+  - Fixed side (parts/links.py, forearm_parts): forearm_j4_mount, a 36 mm block of body section (57.6 wide) that the
+    two unchanged elbow plates slide onto, open underneath, cable slot in both X walls, 6 mm end wall on J4's rear cap
+    (4 x M3 from inside). forearm_j4_cap: 5 mm, 37 mm bore, 3.2 mm counterbores, 2.5 mm rim round the lower washer.
+  - Turning side (forearm_roll_parts): forearm_roll_spacer (8 mm, 34.8 mm, on the rotor; the bearing's bore runs on
+    it); forearm_body, a plain 46 x 46 body with lid, 69.4 mm long; one end piece used twice (57 mm disc + two legs,
+    dovetail + 4 screws each side, legs meeting at mid-body; six hex pockets on the rotor's 27 mm circle that take
+    an M3 cap head at the J4 end and an M3 nut at the wrist end). The wrist bracket bolts to the upper end piece; the
+    1 mm wrist_j4_spacer is no longer drawn. Wrist, J5, J6, gripper and the J3-to-J5 220 mm are unchanged.
+  - Stations from the J3 axis along the forearm: J4 rear cap 42.0, rotor face 94.1 (was 182.5), bearing seat 98.1,
+    turning end piece from 102.1, wrist frame 182.5. Agent's numbers, not owner's: cap 5 mm, rim, spacer 34.8, block
+    36 mm, body 46 x 46, preload by steel shims between rotor and spacer (not drawn), light preload 50-100 N.
+  - Checks: checks/j4_elbow_check.txt (every part one valid solid, 0 overlapping pairs, gaps round the bearing);
+    arm.py's clash check, all 8 poses clear; checks/loads.py (new: static holding torques, also run on the old
+    layout in commit c3773e0). Result against the old layout, 70 % solid PETG guess, no screws or cables:
+    J2 at full reach 8.18 -> 8.16 N.m, J3 forearm level 3.54 -> 3.39 N.m, payload that brings J2 to rated torque
+    0.88 kg both; the forearm's printed parts and bearing are 63 g heavier, which eats the gain from moving the
+    motor 88 mm. Bending at J4's face 1.07 -> 2.04 N.m unloaded, 5.59 N.m with 1 kg: 91 N and 249 N on the bearing's
+    22.5 mm track.
+  - Not updated on this branch (they still describe the old forearm and will fail or mislead): body_check.py,
+    dovetail_check.py, rest_contact.py, forearm_view.py, forearm_whole_view.py, j4_view.py, bracket_j4_view.py,
+    exploded.py, README, and every render except renders/j4elbow_*.png.
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the

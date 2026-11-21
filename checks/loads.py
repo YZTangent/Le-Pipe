@@ -29,8 +29,9 @@ MOTOR = {  # kind: (kg, centre of mass z in the motor's frame, rated N.m, peak N
 RAIL_KG_PER_M, CARRIAGE_KG = 0.22, 0.010  # HIWIN MGN7 / MGN7C, from memory
 PAYLOADS = (0.0, 0.5, 1.0)  # kg at the fingertips
 
-# Link index of each frame group, in arm._link_stock() order: base, turret, upper arm, forearm, L4, L5, L6, gripper
-GROUP_LINK = (0, 1, 2, 3, 4, 5, 6, 6)
+# Link index of each frame group, in arm._link_stock() order: base, turret, upper arm, forearm (fixed), forearm (turning), L4, L5, L6, gripper
+GROUP_LINK = (0, 1, 2, 3, 4, 4, 5, 6, 6)
+AXK_KG = 0.026  # AXK3552 + two AS3552 washers: steel volume of the washers + a guess for the cage
 MOTOR_LINK = {"rs00_j1": 0, "rs10p_j2": 2, "rs10p_j3": 2, "rs00_j4": 3, "rs00_j5": 4, "el05_j6": 5, "el05_grip": 6}
 JOINT_MOTOR = {1: "rs00", 2: "rs10p", 3: "rs10p", 4: "rs00", 5: "rs00", 6: "el05"}
 
@@ -40,6 +41,8 @@ def part_mass(label: str, shape) -> float:
         return RAIL_KG_PER_M * gripper_mech.RAIL_L / 1000.0
     if label.startswith("mgn7c_carriage"):
         return CARRIAGE_KG
+    if label.startswith("axk3552"):
+        return AXK_KG
     return shape.volume * PETG * SOLID_FRACTION
 
 
@@ -59,6 +62,7 @@ def group_frames(f: dict) -> list:
         f["L1"] * Pos(0, 0, P.J2_AXIS_Z),
         f["L2"],
         f["L3F"],
+        f["L4"] * Pos(0, 0, -P.WRIST_BASE_Z),
         f["L4"],
         f["L5"],
         f["L6"],
@@ -86,7 +90,9 @@ def joints(pose: dict) -> dict:
     f = P.frames(**pose)
     y, z = Vector(0, 1, 0), Vector(0, 0, 1)
     spec = {1: ("L1", z), 2: ("L2", y), 3: ("L3", y), 4: ("L4", z), 5: ("L5", y), 6: ("L6", z)}
-    return {k: (f[name].position, at(f[name], ax) - f[name].position) for k, (name, ax) in spec.items()}
+    out = {k: (f[name].position, at(f[name], ax) - f[name].position) for k, (name, ax) in spec.items()}
+    out[4] = (at(f["L3F"], Vector(0, 0, P.J4_ROTOR_Z)), out[4][1])  # J4's rotor face, back at the elbow
+    return out
 
 
 def fingertip(pose: dict) -> Vector:
@@ -132,6 +138,7 @@ def main() -> list:
             m = moment(ml, 4, origin, p, tip)
             bends.append((m - axis * m.dot(axis)).length)
         out.append("  J4 face, bending moment: " + " / ".join(f"{b:5.2f}" for b in bends))
+        out.append(f"  thrust bearing, push on one side = pull on the rotor (bending / {P.AXK_TRACK_R} mm), N: " + " / ".join(f"{b / P.AXK_TRACK_R * 1000:5.0f}" for b in bends))
         if bends[0] > j4_worst[0]:
             j4_worst = (bends[0], name)
         out.append("")

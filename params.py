@@ -63,17 +63,26 @@ J2_AXIS_Z = J1_ROTOR_Z + J1_SPACER_T + TURRET_FLOOR_T + ARM_SWING_R  # 116.3 (99
 # --- J2 / J3: RS10P across the link, overall length centred on Y = 0, rotor on -Y
 RS10P_STATOR_Y = -((RS10P_BODY_L + RS10P_ROTOR_H) / 2.0 - RS10P_ROTOR_H)  # -28.8
 
-# --- J4: RS00 forearm roll, at the WRIST end of the forearm (owner decision 2026-11-20).
-# The forearm body is fixed to the elbow; only the wrist rolls, bolted to J4's output with
-# no second support. Wrist bracket = hub web on the J4 rotor + saddle under the J5 barrel.
-# Nothing wraps the J4 motor: it is held from behind and the wrist bolts to its output.
-# In front of J4 (owner, 2026-11-21): nothing printed on the motor's front face. A thin spacer
-# disc on the rotor holds the wrist bracket's floor 2 mm clear of J4's fixed front.
-J4_SPACER_T = 1.0  # spacer disc on the rotor face
-J4_BRACKET_BASE_T = 5.0  # wrist bracket floor, on top of the spacer
-J4_TO_J5 = J4_SPACER_T + J4_BRACKET_BASE_T + SADDLE + RS00_R  # 37.5, J4 rotor face -> J5 axis
-J4_ROTOR_Z = FOREARM_L - J4_TO_J5  # 182.5 along the forearm from J3
-J4_STATOR_Z = J4_ROTOR_Z - RS00_ROTOR_H  # 181.5; motor body runs back to 130.4
+# --- J4: RS00 forearm roll, at the ELBOW end of the forearm (owner, 2026-11-21, EXPERIMENT on
+# branch explore/j4-elbow-thrust-bearing; replaces "J4 at the wrist end", 2026-11-20).
+# Fixed to the elbow: a short block the two elbow plates slide onto (dovetail + 4 screws each),
+# with J4's rear cap bolted to the block's end wall. On J4's front face: a printed cap held by the
+# six stator screws; an AXK3552 needle thrust bearing (35 x 52 x 2, two 1 mm washers) sits on the
+# cap. The whole forearm beyond turns on J4's rotor and leans on that bearing.
+# The wrist is unchanged: its frame L4 stays WRIST_BASE_Z along the forearm, where J4's rotor face
+# used to be, and the wrist bracket's floor still starts J4_SPACER_T above it.
+J4_SPACER_T = 1.0  # wrist bracket floor starts this far above L4 (was a spacer disc on the rotor; now the roll body's end piece reaches up to it)
+J4_BRACKET_BASE_T = 5.0  # wrist bracket floor
+J4_TO_J5 = J4_SPACER_T + J4_BRACKET_BASE_T + SADDLE + RS00_R  # 37.5, wrist frame L4 -> J5 axis
+WRIST_BASE_Z = FOREARM_L - J4_TO_J5  # 182.5 along the forearm from J3: origin of L4
+J4_MOUNT_L = 36.0  # block on the elbow plates, as long as their feet
+J4_MOUNT_END_T = 6.0  # its end wall, on J4's rear cap
+J4_STATOR_Z = J4_MOUNT_L + J4_MOUNT_END_T + RS00_BODY_L  # 93.1 (was 181.5)
+J4_ROTOR_Z = J4_STATOR_Z + RS00_ROTOR_H  # 94.1 (was 182.5)
+J4_CAP_T = 5.0  # printed cap on the stator face: 3.2 mm counterbores for the M3 cap heads + 1.8 mm under them
+AXK_BORE_R, AXK_OUT_R, AXK_STACK = 17.5, 26.0, 4.0  # AXK3552 + 2 x AS3552
+AXK_TRACK_R = 22.5  # middle of the needle track (39 .. 51 mm)
+J4_HUB_Z = J4_STATOR_Z + J4_CAP_T + AXK_STACK  # 102.1: underside of the part that rides on the bearing
 
 # --- Elbow offset (owner decision: in-plane, PiPER-style, so the arm can fold).
 # The forearm axis is shifted perpendicular to itself, in the plane of motion, so that at
@@ -144,7 +153,7 @@ def frames(q1=0.0, q2=0.0, q3=0.0, q4=0.0, q5=0.0, q6=0.0) -> dict[str, Location
     l2 = l1 * Pos(0, 0, J2_AXIS_Z) * Rot(0, q2, 0)
     l3 = l2 * Pos(0, 0, UPPER_ARM_L) * Rot(0, q3, 0)
     l3f = l3 * Pos(-ELBOW_OFFSET, 0, 0)  # forearm axis, offset from the J3 axis
-    l4 = l3f * Pos(0, 0, J4_ROTOR_Z) * Rot(0, 0, q4)
+    l4 = l3f * Pos(0, 0, WRIST_BASE_Z) * Rot(0, 0, q4)  # wrist frame; J4 itself sits back at J4_ROTOR_Z
     l5 = l4 * Pos(0, 0, J4_TO_J5) * Rot(0, q5, 0)
     l6 = l5 * Pos(0, 0, J6_FACE_Z) * Rot(0, 0, q6)
     return {"L0": Location(), "L1": l1, "L2": l2, "L3": l3, "L3F": l3f, "L4": l4, "L5": l5, "L6": l6}

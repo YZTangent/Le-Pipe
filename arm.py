@@ -57,12 +57,15 @@ def _rs00_pocket_ring():
 def _link_stock():
     if "ua" not in _STOCK:
         _STOCK["ua"], _STOCK["fa"] = links.upper_arm_parts(), links.forearm_parts()
-        _STOCK["w4"], _STOCK["w5"] = wrist.j5_bracket_parts(), wrist.j6_carrier_parts()
+        _STOCK["fr"] = links.forearm_roll_parts()
+        # No spacer under the wrist bracket any more: the roll body's end piece reaches up to its floor.
+        _STOCK["w4"] = [p for p in wrist.j5_bracket_parts() if p[0] != "wrist_j4_spacer"]
+        _STOCK["w5"] = wrist.j6_carrier_parts()
         _STOCK["w6"] = gripper.j6_parts() + d405_mount.parts()  # joint, then the camera mount on the ring's -X pad
         _STOCK["grip"] = gripper_mech.parts()  # jaws at params.GRIP_DEFAULT_OPEN (closed)
         _STOCK["grip_open"] = gripper_mech.parts(gripper_mech.JAW_OPEN)  # for the clash check only
         _STOCK["base"], _STOCK["turret"] = shoulder.base_parts(), shoulder.turret_parts()
-    return tuple(_STOCK[k] for k in ("base", "turret", "ua", "fa", "w4", "w5", "w6", "grip"))
+    return tuple(_STOCK[k] for k in ("base", "turret", "ua", "fa", "fr", "w4", "w5", "w6", "grip"))
 
 
 def _labelled(shape, label: str, color: str):
@@ -88,14 +91,16 @@ GRIP_MOVING = ("grip_crank", "grip_rod", "mgn7c_carriage", "grip_jaw_block", "gr
 
 def build_links(pose: str, jaws_open: bool = False) -> list:
     f = P.frames(**P.POSES[pose])
-    base, turret, ua, fa, w4, w5, w6, grip = _link_stock()
+    base, turret, ua, fa, fr, w4, w5, w6, grip = _link_stock()
     if jaws_open:
         grip = _STOCK["grip_open"]
     out = [_labelled(f["L0"] * s, label, color) for label, s, color in base]  # fixed to the table
     out += [_labelled(f["L1"] * Pos(0, 0, P.J2_AXIS_Z) * s, label, color) for label, s, color in turret]  # on J1's output
     out += [_labelled(f["L2"] * s, label, color) for label, s, color in ua]  # carries the J2 motor's body
     out += [_labelled(f["L3F"] * s, label, color) for label, s, color in fa]  # fixed to J3's output
-    out += [_labelled(f["L4"] * s, label, color) for label, s, color in w4]  # on J4's output
+    roll = f["L4"] * Pos(0, 0, -P.WRIST_BASE_Z)  # L3F turned by q4 about the forearm axis
+    out += [_labelled(roll * s, label, color) for label, s, color in fr]  # on J4's output
+    out += [_labelled(f["L4"] * s, label, color) for label, s, color in w4]  # on the roll body's far end
     out += [_labelled(f["L5"] * s, label, color) for label, s, color in w5]  # on J5's output
     out += [_labelled(f["L6"] * s, label, color) for label, s, color in w6]  # on J6's output
     # Gripper motor's output face; the rail carrier is fixed to that motor, rail turned by GRIP_RAIL_CLOCK.
@@ -178,7 +183,8 @@ if __name__ == "__main__":
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
         print(f"J2 axis height            : {P.J2_AXIS_Z:.1f} mm")
-        print(f"J4 output -> J5 axis      : {P.J4_TO_J5:.1f} mm")
+        print(f"J4 rotor face (from J3)   : {P.J4_ROTOR_Z:.1f} mm")
+        print(f"Wrist frame -> J5 axis    : {P.J4_TO_J5:.1f} mm")
         print(f"J5 axis -> rail seat      : {P.J5_AXIS_TO_RAIL:.1f} mm")
         print(f"J5 axis -> fingertips     : {P.J6_FACE_Z + P.GRIP_FACE_Z + gripper_mech.Z_BLOCK1 + P.JAW_L:.1f} mm")
         print(f"Elbow offset              : {P.ELBOW_OFFSET:.1f} mm")

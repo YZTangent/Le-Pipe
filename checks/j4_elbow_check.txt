@@ -1,0 +1,20 @@
+forearm_j4_mount           solids=1 valid=True volume=  50.5 cm3  z    0.0..  42.0  x  -28.5..  28.5  y  -28.8..  28.8
+forearm_plate_j3_drive     solids=1 valid=True volume=  41.1 cm3  z  -23.0..  41.0  x  -17.0..  89.5  y  -42.3.. -24.8
+forearm_plate_j3_bearing   solids=1 valid=True volume=  33.1 cm3  z  -19.0..  42.5  x  -17.0..  85.5  y   24.8..  44.3
+forearm_j4_cap             solids=1 valid=True volume=   7.7 cm3  z   93.1.. 100.6  x  -28.5..  28.5  y  -28.5..  28.5
+axk3552_stack              solids=1 valid=True volume=   4.6 cm3  z   98.1.. 102.1  x  -26.0..  26.0  y  -26.0..  26.0
+forearm_roll_spacer        solids=1 valid=True volume=   7.2 cm3  z   94.1.. 102.1  x  -17.4..  17.4  y  -17.4..  17.4
+forearm_roll_end_j4        solids=1 valid=True volume=  30.6 cm3  z  102.1.. 142.8  x  -28.5..  28.5  y  -28.5..  28.5
+forearm_body               solids=1 valid=True volume=  64.6 cm3  z  108.1.. 177.5  x  -23.0..  23.0  y  -23.0..  23.0
+forearm_lid                solids=1 valid=True volume=   4.2 cm3  z  114.1.. 171.5  x   19.0..  23.0  y  -16.0..  16.0
+forearm_roll_end_wrist     solids=1 valid=True volume=  30.6 cm3  z  142.8.. 183.5  x  -28.5..  28.5  y  -28.5..  28.5
+rs00_j4                    solids=1 valid=True volume= 128.5 cm3  z   42.0..  94.1  x  -28.5..  28.5  y  -28.5..  28.5
+overlapping pairs: 0
+gap forearm_roll_spacer ~ forearm_j4_cap: 1.10 mm
+gap forearm_roll_spacer ~ axk3552_stack: 0.10 mm
+gap axk3552_stack ~ forearm_j4_cap: 0.00 mm
+gap forearm_roll_end_j4 ~ forearm_j4_cap: 1.50 mm
+gap forearm_roll_end_j4 ~ axk3552_stack: 0.00 mm
+gap forearm_j4_cap ~ rs00_j4: 0.00 mm
+gap forearm_j4_mount ~ rs00_j4: 0.00 mm
+J4 rear cap 42.0, stator face 93.1, rotor face 94.1, bearing seat 98.1, roll end piece from 102.1, wrist frame 182.5 (mm from the J3 axis along the forearm)
