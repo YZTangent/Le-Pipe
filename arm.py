@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""robstride_piper_arm_v2 — whole arm: base, turret, links, wrist, gripper joint.
+"""robstride_piper_arm_v2 — whole arm: base, turret, links, wrist, gripper joint, gripper.
 
 `assembly` is the home pose. `build(pose)` gives any pose in params.POSES.
 Running this file checks every pose for intersections and writes skeleton_check.txt.
@@ -13,6 +13,8 @@ import links
 import shoulder
 import wrist
 import gripper
+import gripper_mech
+import lib.mgn7c_linear_guide  # noqa: F401  (named here so the sandbox bundler ships it)
 import params as P
 from lib.robstride_el05 import robstride_el05
 from lib.robstride_rs00 import robstride_rs00
@@ -43,8 +45,9 @@ def _link_stock():
         _STOCK["ua"], _STOCK["fa"] = links.upper_arm_parts(), links.forearm_parts()
         _STOCK["w4"], _STOCK["w5"] = wrist.j5_bracket_parts(), wrist.j6_carrier_parts()
         _STOCK["w6"] = gripper.j6_parts()
+        _STOCK["grip"] = gripper_mech.parts()  # jaws fully open: the widest the gripper gets
         _STOCK["base"], _STOCK["turret"] = shoulder.base_parts(), shoulder.turret_parts()
-    return tuple(_STOCK[k] for k in ("base", "turret", "ua", "fa", "w4", "w5", "w6"))
+    return tuple(_STOCK[k] for k in ("base", "turret", "ua", "fa", "w4", "w5", "w6", "grip"))
 
 
 def _labelled(shape, label: str, color: str):
@@ -58,14 +61,14 @@ def build_motors(pose: str) -> list:
     out = []
     for label, loc in mounts.items():
         kind = label.split("_")[0]
-        shape = _el05_no_pins() if label == "el05_j6" else _stock(kind)
+        shape = _el05_no_pins() if kind == "el05" else _stock(kind)  # J6 and gripper: both rotors carry a part that turns
         out.append(_labelled(loc * shape, label, MOTOR_COLOR[kind]))
     return out
 
 
 def build_links(pose: str) -> list:
     f = P.frames(**P.POSES[pose])
-    base, turret, ua, fa, w4, w5, w6 = _link_stock()
+    base, turret, ua, fa, w4, w5, w6, grip = _link_stock()
     out = [_labelled(f["L0"] * s, label, color) for label, s, color in base]  # fixed to the table
     out += [_labelled(f["L1"] * Pos(0, 0, P.J2_AXIS_Z) * s, label, color) for label, s, color in turret]  # on J1's output
     out += [_labelled(f["L2"] * s, label, color) for label, s, color in ua]  # carries the J2 motor's body
@@ -73,6 +76,8 @@ def build_links(pose: str) -> list:
     out += [_labelled(f["L4"] * s, label, color) for label, s, color in w4]  # on J4's output
     out += [_labelled(f["L5"] * s, label, color) for label, s, color in w5]  # on J5's output
     out += [_labelled(f["L6"] * s, label, color) for label, s, color in w6]  # on J6's output
+    at_grip = f["L6"] * Pos(0, 0, P.GRIP_FACE_Z)  # gripper motor's output face; the rail carrier is fixed to that motor
+    out += [_labelled(at_grip * s, label, color) for label, s, color in grip]
     return out
 
 
@@ -99,20 +104,8 @@ def build(pose: str = "home") -> Compound:
     )
     axes.label = "joint_axes"
 
-    # Gripper placeholders only: rail line and the two fingers at full opening.
-    half = P.JAW_OPEN_MM / 2 + 5
-    jaw_z = P.RAIL_PLANE_Z + P.JAW_L / 2
-    gripper_ref = Compound(
-        children=[
-            _labelled(f["L6"] * Pos(0, 0, P.RAIL_PLANE_Z) * Box(160, 7, 5), "ref_rail_160", "Goldenrod"),
-            _labelled(f["L6"] * Pos(half, 0, jaw_z) * Box(10, 22, P.JAW_L), "ref_jaw_a", "Peru"),
-            _labelled(f["L6"] * Pos(-half, 0, jaw_z) * Box(10, 22, P.JAW_L), "ref_jaw_b", "Peru"),
-        ]
-    )
-    gripper_ref.label = "gripper_reference"
-
     table = _labelled(Pos(0, 0, -1) * Box(200, 200, 2), "ref_table", "Gainsboro")
-    asm = Compound(children=[printed, motors, axes, gripper_ref, table])
+    asm = Compound(children=[printed, motors, axes, table])
     asm.label = "robstride_piper_arm_v2"
     return asm
 
@@ -151,7 +144,8 @@ if __name__ == "__main__":
     with contextlib.redirect_stdout(buf):
         print(f"J2 axis height            : {P.J2_AXIS_Z:.1f} mm")
         print(f"J4 output -> J5 axis      : {P.J4_TO_J5:.1f} mm")
-        print(f"J5 axis -> rail plane     : {P.J5_AXIS_TO_RAIL:.1f} mm (includes {P.CRANK_GAP_EST:.0f} mm estimate)")
+        print(f"J5 axis -> rail seat      : {P.J5_AXIS_TO_RAIL:.1f} mm")
+        print(f"J5 axis -> fingertips     : {P.J6_FACE_Z + P.GRIP_FACE_Z + gripper_mech.Z_BLOCK1 + P.JAW_L:.1f} mm")
         print(f"Elbow offset              : {P.ELBOW_OFFSET:.1f} mm")
         for group in _link_stock():
             for label, s, _ in group:

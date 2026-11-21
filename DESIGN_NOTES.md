@@ -146,7 +146,7 @@ they illustrate. If a render blocks a merge, move it aside and put it back; do n
     countersunk) + one arm each side carrying the rail; the rail bridges the crank; the two rods
     lie beside the rail at rail height. (A plate under the rail was discussed and dropped once
     the Maker Arm's carrier was measured.) Rail seat is 12.6 mm past the motor face
-    (params.CRANK_GAP_EST still says 14: not updated here).
+    (params.GRIP_RAIL_SEAT; replaces the 14 mm CRANK_GAP_EST).
   - Rail: MGN7, 160 mm, one MGN7C carriage per jaw, as on the Maker Arm (owner: go to MGN9 only if
     it fails). HIWIN static pitch rating 2.84 N.m per carriage = about 35 N of grip at the
     fingertips; the linkage gives 29 N (mid stroke) to 57-59 N (ends) at 1.8 N.m, so the gripper
@@ -164,8 +164,13 @@ they illustrate. If a render blocks a merge, move it aside and put it back; do n
   - grip_end_cover (owner): TPU, pushed onto each arm end, two 1.9 mm ribs snap into grooves in the
     arm; outside edges rounded 3 mm, the faces towards the mechanism square; the jaw block lands
     flat on it at full open. Fits (0.1 mm, rib height) untested.
-  - Not done: printability, strength, hex nut pockets (round placeholders), hardware list, the
-    gripper in arm.py.
+  - In the arm (arm.py): the gripper sits on the gripper motor's face with the rail along L6's X
+    at q6 = 0, jaws fully open, and is part of the every-pose clash check (all 8 poses clear,
+    skeleton_check.txt). The gripper motor keeps its 8 deg clock; the carrier's eight holes are
+    turned to match. J5 axis to rail seat 150.1 mm, to the fingertips 236.1 mm. The clash check
+    does not include the table: in 'folded' (q5 = 0) the wrist already pointed below the table
+    before the gripper existed, and the fingertips now reach about 137 mm below it.
+  - Not done: printability, strength, hex nut pockets (round placeholders), hardware list.
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the

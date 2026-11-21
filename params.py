@@ -87,12 +87,14 @@ GRIP_FIT = 0.15  # air between the disc and the ring
 GRIP_GAP_TO_J6 = 11.5  # J6 output face to the gripper motor's rear cap = top of the ring
 GRIP_MOTOR_CLOCK = 8.0  # deg: gripper motor turned about its axis so its rear screws fall at 45/135/225/315
 GRIP_FACE_Z = GRIP_GAP_TO_J6 + EL05_BODY_L  # 55.5 from the J6 output face
-CRANK_GAP_EST = 14.0  # ESTIMATE until the gripper is designed: crank web + rod + clearance
-RAIL_PLANE_Z = GRIP_FACE_Z + CRANK_GAP_EST
-JAW_L = 70.0  # owner: 70 is enough (Maker Arm is 83)
+# Gripper mechanism (gripper_mech.py) sits on the gripper motor's output face, in the L6 frame
+# moved out by GRIP_FACE_Z: rail along L6's X at q6 = 0. The gripper motor is clocked inside it.
+GRIP_RAIL_SEAT = 12.6  # gripper motor's face to the rail's underside (Maker Arm value; crank and rods fit under / beside the rail)
+RAIL_PLANE_Z = GRIP_FACE_Z + GRIP_RAIL_SEAT  # 68.1 from the J6 output face
+JAW_L = 70.0  # owner: finger length, jaw block to tip (Maker Arm is 80)
 JAW_OPEN_MM = 105.0  # owner: at least 105 (Maker Arm opens 104.8)
 
-J5_AXIS_TO_RAIL = J6_FACE_Z + RAIL_PLANE_Z  # 148.0
+J5_AXIS_TO_RAIL = J6_FACE_Z + RAIL_PLANE_Z  # 150.1
 
 POSES = {
     # q2 = 0 is upper arm straight up; q3 = 0 is forearm in line with the upper arm.

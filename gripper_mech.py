@@ -15,7 +15,9 @@ Differences from the Maker Arm (owner): carrier ring fits the EL05 (was RS00), f
 (was 80).
 
 Frame: Z = 0 at the gripper motor's output face, +Z towards the fingertips, X along the rail,
-motor axis on Z. Jaw A is on +X, jaw B is jaw A turned 180 deg about Z.
+motor axis on Z. Jaw A is on +X, jaw B is jaw A turned 180 deg about Z. In the arm this is the
+L6 frame moved out by P.GRIP_FACE_Z; the gripper motor is turned by P.GRIP_MOTOR_CLOCK inside it,
+so the carrier's eight screw holes are turned by the same angle and the rail stays on L6's X.
 
 Assembly order:
 1. grip_carrier -> motor front face: 8 x M3x8 countersunk (flush: the crank sweeps over them).
@@ -36,10 +38,11 @@ import math
 from build123d import Axis, Box, Circle, Cone, Cylinder, Plane, Polygon, Pos, RectangleRounded, Rot, extrude, fillet
 
 import lib.mgn7c_linear_guide as G
+import params as P
 from lib import robstride_el05 as E
 
 # --- Travel and linkage
-JAW_OPEN = 105.0  # owner: opening between the two gripping faces
+JAW_OPEN = P.JAW_OPEN_MM  # owner: opening between the two gripping faces
 STROKE = JAW_OPEN / 2  # per jaw
 RAIL_L = 160.0
 CAR_X0 = 16.25  # carriage centre when closed (Maker Arm: carriage 5 .. 27.5 from the centre line)
@@ -53,13 +56,13 @@ ROD_L = math.hypot(CAR_X0 + STROKE / 2, PIN_Y - CRANK_R * math.sin(math.radians(
 Z_RING = 4.6  # top of the carrier ring and of the low part of the arms
 Z_CRANK0, Z_CRANK1 = 5.6, 10.6  # crank bar (worked out: between the ring and the rods)
 Z_ROD0, Z_ROD1 = 11.6, 17.6  # rods, beside the rail
-Z_SEAT = 12.6  # rail seat
+Z_SEAT = P.GRIP_RAIL_SEAT  # rail seat
 Z_STOP = Z_SEAT + 5.0  # end stops, a little above the rail's top
 Z_CAR_TOP = Z_SEAT + G.CAR_TOP  # 20.6
 Z_BLOCK0, Z_BLOCK1 = 18.1, 28.6  # jaw mount block
 Z_BLOCK_THIN = 22.0  # underside of the block on the side away from its rod: the other jaw's
 #                      crank pin head passes under it when the jaws are closed
-FINGER_L = 70.0  # owner (Maker Arm: 80), from the block's top face to the tip
+FINGER_L = P.JAW_L  # owner (Maker Arm: 80), from the block's top face to the tip
 
 # --- Plan sizes
 R_MOTOR = E.STATOR_HOUSING_RADIUS  # 23
@@ -167,7 +170,9 @@ def carrier():
         x0, x1 = sorted((s * X_STOP, s * (X_STOP + STOP_T)))
         part = part + _box(x0, x1, -ARM_HALF_W, ARM_HALF_W, 0, Z_STOP)
     part = part - _cyl(R_BORE, -1, Z_RING + 1)
-    for x, y in E.STATOR_FRONT_MOUNT_HOLES_XY:  # 8 x M3 countersunk, flush
+    c, sn = math.cos(math.radians(P.GRIP_MOTOR_CLOCK)), math.sin(math.radians(P.GRIP_MOTOR_CLOCK))
+    for mx, my in E.STATOR_FRONT_MOUNT_HOLES_XY:  # 8 x M3 countersunk, flush; the motor is clocked
+        x, y = c * mx - sn * my, sn * mx + c * my
         part = part - _cyl(M3_R, -1, Z_RING + 1, x, y)
         part = part - Pos(x, y, Z_RING - 0.85) * Cone(M3_R, 3.1, 1.7)
     for x in G.rail_hole_xs(RAIL_L):  # rail screws
