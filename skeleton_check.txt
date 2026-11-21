@@ -2,13 +2,13 @@ J2 axis height            : 95.6 mm
 J4 output -> J5 axis      : 37.5 mm
 J5 axis -> rail plane     : 151.5 mm (includes 14 mm estimate)
 Elbow offset              : 66.5 mm
-upper_arm_body               solids=1 valid=True size=46.0 x 57.6 x 156.0
+upper_arm_body               solids=1 valid=True size=46.0 x 60.0 x 156.0
 upper_arm_lid                solids=1 valid=True size=4.0 x 46.0 x 144.0
 upper_arm_plate_j2_drive     solids=1 valid=True size=65.0 x 16.5 x 111.5
 upper_arm_plate_j2_bearing   solids=1 valid=True size=65.0 x 17.0 x 111.5
 upper_arm_plate_j3_motor     solids=1 valid=True size=65.0 x 9.0 x 107.5
 upper_arm_plate_j3_bearing   solids=1 valid=True size=65.0 x 16.0 x 107.5
-forearm_body                 solids=1 valid=True size=46.0 x 57.6 x 124.4
+forearm_body                 solids=1 valid=True size=46.0 x 60.0 x 124.4
 forearm_lid                  solids=1 valid=True size=4.0 x 46.0 x 112.4
 forearm_plate_j3_drive       solids=1 valid=True size=108.5 x 16.5 x 68.5
 forearm_plate_j3_bearing     solids=1 valid=True size=112.5 x 16.5 x 72.5

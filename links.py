@@ -44,7 +44,8 @@ LID_END = 6.0  # lid stops this far from each end of the body
 SLOT_W, SLOT_L, SLOT_FROM_END = 14.0, 24.0, 16.0  # cable slots: start at the end wall (4..28 mm from the end)
 UA_WAIST_W = 46.0  # upper arm body width in the middle (ends stay UA_BODY_W)
 FA_WAIST_W = 41.0  # forearm body width in the middle (ends stay FA_BODY_W)
-TAPER = 0.0  # length of each transition between end width and waist; 0 = a square step (owner: flat faces toward the joints)
+TAPER = 7.0  # length of each transition between end width and waist: a concave fillet that runs out tangent into the waist
+BLEND_N = 10  # sections used to build each fillet
 FA_BASE_L = 20.0  # full-width length at the J4 end of the forearm
 SPINE_Y = 13.0  # lengthwise ribs on the floor
 RIB_T, RIB_H, RIB_PITCH = 2.0, 4.0, 28.0
@@ -140,6 +141,21 @@ def _side_plate(s, a, ov, seat, inner):
     return _round_corners(plate, [(-HW, a + ov, -1, 1), (HW, a + ov, 1, 1)])
 
 
+def _blend(za, zb, wa, wb, n=None):
+    """(z, half width) sections of a concave fillet between two widths: square to the wide end,
+    running out tangent into the narrow one (a quarter ellipse; a quarter circle when the
+    length equals the width step). Sections bunch up toward the wide end, where it curves most."""
+    n = n or BLEND_N
+    narrow, d = min(wa, wb), abs(wa - wb)
+    out = []
+    for i in range(n + 1):
+        u = 1 - math.cos(math.pi / 2 * i / n)  # 0 at the wide end .. 1 at the narrow end
+        w = narrow + d * (1 - math.sqrt(max(0.0, 1 - (1 - u) ** 2)))
+        z = (za + u * (zb - za)) if wa > wb else (zb - u * (zb - za))
+        out.append((z, w))
+    return sorted(out)
+
+
 def _body(half_w, waist_half, z0, z1, seat, zones, wide=(), end_open=(True, True)):
     """Hollow bevelled box z0..z1 with a lid inset in its +X face. Returns (body, lid).
 
@@ -189,7 +205,7 @@ def _body(half_w, waist_half, z0, z1, seat, zones, wide=(), end_open=(True, True
             if wa == wb:
                 outer = add(outer, _oct_solid(za, zb, HALF_T, wa, BEVEL))
             else:
-                outer = add(outer, Solid.make_loft([_oct_wire(za, HALF_T, wa, BEVEL), _oct_wire(zb, HALF_T, wb, BEVEL)]))
+                outer = add(outer, Solid.make_loft([_oct_wire(z, HALF_T, w, BEVEL) for z, w in _blend(za, zb, wa, wb)]))
     for a, b, kind, hw, st in layout:  # plate recess + key pocket on both sides of each seat
         if kind != "zone":
             continue
@@ -231,7 +247,7 @@ def _body(half_w, waist_half, z0, z1, seat, zones, wide=(), end_open=(True, True
                     x_lo, x_hi = x_centre - x_size / 2, x_centre + x_size / 2
                     shape = add(
                         shape,
-                        Solid.make_loft([rect_wire(za, x_lo, x_hi, wa - margin), rect_wire(zb, x_lo, x_hi, wb - margin)]),
+                        Solid.make_loft([rect_wire(z, x_lo, x_hi, w - margin) for z, w in _blend(za, zb, wa, wb)]),
                     )
         return shape
 
