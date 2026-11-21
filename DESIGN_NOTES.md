@@ -104,6 +104,8 @@ Decisions made with the owner, in order. Numbers live in `params.py`.
   - forearm_j4_joint: a 57 mm disc on J4's rear cap; two flat panels (34 wide, 6.7 thick) on
     the body's side faces; under the disc each panel starts as a slice of the disc's cylinder
     and blends to flat over 7 mm.
+    The body's end at J4 is a plain flat face: the 45 deg cut on its two end corners and
+    the matching fill inside the joint are removed (owner: bevels along the body only).
   - Elbow plates: the round end at J3 is 42 mm (drive side, output is 35) and 50 mm (bearing
     side, 6806 is 42) instead of 65 mm.
 - All plate outline corners are rounded (6 mm).

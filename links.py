@@ -322,7 +322,7 @@ J4_JOINT_X = HW  # 17, half width of the two panels: the flat part of the body's
 J4_JOINT_BLEND = 7.0  # length under the disc over which each panel changes from the disc's cylinder to flat
 ELBOW_LOBE_DRIVE = 21.0  # elbow drive plate: round end just bigger than the J3 output (35 mm)
 ELBOW_LOBE_BEARING = 25.0  # elbow bearing plate: round end just bigger than the 6806 bearing (42 mm)
-J4_JOINT_FILLET = 4.0  # inside corner chamfer of the U; the body end has the matching chamfer
+J4_JOINT_FILLET = 4.0  # (historic) the upper panel screws sit this much further from the disc
 PAD_CHAMFER = 4.0  # the pad meets the plate through a 45 deg slope this tall
 FOOT_R = 10.0  # corner radius of the plate's foot over the pad
 
@@ -389,10 +389,7 @@ def _j4_joint(z_end, seat):
     leg = _round_corners(leg, [(-w, z_low, -1, -1), (w, z_low, 1, -1)])
     joint = _cyl_z(R, z_end, z_end + t) + leg + Rot(0, 0, 180) * leg
     for s in (-1, 1):
-        # Inside corner: 45 deg fill that nests exactly against the body's chamfered end corner.
-        corner = Pos(0, s * (seat - r / 2), z_end - r / 2) * Box(2 * w, r, r)
-        d = r * math.sqrt(2)
-        joint = joint + (corner - Pos(0, s * (seat - r), z_end - r) * Rot(45, 0, 0) * Box(2 * w + 2, d, d))
+        # Inside corner is square: the body ends in a flat face against the disc (owner).
         joint = joint + Pos(0, s * (seat - KEY_D / 2), z_end - ov / 2) * Box(KEY_W, KEY_D, ov - 2 * KEY_END)
         for x in (-SCREW_X, SCREW_X):
             for z in (z_end - ov + SCREW_END, z_end - SCREW_END - r):
@@ -422,9 +419,6 @@ def forearm_parts(explode: float = 0.0) -> list:
         [(0.0, ELBOW_OV), (z_end - J4_JOINT_OV, z_end, j4_half, j4_seat)],
         end_open=(True, False),  # the joint plate covers the J4 end
     )
-    c = J4_JOINT_FILLET
-    for s in (-1, 1):  # chamfer the body's end corners so the joint's inside fillet has room
-        body = body - Pos(0, s * j4_seat, z_end) * Rot(45, 0, 0) * Box(BODY_T + 2, c * math.sqrt(2), c * math.sqrt(2))
     joint = _j4_joint(z_end, j4_seat)
     drive = _elbow_plate(-1, ELBOW_LOBE_DRIVE)
     rotor_y = P.RS10P_STATOR_Y - P.RS10P_ROTOR_H
