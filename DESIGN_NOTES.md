@@ -3,9 +3,11 @@
 Decisions made with the owner, in order. Numbers live in `params.py`.
 
 ## Renders
-Keep every render in `renders/` (owner, 2026-11-21): they track progress. Do not delete or
-tidy them away, including ones that show an older design. Commit them along with the change
-they illustrate. If a render blocks a merge, move it aside and put it back; do not remove it.
+`renders/` holds only renders of the current design (owner, 2026-11-21; replaces "keep every
+render" and the `renders/archive/` folder, both from earlier the same day). When a change makes
+a render out of date, delete it or re-render it in the same commit. For an older look, check out
+the commit and render it again; renders committed before this rule are in git history up to
+commit 60eb749.
 
 ## Settled
 - Motors: RS00 at J1, J4, J5. RS10P at J2, J3. EL05 at J6 and the gripper.
@@ -201,11 +203,11 @@ they illustrate. If a render blocks a merge, move it aside and put it back; do n
 
 - Body outline and sliding dovetails (owner, 2026-11-21), branch body-dovetail. Code: links.py.
   Three rounds the same day, the first two rejected or corrected by the owner on the renders: (1) commit
-  8abb9f7, full-length S-curves, rail standing proud of a 1.2 mm recess, groove in the plate
-  (renders/dovetail_*.png); (2) commit 36533bd, tail flush on the body between two channels, two
-  hooked ribs on the plate, elbow drive plate with a 37 mm round end (renders/dovetail2_*.png):
+  8abb9f7, full-length S-curves, rail standing proud of a 1.2 mm recess, groove in the plate;
+  (2) commit 36533bd, tail flush on the body between two channels, two hooked ribs on the
+  plate, elbow drive plate with a 37 mm round end:
   owner meant it the other way round, "the body is the 2 wings/tails on the side and the block
-  is one pin". What stands (renders/dovetail3_*.png, then dovetail4_*.png with the nut pockets):
+  is one pin". What stands (renders/dovetail4_*.png; the renders of the rejected rounds are in those commits):
   - S-curves are 25 mm long (16 was too short; full length left no straight waist, owner: "a
     straight part in the centre is still important"). Upper arm: 25 curve, 20 straight, 25 curve.
     Forearm: 25 curve, 27.4 straight to the J4 seat. Same half-cosine shape.
