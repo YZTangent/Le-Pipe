@@ -106,9 +106,10 @@ Decisions made with the owner, in order. Numbers live in `params.py`.
     and blends to flat over 7 mm.
     The body's end at J4 is a plain flat face: the 45 deg cut on its two end corners and
     the matching fill inside the joint are removed (owner: bevels along the body only).
-  - Both bodies: the straight 8 mm slopes between the wide ends and the waist are now 7 mm
-    concave fillets that run out tangent into the waist (owner; a square step was tried
-    and rejected the same day). Lids follow the same outline.
+  - Both bodies: the straight 8 mm slopes between the wide ends and the waist are now 16 mm
+    S-curves, tangent to the wide part and to the waist (owner; a square step and a one-sided
+    7 mm fillet were tried and rejected the same day). Lids follow the same outline.
+  - Cable slots in the lids and floors have 3 mm corner radii.
   - Elbow plates: the round end at J3 is 42 mm (drive side, output is 35) and 50 mm (bearing
     side, 6806 is 42) instead of 65 mm.
 - All plate outline corners are rounded (6 mm).
