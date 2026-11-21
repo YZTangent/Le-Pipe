@@ -45,7 +45,13 @@ A 3D-printed 6-axis robot arm with RobStride actuators, a spherical wrist and a 
 
 The arm is written in Python with [build123d](https://github.com/gumyr/build123d).
 
-- `arm.py` builds the whole arm. Run on its own, it also checks every pose in `params.py` for parts cutting into each other and writes the result to `skeleton_check.txt`.
+- `arm.py` builds the whole arm. Run on its own, it also checks every pose in `params.py` for parts cutting into each other and writes the result to `checks/skeleton_check.txt`.
 - `params.py` holds every dimension and the joint frames.
+- `parts/` draws the printed parts: links, shoulder, wrist, gripper joint, gripper mechanism.
+- `checks/` holds the fit and clearance checks, each with the `.txt` it writes.
+- `views/` holds the scripts behind the renders: single parts, exploded views, whole-arm poses.
+- `export/` writes STLs into `exports/stl/`.
+- `lib/` models the bought parts: motors, bearings, linear rails.
+- Run every script from the project's top folder.
 - `exports/stl/` has STLs of the wrist parts exported so far.
 - `DESIGN_NOTES.md` records each design decision in order.

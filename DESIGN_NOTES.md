@@ -2,6 +2,13 @@
 
 Decisions made with the owner, in order. Numbers live in `params.py`.
 
+## Folders
+Since 2026-11-21 (owner, branch reorg-dirs) the scripts are sorted by kind: `parts/` (links, shoulder, wrist,
+gripper, gripper_mech), `checks/` (the `*_check.py` scripts, rest_contact.py and every `.txt` they and arm.py
+write), `views/` (render scripts), `export/` (export_wrist.py). `arm.py` and `params.py` stay at the top. Entries
+below written before that date name the files without their folder. Scripts are run from the top folder; the
+checks write to `checks/<name>.txt` relative to it.
+
 ## Renders
 `renders/` holds only renders of the current design (owner, 2026-11-21; replaces "keep every
 render" and the `renders/archive/` folder, both from earlier the same day). When a change makes
