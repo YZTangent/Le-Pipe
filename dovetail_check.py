@@ -1,15 +1,21 @@
-"""Fit check for the sliding dovetails between the link bodies and their plates. Writes dovetail_check.txt.
+"""Fit check for the plates on the two link bodies. Writes dovetail_check.txt.
 
-For each of the 7 joints (the body carries the rail, the plate the groove):
+Sliding dovetail, each of the 7 joints (the tail is part of the body, flush with its face, a
+channel each side; the plate has two hooked ribs):
 - overlap with the body while the plate is drawn off along the link, every 5 mm: must be 0;
 - overlap when seated: must be 0;
-- overlap with the seated plate pushed 1 mm along +/-X and +/-Y: must be > 0 (the rail holds it).
+- overlap with the seated plate pushed 1 mm along +/-X and +/-Y: must be > 0 (the tail holds it).
+Screws: a pin down the axis of every screw must pass through its hole in the plate and into the
+hole it screws into (body insert hole, motor's tapped hole) without touching either part.
 """
 import sys
 
-from build123d import Pos
+from build123d import Pos, Rot
 
 import links
+import params as P
+import lib.robstride_rs10p as RS10P
+from lib.robstride_rs10p import robstride_rs10p
 
 out, fails = [], 0
 TOL = 0.01  # mm3
@@ -26,28 +32,46 @@ def ov(a, b):
     return 0.0 if r is None else r.volume
 
 
+def pins(radius, ya, yb, points):
+    shape = None
+    for x, z in points:
+        pin = links._cyl_y(radius, ya, yb, x, z)
+        shape = pin if shape is None else shape + pin
+    return shape
+
+
+L, E, SEAT, T = P.UPPER_ARM_L, P.ELBOW_OFFSET, links.UA_SEAT, links.PLATE_T
 ua = {label: solid for label, solid, _ in links.upper_arm_parts()}
 fa = {label: solid for label, solid, _ in links.forearm_parts()}
-# (plate, body, direction along Z in which the plate comes off, seat length)
+fa_end = P.J4_STATOR_Z - P.RS00_BODY_L - links.J4_JOINT_T
+X = (-links.SCREW_X, links.SCREW_X)
+rows = lambda z_a, z_b: [(x, z) for x in X for z in (z_a, z_b)]  # noqa: E731
+ua_rows_j2 = rows(links.MOTOR_GAP + links.SCREW_END, links.MOTOR_GAP + links.UA_OVERLAP - links.SCREW_END)
+ua_rows_j3 = [(x, L - z) for x, z in ua_rows_j2]
+elbow_rows = rows(links.SCREW_END, links.ELBOW_OV - links.SCREW_END)
+j4_rows = rows(fa_end - links.J4_JOINT_OV + links.SCREW_END, fa_end - links.SCREW_END - links.J4_JOINT_FILLET)
+# (plate, group, body, direction along Z in which the plate comes off, seat length, sides it sits on, face it sits on, its screws)
 JOINTS = [
-    ("upper_arm_plate_j2_motor", ua, "upper_arm_body", -1, links.UA_OVERLAP),
-    ("upper_arm_plate_j2_pivot", ua, "upper_arm_body", -1, links.UA_OVERLAP),
-    ("upper_arm_plate_j3_motor", ua, "upper_arm_body", 1, links.UA_OVERLAP),
-    ("upper_arm_plate_j3_pivot", ua, "upper_arm_body", 1, links.UA_OVERLAP),
-    ("forearm_plate_j3_drive", fa, "forearm_body", -1, links.ELBOW_OV),
-    ("forearm_plate_j3_bearing", fa, "forearm_body", -1, links.ELBOW_OV),
-    ("forearm_j4_joint", fa, "forearm_body", 1, links.J4_JOINT_OV),
+    ("upper_arm_plate_j2_motor", ua, "upper_arm_body", -1, links.UA_OVERLAP, (-1,), SEAT, ua_rows_j2),
+    ("upper_arm_plate_j2_pivot", ua, "upper_arm_body", -1, links.UA_OVERLAP, (1,), SEAT, ua_rows_j2),
+    ("upper_arm_plate_j3_motor", ua, "upper_arm_body", 1, links.UA_OVERLAP, (-1,), SEAT, ua_rows_j3),
+    ("upper_arm_plate_j3_pivot", ua, "upper_arm_body", 1, links.UA_OVERLAP, (1,), SEAT, ua_rows_j3),
+    ("forearm_plate_j3_drive", fa, "forearm_body", -1, links.ELBOW_OV, (-1,), SEAT, elbow_rows),
+    ("forearm_plate_j3_bearing", fa, "forearm_body", -1, links.ELBOW_OV, (1,), SEAT, elbow_rows),
+    ("forearm_j4_joint", fa, "forearm_body", 1, links.J4_JOINT_OV, (-1, 1), links.UA_WAIST_W / 2, j4_rows),
 ]
 
-groove_tip = links.DT_ROOT / 2 + links.DT_H + links.DT_FIT * (1 + 2**0.5)
-wall = links.SCREW_X - links.SCREW_R - groove_tip
+q = links.DT_FIT * 2**0.5
+rib_root = links.DT_CH - links.DT_FIT - q
+rib_tip = links.DT_CH + links.DT_H - 2 * links.DT_FIT - q
+wall = links.SCREW_X - links.INSERT_R - (links.DT_ROOT / 2 + links.DT_H + links.DT_CH)
 out.append(
-    f"rail: {links.DT_H:.1f} mm tall, {links.DT_ROOT:.1f} mm at the root, {links.DT_ROOT + 2 * links.DT_H:.1f} mm at the outer face, 45 deg flanks; "
-    f"groove {links.DT_FIT:.2f} mm clear on every face ({2 * groove_tip:.2f} mm at its widest)"
+    f"tail (body): {links.DT_H:.1f} mm tall, {links.DT_ROOT:.1f} mm at the root, {links.DT_ROOT + 2 * links.DT_H:.1f} mm at the body's face, 45 deg flanks; "
+    f"channels {links.DT_CH:.1f} mm wide at the face; plate ribs {rib_root:.2f} mm at the root, {rib_tip:.2f} mm at the tip, {links.DT_FIT:.2f} mm clear on every face"
 )
-expect(wall >= 1.9, f"plate left between the groove and each screw hole: {wall:.2f} mm (at least 1.9)")
+expect(wall >= 1.5, f"body left between each channel and the insert hole beside it: {wall:.2f} mm (at least 1.5)")
 
-for plate_name, group, body_name, sign, length in JOINTS:
+for plate_name, group, body_name, sign, length, sides, seat, screw_xz in JOINTS:
     plate, body = group[plate_name], group[body_name]
     expect(plate.is_valid and len(plate.solids()) == 1, f"{plate_name}: valid={plate.is_valid} solids={len(plate.solids())}")
     seated = ov(plate, body)
@@ -58,6 +82,30 @@ for plate_name, group, body_name, sign, length in JOINTS:
     for axis, move in (("+X", (1, 0, 0)), ("-X", (-1, 0, 0)), ("+Y", (0, 1, 0)), ("-Y", (0, -1, 0))):
         v = ov(Pos(*move) * plate, body)
         expect(v > 1.0, f"{plate_name}: pushed 1 mm along {axis}, overlap {v:.1f} mm3 (must be > 0)")
+    for s in sides:  # plate screws: M3 through the plate into the body's insert holes
+        pin = pins(1.5, s * (seat - links.INSERT_L + 1), s * (seat + 4), screw_xz)
+        expect(ov(pin, plate) < TOL and ov(pin, body) < TOL, f"{plate_name}: 4 plate screws on the {'+' if s > 0 else '-'}Y side, pin vs plate {ov(pin, plate):.3f}, vs body {ov(pin, body):.3f} mm3")
+
+# Motors. Upper arm frame: RS10P across the link at J2 (z = 0) and J3 (z = L), rotor on -Y.
+motor = Pos(0, P.RS10P_STATOR_Y, 0) * Rot(90, 0, 0) * robstride_rs10p()
+y_rear = P.RS10P_STATOR_Y + P.RS10P_BODY_L
+for joint, z in (("j2", 0.0), ("j3", L)):
+    m = Pos(0, 0, z) * motor
+    mp, pp = ua[f"upper_arm_plate_{joint}_motor"], ua[f"upper_arm_plate_{joint}_pivot"]
+    front = pins(1.5, -SEAT - T - 1, -SEAT + 4, [(x, z + dz) for x, dz in links._ring(6, 25.5, 30)])
+    expect(ov(front, mp) < TOL and ov(front, m) < TOL, f"{joint} motor plate: 6 x M4 into the stator, pin vs plate {ov(front, mp):.3f}, vs motor {ov(front, m):.3f} mm3")
+    # The RS10P model has no rear holes cut in it; lib/robstride_rs10p.py only lists where they are
+    # (motor x, y -> link x, z). So: pins at the listed places must pass through the plate's holes.
+    rear = pins(1.1, y_rear, SEAT + T + 1, [(x, z + dz) for x, dz, _ in RS10P.robstride_rs10p_stator_mount_holes("rear")])
+    expect(ov(rear, pp) < TOL, f"{joint} pivot plate: 4 x M3 at the rear cap holes listed in the motor model (not cut in it), pin vs plate {ov(rear, pp):.3f} mm3")
+    expect(ov(mp, m) < TOL and ov(pp, m) < TOL, f"{joint}: motor vs motor plate {ov(mp, m):.3f}, vs pivot plate {ov(pp, m):.3f} mm3")
+    expect(pp.distance_to(m) < 0.01, f"{joint}: pivot plate to the motor's rear cap {pp.distance_to(m):.3f} mm (seated: 0)")
+# Forearm frame at q3 = 0: J3 axis at x = E.
+m3 = Pos(E, 0, 0) * motor
+drive = fa["forearm_plate_j3_drive"]
+y_rotor = P.RS10P_STATOR_Y - P.RS10P_ROTOR_H
+rotor = pins(1.5, -links.ELBOW_IN - T - 1, y_rotor + 4, [(E + x, z) for x, z in links._ring(6, 13.5, 30)])
+expect(ov(rotor, drive) < TOL and ov(rotor, m3) < TOL, f"elbow drive plate: 6 x M4 into the J3 rotor, pin vs plate {ov(rotor, drive):.3f}, vs motor {ov(rotor, m3):.3f} mm3")
 
 out.append(f"FAILURES: {fails}")
 open("dovetail_check.txt", "w").write("\n".join(out) + "\n")

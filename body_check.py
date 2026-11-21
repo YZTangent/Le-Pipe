@@ -1,5 +1,6 @@
 """Outline check for the two link bodies. Writes body_check.txt.
-- width across Y at stations along the body: full-length S-curves, no straight waist;
+- width across Y at stations along the body: plain full-width seats (no recess, nothing proud),
+  25 mm S-curves, straight waist between;
 - the four long edges are R6 fillets, not 45 deg bevels (a point between the old bevel and the
   fillet arc must be inside the body, a point just outside the arc must not).
 """
@@ -35,21 +36,33 @@ ua_z0, ua_z1 = links.MOTOR_GAP, P.UPPER_ARM_L - links.MOTOR_GAP
 ua_a, ua_b, ua_mid = ua_z0 + links.UA_OVERLAP, ua_z1 - links.UA_OVERLAP, (ua_z0 + ua_z1) / 2
 fa_end = P.J4_STATOR_Z - P.RS00_BODY_L - links.J4_JOINT_T
 fa_a, fa_b = links.ELBOW_OV, fa_end - links.J4_JOINT_OV
-W, N = links.UA_BODY_W, links.UA_WAIST_W
+W, N, T = 2 * links.UA_SEAT, links.UA_WAIST_W, links.TAPER
 
 for name, body in (("upper_arm_body", ua), ("forearm_body", fa)):
     expect(body.is_valid and len(body.solids()) == 1, f"{name}: valid={body.is_valid} solids={len(body.solids())}")
+    size = body.bounding_box().size
+    expect(abs(size.Y - W) < 0.01 and abs(size.X - links.BODY_T) < 0.01, f"{name}: {size.X:.2f} x {size.Y:.2f} overall; nothing stands proud of the {links.BODY_T:.0f} x {W:.1f} section")
 
-stations = [("upper_arm_body", ua, z, s_curve(z, ua_a, ua_mid, W, N)) for z in (ua_a + 5, (ua_a + ua_mid) / 2, ua_mid - 5, ua_mid)]
-stations += [("upper_arm_body", ua, z, s_curve(z, ua_b, ua_mid, W, N)) for z in (ua_b - 5, (ua_b + ua_mid) / 2)]
-stations += [("forearm_body", fa, z, s_curve(z, fa_a, fa_b, W, N)) for z in (fa_a + 5, (fa_a + fa_b) / 2, fa_b - 5, fa_b - 0.5)]
+# In the seats: full width (no recess). Along each S-curve: the curve. Between the curves: the waist.
+stations = [("upper_arm_body", ua, z, W) for z in (ua_z0 + 1, ua_a - 1, ua_b + 1, ua_z1 - 1)]
+stations += [("upper_arm_body", ua, z, s_curve(z, ua_a, ua_a + T, W, N)) for z in (ua_a + 5, ua_a + T / 2, ua_a + T - 5)]
+stations += [("upper_arm_body", ua, z, s_curve(z, ua_b, ua_b - T, W, N)) for z in (ua_b - 5, ua_b - T / 2, ua_b - T + 5)]
+stations += [("upper_arm_body", ua, z, N) for z in (ua_a + T + 1, ua_mid, ua_b - T - 1)]
+stations += [("forearm_body", fa, z, W) for z in (1.0, fa_a - 1)]
+stations += [("forearm_body", fa, z, s_curve(z, fa_a, fa_a + T, W, N)) for z in (fa_a + 5, fa_a + T / 2, fa_a + T - 5)]
+stations += [("forearm_body", fa, z, N) for z in (fa_a + T + 1, fa_b - 1, fa_b + 1, fa_end - 1)]
 for name, body, z, want in stations:
     got = width(body, z)
-    expect(abs(got - want) < 0.3, f"{name}: width at z = {z:6.1f} is {got:.2f} mm (S-curve: {want:.2f})")
+    expect(abs(got - want) < 0.3, f"{name}: width at z = {z:6.1f} is {got:.2f} mm (wanted {want:.2f})")
 
 # Corner of the section on the floor side (-X, +Y): arc centre is BEVEL in from both faces.
 r = links.BEVEL
-for name, body, z, half_w in (("upper_arm_body", ua, ua_mid, N / 2), ("forearm_body", fa, fa_b - 0.5, s_curve(fa_b - 0.5, fa_a, fa_b, W, N) / 2)):
+for name, body, z, half_w in (
+    ("upper_arm_body", ua, ua_mid, N / 2),
+    ("upper_arm_body", ua, ua_z0 + 20.0, W / 2),  # in a plate seat: the rounded edge runs to the body's end
+    ("forearm_body", fa, fa_b - 1, N / 2),
+    ("forearm_body", fa, 20.0, W / 2),
+):
     solid = body.solids()[0]
     for rad, want in ((r - 0.5, True), (r + 0.5, False)):
         d = rad / math.sqrt(2)

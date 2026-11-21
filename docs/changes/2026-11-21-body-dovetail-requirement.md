@@ -1,5 +1,10 @@
 # Body outline + sliding dovetail: requirement
 
+> Superseded in part the same day: after seeing the first renders the owner changed R1.1-R1.3 (25 mm curves with a
+> straight waist), R2.1-R2.8 (tail flush with the body, channels beside it, no recess, body 57.6 mm wide at the ends,
+> screws at x = +/-14) and added the motor screws, body insert holes and a smaller round end on the elbow drive plate.
+> What stands is the "Body outline and sliding dovetails" entry in `DESIGN_NOTES.md`.
+
 Branch `body-dovetail`, worktree `.worktree/body-dovetail`, base `main` a7f6417.
 Owner decisions 2026-11-21. Project decision log: `DESIGN_NOTES.md` (no `docs/spec/`, no `docs/adr/`).
 

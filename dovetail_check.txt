@@ -1,52 +1,69 @@
-rail: 3.0 mm tall, 8.0 mm at the root, 14.0 mm at the outer face, 45 deg flanks; groove 0.15 mm clear on every face (14.72 mm at its widest)
-ok   plate left between the groove and each screw hole: 1.94 mm (at least 1.9)
+tail (body): 3.0 mm tall, 8.0 mm at the root, 14.0 mm at the body's face, 45 deg flanks; channels 3.0 mm wide at the face; plate ribs 2.64 mm at the root, 5.49 mm at the tip, 0.15 mm clear on every face
+ok   body left between each channel and the insert hole beside it: 2.00 mm (at least 1.5)
 ok   upper_arm_plate_j2_motor: valid=True solids=1
 ok   upper_arm_plate_j2_motor: seated, overlap 0.000 mm3
 ok   upper_arm_plate_j2_motor: drawn off along -Z by 5 .. 55 mm, largest overlap 0.000 mm3
-ok   upper_arm_plate_j2_motor: pushed 1 mm along +X, overlap 106.4 mm3 (must be > 0)
-ok   upper_arm_plate_j2_motor: pushed 1 mm along -X, overlap 106.4 mm3 (must be > 0)
-ok   upper_arm_plate_j2_motor: pushed 1 mm along +Y, overlap 1557.1 mm3 (must be > 0)
-ok   upper_arm_plate_j2_motor: pushed 1 mm along -Y, overlap 141.8 mm3 (must be > 0)
+ok   upper_arm_plate_j2_motor: pushed 1 mm along +X, overlap 209.4 mm3 (must be > 0)
+ok   upper_arm_plate_j2_motor: pushed 1 mm along -X, overlap 209.4 mm3 (must be > 0)
+ok   upper_arm_plate_j2_motor: pushed 1 mm along +Y, overlap 1535.3 mm3 (must be > 0)
+ok   upper_arm_plate_j2_motor: pushed 1 mm along -Y, overlap 130.7 mm3 (must be > 0)
+ok   upper_arm_plate_j2_motor: 4 plate screws on the -Y side, pin vs plate 0.000, vs body 0.000 mm3
 ok   upper_arm_plate_j2_pivot: valid=True solids=1
 ok   upper_arm_plate_j2_pivot: seated, overlap 0.000 mm3
 ok   upper_arm_plate_j2_pivot: drawn off along -Z by 5 .. 55 mm, largest overlap 0.000 mm3
-ok   upper_arm_plate_j2_pivot: pushed 1 mm along +X, overlap 106.4 mm3 (must be > 0)
-ok   upper_arm_plate_j2_pivot: pushed 1 mm along -X, overlap 106.4 mm3 (must be > 0)
-ok   upper_arm_plate_j2_pivot: pushed 1 mm along +Y, overlap 141.8 mm3 (must be > 0)
-ok   upper_arm_plate_j2_pivot: pushed 1 mm along -Y, overlap 1557.1 mm3 (must be > 0)
+ok   upper_arm_plate_j2_pivot: pushed 1 mm along +X, overlap 209.4 mm3 (must be > 0)
+ok   upper_arm_plate_j2_pivot: pushed 1 mm along -X, overlap 209.4 mm3 (must be > 0)
+ok   upper_arm_plate_j2_pivot: pushed 1 mm along +Y, overlap 130.7 mm3 (must be > 0)
+ok   upper_arm_plate_j2_pivot: pushed 1 mm along -Y, overlap 1535.3 mm3 (must be > 0)
+ok   upper_arm_plate_j2_pivot: 4 plate screws on the +Y side, pin vs plate 0.000, vs body 0.000 mm3
 ok   upper_arm_plate_j3_motor: valid=True solids=1
 ok   upper_arm_plate_j3_motor: seated, overlap 0.000 mm3
 ok   upper_arm_plate_j3_motor: drawn off along +Z by 5 .. 55 mm, largest overlap 0.000 mm3
-ok   upper_arm_plate_j3_motor: pushed 1 mm along +X, overlap 106.4 mm3 (must be > 0)
-ok   upper_arm_plate_j3_motor: pushed 1 mm along -X, overlap 106.4 mm3 (must be > 0)
-ok   upper_arm_plate_j3_motor: pushed 1 mm along +Y, overlap 1557.1 mm3 (must be > 0)
-ok   upper_arm_plate_j3_motor: pushed 1 mm along -Y, overlap 141.8 mm3 (must be > 0)
+ok   upper_arm_plate_j3_motor: pushed 1 mm along +X, overlap 209.4 mm3 (must be > 0)
+ok   upper_arm_plate_j3_motor: pushed 1 mm along -X, overlap 209.4 mm3 (must be > 0)
+ok   upper_arm_plate_j3_motor: pushed 1 mm along +Y, overlap 1535.3 mm3 (must be > 0)
+ok   upper_arm_plate_j3_motor: pushed 1 mm along -Y, overlap 130.7 mm3 (must be > 0)
+ok   upper_arm_plate_j3_motor: 4 plate screws on the -Y side, pin vs plate 0.000, vs body 0.000 mm3
 ok   upper_arm_plate_j3_pivot: valid=True solids=1
 ok   upper_arm_plate_j3_pivot: seated, overlap 0.000 mm3
 ok   upper_arm_plate_j3_pivot: drawn off along +Z by 5 .. 55 mm, largest overlap 0.000 mm3
-ok   upper_arm_plate_j3_pivot: pushed 1 mm along +X, overlap 106.4 mm3 (must be > 0)
-ok   upper_arm_plate_j3_pivot: pushed 1 mm along -X, overlap 106.4 mm3 (must be > 0)
-ok   upper_arm_plate_j3_pivot: pushed 1 mm along +Y, overlap 141.8 mm3 (must be > 0)
-ok   upper_arm_plate_j3_pivot: pushed 1 mm along -Y, overlap 1557.1 mm3 (must be > 0)
+ok   upper_arm_plate_j3_pivot: pushed 1 mm along +X, overlap 209.4 mm3 (must be > 0)
+ok   upper_arm_plate_j3_pivot: pushed 1 mm along -X, overlap 209.4 mm3 (must be > 0)
+ok   upper_arm_plate_j3_pivot: pushed 1 mm along +Y, overlap 130.7 mm3 (must be > 0)
+ok   upper_arm_plate_j3_pivot: pushed 1 mm along -Y, overlap 1535.3 mm3 (must be > 0)
+ok   upper_arm_plate_j3_pivot: 4 plate screws on the +Y side, pin vs plate 0.000, vs body 0.000 mm3
 ok   forearm_plate_j3_drive: valid=True solids=1
 ok   forearm_plate_j3_drive: seated, overlap 0.000 mm3
 ok   forearm_plate_j3_drive: drawn off along -Z by 5 .. 55 mm, largest overlap 0.000 mm3
-ok   forearm_plate_j3_drive: pushed 1 mm along +X, overlap 102.8 mm3 (must be > 0)
-ok   forearm_plate_j3_drive: pushed 1 mm along -X, overlap 102.8 mm3 (must be > 0)
-ok   forearm_plate_j3_drive: pushed 1 mm along +Y, overlap 1520.7 mm3 (must be > 0)
-ok   forearm_plate_j3_drive: pushed 1 mm along -Y, overlap 137.1 mm3 (must be > 0)
+ok   forearm_plate_j3_drive: pushed 1 mm along +X, overlap 203.1 mm3 (must be > 0)
+ok   forearm_plate_j3_drive: pushed 1 mm along -X, overlap 203.1 mm3 (must be > 0)
+ok   forearm_plate_j3_drive: pushed 1 mm along +Y, overlap 1498.6 mm3 (must be > 0)
+ok   forearm_plate_j3_drive: pushed 1 mm along -Y, overlap 126.8 mm3 (must be > 0)
+ok   forearm_plate_j3_drive: 4 plate screws on the -Y side, pin vs plate 0.000, vs body 0.000 mm3
 ok   forearm_plate_j3_bearing: valid=True solids=1
 ok   forearm_plate_j3_bearing: seated, overlap 0.000 mm3
 ok   forearm_plate_j3_bearing: drawn off along -Z by 5 .. 55 mm, largest overlap 0.000 mm3
-ok   forearm_plate_j3_bearing: pushed 1 mm along +X, overlap 102.8 mm3 (must be > 0)
-ok   forearm_plate_j3_bearing: pushed 1 mm along -X, overlap 102.8 mm3 (must be > 0)
-ok   forearm_plate_j3_bearing: pushed 1 mm along +Y, overlap 137.1 mm3 (must be > 0)
-ok   forearm_plate_j3_bearing: pushed 1 mm along -Y, overlap 1520.7 mm3 (must be > 0)
+ok   forearm_plate_j3_bearing: pushed 1 mm along +X, overlap 203.1 mm3 (must be > 0)
+ok   forearm_plate_j3_bearing: pushed 1 mm along -X, overlap 203.1 mm3 (must be > 0)
+ok   forearm_plate_j3_bearing: pushed 1 mm along +Y, overlap 126.8 mm3 (must be > 0)
+ok   forearm_plate_j3_bearing: pushed 1 mm along -Y, overlap 1498.6 mm3 (must be > 0)
+ok   forearm_plate_j3_bearing: 4 plate screws on the +Y side, pin vs plate 0.000, vs body 0.000 mm3
 ok   forearm_j4_joint: valid=True solids=1
 ok   forearm_j4_joint: seated, overlap 0.000 mm3
 ok   forearm_j4_joint: drawn off along +Z by 5 .. 45 mm, largest overlap 0.000 mm3
-ok   forearm_j4_joint: pushed 1 mm along +X, overlap 170.2 mm3 (must be > 0)
-ok   forearm_j4_joint: pushed 1 mm along -X, overlap 170.2 mm3 (must be > 0)
-ok   forearm_j4_joint: pushed 1 mm along +Y, overlap 1348.8 mm3 (must be > 0)
-ok   forearm_j4_joint: pushed 1 mm along -Y, overlap 1348.8 mm3 (must be > 0)
+ok   forearm_j4_joint: pushed 1 mm along +X, overlap 334.7 mm3 (must be > 0)
+ok   forearm_j4_joint: pushed 1 mm along -X, overlap 334.7 mm3 (must be > 0)
+ok   forearm_j4_joint: pushed 1 mm along +Y, overlap 1318.5 mm3 (must be > 0)
+ok   forearm_j4_joint: pushed 1 mm along -Y, overlap 1318.5 mm3 (must be > 0)
+ok   forearm_j4_joint: 4 plate screws on the -Y side, pin vs plate 0.000, vs body 0.000 mm3
+ok   forearm_j4_joint: 4 plate screws on the +Y side, pin vs plate 0.000, vs body 0.000 mm3
+ok   j2 motor plate: 6 x M4 into the stator, pin vs plate 0.000, vs motor 0.000 mm3
+ok   j2 pivot plate: 4 x M3 at the rear cap holes listed in the motor model (not cut in it), pin vs plate 0.000 mm3
+ok   j2: motor vs motor plate 0.000, vs pivot plate 0.000 mm3
+ok   j2: pivot plate to the motor's rear cap 0.000 mm (seated: 0)
+ok   j3 motor plate: 6 x M4 into the stator, pin vs plate 0.000, vs motor 0.000 mm3
+ok   j3 pivot plate: 4 x M3 at the rear cap holes listed in the motor model (not cut in it), pin vs plate 0.000 mm3
+ok   j3: motor vs motor plate 0.000, vs pivot plate 0.000 mm3
+ok   j3: pivot plate to the motor's rear cap 0.000 mm (seated: 0)
+ok   elbow drive plate: 6 x M4 into the J3 rotor, pin vs plate 0.000, vs motor 0.000 mm3
 FAILURES: 0

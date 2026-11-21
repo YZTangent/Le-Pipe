@@ -199,34 +199,55 @@ they illustrate. If a render blocks a merge, move it aside and put it back; do n
     bracket). Regenerated: the 1 mm proud rotor overlaps the -Y wall on the way down, as
     intended (walls sprung, no entry channel); 0 when seated. Same on main before this change.
 
-- Body outline and sliding dovetails (owner, 2026-11-21), branch body-dovetail. Requirement:
-  docs/changes/2026-11-21-body-dovetail-requirement.md. Code: links.py.
-  - S-curves run the full length between the plate seats; no straight waist is left. Upper arm:
-    two 35 mm curves meeting mid-body. Forearm: one 43.4 mm curve from the elbow seat to the J4
-    seat (its J4 end was already at waist width). Same half-cosine shape as before.
-  - The 6 mm 45 deg bevels along the bodies' four long edges are R6 fillets (owner: same size, so
-    the 34 mm flat side face, the lid and the plates keep their widths). Inside, the cavity keeps
-    its chamfered corners and its constant width between the seats; ribs unchanged. The lid
-    follows the new outline; the mid-body lid screws on the forearm moved out with it.
-  - Plates to body, all 7 joints (4 upper arm plates, 2 elbow plates, J4 joint): a sliding
-    dovetail along the link replaces the 16 x 3 key. Owner: the body carries the tail (rail), the
-    plate the groove; a sliding dovetail, not a dovetail-shaped outline; the 4 screws per plate
-    stay where they were. Rail: 3 mm tall, 8 mm wide on the seat, 14 mm at its outer face, 45 deg
-    flanks, the full length of each seat (45 / 45 / 36 mm). Groove: 0.15 mm clear on every face
-    (untested in print), open at the plate's tip. It is closed at the body's end on the upper arm
-    plates and by the disc on the J4 joint; on the elbow plates it runs right through (the pad
-    starts at the body's end), so only their screws place them along the link.
-  - Plate left between the groove and each screw hole: 1.94 mm. Plate left over the rail: 2.85 mm
-    on the 6 mm upper arm plates, 3.55 mm on the J4 legs, more on the elbow pads.
+- Body outline and sliding dovetails (owner, 2026-11-21), branch body-dovetail. Code: links.py.
+  Two rounds the same day; the first (commit 8abb9f7: full-length S-curves, rail standing proud
+  of a 1.2 mm recess, groove in the plate; renders/dovetail_*.png) was rejected by the owner on
+  the renders. What stands:
+  - S-curves are 25 mm long (16 was too short; full length left no straight waist, owner: "a
+    straight part in the centre is still important"). Upper arm: 25 curve, 20 straight, 25 curve.
+    Forearm: 25 curve, 18.4 straight to the J4 seat. Same half-cosine shape.
+  - The 6 mm 45 deg bevels along the bodies' four long edges are R6 fillets, and they run to the
+    bodies' ends.
+  - No recess under the plates (owner: seen from the end the body is a plain rounded rectangle,
+    nothing proud; the plates meet the body along the line where the rounded edge ends). The body
+    is therefore 57.6 mm wide at its ends, not 60: the plates' seat plane is fixed by the RS10P's
+    length (28.8 mm each side), so the body's own face now sits there. The plates' tongues are
+    34 mm wide, the flat part of the face. At the J4 end the legs lie on the 46 mm waist-width
+    faces and are 5.5 mm thick (were 6.7 over a 1.2 mm recess).
+  - Sliding dovetail along the link, all 7 joints (4 upper arm plates, 2 elbow plates, J4 joint),
+    replacing the 16 x 3 key. Owner: the body carries the tail, flush with its side face. So a
+    channel is cut into the body on each side of the tail (3 mm deep, 3 mm wide at the face) and
+    the plate has two hooked ribs that slide in them. Tail: 3 mm tall, 8 mm at its root, 14 mm at
+    the face, 45 deg flanks, the full length of each seat (45 / 45 / 36 mm). Ribs: 2.64 mm at the
+    root, 5.49 mm at the tip, 0.15 mm clear on every face (untested in print). Channels are open
+    at the body's end and blind at the other; the ribs stop 0.15 mm short of the blind end
+    (elbow plates: 1.5 mm short, their pad is shorter than the seat).
+  - Plate screws: still 4 per plate (owner), moved from x = +/-11 to +/-14 to clear the channels;
+    2.0 mm of body between each channel and the insert hole beside it. The bodies now have the
+    insert holes: 4 mm across, 8 mm deep, under every plate screw (M3 heat-set; insert not chosen).
+  - Motor screws (were not modelled): motor plates, 6 x M4 into the RS10P stator (51 mm circle),
+    countersunk flat heads, because only 1.5 mm separates the plate from the fork wall / elbow
+    plate that swings past it; 4.0 mm of plate under the cone. Pivot plates, 4 x M3 countersunk
+    into the rear cap (38 mm circle); for that the pocket is 1.5 mm deep instead of 2.5, so the
+    rear cap seats on its floor (before: 1 mm of air). The motor is now held between two plates
+    whose spacing the dovetails fix: no slack for print error, untested. The RS10P model has no
+    rear holes cut in it; positions are the ones lib/robstride_rs10p.py lists.
+    Elbow drive plate: 6 x M4 through plate and hub into the J3 rotor, cap heads sunk flush.
+  - Elbow drive plate (owner: still a teardrop, the round end on the actuator smaller): round end
+    37 mm across (was 42), just covering the six M4 heads. Bearing-side plate unchanged.
+  - forearm_j4_joint: each leg is a flat panel throughout; over the last 7 mm a cone trims its
+    outer corners to the disc's circle (was a loft, which cannot be built on the wider seat).
   - Assembly: plates go on along the link from the body's end. At each end of the upper arm the
-    motor plate, the motor and the pivot plate go on together (the motor's rear cap sits 2.5 mm
-    into the pivot plate). links.upper_arm_parts(explode) and forearm_parts(explode) now draw the
-    plates off along the link, not sideways; exploded.py moves the motors with them.
-  - Checks: body_check.py / .txt (widths along the S-curves, R6 corner), dovetail_check.py / .txt
-    (each plate: 0 overlap seated and every 5 mm while drawn off; overlap when pushed 1 mm along
-    +/-X or +/-Y). Both are scripts written for this change. Renders: renders/dovetail_*.png.
-  - Not done: the rail is not sized for load; print fit and print orientation not tried; no STL
-    export of the bodies or plates.
+    motor plate, the motor and the pivot plate go on together. links.upper_arm_parts(explode) and
+    forearm_parts(explode) draw the plates off along the link; exploded.py moves the motors too.
+  - Checks: body_check.py / .txt (plain section in the seats, widths along the S-curves, R6
+    corner), dovetail_check.py / .txt (each plate: 0 overlap seated and every 5 mm while drawn
+    off, overlap when pushed 1 mm along +/-X or +/-Y; a pin down every screw passes through the
+    plate's hole and into the body's or the motor's hole). Both are scripts written for this
+    change. Renders: renders/dovetail2_*.png.
+  - Not done: nothing here is sized for load (ribs, tail, 3 mm under the M3 countersinks); print
+    fit and print orientation not tried; screws and inserts are holes only, no hardware list; no
+    STL export of the bodies or plates.
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
