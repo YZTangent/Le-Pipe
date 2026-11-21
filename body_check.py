@@ -2,7 +2,8 @@
 - width across Y at stations along the body: plain full-width seats (no recess, nothing proud),
   25 mm S-curves, straight waist between;
 - the four long edges are R6 fillets, not 45 deg bevels (a point between the old bevel and the
-  fillet arc must be inside the body, a point just outside the arc must not).
+  fillet arc must be inside the body, a point just outside the arc must not);
+- the cavity is one plain rectangle end to end.
 """
 import math
 import sys
@@ -69,6 +70,18 @@ for name, body, z, half_w in (
         pt = Vector(-(links.HALF_T - r + d), half_w - r + d, z)
         got = solid.is_inside(pt)
         expect(got == want, f"{name}: point {rad:.1f} mm from the corner's arc centre at z = {z:.1f}: inside={got} (R{r:.0f} fillet: {want})")
+
+# Inside: one plain rectangle end to end (probe points beside the side wall, away from ribs and
+# lid-screw columns); it only steps in at the forearm's J4 seat.
+in_half = N / 2 - links.WALL_T
+j4_half = N / 2 - links.PLATE_WALL
+probes = [("upper_arm_body", ua, z, in_half) for z in (50.0, 70.0, 85.0, 105.0, 130.0, 150.0, 170.0)]
+probes += [("forearm_body", fa, z, in_half) for z in (25.0, 45.0, 55.0, 75.0, 85.0)]
+probes += [("forearm_body", fa, z, j4_half) for z in (fa_b + 6, fa_b + 16)]
+for name, body, z, half in probes:
+    solid = body.solids()[0]
+    hollow, wall = not solid.is_inside(Vector(0, half - 0.1, z)), solid.is_inside(Vector(0, half + 0.1, z))
+    expect(hollow and wall, f"{name}: inside wall at z = {z:5.1f} is at y = {half:.1f} (hollow just inside: {hollow}, solid just outside: {wall})")
 
 out.append(f"FAILURES: {fails}")
 open("body_check.txt", "w").write("\n".join(out) + "\n")

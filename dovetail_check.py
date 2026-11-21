@@ -1,10 +1,10 @@
 """Fit check for the plates on the two link bodies. Writes dovetail_check.txt.
 
-Sliding dovetail, each of the 7 joints (the tail is part of the body, flush with its face, a
-channel each side; the plate has two hooked ribs):
+Sliding dovetail, each of the 7 joints (one dovetail pin on the plate; the matching undercut
+socket is cut into the body's face, nothing proud of the body):
 - overlap with the body while the plate is drawn off along the link, every 5 mm: must be 0;
 - overlap when seated: must be 0;
-- overlap with the seated plate pushed 1 mm along +/-X and +/-Y: must be > 0 (the tail holds it).
+- overlap with the seated plate pushed 1 mm along +/-X and +/-Y: must be > 0 (the socket holds it).
 Screws: a pin down the axis of every screw must pass through its hole in the plate and into the
 hole it screws into (body insert hole, motor's tapped hole) without touching either part.
 """
@@ -61,15 +61,14 @@ JOINTS = [
     ("forearm_j4_joint", fa, "forearm_body", 1, links.J4_JOINT_OV, (-1, 1), links.UA_WAIST_W / 2, j4_rows),
 ]
 
-q = links.DT_FIT * 2**0.5
-rib_root = links.DT_CH - links.DT_FIT - q
-rib_tip = links.DT_CH + links.DT_H - 2 * links.DT_FIT - q
-wall = links.SCREW_X - links.INSERT_R - (links.DT_ROOT / 2 + links.DT_H + links.DT_CH)
+tip = links.DT_ROOT + 2 * links.DT_H
+socket_half = tip / 2 + links.DT_FIT * (1 + 2**0.5)
+wall = links.SCREW_X - links.INSERT_R - socket_half
 out.append(
-    f"tail (body): {links.DT_H:.1f} mm tall, {links.DT_ROOT:.1f} mm at the root, {links.DT_ROOT + 2 * links.DT_H:.1f} mm at the body's face, 45 deg flanks; "
-    f"channels {links.DT_CH:.1f} mm wide at the face; plate ribs {rib_root:.2f} mm at the root, {rib_tip:.2f} mm at the tip, {links.DT_FIT:.2f} mm clear on every face"
+    f"pin (plate): {links.DT_H:.1f} mm tall, {links.DT_ROOT:.1f} mm wide where it leaves the plate, {tip:.1f} mm at its tip, 45 deg flanks; "
+    f"socket (body): {links.DT_FIT:.2f} mm clear on every face, {2 * socket_half:.2f} mm at its widest, {links.DT_H + links.DT_FIT:.2f} mm deep"
 )
-expect(wall >= 1.5, f"body left between each channel and the insert hole beside it: {wall:.2f} mm (at least 1.5)")
+expect(wall >= 1.5, f"body left between the socket and each insert hole beside it: {wall:.2f} mm (at least 1.5)")
 
 for plate_name, group, body_name, sign, length, sides, seat, screw_xz in JOINTS:
     plate, body = group[plate_name], group[body_name]
