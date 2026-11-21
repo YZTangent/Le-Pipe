@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""robstride_piper_arm_v2 — skeleton + upper arm (forearm/wrist being redesigned).
+"""robstride_piper_arm_v2 — whole arm: base, turret, links, wrist, gripper joint.
 
 `assembly` is the home pose. `build(pose)` gives any pose in params.POSES.
 Running this file checks every pose for intersections and writes skeleton_check.txt.
@@ -10,6 +10,7 @@ import itertools
 from build123d import Box, Color, Compound, Cylinder, Pos, Rot
 
 import links
+import shoulder
 import wrist
 import gripper
 import params as P
@@ -42,7 +43,8 @@ def _link_stock():
         _STOCK["ua"], _STOCK["fa"] = links.upper_arm_parts(), links.forearm_parts()
         _STOCK["w4"], _STOCK["w5"] = wrist.j5_bracket_parts(), wrist.j6_carrier_parts()
         _STOCK["w6"] = gripper.j6_parts()
-    return _STOCK["ua"], _STOCK["fa"], _STOCK["w4"], _STOCK["w5"], _STOCK["w6"]
+        _STOCK["base"], _STOCK["turret"] = shoulder.base_parts(), shoulder.turret_parts()
+    return tuple(_STOCK[k] for k in ("base", "turret", "ua", "fa", "w4", "w5", "w6"))
 
 
 def _labelled(shape, label: str, color: str):
@@ -63,8 +65,10 @@ def build_motors(pose: str) -> list:
 
 def build_links(pose: str) -> list:
     f = P.frames(**P.POSES[pose])
-    ua, fa, w4, w5, w6 = _link_stock()
-    out = [_labelled(f["L2"] * s, label, color) for label, s, color in ua]
+    base, turret, ua, fa, w4, w5, w6 = _link_stock()
+    out = [_labelled(f["L0"] * s, label, color) for label, s, color in base]  # fixed to the table
+    out += [_labelled(f["L1"] * Pos(0, 0, P.J2_AXIS_Z) * s, label, color) for label, s, color in turret]  # on J1's output
+    out += [_labelled(f["L2"] * s, label, color) for label, s, color in ua]  # carries the J2 motor's body
     out += [_labelled(f["L3F"] * s, label, color) for label, s, color in fa]  # fixed to J3's output
     out += [_labelled(f["L4"] * s, label, color) for label, s, color in w4]  # on J4's output
     out += [_labelled(f["L5"] * s, label, color) for label, s, color in w5]  # on J5's output

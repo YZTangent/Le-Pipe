@@ -55,9 +55,18 @@ LID_SCREW_INSET = 5.0
 
 # --- Upper arm, Y stations
 UA_SEAT = -P.RS10P_STATOR_Y  # 28.8, plate seat on the body = J3 stator face
-TURRET_SWING_R = P.RS10P_R + P.WALL + P.RUN_CLEAR  # 34, body starts here at the shoulder
-UA_J2_DRIVE_IN = UA_SEAT + P.RS_HUB_WEB + P.RUN_CLEAR  # 36.3, outside the turret's stator wall
-UA_J2_BEARING_IN = UA_SEAT + P.RS10P_ROTOR_H + 1.0 + P.WALL + P.RUN_CLEAR  # 36.8
+PIVOT_IN = UA_SEAT + PLATE_T + P.RUN_CLEAR  # 36.3, inner face of whatever straddles the upper arm (fork walls, elbow plates)
+
+# --- Off-side pivot at J2 and J3 (owner, 2026-11-21: same as the J5 coupling). A 608 bearing
+# (8 x 22 x 7) sits in the straddling part, pressed in from inside against a lip. The upper
+# arm's off-side plate has a short boss up to the bearing's inner ring; a sleeve goes in from
+# outside and one M3 screw with a washer clamps it.
+B608_BORE_R = 11.1  # pocket for the 22 mm outer ring
+B608_LIP_R = 9.0  # opening left by the 0.9 mm lip
+B608_W = 7.1
+PIVOT_BOSS_R = 6.0  # 12 mm boss against the inner ring
+PIVOT_SLEEVE_R = 3.95  # 8 mm sleeve in the inner ring
+PIVOT_INSERT_R = 2.3  # M3 heat-set insert for the clamp screw
 
 # --- Forearm, Y stations
 FA_SEAT = -P.J5_STATOR_Y  # 25.05, plate seat on the body = J5 stator face
@@ -300,48 +309,63 @@ def _far_end(length):
     return Pos(0, 0, length) * Rot(0, 180, 0)
 
 
+def pivot_sleeve(x=0.0, z=0.0):
+    """8 mm sleeve slipped into a 608's inner ring from outside (+Y), clamped by an M3 screw and washer."""
+    part = _cyl_y(PIVOT_SLEEVE_R, PIVOT_IN + 0.2, PIVOT_IN + 6.7, x, z)
+    return part - _cyl_y(SCREW_R, PIVOT_IN - 1, PIVOT_IN + 8, x, z)
+
+
+def b608_seat(part, x=0.0, z=0.0, y_out=None):
+    """Cut a 608 pocket (open toward the upper arm, lip on the outside) into a part whose inner face is at PIVOT_IN."""
+    y_out = PIVOT_IN + 9.0 if y_out is None else y_out
+    part = part - _cyl_y(B608_BORE_R, PIVOT_IN - 1, PIVOT_IN + B608_W, x, z)
+    return part - _cyl_y(B608_LIP_R, PIVOT_IN + B608_W - 0.6, y_out + 1, x, z)
+
+
 def upper_arm_parts(explode: float = 0.0) -> list:
-    """J2 axis at z = 0, J3 axis at z = UPPER_ARM_L. Returns [(label, solid, colour)]."""
+    """J2 axis at z = 0, J3 axis at z = UPPER_ARM_L. Returns [(label, solid, colour)].
+
+    Symmetric end to end (owner, 2026-11-21): each end holds an RS10P between two flat plates,
+    rotor through the -Y plate, pivot boss on the +Y plate. The same two plates serve both ends.
+    """
     L = P.UPPER_ARM_L
-    z0, z1 = TURRET_SWING_R, L - MOTOR_GAP
+    z0, z1 = MOTOR_GAP, L - MOTOR_GAP
     body, lid = _body(
         UA_BODY_W / 2, UA_WAIST_W / 2, z0, z1, UA_SEAT, [(z0, z0 + UA_OVERLAP), (z1 - UA_OVERLAP, z1)]
     )
 
-    # Shoulder end: stepped plates that straddle the turret.
-    j2_drive = _side_plate(-1, z0, UA_OVERLAP, UA_SEAT, UA_J2_DRIVE_IN)
-    rotor_y = P.RS10P_STATOR_Y - P.RS10P_ROTOR_H
-    j2_drive = j2_drive + _cyl_y(17.0, -UA_J2_DRIVE_IN, rotor_y)  # hub reaching the J2 rotor
-    j2_bearing = _side_plate(1, z0, UA_OVERLAP, UA_SEAT, UA_J2_BEARING_IN)
-    j2_bearing = j2_bearing - _cyl_y(21.12, UA_J2_BEARING_IN - 1, UA_J2_BEARING_IN + PLATE_T + 1)
-
-    # Elbow end: flat plates with the J3 motor between them.
-    j3_motor = _side_plate(-1, MOTOR_GAP, UA_OVERLAP, UA_SEAT, UA_SEAT)
-    j3_motor = j3_motor - _cyl_y(20.0, -UA_SEAT + 1, -UA_SEAT - PLATE_T - 1)  # rotor passes through
-    j3_bearing = _side_plate(1, MOTOR_GAP, UA_OVERLAP, UA_SEAT, UA_SEAT)
-    j3_bearing = j3_bearing - _cyl_y(P.RS10P_R + 0.5, UA_SEAT - 1, UA_SEAT + REAR_RELIEF)
-    j3_bearing = j3_bearing + _cyl_y(15.0, UA_SEAT + PLATE_T, UA_SEAT + PLATE_T + 7.0)  # bearing journal
+    motor = _side_plate(-1, MOTOR_GAP, UA_OVERLAP, UA_SEAT, UA_SEAT)
+    motor = motor - _cyl_y(20.0, -UA_SEAT + 1, -UA_SEAT - PLATE_T - 1)  # rotor (and the loose disc on it) passes through
+    pivot = _side_plate(1, MOTOR_GAP, UA_OVERLAP, UA_SEAT, UA_SEAT)
+    pivot = pivot - _cyl_y(P.RS10P_R + 0.5, UA_SEAT - 1, UA_SEAT + REAR_RELIEF)  # room for the motor's rear cap
+    pivot = pivot + _cyl_y(PIVOT_BOSS_R, UA_SEAT + PLATE_T - 0.5, PIVOT_IN)  # boss up to the 608's inner ring
+    pivot = pivot - _cyl_y(PIVOT_INSERT_R, UA_SEAT + REAR_RELIEF - 1, PIVOT_IN + 1)  # insert for the clamp screw
+    sleeve = pivot_sleeve()
 
     out = lambda s: Pos(0, s * explode, 0)
+    far = _far_end(L)
     return [
         ("upper_arm_body", body, "LightSteelBlue"),
         ("upper_arm_lid", Pos(explode, 0, 0) * lid, "SteelBlue"),
-        ("upper_arm_plate_j2_drive", out(-1) * j2_drive, "DarkOrange"),
-        ("upper_arm_plate_j2_bearing", out(1) * j2_bearing, "Goldenrod"),
-        ("upper_arm_plate_j3_motor", out(-1) * _far_end(L) * j3_motor, "DarkOrange"),
-        ("upper_arm_plate_j3_bearing", out(1) * _far_end(L) * j3_bearing, "Goldenrod"),
+        ("upper_arm_plate_j2_motor", out(-1) * motor, "DarkOrange"),
+        ("upper_arm_plate_j2_pivot", out(1) * pivot, "Goldenrod"),
+        ("upper_arm_plate_j3_motor", out(-1) * far * motor, "DarkOrange"),
+        ("upper_arm_plate_j3_pivot", out(1) * far * pivot, "Goldenrod"),
+        ("upper_arm_sleeve_j2", out(2) * sleeve, "Peru"),
+        ("upper_arm_sleeve_j3", out(2) * far * sleeve, "Peru"),
     ]
 
 
 # --- Forearm (fixed to the J3 output). Frame: forearm axis = Z, J3 axis at x = +ELBOW_OFFSET.
-ELBOW_IN = UA_SEAT + PLATE_T + P.RUN_CLEAR  # 36.3, inner face of the elbow plates
+ELBOW_IN = PIVOT_IN  # 36.3, inner face of the elbow plates
 ELBOW_OV = 45.0
 J4_JOINT_T = 6.0  # end plate between the body and the J4 motor's rear cap
 J4_JOINT_OV = 36.0  # how far its two legs run along the body
 J4_JOINT_X = HW  # 17, half width of the two panels: the flat part of the body's side face
 J4_JOINT_BLEND = 7.0  # length under the disc over which each panel changes from the disc's cylinder to flat
 ELBOW_LOBE_DRIVE = 21.0  # elbow drive plate: round end just bigger than the J3 output (35 mm)
-ELBOW_LOBE_BEARING = 25.0  # elbow bearing plate: round end just bigger than the 6806 bearing (42 mm)
+ELBOW_LOBE_BEARING = 17.0  # elbow bearing plate: round end just bigger than the 608 bearing (22 mm)
+ELBOW_BEARING_T = 8.0  # thickness round the 608 (7 mm bearing + lip); the rest of the plate stays PLATE_T
 J4_JOINT_FILLET = 4.0  # (historic) the upper panel screws sit this much further from the disc
 PAD_CHAMFER = 4.0  # the pad meets the plate through a 45 deg slope this tall
 FOOT_R = 10.0  # corner radius of the plate's foot over the pad
@@ -444,7 +468,8 @@ def forearm_parts(explode: float = 0.0) -> list:
     rotor_y = P.RS10P_STATOR_Y - P.RS10P_ROTOR_H
     drive = drive + _cyl_y(17.0, -ELBOW_IN, rotor_y, e, 0.0)  # hub reaching the J3 rotor
     bearing = _elbow_plate(1, ELBOW_LOBE_BEARING)
-    bearing = bearing - _cyl_y(21.12, ELBOW_IN - 1, ELBOW_IN + PLATE_T + 1, e, 0.0)  # 6806 seat
+    bearing = bearing + _cyl_y(ELBOW_LOBE_BEARING - 3.0, ELBOW_IN + PLATE_T - 0.5, ELBOW_IN + ELBOW_BEARING_T, e, 0.0)
+    bearing = b608_seat(bearing, e, 0.0, ELBOW_IN + ELBOW_BEARING_T)  # 608 seat, as at J5
 
     out = lambda s: Pos(0, s * explode, 0)
     return [

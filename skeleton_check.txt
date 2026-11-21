@@ -1,17 +1,23 @@
-J2 axis height            : 95.6 mm
+J2 axis height            : 99.1 mm
 J4 output -> J5 axis      : 37.5 mm
 J5 axis -> rail plane     : 151.5 mm (includes 14 mm estimate)
 Elbow offset              : 66.5 mm
-upper_arm_body               solids=1 valid=True size=46.0 x 60.0 x 156.0
-upper_arm_lid                solids=1 valid=True size=4.0 x 46.0 x 144.0
-upper_arm_plate_j2_drive     solids=1 valid=True size=65.0 x 16.5 x 111.5
-upper_arm_plate_j2_bearing   solids=1 valid=True size=65.0 x 17.0 x 111.5
+base_cup                     solids=1 valid=True size=100.0 x 100.0 x 57.1
+turret_fork                  solids=1 valid=True size=57.0 x 88.6 x 61.0
+j1_spacer                    solids=1 valid=True size=34.0 x 34.0 x 1.0
+j2_spacer                    solids=1 valid=True size=34.0 x 5.7 x 34.0
+upper_arm_body               solids=1 valid=True size=46.0 x 60.0 x 160.0
+upper_arm_lid                solids=1 valid=True size=4.0 x 46.0 x 148.0
+upper_arm_plate_j2_motor     solids=1 valid=True size=65.0 x 9.0 x 107.5
+upper_arm_plate_j2_pivot     solids=1 valid=True size=65.0 x 10.5 x 107.5
 upper_arm_plate_j3_motor     solids=1 valid=True size=65.0 x 9.0 x 107.5
-upper_arm_plate_j3_bearing   solids=1 valid=True size=65.0 x 16.0 x 107.5
+upper_arm_plate_j3_pivot     solids=1 valid=True size=65.0 x 10.5 x 107.5
+upper_arm_sleeve_j2          solids=1 valid=True size=7.9 x 6.5 x 7.9
+upper_arm_sleeve_j3          solids=1 valid=True size=7.9 x 6.5 x 7.9
 forearm_body                 solids=1 valid=True size=46.0 x 60.0 x 124.4
 forearm_lid                  solids=1 valid=True size=4.0 x 46.0 x 112.4
 forearm_plate_j3_drive       solids=1 valid=True size=108.5 x 16.5 x 68.5
-forearm_plate_j3_bearing     solids=1 valid=True size=112.5 x 16.5 x 72.5
+forearm_plate_j3_bearing     solids=1 valid=True size=104.5 x 18.5 x 64.5
 forearm_j4_joint             solids=1 valid=True size=57.0 x 57.0 x 42.0
 wrist_j5_bracket             solids=1 valid=True size=57.0 x 66.6 x 65.0
 wrist_j4_spacer              solids=1 valid=True size=34.0 x 34.0 x 1.0
@@ -26,6 +32,6 @@ pose work      : clear
 pose wrist_up  : clear
 pose wrist_down: clear
 pose rolled    : clear
-pose folded    : clear
+pose folded    : CLASH el05_grip~base_cup 679 mm3; base_cup~grip_ring 48 mm3
 pose rest      : clear
-CLASHES (motors + printed parts): 0
+CLASHES (motors + printed parts): 2

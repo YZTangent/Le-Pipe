@@ -117,9 +117,31 @@ they illustrate. If a render blocks a merge, move it aside and put it back; do n
   - Cable slots in the lids and floors have 3 mm corner radii.
   - Elbow plates: the round end at J3 is 42 mm (drive side, output is 35) and 50 mm (bearing
     side, 6806 is 42) instead of 65 mm.
+- 2026-11-21, J1/J2 (owner; supersedes the 6812 bearing at J1, the stepped shoulder plates
+  and the 6806 at the elbow). Code: shoulder.py, links.upper_arm_parts. Shape draft, shown to
+  the owner as renders (renders/j1j2_*.png) before any checking beyond arm.py's clash list.
+  - No bearing round J1. base_cup: cup round the J1 motor (57 mm bore, rim level with J1's
+    front face, which stays open, windows on +/-X for the plugs), motor held by 4 x M3 up
+    through the floor. Small flange bolted to a board the owner supplies. Flange size (100 mm),
+    4 x M5, six ribs and four spare insert holes for a later bearing collar are the agent's
+    defaults, not owner numbers.
+  - j1_spacer: 1 mm disc on the J1 rotor, as at J4.
+  - The J2 motor's body rides on the upper arm; its rotor is bolted to the turret. Reason
+    (owner): both arm plates then share the J2 torque into the body, and the upper arm is
+    symmetric end to end: the same motor plate and pivot plate at both ends, body 160 mm.
+  - turret_fork: one piece (owner: a bolt-on wall would not line its hole up with the rotor),
+    coupled to the arm exactly like J5: -Y wall through a loose disc (j2_spacer) with 6 long
+    M4; +Y wall with a 608 on a boss of the arm's pivot plate, sleeve and M3 from outside.
+  - The elbow's off side uses the same 608 arrangement (was a 6806 on a 30 mm stub).
+  - J2 axis height 99.1 mm (was 95.6).
+  - L-shaped plugs (owner). L_PLUG_H = 10 mm is an estimate until the owner measures one; it
+    sizes the trough in the fork floor for J2's outward-facing plug.
 - All plate outline corners are rounded (6 mm).
 
 ## Open
-- J1: same bearing idea, to be built with the turret.
+- J1/J2 draft, known issues: 'folded' pose clashes (gripper motor and ring into base_cup);
+  J2's and J3's body-facing plugs point at the body's end wall, outside its cable opening;
+  the pivot plate is 5 mm thick at the clamp screw's insert; rest contact (J5 bracket on the
+  shoulder) not re-checked; no mated plugs in the clash list; nothing sized or load-checked.
 - Forearm: elbow bracket (66.5 mm offset) -> body -> J4 motor mount. Wrist bracket on J4's
   output carrying the J5 motor. To be designed.

@@ -26,12 +26,21 @@ EL05_REAR_CLEAR = 1.0  # air behind an EL05 rear cap
 UPPER_ARM_L = 220.0  # J2 axis -> J3 axis
 FOREARM_L = UPPER_ARM_L  # J3 axis -> J5 axis; equal to the upper arm so J5 sits directly over J2 at rest
 
-# --- J1: RS00, vertical, rotor up, standing on the base floor
+# --- J1: RS00, vertical, rotor up, standing in the base cup (owner, 2026-11-21)
 BASE_FLOOR = 6.0
-J1_STATOR_Z = BASE_FLOOR + RS00_BODY_L  # 57.1
+J1_STATOR_Z = BASE_FLOOR + RS00_BODY_L  # 57.1, also the cup's rim: J1's front face stays open
 J1_ROTOR_Z = J1_STATOR_Z + RS00_ROTOR_H  # 58.1
-# Turret = hub web on the J1 rotor + saddle under the J2 barrel.
-J2_AXIS_Z = J1_ROTOR_Z + RS_HUB_WEB + SADDLE + RS10P_R  # 95.6
+# On the J1 rotor: a thin spacer disc, then the turret fork's floor (2 mm clear of J1's fixed
+# front, as at J4). No bearing round J1 (owner, 2026-11-21).
+J1_SPACER_T = 1.0
+TURRET_FLOOR_T = RS_HUB_WEB  # 6.0
+# The J2 motor rides on the upper arm (owner, 2026-11-21): its rotor is bolted to the fork.
+# The fork's floor clears the round ends of the upper arm's plates as they swing.
+ARM_SWING_R = RS10P_R + WALL + RUN_CLEAR  # 34.0
+J2_AXIS_Z = J1_ROTOR_Z + J1_SPACER_T + TURRET_FLOOR_T + ARM_SWING_R  # 99.1
+# J2's plug that faces away from the arm swings past the fork floor.
+L_PLUG_H = 10.0  # ESTIMATE: height of a mated L-shaped plug above the motor barrel (owner to measure)
+J2_PLUG_Y = (19.0, 29.0)  # stretch along the J2 axis the plug occupies (its window is at 21.4 .. 26.6)
 
 # --- J2 / J3: RS10P across the link, overall length centred on Y = 0, rotor on -Y
 RS10P_STATOR_Y = -((RS10P_BODY_L + RS10P_ROTOR_H) / 2.0 - RS10P_ROTOR_H)  # -28.8
@@ -116,7 +125,7 @@ def motor_mounts(f: dict[str, Location]) -> dict[str, Location]:
     to_neg_y = Rot(90, 0, 0)  # motor +Z -> link -Y
     return {
         "rs00_j1": f["L0"] * Pos(0, 0, J1_STATOR_Z),
-        "rs10p_j2": f["L1"] * Pos(0, RS10P_STATOR_Y, J2_AXIS_Z) * to_neg_y,
+        "rs10p_j2": f["L2"] * Pos(0, RS10P_STATOR_Y, 0) * to_neg_y,  # body on the upper arm, rotor on the fork
         "rs10p_j3": f["L2"] * Pos(0, RS10P_STATOR_Y, UPPER_ARM_L) * to_neg_y,
         "rs00_j4": f["L3F"] * Pos(0, 0, J4_STATOR_Z),
         "rs00_j5": f["L4"] * Pos(0, J5_STATOR_Y, J4_TO_J5) * to_neg_y,
