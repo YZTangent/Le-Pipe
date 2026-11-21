@@ -12,7 +12,7 @@ Assembly order (Option A: U-bracket J4-J5 + U-bracket J5-J6 with 608 bearing):
 
 import math
 
-from build123d import Box, Circle, Cone, Cylinder, Polygon, Pos, Rot, extrude, loft, offset
+from build123d import Box, Circle, Cone, Cylinder, Polygon, Pos, Rot, extrude
 
 import links as K
 import params as P
@@ -23,14 +23,10 @@ Y_POS = Y_NEG + P.RS00_BODY_L  # +26.05, J5 rear cap
 # --- J5 U-bracket (frame: z = 0 at the J4 rotor face, J5 axis along Y at z = J4_TO_J5)
 WALL_T = 8.0  # -Y wall on J5's front face; thick enough to sink M3 heads
 WALL_POS_T = 6.0  # +Y wall on J5's rear cap
-BR_LOBE = P.WRIST_BRACKET_HX  # 30, wall lobe radius (J5 stator bolts are on r = 25)
-BR_BASE_HX = P.WRIST_BRACKET_HX  # floor half width: same 60 mm as the walls, straight sides
+BR_LOBE = P.WRIST_BRACKET_HX  # 28.5: wall lobe radius = half the bracket's 57 mm width (stator bolts on r = 25: 0.5 mm rim outside their recesses)
 BR_EDGE_BEVEL = 1.0  # 45 deg bevel round the outer outline of each wall
-J4_SPACER_T = P.J4_SPACER_T  # separate spacer disc between the J4 rotor and the bracket's flat underside
-BR_SEAT_H = 20.0  # height of the 45 deg cone that rounds the four lower corners
-BR_CHAMFER = 4.5  # 45 deg cut on the U's outside lower corners (brings the base ends in to the J4 motor)
-BR_FLOOR_SINK = 1.0  # head recess for all six floor screws
-BR_IN_FILLET = 2.5  # wall-to-base fillet on the motor side (the J5 barrel is 3 mm above the base)
+J4_SPACER_T = P.J4_SPACER_T  # separate spacer disc between the J4 rotor and the bracket's foot
+BR_UNDER_HEAD = 2.3  # plastic under the six floor screw heads
 
 # --- J6 carrier (frame: J5 axis along Y through the origin, tool axis = +Z)
 LEG_T = 8.0  # 8 mm legs (fits 7 mm wide 608 bearing + 0.9 mm outer retention lip)
@@ -54,46 +50,32 @@ def _fillet_x(hx, y, z, r, sy, sz):
 
 
 def j5_bracket():
-    """One U: base on the J4 output, a wall on each end of the J5 motor.
+    """Wrist bracket: two 57 mm cylinders crossing exactly at right angles (owner).
 
-    Built as two crossed extrusions so every edge is a clean line or arc:
-    the U seen along X (inside fillets) and the outline seen along Y (round lobe about the
-    J5 axis, tapering to the J4 motor's diameter at the base). The ends are cut at 45 deg
-    and a 45 deg cone rounds the four lower corners. No added fillet blocks, no foot beyond the walls.
+    - One lies along the J5 axis, centred ON that axis: it is the J5 motor's own outline, so
+      only its two ends survive, as the round walls on each end of the motor.
+    - One stands on the J4 axis, from a flat 57 mm face on J4 up to the J5 axis. Seen along the
+      J5 axis its two sides are the parallel tangents to the J5 circle. Cutting the J5 barrel
+      out of it leaves a saddle that wraps the barrel from below, about 5.5 mm thick on the
+      centre line.
+    There is no second, lower horizontal circle (that was a misreading).
     """
-    a, top = P.J4_TO_J5, P.J4_SPACER_T + P.J4_BRACKET_BASE_T
+    a, z0, hx = P.J4_TO_J5, P.J4_SPACER_T, BR_LOBE
     y_in, y_out = Y_NEG, Y_NEG - WALL_T
     yp_in, yp_out = Y_POS, Y_POS + WALL_POS_T
-    z0, z1, r, c = J4_SPACER_T, a + BR_LOBE + 1, BR_IN_FILLET, BR_CHAMFER
-    # U profile in (y, z)
-    pts = [(y_out + c, z0), (yp_out - c, z0), (yp_out, z0 + c), (yp_out, z1), (yp_in, z1)]
-    pts += [(yp_in - r + r * math.cos(math.radians(t)), top + r + r * math.sin(math.radians(t))) for t in range(0, -91, -10)]
-    pts += [(y_in + r + r * math.cos(math.radians(t)), top + r + r * math.sin(math.radians(t))) for t in range(-90, -181, -10)]
-    pts += [(y_in, z1), (y_out, z1), (y_out, z0 + c)]
-    u_shape = Rot(0, 0, 90) * K._prism(Polygon(*pts, align=None), -BR_LOBE - 1, BR_LOBE + 1)
-    # Outline in (x, z)
-    hull = K._hull(_arc(0, a, BR_LOBE) + [(-BR_BASE_HX, z0), (BR_BASE_HX, z0)])
-    outline = Polygon(*hull, align=None) + Pos(0, a) * Circle(BR_LOBE)
-    # Limit by the outline, with a 45 deg bevel round the outer outline of each wall (sides and lobe).
+    r_in = P.RS00_R + P.J5_CRADLE_CLEAR
     c = BR_EDGE_BEVEL
-    full, small = outline.faces()[0], offset(outline, amount=-c).faces()[0]
-    cap_neg = Pos(0, y_out + c, 0) * Rot(90, 0, 0) * loft([full, Pos(0, 0, c) * small])
-    cap_pos = Pos(0, yp_out, 0) * Rot(90, 0, 0) * loft([small, Pos(0, 0, c) * full])
-    part = u_shape & (K._prism(outline, y_out + c, yp_out - c) + cap_neg + cap_pos)
-    # Rounded seat: a 45 deg cone (prints without support) trims the four lower corners. It is
-    # sized to pass through the floor's top outer corners, so the floor between the walls keeps
-    # its full top face and no thin wedge is left.
-    h = BR_SEAT_H
-    r0 = P.J4_SEAT_R  # passes through the floor's top outer corners; same radius as the forearm's J4 ring
-    cone = Pos(0, 0, z0 + h / 2) * Cone(r0, r0 + h, h)
-    part = part - (Pos(0, 0, z0 + h / 2) * Box(200, 200, h) - cone)
+    cone = lambda y_mid, turn: Pos(0, y_mid, a) * Rot(turn, 0, 0) * Cone(hx, hx - c, c)  # 45 deg bevel on a wall's rim
+    part = K._cyl_y(hx, y_out + c, yp_out - c, 0, a) + cone(y_out + c / 2, 90) + cone(yp_out - c / 2, -90)
+    part = part + K._cyl_z(hx, z0, a)  # the upright cylinder on J4
+    part = part - K._cyl_y(r_in, y_in, yp_in, 0, a)  # the J5 barrel sits here
     part = part + K._cyl_y(6.0, yp_out - 0.5, CA_Y_POS, 0, a)  # 12 mm OD standoff boss for 608 inner race
-    for k in range(6):  # J4 rotor: 6 x M3 on a 27 mm circle
+    for k in range(6):  # J4 rotor: 6 x M3 on a 27 mm circle, heads sunk below the cradle's surface
         ang = math.radians(30 + 60 * k)
         x, y = 13.5 * math.cos(ang), 13.5 * math.sin(ang)
-        part = part - Pos(x, y, top / 2) * Cylinder(K.SCREW_R, top + 2)
-        # All six heads sunk 1 mm (the two on the centreline have only 3.0 mm under the J5 barrel).
-        part = part - Pos(x, y, top - BR_FLOOR_SINK / 2 + 0.5) * Cylinder(3.0, BR_FLOOR_SINK + 1)
+        z_head = z0 + BR_UNDER_HEAD
+        part = part - Pos(x, y, a / 2) * Cylinder(K.SCREW_R, a + 2)
+        part = part - Pos(x, y, (z_head + a) / 2) * Cylinder(3.0, a - z_head)
     part = part - K._cyl_y(19.0, y_in + 1, y_out - 1, 0, a)  # the spacer passes through here
     for k in range(6):  # J5 stator front: 6 x M3 on a 50 mm circle, heads sunk 3.5 mm
         ang = math.radians(60 * k)
@@ -159,7 +141,8 @@ def j5_pivot_sleeve():
 
 
 def j4_spacer():
-    """Disc on the J4 rotor face: carries the bracket clear of the ring and screw heads on the J4 stator face."""
+    """Plain disc the size of J4's output, between the rotor and the bracket's flat 57 mm face.
+    It holds that face 2 mm clear of J4's fixed front."""
     part = K._cyl_z(17.0, 0.0, J4_SPACER_T)
     for k in range(6):
         ang = math.radians(30 + 60 * k)

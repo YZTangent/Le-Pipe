@@ -92,6 +92,24 @@ Decisions made with the owner, in order. Numbers live in `params.py`.
   Rail: MGN7, 160 mm. Jaws: 70 mm long, opening at
   least 105 mm. arm.py checks the J6 motor without its rotor pins (the motor models do not
   turn their rotors; roll_check.py shows the pins are the only overlap when J6 is rolled).
+- 2026-11-20, later (owner; SUPERSEDES the two-C J4 mount and the 60 mm flat-floored wrist
+  bracket above): the ring-and-legs piece round J4 (forearm_j4_front) is dropped; J4 is held
+  by its rear cap only (forearm_j4_joint, as originally). The wrist bracket is 57 mm wide
+  throughout and sits straight on the J4 output on a 1 mm spacer disc. It is ONE profile
+  (owner, final reading): two 57 mm cylinders crossing exactly at right angles - one along
+  the J5 axis and centred on it (only its ends exist, as the two round walls), one upright on
+  the J4 axis from a flat 57 mm face up to the J5 axis (its sides are the tangents to the J5
+  circle). No second, lower horizontal circle: that was my misreading and it showed as a
+  "taper fade" in the view along J5. wrist_j4_spacer is a plain 1 mm disc the size of J4's
+  output. Weak point: each wall joins the upright cylinder only over a strip about 27 mm wide
+  and 3.5 mm (output side) / 2.5 mm (rear) deep; the J5 barrel is cut out between the
+  walls (0.2 mm clear), which leaves the cradle. 1 mm bevel
+  round the outline at both ends. Tried and dropped the same day: a round 57 mm foot under
+  a cylindrical cradle with a hand-built fillet between them (the seam is a saddle curve the
+  kernel will not fillet, and the hand-built one exported with open mesh edges). Six floor screws sunk below the cradle surface (2.3 mm
+  under the heads). J4 output to J5 axis is 35.2 mm. links._j4_front is kept in the file,
+  unused. Gripper joint: hex nuts 1.8 mm from the axis (M3x18 side screws); the disc's lower
+  rim is stepped in 0.6 mm to clear the ring's four screw heads.
 - All plate outline corners are rounded (6 mm).
 
 ## Open

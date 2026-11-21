@@ -40,15 +40,16 @@ RS10P_STATOR_Y = -((RS10P_BODY_L + RS10P_ROTOR_H) / 2.0 - RS10P_ROTOR_H)  # -28.
 # The forearm body is fixed to the elbow; only the wrist rolls, bolted to J4's output with
 # no second support. Wrist bracket = hub web on the J4 rotor + saddle under the J5 barrel.
 # Nothing wraps the J4 motor: it is held from behind and the wrist bolts to its output.
-# In front of J4: a 5 mm printed ring on the stator face (forearm_j4_front) with its M3 heads
-# (3 mm tall) sunk flush, then running clearance, then the wrist bracket. A separate spacer disc on the rotor carries the bracket at that height.
-J4_FRONT_T = 5.0  # ring on the J4 stator face
-J4_HEAD_PROUD = 0.0  # screw heads above the ring (sunk flush)
-J4_SPACER_T = J4_FRONT_T + J4_HEAD_PROUD + RUN_CLEAR - RS00_ROTOR_H  # 5.5, spacer on the rotor face
-J4_BRACKET_BASE_T = 5.0  # wrist bracket floor, on top of the spacer
-J4_TO_J5 = J4_SPACER_T + J4_BRACKET_BASE_T + SADDLE + RS00_R  # 42.0, J4 rotor face -> J5 axis
-J4_ROTOR_Z = FOREARM_L - J4_TO_J5  # 178.0 along the forearm from J3
-J4_STATOR_Z = J4_ROTOR_Z - RS00_ROTOR_H  # 177.0; motor body runs back to 125.9
+# Owner decision 2026-11-20 (later the same day): no printed ring or legs round J4 after all.
+# The wrist bracket sits straight on the J4 output: a thin spacer disc on the rotor, then the
+# bracket's 57 mm round foot, which runs up into a cradle that wraps the J5 barrel.
+J4_SPACER_T = 1.0  # spacer disc on the rotor face; puts the bracket's foot 2 mm above J4's fixed front face
+J4_BRACKET_BASE_T = 5.5  # plastic between the spacer and the J5 barrel pocket, on the centre line
+J5_CRADLE_CLEAR = 0.2  # air between the J5 barrel and the cradle
+J4_TO_J5 = J4_SPACER_T + J4_BRACKET_BASE_T + J5_CRADLE_CLEAR + RS00_R  # 35.2, J4 rotor face -> J5 axis
+J4_FRONT_T = 5.0  # (unused now) ring thickness of the dropped forearm_j4_front piece
+J4_ROTOR_Z = FOREARM_L - J4_TO_J5  # 184.8 along the forearm from J3
+J4_STATOR_Z = J4_ROTOR_Z - RS00_ROTOR_H  # 183.8; motor body runs back to 132.7
 
 # --- Elbow offset (owner decision: in-plane, PiPER-style, so the arm can fold).
 # The forearm axis is shifted perpendicular to itself, in the plane of motion, so that at
@@ -58,10 +59,10 @@ ELBOW_OFFSET = (RS10P_R + WALL) + RUN_CLEAR + (RS00_R + WALL)  # 66.5
 
 # --- J5: RS00 wrist pitch, across the forearm, overall length centred on Y = 0, rotor on -Y
 J5_STATOR_Y = -((RS00_BODY_L + RS00_ROTOR_H) / 2.0 - RS00_ROTOR_H)  # -25.05
-WRIST_BRACKET_HX = 30.0  # half width of the wrist bracket, walls and floor alike (owner: 60 mm throughout)
+WRIST_BRACKET_HX = RS00_R  # 28.5: the wrist bracket is 57 mm wide throughout (owner), the motors' diameter
 # Radius swept by the wrist bracket's floor corners as J4 rolls. The ring and legs of the
 # forearm's front J4 piece use the same radius, so the bracket's corners stay flush with it.
-J4_SEAT_R = ((WRIST_BRACKET_HX**2 + (RS00_BODY_L + J5_STATOR_Y) ** 2) ** 0.5) - J4_BRACKET_BASE_T  # 34.7
+J4_SEAT_R = ((WRIST_BRACKET_HX**2 + (RS00_BODY_L + J5_STATOR_Y) ** 2) ** 0.5) - 5.0  # (unused now) radius of the dropped forearm_j4_front piece
 
 # --- J6: EL05 tool roll, in line, right after the J5 barrel.
 # Between the J5 barrel and J6's rear cap: 3.5 mm of air (the J5 bracket's lobes swing

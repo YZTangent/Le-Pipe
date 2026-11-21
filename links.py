@@ -384,7 +384,7 @@ def _j4_joint(z_end, seat):
     body's side faces. Constant U section across its width, so it prints on its side with
     every layer running continuously round the corners."""
     t, ov, hx, r = J4_JOINT_T, J4_JOINT_OV, J4_JOINT_X, J4_JOINT_FILLET
-    y_out = P.RS00_R + J4_SIDE_CLEAR  # level with the barrel; the front piece's flat legs lie on these
+    y_out = seat + PLATE_T
     lt = y_out - seat
     joint = Pos(0, 0, z_end + t / 2) * Box(2 * hx, 2 * y_out, t)  # corners chamfered below
     for s in (-1, 1):
@@ -393,7 +393,9 @@ def _j4_joint(z_end, seat):
         corner = Pos(0, s * (seat - r / 2), z_end - r / 2) * Box(2 * hx, r, r)
         d = r * math.sqrt(2)
         joint = joint + (corner - Pos(0, s * (seat - r), z_end - r) * Rot(45, 0, 0) * Box(2 * hx + 2, d, d))
-        # Outside corner stays square: it sits in the corner between the motor's rear face and the front piece's leg.
+        # Outside corner: matching 45 deg chamfer, so the wall keeps its thickness round the bend.
+        d = J4_JOINT_OUTER * math.sqrt(2)
+        joint = joint - Pos(0, s * y_out, z_end + t) * Rot(45, 0, 0) * Box(2 * hx + 2, d, d)
         joint = joint + Pos(0, s * (seat - KEY_D / 2), z_end - ov / 2) * Box(KEY_W, KEY_D, ov - 2 * KEY_END)
         for x in (-SCREW_X, SCREW_X):
             for z in (z_end - ov + SCREW_END, z_end - SCREW_END - r):
@@ -409,7 +411,8 @@ def _j4_joint(z_end, seat):
 
 
 def _j4_front(z_end):
-    """C-shaped piece over the J4 motor's output face: a round ring bolted to the stator front
+    """NOT USED since 2026-11-20 (owner dropped the wrap round J4); kept for reference.
+    C-shaped piece over the J4 motor's output face: a round ring bolted to the stator front
     (6 x M3) and two legs down the motor's +/-Y sides. Ring and upper legs share one outer
     cylinder (radius J4_SEAT_R, the circle the wrist bracket's corners sweep) and hug the
     barrel. Over the last J4_FRONT_BLEND mm of the motor each leg lofts from that curved shell
@@ -476,5 +479,4 @@ def forearm_parts(explode: float = 0.0) -> list:
         ("forearm_plate_j3_drive", out(-1) * drive, "DarkOrange"),
         ("forearm_plate_j3_bearing", out(1) * bearing, "Goldenrod"),
         ("forearm_j4_joint", Pos(0, 0, explode) * joint, "DarkOrange"),
-        ("forearm_j4_front", Pos(0, 0, 2 * explode) * _j4_front(z_end), "Goldenrod"),
     ]
