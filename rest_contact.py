@@ -6,6 +6,7 @@ every part beyond the elbow and every part at the shoulder, in the 'rest' and 'f
 """
 import arm
 # Unused here: the sandbox runner only bundles the lib/ modules that the script it runs imports itself.
+import lib.mgn7c_linear_guide  # noqa: F401
 import lib.robstride_el05  # noqa: F401
 import lib.robstride_rs00  # noqa: F401
 import lib.robstride_rs10p  # noqa: F401

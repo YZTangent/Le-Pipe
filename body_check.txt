@@ -1,0 +1,17 @@
+ok   upper_arm_body: valid=True solids=1
+ok   forearm_body: valid=True solids=1
+ok   upper_arm_body: width at z =   80.0 is 59.33 mm (S-curve: 59.31)
+ok   upper_arm_body: width at z =   92.5 is 53.06 mm (S-curve: 53.00)
+ok   upper_arm_body: width at z =  105.0 is 46.72 mm (S-curve: 46.69)
+ok   upper_arm_body: width at z =  110.0 is 46.00 mm (S-curve: 46.00)
+ok   upper_arm_body: width at z =  140.0 is 59.33 mm (S-curve: 59.31)
+ok   upper_arm_body: width at z =  127.5 is 53.06 mm (S-curve: 53.00)
+ok   forearm_body: width at z =   50.0 is 59.56 mm (S-curve: 59.55)
+ok   forearm_body: width at z =   66.7 is 53.05 mm (S-curve: 53.00)
+ok   forearm_body: width at z =   83.4 is 46.47 mm (S-curve: 46.45)
+ok   forearm_body: width at z =   87.9 is 46.01 mm (S-curve: 46.00)
+ok   upper_arm_body: point 5.5 mm from the corner's arc centre at z = 110.0: inside=True (R6 fillet: True)
+ok   upper_arm_body: point 6.5 mm from the corner's arc centre at z = 110.0: inside=False (R6 fillet: False)
+ok   forearm_body: point 5.5 mm from the corner's arc centre at z = 87.9: inside=True (R6 fillet: True)
+ok   forearm_body: point 6.5 mm from the corner's arc centre at z = 87.9: inside=False (R6 fillet: False)
+FAILURES: 0

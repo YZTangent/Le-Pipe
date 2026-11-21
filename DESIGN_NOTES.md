@@ -16,7 +16,7 @@ they illustrate. If a render blocks a merge, move it aside and put it back; do n
   The side-mounted J5 motor (Maker Arm style) was tried and rejected.
 - Gripper: copy the Maker Arm gripper (crank and rods onto a 160 mm MGN7 rail, about 105 mm
   opening), housing resized for the EL05.
-- Link bodies: bevelled boxes, 46 mm thick (thinned from 58 so the J4 bearing clears the
+- Link bodies (edges, key and S-curve length superseded 2026-11-21, see "Body outline and sliding dovetails"): bevelled boxes, 46 mm thick (thinned from 58 so the J4 bearing clears the
   upper arm when folded, elbow offset stays 66.5 mm); ends 60 mm wide (upper arm) and
   55 mm (forearm), waisted to 46 / 41 mm in the middle.
   Bodies do not touch the actuators. Printed side plates carry the motors and bearings:
@@ -111,7 +111,7 @@ they illustrate. If a render blocks a merge, move it aside and put it back; do n
     and blends to flat over 7 mm.
     The body's end at J4 is a plain flat face: the 45 deg cut on its two end corners and
     the matching fill inside the joint are removed (owner: bevels along the body only).
-  - Both bodies: the straight 8 mm slopes between the wide ends and the waist are now 16 mm
+  - Both bodies (length superseded the same day, see "Body outline and sliding dovetails"): the straight 8 mm slopes between the wide ends and the waist are now 16 mm
     S-curves, tangent to the wide part and to the waist (owner; a square step and a one-sided
     7 mm fillet were tried and rejected the same day). Lids follow the same outline.
   - Cable slots in the lids and floors have 3 mm corner radii; the cable opening in each
@@ -198,6 +198,35 @@ they illustrate. If a render blocks a merge, move it aside and put it back; do n
   - assembly_check.txt was stale (it showed no overlap while lowering the J5 motor into the
     bracket). Regenerated: the 1 mm proud rotor overlaps the -Y wall on the way down, as
     intended (walls sprung, no entry channel); 0 when seated. Same on main before this change.
+
+- Body outline and sliding dovetails (owner, 2026-11-21), branch body-dovetail. Requirement:
+  docs/changes/2026-11-21-body-dovetail-requirement.md. Code: links.py.
+  - S-curves run the full length between the plate seats; no straight waist is left. Upper arm:
+    two 35 mm curves meeting mid-body. Forearm: one 43.4 mm curve from the elbow seat to the J4
+    seat (its J4 end was already at waist width). Same half-cosine shape as before.
+  - The 6 mm 45 deg bevels along the bodies' four long edges are R6 fillets (owner: same size, so
+    the 34 mm flat side face, the lid and the plates keep their widths). Inside, the cavity keeps
+    its chamfered corners and its constant width between the seats; ribs unchanged. The lid
+    follows the new outline; the mid-body lid screws on the forearm moved out with it.
+  - Plates to body, all 7 joints (4 upper arm plates, 2 elbow plates, J4 joint): a sliding
+    dovetail along the link replaces the 16 x 3 key. Owner: the body carries the tail (rail), the
+    plate the groove; a sliding dovetail, not a dovetail-shaped outline; the 4 screws per plate
+    stay where they were. Rail: 3 mm tall, 8 mm wide on the seat, 14 mm at its outer face, 45 deg
+    flanks, the full length of each seat (45 / 45 / 36 mm). Groove: 0.15 mm clear on every face
+    (untested in print), open at the plate's tip. It is closed at the body's end on the upper arm
+    plates and by the disc on the J4 joint; on the elbow plates it runs right through (the pad
+    starts at the body's end), so only their screws place them along the link.
+  - Plate left between the groove and each screw hole: 1.94 mm. Plate left over the rail: 2.85 mm
+    on the 6 mm upper arm plates, 3.55 mm on the J4 legs, more on the elbow pads.
+  - Assembly: plates go on along the link from the body's end. At each end of the upper arm the
+    motor plate, the motor and the pivot plate go on together (the motor's rear cap sits 2.5 mm
+    into the pivot plate). links.upper_arm_parts(explode) and forearm_parts(explode) now draw the
+    plates off along the link, not sideways; exploded.py moves the motors with them.
+  - Checks: body_check.py / .txt (widths along the S-curves, R6 corner), dovetail_check.py / .txt
+    (each plate: 0 overlap seated and every 5 mm while drawn off; overlap when pushed 1 mm along
+    +/-X or +/-Y). Both are scripts written for this change. Renders: renders/dovetail_*.png.
+  - Not done: the rail is not sized for load; print fit and print orientation not tried; no STL
+    export of the bodies or plates.
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the

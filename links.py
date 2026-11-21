@@ -1,12 +1,12 @@
 """Step 2: link bodies with bolt-on side plates (shape draft).
 
-Each link = one plain bevelled box (the body) + printed side plates that carry the
-actuators and bearings. Plates lie on the two side faces of the body, sit in a shallow
-recess and have a key, so the screws only clamp.
+Each link = one plain box with rounded long edges (the body) + printed side plates that carry
+the actuators and bearings. Plates lie on the two side faces of the body, sit in a shallow
+recess and slide onto a dovetail rail along the link, so the screws only lock them.
 
 Link frame: long direction +Z, joint (pitch) axis along Y, thickness along X.
 Each body is a hollow box, ribbed inside. Its +X face (the one tucked between the two
-links when the arm is folded) has a flat lid set inside the bevels, screwed into inserts.
+links when the arm is folded) has a flat lid set inside the rounded edges, screwed into inserts.
 Cable openings: both end walls, plus two slots in the lid and two in the opposite face.
 Not modelled yet: plate screws/inserts in the body, motor bolt circles.
 """
@@ -21,7 +21,7 @@ import params as P
 BODY_T = 46.0  # body thickness (X), both links; leaves room for the J4 bearing when folded
 UA_BODY_W = 60.0  # upper arm body width (Y)
 FA_BODY_W = 55.0  # forearm body width (Y)
-BEVEL = 6.0
+BEVEL = 6.0  # radius of the body's four long edges (owner, 2026-11-21: fillets; was a 45 deg bevel this size)
 HALF_T = BODY_T / 2.0
 HW = HALF_T - BEVEL  # 17, half width of the flat side face the plates sit on
 
@@ -31,21 +31,24 @@ R_LOBE = P.RS10P_R + P.WALL  # 32.5, round end of every plate (sets the fold cle
 MOTOR_GAP = P.RS10P_R + P.RUN_CLEAR  # 30, body end stays this far from a housed motor axis
 UA_OVERLAP = 45.0
 FA_OVERLAP = 40.0
-KEY_W, KEY_D, KEY_END = 16.0, 3.0, 12.0
+# Sliding dovetail (owner, 2026-11-21): rail on the body's side face, along the link; groove in the plate.
+DT_H, DT_ROOT = 3.0, 8.0  # rail height and width at the seat face; 45 deg flanks, so 14 mm at its outer face
+DT_FIT = 0.15  # air between rail and groove, on every face
 SCREW_R, SCREW_X, SCREW_END = 1.7, 11.0, 6.0
 REAR_RELIEF = 2.5  # pocket in the off-side plate for a motor's rear cap
 
 # --- Hollow body
 WALL_T = 4.0  # floor, lid top, end walls, side walls away from the plates
-PLATE_WALL = 10.0  # side wall behind a plate seat (room for the key pocket and inserts)
-LID_MARGIN = 1.0  # lid edge to the start of the bevel
+PLATE_WALL = 10.0  # side wall behind a plate seat (room for the inserts)
+LID_MARGIN = 1.0  # lid edge to the start of the rounded edge
 LID_LIP = 2.0  # ledge the lid panel rests on, all round
 LID_END = 6.0  # lid stops this far from each end of the body
 SLOT_W, SLOT_L, SLOT_FROM_END = 14.0, 24.0, 16.0  # cable slots: start at the end wall (4..28 mm from the end)
 UA_WAIST_W = 46.0  # upper arm body width in the middle (ends stay UA_BODY_W)
 FA_WAIST_W = 41.0  # forearm body width in the middle (ends stay FA_BODY_W)
-TAPER = 16.0  # length of each transition between end width and waist: an S-curve, tangent to both
-BLEND_N = 12  # sections used to build each transition
+# Between a wide stretch and the waist the width follows an S-curve, tangent to both, as long as
+# the room allows (owner, 2026-11-21): no straight waist is left.
+BLEND_N = 16  # sections used to build each S-curve
 SLOT_CORNER_R = 3.0  # corner radius of the cable slots in the lids and floors
 CABLE_CORNER_R = 5.0  # corner radius of the cable opening in each end wall
 FA_BASE_L = 20.0  # full-width length at the J4 end of the forearm
@@ -107,6 +110,23 @@ def _oct_solid(z0, z1, half_t, half_w, c):
     return Solid.make_loft([_oct_wire(z0, half_t, half_w, c), _oct_wire(z1, half_t, half_w, c)])
 
 
+def _round_wire(z, half_t, half_w, r):
+    return (Pos(0, 0, z) * RectangleRounded(2 * half_t, 2 * half_w, r)).faces()[0].outer_wire()
+
+
+def _round_solid(z0, z1, half_t, half_w, r):
+    return Pos(0, 0, z0) * extrude(RectangleRounded(2 * half_t, 2 * half_w, r), z1 - z0)
+
+
+def _dovetail(s, seat, za, zb, fit=0.0):
+    """Dovetail rail on side s (+1/-1) of a seat at |y| = seat, along Z from za to zb. Its root
+    runs 0.5 mm into the seat. fit > 0 gives the groove cutter: every face moved out by fit."""
+    root, h = DT_ROOT / 2 + fit * math.sqrt(2), DT_H + fit
+    pts = [(-root, seat - 0.5), (root, seat - 0.5), (root, seat), (root + h, seat + h), (-root - h, seat + h), (-root, seat)]
+    rail = Pos(0, 0, za) * extrude(Polygon(*pts, align=None), zb - za)
+    return rail if s > 0 else Rot(0, 0, 180) * rail  # the section is symmetric about x = 0
+
+
 def _cyl_z(radius, za, zb):
     return Pos(0, 0, (za + zb) / 2) * Cylinder(radius, zb - za)
 
@@ -144,8 +164,7 @@ def _side_plate(s, a, ov, seat, inner):
     tongue = Pos(0, a + ov / 2) * Rectangle(2 * HW, ov)
     if inner > seat + 1e-6:  # stepped plate: pad between the body and the flat part
         plate = plate + _prism(tongue, s * seat, y_in)
-    key = Pos(0, a + ov / 2) * Rectangle(KEY_W, ov - 2 * KEY_END)
-    plate = plate + _prism(key, s * (seat - KEY_D), s * seat)
+    plate = plate - _dovetail(s, seat, a - DT_FIT, a + ov + 1, DT_FIT)  # groove: open at the tongue's tip, closed at the body's end
     for x in (-SCREW_X, SCREW_X):
         for z in (a + SCREW_END, a + ov - SCREW_END):
             plate = plate - _cyl_y(SCREW_R, s * seat, s * (inner + PLATE_T + 1), x, z)
@@ -173,7 +192,8 @@ def _body(half_w, waist_half, z0, z1, seat, zones, wide=(), end_open=(True, True
 
     zones: plate seats, each (a, b) at the full width, or (a, b, half_width, seat) for a
     seat on a different width. wide: full-width stretches with no seat. Everything else is
-    the waist, with a taper wherever it meets a wider stretch. The lid follows the outline.
+    the waist: an S-curve from each wider neighbour, the two meeting in the middle. The lid
+    follows the outline. Each seat carries a dovetail rail along Z on both sides.
     """
     add = lambda acc, s: s if acc is None else acc + s
     marks = [(zn[0], zn[1], "zone") + ((zn[2], zn[3]) if len(zn) > 2 else (half_w, seat)) for zn in zones]
@@ -194,18 +214,16 @@ def _body(half_w, waist_half, z0, z1, seat, zones, wide=(), end_open=(True, True
             return [(a, b, hw, hw)]
         prev_hw = layout[i - 1][3] if i > 0 else hw
         next_hw = layout[i + 1][3] if i < len(layout) - 1 else hw
-        out, s, e = [], a, b
-        if TAPER <= 0:  # square steps: no transition pieces
-            return [(a, b, hw, hw)]
-        if prev_hw != hw:
-            out.append((a, a + TAPER, prev_hw, hw))
-            s = a + TAPER
-        if next_hw != hw:
-            e = b - TAPER
-        out.append((s, e, hw, hw))
-        if next_hw != hw:
-            out.append((e, b, hw, next_hw))
-        return out
+        if prev_hw != hw and next_hw != hw:
+            return [(a, (a + b) / 2, prev_hw, hw), ((a + b) / 2, b, hw, next_hw)]
+        return [(a, b, prev_hw, next_hw)]
+
+    def half_w_at(z):
+        """Half width of the outline at z."""
+        for i in range(len(layout)):
+            for za, zb, wa, wb in pieces(i):
+                if za <= z <= zb:
+                    return wa + (wb - wa) * (1 - math.cos(math.pi * (z - za) / (zb - za))) / 2
 
     def rect_wire(z, x_lo, x_hi, y_half):
         pts = [(x_lo, -y_half), (x_hi, -y_half), (x_hi, y_half), (x_lo, y_half)]
@@ -215,17 +233,17 @@ def _body(half_w, waist_half, z0, z1, seat, zones, wide=(), end_open=(True, True
     for i in range(len(layout)):
         for za, zb, wa, wb in pieces(i):
             if wa == wb:
-                outer = add(outer, _oct_solid(za, zb, HALF_T, wa, BEVEL))
+                outer = add(outer, _round_solid(za, zb, HALF_T, wa, BEVEL))
             else:
-                outer = add(outer, Solid.make_loft([_oct_wire(z, HALF_T, w, BEVEL) for z, w in _blend(za, zb, wa, wb)]))
-    for a, b, kind, hw, st in layout:  # plate recess + key pocket on both sides of each seat
+                outer = add(outer, Solid.make_loft([_round_wire(z, HALF_T, w, BEVEL) for z, w in _blend(za, zb, wa, wb)]))
+    for a, b, kind, hw, st in layout:  # plate recess + dovetail rail on both sides of each seat
         if kind != "zone":
             continue
         mid, length = (a + b) / 2, b - a
         for s in (-1, 1):
             depth = hw + 1 - st
             outer = outer - Pos(0, s * (st + depth / 2), mid) * Box(BODY_T + 2, depth, length)
-            outer = outer - Pos(0, s * (st - KEY_D / 2), mid) * Box(KEY_W, KEY_D, length - 2 * KEY_END)
+            outer = outer + _dovetail(s, st, a, b)
 
     # Cavity: 4 mm walls, except thick side walls behind the plates.
     in_t, hw_waist = HALF_T - WALL_T, waist_half - WALL_T
@@ -267,11 +285,12 @@ def _body(half_w, waist_half, z0, z1, seat, zones, wide=(), end_open=(True, True
     body = body - lid_shape(in_t + half_wall - 0.5, half_wall + 1, LID_LIP)
     lid = lid_shape(x_mid + half_wall / 2, half_wall, 0) + lid_shape(in_t + half_wall / 2, half_wall, LID_LIP)
 
-    # Ribs across the floor and side walls of the waist (open toward the lid).
-    for i, (a, b, kind, hw, st) in enumerate(layout):
+    # Ribs across the floor and side walls of the waist (open toward the lid). The cavity keeps
+    # the waist's width over the whole waist stretch, so the ribs are all alike.
+    for a, b, kind, hw, st in layout:
         if kind != "waist":
             continue
-        za, zb = [(p[0], p[1]) for p in pieces(i) if p[2] == p[3]][0]
+        za, zb = a, b
         n = max(1, int((zb - za) // RIB_PITCH))
         for j in range(n):
             z = za + (j + 1) * (zb - za) / (n + 1)
@@ -296,7 +315,7 @@ def _body(half_w, waist_half, z0, z1, seat, zones, wide=(), end_open=(True, True
         lid_screw(hw - BEVEL - LID_SCREW_INSET, z, hw - WALL_T)
     for a, b, kind, hw, st in layout:
         if kind == "waist":
-            lid_screw(waist_half - BEVEL - LID_MARGIN - 4.0, (a + b) / 2, hw_waist)
+            lid_screw(half_w_at((a + b) / 2) - BEVEL - LID_MARGIN - 4.0, (a + b) / 2, hw_waist)
 
     # Cable slots near each end, in the lid and in the floor opposite it.
     for z in (z0 + SLOT_FROM_END, z1 - SLOT_FROM_END):
@@ -343,17 +362,19 @@ def upper_arm_parts(explode: float = 0.0) -> list:
     pivot = pivot - _cyl_y(PIVOT_INSERT_R, UA_SEAT + REAR_RELIEF - 1, PIVOT_IN + 1)  # insert for the clamp screw
     sleeve = pivot_sleeve()
 
-    out = lambda s: Pos(0, s * explode, 0)
+    # Exploded: the plates slide off their dovetails along the link; the sleeves also move out along Y.
+    off2, off3 = Pos(0, 0, -explode), Pos(0, 0, explode)
+    side = Pos(0, explode, 0)
     far = _far_end(L)
     return [
         ("upper_arm_body", body, "LightSteelBlue"),
         ("upper_arm_lid", Pos(explode, 0, 0) * lid, "SteelBlue"),
-        ("upper_arm_plate_j2_motor", out(-1) * motor, "DarkOrange"),
-        ("upper_arm_plate_j2_pivot", out(1) * pivot, "Goldenrod"),
-        ("upper_arm_plate_j3_motor", out(-1) * far * motor, "DarkOrange"),
-        ("upper_arm_plate_j3_pivot", out(1) * far * pivot, "Goldenrod"),
-        ("upper_arm_sleeve_j2", out(2) * sleeve, "Peru"),
-        ("upper_arm_sleeve_j3", out(2) * far * sleeve, "Peru"),
+        ("upper_arm_plate_j2_motor", off2 * motor, "DarkOrange"),
+        ("upper_arm_plate_j2_pivot", off2 * pivot, "Goldenrod"),
+        ("upper_arm_plate_j3_motor", off3 * far * motor, "DarkOrange"),
+        ("upper_arm_plate_j3_pivot", off3 * far * pivot, "Goldenrod"),
+        ("upper_arm_sleeve_j2", off2 * side * sleeve, "Peru"),
+        ("upper_arm_sleeve_j3", off3 * side * far * sleeve, "Peru"),
     ]
 
 
@@ -413,8 +434,7 @@ def _elbow_plate(s, lobe_r):
         [_xz_wire(s * y_mid, -HW, HW, 0, z1), _xz_wire(s * ELBOW_IN, -HW - g, HW + g, -g, z1 + g)]
     )
     plate = plate + pad + (slope & _prism(sketch, s * y_mid, s * ELBOW_IN))
-    key = Pos(0, ov / 2) * Rectangle(KEY_W, ov - 2 * KEY_END)
-    plate = plate + _prism(key, s * (UA_SEAT - KEY_D), s * UA_SEAT)
+    plate = plate - _dovetail(s, UA_SEAT, -1, z1 + 1, DT_FIT)  # groove right through the pad (the pad starts at the body's end)
     for x in (-SCREW_X, SCREW_X):
         for z in (SCREW_END, ov - SCREW_END):
             plate = plate - _cyl_y(SCREW_R, s * UA_SEAT, s * (ELBOW_IN + PLATE_T + 1), x, z)
@@ -435,7 +455,7 @@ def _j4_joint(z_end, seat):
     joint = _cyl_z(R, z_end, z_end + t) + leg + Rot(0, 0, 180) * leg
     for s in (-1, 1):
         # Inside corner is square: the body ends in a flat face against the disc (owner).
-        joint = joint + Pos(0, s * (seat - KEY_D / 2), z_end - ov / 2) * Box(KEY_W, KEY_D, ov - 2 * KEY_END)
+        joint = joint - _dovetail(s, seat, z_low - 1, z_end, DT_FIT)  # groove: open at the leg's tip, closed by the disc
         for x in (-SCREW_X, SCREW_X):
             for z in (z_end - ov + SCREW_END, z_end - SCREW_END - r):
                 joint = joint - _cyl_y(SCREW_R, s * (seat - 1), s * (R + 1), x, z)
@@ -472,11 +492,11 @@ def forearm_parts(explode: float = 0.0) -> list:
     bearing = bearing + _cyl_y(ELBOW_LOBE_BEARING - 3.0, ELBOW_IN + PLATE_T - 0.5, ELBOW_IN + ELBOW_BEARING_T, e, 0.0)
     bearing = b608_seat(bearing, e, 0.0, ELBOW_IN + ELBOW_BEARING_T)  # 608 seat, as at J5
 
-    out = lambda s: Pos(0, s * explode, 0)
+    off = Pos(0, 0, -explode)  # exploded: the elbow plates slide off their dovetails along the link
     return [
         ("forearm_body", body, "LightSteelBlue"),
         ("forearm_lid", Pos(explode, 0, 0) * lid, "SteelBlue"),
-        ("forearm_plate_j3_drive", out(-1) * drive, "DarkOrange"),
-        ("forearm_plate_j3_bearing", out(1) * bearing, "Goldenrod"),
+        ("forearm_plate_j3_drive", off * drive, "DarkOrange"),
+        ("forearm_plate_j3_bearing", off * bearing, "Goldenrod"),
         ("forearm_j4_joint", Pos(0, 0, explode) * joint, "DarkOrange"),
     ]
