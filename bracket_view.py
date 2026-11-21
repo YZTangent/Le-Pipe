@@ -1,6 +1,7 @@
 """Render helper: wrist_j5_bracket alone."""
 from build123d import Color, Compound
 
+import lib.robstride_rs00  # noqa: F401  (makes the sandbox ship lib/)
 import wrist
 
 b = wrist.j5_bracket()

@@ -16,7 +16,7 @@ import gripper
 import gripper_mech
 import lib.mgn7c_linear_guide  # noqa: F401  (named here so the sandbox bundler ships it)
 import params as P
-from lib import robstride_rs00 as RS00
+import lib.robstride_rs00 as RS00
 from lib.robstride_el05 import robstride_el05
 from lib.robstride_rs00 import robstride_rs00
 from lib.robstride_rs10p import robstride_rs10p

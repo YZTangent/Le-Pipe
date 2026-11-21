@@ -16,7 +16,7 @@ from build123d import Box, Circle, Cone, Cylinder, Polygon, Pos, Rot, extrude, l
 
 import links as K
 import params as P
-from lib import robstride_rs00 as RS00
+import lib.robstride_rs00 as RS00
 
 Y_NEG = P.J5_STATOR_Y  # -25.05, J5 stator front face (the output side)
 Y_POS = Y_NEG + P.RS00_BODY_L  # +26.05, J5 rear cap
