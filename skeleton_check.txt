@@ -23,8 +23,8 @@ forearm_j4_joint             solids=1 valid=True size=57.0 x 57.0 x 42.0
 wrist_j5_bracket             solids=1 valid=True size=57.0 x 66.6 x 65.0
 wrist_j4_spacer              solids=1 valid=True size=34.0 x 34.0 x 1.0
 wrist_j6_carrier             solids=1 valid=True size=46.0 x 84.1 x 60.0
-wrist_j5_spacer              solids=1 valid=True size=34.0 x 8.2 x 34.0
-wrist_j5_pivot_sleeve        solids=1 valid=True size=7.9 x 6.5 x 7.9
+wrist_j5_spacer              solids=1 valid=True size=34.0 x 10.2 x 34.0
+wrist_j5_pivot_sleeve        solids=1 valid=True size=8.2 x 6.7 x 8.2
 grip_j6_disc                 solids=1 valid=True size=33.0 x 33.0 x 11.0
 grip_ring                    solids=1 valid=True size=46.0 x 46.0 x 10.0
 grip_carrier                 solids=1 valid=True size=166.0 x 46.0 x 17.6

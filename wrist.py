@@ -4,10 +4,10 @@ Assembly order (Option A: U-bracket J4-J5 + U-bracket J5-J6 with 608 bearing):
 1. j4_spacer (1 mm disc) then j5_bracket base -> J4 output (6 x M3 through both, open from +Z).
 2. Spring the bracket walls ~1 mm and seat the J5 motor (its rotor stands 1 mm proud; owner: no entry channel);
    bolt -Y stator (6 x M3) and +Y rear cap (4 x M3).
-3. Sit j5_spacer (loose, no screws of its own) on the J5 output, inside the -Y wall's hole.
+3. Sit j5_spacer (loose, no screws of its own) on the J5 output, inside the -Y wall's hole; its three lugs drop into the rotor's three pockets.
 4. Press 608 bearing (8x22x7) into j6_carrier's +Y leg bore (against outer 0.9 mm lip); bolt J6 motor onto bridge.
 5. Slide j6_carrier straight down (+Z -> -Z) over spacer (-Y) and +Y standoff boss.
-6. Insert 8 mm sleeve into 608 inner race from +Y outside and clamp with M3 screw + washer; 6 long M3 screws (heads sunk in the leg's outside face) through -Y leg + spacer into J5 output.
+6. Press the 8.2 mm sleeve into the 608 inner race from +Y outside, up to the boss, and fix it with one M3 cap screw (head flush in the sleeve, no washer); 6 long M3 screws (heads sunk in the leg's outside face) through -Y leg + spacer into J5 output.
 """
 
 import math
@@ -16,6 +16,7 @@ from build123d import Box, Circle, Cone, Cylinder, Polygon, Pos, Rot, extrude, l
 
 import links as K
 import params as P
+from lib import robstride_rs00 as RS00
 
 Y_NEG = P.J5_STATOR_Y  # -25.05, J5 stator front face (the output side)
 Y_POS = Y_NEG + P.RS00_BODY_L  # +26.05, J5 rear cap
@@ -41,6 +42,17 @@ CA_Y_NEG = Y_NEG - WALL_T - CA_GAP  # -34.55, inner face of the drive leg
 CA_Y_POS = Y_POS + WALL_POS_T + CA_GAP  # +33.55, inner face of the bearing leg
 SPACER_SHORT = 0.3  # the screws pull the drive leg in by this much
 HEAD_SINK = 3.2  # depth of the M3 cap-head recesses
+
+# --- J5 spacer lugs, in the RS00 rotor's three relief pockets (outline and depth: lib/robstride_rs00.py)
+LUG_CLEAR = 0.2  # all round, against the pocket's outline
+LUG_H = 2.0  # pocket is 3.3 deep: the disc's face seats on the rotor, not the lugs
+
+# --- J5 pivot sleeve (608 inner race: 8.0 bore, 7 wide)
+SLEEVE_R = 4.1  # 8.2 mm OD (owner): press fit in the inner race
+SLEEVE_L = 6.7  # from the boss to 0.3 short of the bearing's outer face
+SLEEVE_LEAD_IN = 0.4  # 45 deg, at the boss end
+SLEEVE_SCREW_R = 1.55  # 3.1 mm hole, close on the M3 screw
+SLEEVE_HEAD_R, SLEEVE_HEAD_H = 2.9, 3.0  # recess for the M3 cap head (5.5 dia x 3): head flush
 
 
 def _arc(cx, cy, r):
@@ -140,21 +152,39 @@ def j6_carrier():
 
 
 def j5_spacer():
-    """Loose pass-through disc clamped between the J5 rotor and the carrier's drive leg (no screws of its own)."""
+    """Loose pass-through disc clamped between the J5 rotor and the carrier's drive leg (no screws of its own).
+
+    Three lugs on its rotor side drop into the RS00 rotor's three relief pockets (at 60/180/300
+    deg; wedge-shaped, r 6.5 to 16, 3.3 mm deep), so the disc is centred and clocked before the
+    screws go in. It fits in 3 of the 6 screw positions.
+    """
     y_rotor = Y_NEG - P.RS00_ROTOR_H
     y_end = CA_Y_NEG + SPACER_SHORT
     part = K._cyl_y(17.0, y_rotor, y_end, 0, 0)
+    # One lug in the (x, z) plane, on +X: the pocket's outline, LUG_CLEAR smaller all round.
+    lug = offset(RS00.robstride_rs00_rotor_pocket_outline(), amount=-LUG_CLEAR)
+    for ang in RS00.ROTOR_POCKET_ANGLES_DEG:  # same angles as the motor's own frame: its X and Y are this frame's X and Z
+        part = part + K._prism(Rot(0, 0, ang) * lug, y_rotor, y_rotor + LUG_H)
     for k in range(6):
         ang = math.radians(30 + 60 * k)
         x, z = 13.5 * math.cos(ang), 13.5 * math.sin(ang)
-        part = part - K._cyl_y(K.SCREW_R, y_rotor + 1, y_end - 1, x, z)
+        part = part - K._cyl_y(K.SCREW_R, y_rotor + LUG_H + 1, y_end - 1, x, z)
     return part
 
 
 def j5_pivot_sleeve():
-    """8 mm OD sleeve slipped into the 608 inner race from +Y outside before clamping with M3 + washer."""
-    part = K._cyl_y(3.95, CA_Y_POS + 0.2, CA_Y_POS + 6.7, 0, 0)
-    part = part - K._cyl_y(K.SCREW_R, CA_Y_POS - 1, CA_Y_POS + 8, 0, 0)
+    """8.2 mm OD sleeve pressed into the 608 inner race (8.0 bore) from +Y outside, up against the boss.
+
+    One M3 cap screw through it into the boss's insert; the hole is a close fit on the screw and
+    the head sits flush in a recess in the outer end. No washer: the press fit alone holds the
+    inner race (owner, 2026-11-21).
+    """
+    y0, y1 = CA_Y_POS, CA_Y_POS + SLEEVE_L
+    c = SLEEVE_LEAD_IN
+    part = K._cyl_y(SLEEVE_R, y0 + c, y1, 0, 0)
+    part = part + Pos(0, y0 + c / 2, 0) * Rot(90, 0, 0) * Cone(SLEEVE_R, SLEEVE_R - c, c)  # lead-in at the boss end
+    part = part - K._cyl_y(SLEEVE_SCREW_R, y0 - 1, y1 + 1, 0, 0)
+    part = part - K._cyl_y(SLEEVE_HEAD_R, y1 - SLEEVE_HEAD_H, y1 + 1, 0, 0)
     return part
 
 

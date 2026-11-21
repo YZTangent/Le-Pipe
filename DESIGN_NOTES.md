@@ -65,7 +65,7 @@ they illustrate. If a render blocks a merge, move it aside and put it back; do n
   bracket: -Y leg bolts through a loose pass-through spacer disc to J5's output with 6 long
   M3 screws, heads sunk 3.2 mm in the leg's outside face (owner: no screws for the spacer); +Y leg runs on a 608 bearing (8 x 22 x 7) clamped to
   a 12 mm boss on the bracket's +Y wall by an M3 screw, 9-10 mm washer and a printed 8 mm
-  sleeve. Owner is not yet convinced; this is a print-and-try prototype.
+  sleeve (sleeve and spacer changed 2026-11-21, washer dropped: see "J5 spacer and pivot sleeve" below). Owner is not yet convinced; this is a print-and-try prototype.
   assembly_check.py lowers the motor and the carrier along Z and reports any overlap.
 - J4 mount (owner decision 2026-11-20, replaces "nothing wraps the motor"): two C-shaped
   parts. Rear: forearm_j4_joint as before (4 x M3 into J4's rear cap, legs on the body's side
@@ -173,6 +173,31 @@ they illustrate. If a render blocks a merge, move it aside and put it back; do n
     does not include the table: in 'folded' (q5 = 0) the wrist already pointed below the table
     before the gripper existed, and the fingertips now reach about 137 mm below it.
   - Not done: printability, strength, hex nut pockets (round placeholders), hardware list.
+- J5 spacer and pivot sleeve (owner, 2026-11-21), branch j5-spacer-sleeve-fix:
+  - wrist_j5_spacer: three 2 mm lugs on its rotor side sit in the RS00 rotor's three relief
+    pockets, 0.2 mm clear all round, so the disc is centred and clocked before the screws go
+    in. It fits in 3 of the 6 screw positions. Print with the lugs up.
+  - The pockets were not in the RS00 model: lib/robstride_rs00.py had a function for them
+    (7 mm wide, parallel sides, 1.5 mm deep) that was never called, and those numbers were
+    wrong. Measured on the official RS00-20261117.stp (the lib's other numbers come from
+    RS00-20261030.stp, not re-checked): r 6.5 to 16, sides opening outward at 15 deg (about
+    4.5 mm wide inside, 9.6 mm outside), R 2 corners, 3.3 mm deep, at 60/180/300 deg. The model
+    now cuts them, on every RS00 (J1, J4, J5). Not measured on a real motor.
+  - wrist_j5_pivot_sleeve: 8.2 mm OD (was 7.9) for a press fit in the 608's 8.0 bore; 3.1 mm
+    hole (was 3.4); 5.8 x 3.0 mm recess in the outer end so the M3 cap head sits flush; 6.7 mm
+    long, seated on the boss, 0.4 mm lead-in at the boss end. No washer: the press fit alone
+    holds the inner race (owner's choice; carryover/LESSONS.md asks for positive axial
+    retention at pivots). Wall round the head recess is 1.2 mm. Fits untested.
+  - The J2/J3 pivot sleeves (links.py) still have the old 7.9 mm OD, 3.4 mm hole and washer.
+  - j5_fit_check.py / .txt: spacer against the motor (0 overlap seated, overlaps if turned
+    60 deg, lugs 0.2 mm from the pocket walls), sleeve sizes and overlaps.
+  - arm.py's clash check: the motor models do not turn their rotors, so with J5 away from 0
+    the lugs cut into the rotor between the pockets (4 poses, 274 to 336 mm3). As for the EL05
+    pins, the J5 motor in that check has the ring the pockets sweep cut away; the lugs' fit is
+    checked by j5_fit_check.py at q5 = 0 only.
+  - assembly_check.txt was stale (it showed no overlap while lowering the J5 motor into the
+    bracket). Regenerated: the 1 mm proud rotor overlaps the -Y wall on the way down, as
+    intended (walls sprung, no entry channel); 0 when seated. Same on main before this change.
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the

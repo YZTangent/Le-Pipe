@@ -317,15 +317,38 @@ def _build_revolved_housing() -> bd.Solid:
   return ((stator - moat) + rotor - pilot - relief).solids()[0]
 
 
+# --- Output Rotor Relief Pockets (measured 2026-11-21 on RS00-20261117.stp,
+# sha256 6e5ff8050df7434047f831b022a1d061fa234d757a2a9c4eb742818c71f3f1ca) ---
+# Three pockets centred on 60/180/300 deg. Each lies between R 6.5 and R 16.0; its two straight
+# sides open outward at 15 deg to the pocket's centreline (about 4.5 mm apart at the inner arc,
+# 9.6 mm at the outer arc); corners R 2.0. Depth 3.3 mm from the rotor face (3.1 + 0.2 chamfer).
+ROTOR_POCKET_ANGLES_DEG: tuple[float, ...] = (60.0, 180.0, 300.0)
+ROTOR_POCKET_R_IN: float = 6.5
+ROTOR_POCKET_R_OUT: float = 16.0
+ROTOR_POCKET_SIDE_ANGLE_DEG: float = 15.0
+ROTOR_POCKET_SIDE_REF_XY: tuple[float, float] = (10.64, 3.35)  # a point on the +Y side wall
+ROTOR_POCKET_CORNER_R: float = 2.0
+ROTOR_POCKET_DEPTH: float = 3.3
+
+
+def robstride_rs00_rotor_pocket_outline() -> bd.Sketch:
+  """Outline of one rotor relief pocket in the XY plane, centred on +X (rotate to `ROTOR_POCKET_ANGLES_DEG`)."""
+  x0, y0 = ROTOR_POCKET_SIDE_REF_XY
+  slope = math.tan(math.radians(ROTOR_POCKET_SIDE_ANGLE_DEG))
+  xa, xb = 0.0, ROTOR_POCKET_R_OUT + 1.0
+  ya, yb = y0 + slope * (xa - x0), y0 + slope * (xb - x0)
+  wedge = bd.Polygon((xa, -ya), (xb, -yb), (xb, yb), (xa, ya), align=None)
+  ring = bd.Circle(ROTOR_POCKET_R_OUT) - bd.Circle(ROTOR_POCKET_R_IN)
+  outline = ring & wedge
+  return bd.fillet(outline.vertices(), ROTOR_POCKET_CORNER_R)
+
+
 def _apply_rotor_relief_pockets(body: bd.Solid) -> bd.Solid:
-  """Carves the 3 kidney-shaped weight-relief pockets on the Ø35 rotor face."""
-  # Base pocket on +X, then rotated to 60, 180, 300 deg (matching STEP & 2D drawing)
-  annulus = _zcyl(0.0, 0.0, 32.0, -0.5, ROTOR_FACE_Z + 0.2) - _zcyl(
-      0.0, 0.0, 13.0, -0.6, ROTOR_FACE_Z + 0.3
+  """Carves the 3 weight-relief pockets on the Ø35 rotor face."""
+  pocket = bd.Pos(0.0, 0.0, ROTOR_FACE_Z - ROTOR_POCKET_DEPTH) * bd.extrude(
+      robstride_rs00_rotor_pocket_outline(), ROTOR_POCKET_DEPTH + 0.2
   )
-  slab = _box_minmax(6.5, -3.5, -0.5, 16.5, 3.5, ROTOR_FACE_Z + 0.2)
-  kidney_0 = annulus & slab
-  cutters = [bd.Rot(0.0, 0.0, ang) * kidney_0 for ang in (60.0, 180.0, 300.0)]
+  cutters = [bd.Rot(0.0, 0.0, ang) * pocket for ang in ROTOR_POCKET_ANGLES_DEG]
   return body - cutters
 
 
@@ -472,7 +495,7 @@ def build_robstride_rs00() -> bd.Solid:
   if _CACHED_SOLID is not None:
     return _CACHED_SOLID
 
-  body = _build_revolved_housing()
+  body = _apply_rotor_relief_pockets(_build_revolved_housing())
 
   win_p, shroud_p, _ = _build_xt30_2plus2_pos_x()
   win_n, shroud_n, _ = _build_xt30_2plus2_neg_x()

@@ -16,6 +16,7 @@ import gripper
 import gripper_mech
 import lib.mgn7c_linear_guide  # noqa: F401  (named here so the sandbox bundler ships it)
 import params as P
+from lib import robstride_rs00 as RS00
 from lib.robstride_el05 import robstride_el05
 from lib.robstride_rs00 import robstride_rs00
 from lib.robstride_rs10p import robstride_rs10p
@@ -38,6 +39,18 @@ def _el05_no_pins():
     if "el05_no_pins" not in _STOCK:
         _STOCK["el05_no_pins"] = _stock("el05") - Pos(0, 0, 5.0) * Cylinder(20.0, 10.0)
     return _STOCK["el05_no_pins"]
+
+
+def _rs00_pocket_ring():
+    """RS00 with the ring its three rotor pockets sweep (r 6.5 .. 16, 3.3 mm deep) cut away. For
+    J5 only: the spacer's lugs sit in those pockets and turn with the rotor, but the motor model
+    does not turn its rotor, so at any J5 angle other than 0 the lugs would falsely cut into the
+    rotor between the pockets. j5_fit_check.py checks the lugs against the real pockets at q5 = 0."""
+    if "rs00_pocket_ring" not in _STOCK:
+        d = RS00.ROTOR_POCKET_DEPTH
+        ring = Cylinder(RS00.ROTOR_POCKET_R_OUT, d) - Cylinder(RS00.ROTOR_POCKET_R_IN, d)
+        _STOCK["rs00_pocket_ring"] = _stock("rs00") - Pos(0, 0, RS00.ROTOR_FACE_Z - d / 2) * ring
+    return _STOCK["rs00_pocket_ring"]
 
 
 def _link_stock():
@@ -63,6 +76,8 @@ def build_motors(pose: str) -> list:
     for label, loc in mounts.items():
         kind = label.split("_")[0]
         shape = _el05_no_pins() if kind == "el05" else _stock(kind)  # J6 and gripper: both rotors carry a part that turns
+        if label == "rs00_j5":
+            shape = _rs00_pocket_ring()  # the J5 spacer's lugs turn with the rotor
         out.append(_labelled(loc * shape, label, MOTOR_COLOR[kind]))
     return out
 
