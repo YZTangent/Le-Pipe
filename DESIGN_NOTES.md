@@ -164,10 +164,12 @@ they illustrate. If a render blocks a merge, move it aside and put it back; do n
   - grip_end_cover (owner): TPU, pushed onto each arm end, two 1.9 mm ribs snap into grooves in the
     arm; outside edges rounded 3 mm, the faces towards the mechanism square; the jaw block lands
     flat on it at full open. Fits (0.1 mm, rib height) untested.
-  - In the arm (arm.py): the gripper sits on the gripper motor's face with the rail along L6's X
-    at q6 = 0, jaws fully open, and is part of the every-pose clash check (all 8 poses clear,
-    skeleton_check.txt). The gripper motor keeps its 8 deg clock; the carrier's eight holes are
-    turned to match. J5 axis to rail seat 150.1 mm, to the fingertips 236.1 mm. The clash check
+  - In the arm (arm.py): the gripper sits on the gripper motor's face. Owner: at q6 = 0 the rail
+    lies along L6's Y, parallel to the J5 axis (params.GRIP_RAIL_CLOCK = 90; first drawn along X),
+    and the jaws are drawn closed (params.GRIP_DEFAULT_OPEN = 0). The every-pose clash check
+    covers the jaws closed and, for the moving gripper parts, fully open: all 8 poses clear
+    (skeleton_check.txt). The gripper motor keeps its 8 deg clock in L6; the carrier's eight holes
+    follow it (same carrier: the hole pattern repeats every 45 deg). J5 axis to rail seat 150.1 mm, to the fingertips 236.1 mm. The clash check
     does not include the table: in 'folded' (q5 = 0) the wrist already pointed below the table
     before the gripper existed, and the fingertips now reach about 137 mm below it.
   - Not done: printability, strength, hex nut pockets (round placeholders), hardware list.

@@ -87,8 +87,10 @@ GRIP_FIT = 0.15  # air between the disc and the ring
 GRIP_GAP_TO_J6 = 11.5  # J6 output face to the gripper motor's rear cap = top of the ring
 GRIP_MOTOR_CLOCK = 8.0  # deg: gripper motor turned about its axis so its rear screws fall at 45/135/225/315
 GRIP_FACE_Z = GRIP_GAP_TO_J6 + EL05_BODY_L  # 55.5 from the J6 output face
-# Gripper mechanism (gripper_mech.py) sits on the gripper motor's output face, in the L6 frame
-# moved out by GRIP_FACE_Z: rail along L6's X at q6 = 0. The gripper motor is clocked inside it.
+# Gripper mechanism (gripper_mech.py) sits on the gripper motor's output face: the L6 frame moved
+# out by GRIP_FACE_Z and turned by GRIP_RAIL_CLOCK about the tool axis.
+GRIP_RAIL_CLOCK = 90.0  # deg (owner): at q6 = 0 the rail lies along L6's Y, parallel to the J5 axis (was X)
+GRIP_DEFAULT_OPEN = 0.0  # mm between the gripping faces in the default views and in arm.py (owner: closed)
 GRIP_RAIL_SEAT = 12.6  # gripper motor's face to the rail's underside (Maker Arm value; crank and rods fit under / beside the rail)
 RAIL_PLANE_Z = GRIP_FACE_Z + GRIP_RAIL_SEAT  # 68.1 from the J6 output face
 JAW_L = 70.0  # owner: finger length, jaw block to tip (Maker Arm is 80)

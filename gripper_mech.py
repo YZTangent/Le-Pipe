@@ -16,8 +16,9 @@ Differences from the Maker Arm (owner): carrier ring fits the EL05 (was RS00), f
 
 Frame: Z = 0 at the gripper motor's output face, +Z towards the fingertips, X along the rail,
 motor axis on Z. Jaw A is on +X, jaw B is jaw A turned 180 deg about Z. In the arm this is the
-L6 frame moved out by P.GRIP_FACE_Z; the gripper motor is turned by P.GRIP_MOTOR_CLOCK inside it,
-so the carrier's eight screw holes are turned by the same angle and the rail stays on L6's X.
+L6 frame moved out by P.GRIP_FACE_Z and turned by P.GRIP_RAIL_CLOCK. The gripper motor keeps its
+P.GRIP_MOTOR_CLOCK in L6, so in this frame it sits at MOTOR_ANGLE and the carrier's eight screw
+holes are turned by that angle.
 
 Assembly order:
 1. grip_carrier -> motor front face: 8 x M3x8 countersunk (flush: the crank sweeps over them).
@@ -43,6 +44,7 @@ from lib import robstride_el05 as E
 
 # --- Travel and linkage
 JAW_OPEN = P.JAW_OPEN_MM  # owner: opening between the two gripping faces
+MOTOR_ANGLE = P.GRIP_MOTOR_CLOCK - P.GRIP_RAIL_CLOCK  # gripper motor about Z, in this file's frame
 STROKE = JAW_OPEN / 2  # per jaw
 RAIL_L = 160.0
 CAR_X0 = 16.25  # carriage centre when closed (Maker Arm: carriage 5 .. 27.5 from the centre line)
@@ -170,7 +172,7 @@ def carrier():
         x0, x1 = sorted((s * X_STOP, s * (X_STOP + STOP_T)))
         part = part + _box(x0, x1, -ARM_HALF_W, ARM_HALF_W, 0, Z_STOP)
     part = part - _cyl(R_BORE, -1, Z_RING + 1)
-    c, sn = math.cos(math.radians(P.GRIP_MOTOR_CLOCK)), math.sin(math.radians(P.GRIP_MOTOR_CLOCK))
+    c, sn = math.cos(math.radians(MOTOR_ANGLE)), math.sin(math.radians(MOTOR_ANGLE))
     for mx, my in E.STATOR_FRONT_MOUNT_HOLES_XY:  # 8 x M3 countersunk, flush; the motor is clocked
         x, y = c * mx - sn * my, sn * mx + c * my
         part = part - _cyl(M3_R, -1, Z_RING + 1, x, y)
@@ -288,7 +290,7 @@ def pad():
     return slab & _prism_x(_finger_front(z0, top), x_in - PAD_T, x_in + PAD_T)
 
 
-def parts(opening: float = JAW_OPEN) -> list:
+def parts(opening: float = P.GRIP_DEFAULT_OPEN) -> list:
     """All parts for a given opening between the gripping faces, as (label, solid, colour)."""
     phi = phi_at(opening)
     s = stroke_at(phi)

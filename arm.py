@@ -45,7 +45,8 @@ def _link_stock():
         _STOCK["ua"], _STOCK["fa"] = links.upper_arm_parts(), links.forearm_parts()
         _STOCK["w4"], _STOCK["w5"] = wrist.j5_bracket_parts(), wrist.j6_carrier_parts()
         _STOCK["w6"] = gripper.j6_parts()
-        _STOCK["grip"] = gripper_mech.parts()  # jaws fully open: the widest the gripper gets
+        _STOCK["grip"] = gripper_mech.parts()  # jaws at params.GRIP_DEFAULT_OPEN (closed)
+        _STOCK["grip_open"] = gripper_mech.parts(gripper_mech.JAW_OPEN)  # for the clash check only
         _STOCK["base"], _STOCK["turret"] = shoulder.base_parts(), shoulder.turret_parts()
     return tuple(_STOCK[k] for k in ("base", "turret", "ua", "fa", "w4", "w5", "w6", "grip"))
 
@@ -66,9 +67,14 @@ def build_motors(pose: str) -> list:
     return out
 
 
-def build_links(pose: str) -> list:
+GRIP_MOVING = ("grip_crank", "grip_rod", "mgn7c_carriage", "grip_jaw_block", "grip_finger", "grip_pad")
+
+
+def build_links(pose: str, jaws_open: bool = False) -> list:
     f = P.frames(**P.POSES[pose])
     base, turret, ua, fa, w4, w5, w6, grip = _link_stock()
+    if jaws_open:
+        grip = _STOCK["grip_open"]
     out = [_labelled(f["L0"] * s, label, color) for label, s, color in base]  # fixed to the table
     out += [_labelled(f["L1"] * Pos(0, 0, P.J2_AXIS_Z) * s, label, color) for label, s, color in turret]  # on J1's output
     out += [_labelled(f["L2"] * s, label, color) for label, s, color in ua]  # carries the J2 motor's body
@@ -76,7 +82,8 @@ def build_links(pose: str) -> list:
     out += [_labelled(f["L4"] * s, label, color) for label, s, color in w4]  # on J4's output
     out += [_labelled(f["L5"] * s, label, color) for label, s, color in w5]  # on J5's output
     out += [_labelled(f["L6"] * s, label, color) for label, s, color in w6]  # on J6's output
-    at_grip = f["L6"] * Pos(0, 0, P.GRIP_FACE_Z)  # gripper motor's output face; the rail carrier is fixed to that motor
+    # Gripper motor's output face; the rail carrier is fixed to that motor, rail turned by GRIP_RAIL_CLOCK.
+    at_grip = f["L6"] * Pos(0, 0, P.GRIP_FACE_Z) * Rot(0, 0, P.GRIP_RAIL_CLOCK)
     out += [_labelled(at_grip * s, label, color) for label, s, color in grip]
     return out
 
@@ -114,12 +121,23 @@ assembly = build("home")
 
 
 def check_clashes(threshold_mm3: float = 0.5) -> int:
-    """Pairwise intersection volume between all motors and printed parts in every pose."""
+    """Pairwise intersection volume between all motors and printed parts in every pose.
+    The gripper is checked twice: jaws closed (as drawn) against everything, then its moving
+    parts with the jaws fully open against everything (reported with '(open)')."""
     clashes = 0
     for pose in P.POSES:
         parts = build_motors(pose) + build_links(pose)
+        moving = lambda p: p.label.startswith(GRIP_MOVING)  # noqa: E731
+        opened = [p for p in build_links(pose, jaws_open=True) if moving(p)]
+        for p in opened:
+            p.label += " (open)"
+        fixed = [p for p in parts if not moving(p)]
+        pairs = list(itertools.combinations(parts, 2))
+        pairs += [(a, b) for a in opened for b in fixed] + list(itertools.combinations(opened, 2))
         found = []
-        for a, b in itertools.combinations(parts, 2):
+        for a, b in pairs:
+            if a.label.startswith("grip_pad") and b.label.startswith("grip_pad"):
+                continue  # the two rubber pads press on each other when the jaws are closed
             ba, bb = a.bounding_box(), b.bounding_box()
             if any(
                 lo_a > hi_b or lo_b > hi_a
