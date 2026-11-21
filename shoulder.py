@@ -1,48 +1,63 @@
-"""Base and turret: table to the J2 axis (shape draft, owner decisions of 2026-11-21).
+"""Base and turret: table to the J2 axis. EXPERIMENT (branch explore/j1-thrust-bearing, owner
+decisions of 2026-11-21): a needle thrust bearing between J1's front face and the turret fork.
 
-base_cup    : cup round the J1 motor (57 mm bore, rim level with J1's open front face, windows
-              on +/-X for the plugs) with a small rectangular flange that bolts to a board the owner supplies.
-j1_spacer   : 1 mm disc on the J1 rotor (keeps the fork's flat underside clear of J1's fixed front).
-turret_fork : one piece, floor on the J1 rotor and a wall on each side of the upper arm.
-              Same coupling as J5: -Y wall bolts through a loose disc to the J2 rotor with 6 long
-              M4 screws; +Y wall holds a 608 that runs on the upper arm's pivot boss and sleeve.
+base_sleeve : sleeve round the J1 motor, open underneath, with an inward flange on top. The motor
+              goes in from below and hangs from its front face on the flange (6 countersunk M3);
+              its rear cap touches nothing. The flange's top is a pocket for the bearing's lower
+              washer and needle cage. Windows on +/-X for the plugs, open to the bottom edge. A
+              small rectangular foot bolts to a board the owner supplies.
+AXK3552 + 2 x AS3552 : bought parts, drawn as plain rings.
+j1_spacer   : on the J1 rotor, up through the flange and the bearing; its upper part centres the
+              cage and the upper washer.
+turret_fork : one piece, floor on the spacer and on the upper washer, a wall on each side of the
+              upper arm. Same coupling as J5: -Y wall bolts through a loose disc to the J2 rotor
+              with 6 long M4 screws; +Y wall holds a 608 that runs on the upper arm's pivot boss and sleeve.
 j2_spacer   : that loose disc.
 
 The J2 motor's body is on the upper arm (links.upper_arm_parts), its rotor on the fork.
 
 Assembly order:
-1. J1 motor into the cup, 4 x M3 up through the floor into its rear cap; cup onto the board; plugs in through the windows.
-2. j1_spacer, then the fork: 6 x M3 down through the fork floor and the spacer into the J1 rotor.
-3. Press a 608 into the fork's +Y wall from inside. Sit j2_spacer on the J2 rotor, inside the arm plate's hole.
-4. Lower the upper arm (J2 motor already between its plates) straight into the fork.
-5. 6 long M4 through the -Y wall and j2_spacer into the J2 rotor; sleeve, washer and M3 from outside on +Y.
+1. J1 motor up into the sleeve from below; 6 x M3x8 countersunk down through the pocket floor into its front face.
+2. Sleeve onto the board; plugs in through the windows.
+3. Lower washer and needle cage into the pocket; j1_spacer on the rotor; upper washer over the spacer.
+4. Fork: 6 x M3x16 down through the fork floor and the spacer into the J1 rotor.
+5. Press a 608 into the fork's +Y wall from inside. Sit j2_spacer on the J2 rotor, inside the arm plate's hole.
+6. Lower the upper arm (J2 motor already between its plates) straight into the fork.
+7. 6 long M4 through the -Y wall and j2_spacer into the J2 rotor; sleeve, washer and M3 from outside on +Y.
 """
 
 import math
 
-from build123d import Box, Circle, Cylinder, Polygon, Pos, RectangleRounded, Rot, extrude
+from build123d import Box, Circle, Cone, Cylinder, Polygon, Pos, RectangleRounded, Rot, extrude
 
 import links as K
 import params as P
 import wrist as W
 
-# --- Base cup (world frame: table at z = 0, J1 axis = Z, plugs on +/-X)
+# --- Base sleeve (world frame: table at z = 0, J1 axis = Z, plugs on +/-X)
 CUP_FIT = 0.15  # air round the J1 barrel
 CUP_WALL = P.WALL  # 4.0
 CUP_R_IN = P.RS00_R + CUP_FIT
 CUP_R_OUT = CUP_R_IN + CUP_WALL  # 32.65
-WINDOW_W, WINDOW_TOP = 20.0, 24.0  # plug window: width, and top edge above the table (plugs sit at 8.9 .. 16.6)
-# Flange (owner, 2026-11-21): a rectangle with rounded corners, as deep (X) as the cup's diameter,
+ROTOR_BORE_R = 18.5  # 37 mm hole in the flange round the J1 rotor (35 mm) and the spacer
+POCKET_R = P.THRUST_POCKET_D / 2.0  # 26.05
+# The pocket's rim stops one running clearance under the fork: it holds the lower washer and
+# 1.5 mm of the 2 mm cage.
+POCKET_DEPTH = P.THRUST_STACK - P.RUN_CLEAR  # 2.5
+STATOR_SCREW_CIRCLE = 25.0  # J1 front face: 6 x M3 on a 50 mm circle, under the lower washer
+CSK_R, CSK_BELOW = K.M3_CSK_R, 0.2  # countersunk M3: cone's top radius 3.2, so a 6 mm head sits 0.2 below the pocket floor
+CSK_ACCESS_R = 3.4  # the screws sit 1 mm inside the pocket's wall: a scallop in the rim above each head
+WINDOW_W = 20.0  # plug window
+WINDOW_TOP = P.J1_STATOR_Z - 33.1  # 21.0 above the table (plugs sit at 5.9 .. 13.6)
+# Foot (owner, 2026-11-21): a rectangle with rounded corners, as deep (X) as the sleeve's diameter,
 # so it only sticks out on +/-Y and the plug windows on +/-X open straight off its edge.
 FLANGE_D = 2 * CUP_R_OUT  # 65.3, along X
 FLANGE_L = 100.0  # ESTIMATE (owner gave no size), along Y
 FLANGE_CORNER_R = 8.0
 FLANGE_HOLE_R = 2.75  # 4 x M5 to the board
 FLANGE_HOLE_X, FLANGE_HOLE_Y = 20.0, 42.0
-RIB_T, RIB_TOP = 4.0, 40.0  # ribs from the cup wall out along the flange
+RIB_T, RIB_TOP = 4.0, 40.0  # ribs from the sleeve wall out along the foot
 RIB_ANGLES = (78, 102, 258, 282)
-COLLAR_HOLE_R, COLLAR_HOLE_CIRCLE = 2.0, 44.0  # spare M3 insert holes for a later bearing collar (provision only)
-COLLAR_HOLE_ANGLES = (90, 270)
 
 # --- Turret fork (J2 frame: J2 axis along Y through the origin, Z up, J1 axis = Z)
 FORK_IN = K.PIVOT_IN  # 36.3, inner faces of the walls
@@ -52,45 +67,55 @@ FORK_LOBE_DRIVE = 21.0  # round end of the -Y wall (as the elbow drive plate)
 FORK_LOBE_PIVOT = 17.0  # round end of the +Y wall (as the elbow bearing plate)
 FORK_IN_FILLET = 2.5
 FORK_OUT_CHAMFER = 4.0
-Z_ROTOR = -(P.J2_AXIS_Z - P.J1_ROTOR_Z)  # -41, J1 rotor face
-Z_FLOOR0 = Z_ROTOR + P.J1_SPACER_T  # -40, underside of the fork
+Z_ROTOR = -(P.J2_AXIS_Z - P.J1_ROTOR_Z)  # -49.5, J1 rotor face
+Z_FLOOR0 = Z_ROTOR + P.J1_SPACER_T  # -43, underside of the fork = top of the upper washer
 Z_FLOOR1 = Z_FLOOR0 + P.TURRET_FLOOR_T  # -34
 M4_R, M4_HEAD_R, M4_HEAD_SINK = 2.2, 3.8, 4.2
-M3_HEAD_R, M3_HEAD_SINK = 3.0, 3.2
+M3_HEAD_R = 3.0
+ROTOR_HEAD_SINK = 4.0  # J1 rotor screws: 5 mm of floor under the head + 6.5 mm spacer, M3x16 goes 4.5 mm into the rotor (limit 5)
 SPACER_SHORT = W.SPACER_SHORT  # 0.3: the screws pull the drive wall in by this much
 # Radius swept by the far corners of J2's outward-facing plug, plus air.
 PLUG_SWEEP_R = math.hypot(P.RS10P_R + P.L_PLUG_H, 8.0) + P.RUN_CLEAR  # 40.8
+SPACER_R = 17.0  # as the other rotor spacers
+SPACER_GUIDE_R = 17.45  # 34.9 mm: centres the cage and the upper washer (35 mm bores)
 
 
 def _ring(n, radius, start):
     return [(radius * math.cos(math.radians(start + 360 / n * k)), radius * math.sin(math.radians(start + 360 / n * k))) for k in range(n)]
 
 
-def base_cup():
-    floor = P.BASE_FLOOR
-    part = K._cyl_z(CUP_R_OUT, 0.0, P.J1_STATOR_Z) + extrude(RectangleRounded(FLANGE_D, FLANGE_L, FLANGE_CORNER_R), floor)
-    rib = Polygon((CUP_R_OUT - 0.5, floor), (FLANGE_L / 2 - 2.0, floor), (CUP_R_OUT - 0.5, RIB_TOP), align=None)
+def _washer(za, zb):
+    return K._cyl_z(P.AXK3552_OD / 2, za, zb) - K._cyl_z(P.AXK3552_ID / 2, za - 1, zb + 1)
+
+
+def base_sleeve():
+    foot, z_face, z_seat = P.BASE_FOOT_T, P.J1_STATOR_Z, P.J1_SEAT_Z
+    z_rim = z_seat + POCKET_DEPTH
+    part = K._cyl_z(CUP_R_OUT, 0.0, z_rim) + extrude(RectangleRounded(FLANGE_D, FLANGE_L, FLANGE_CORNER_R), foot)
+    rib = Polygon((CUP_R_OUT - 0.5, foot), (FLANGE_L / 2 - 2.0, foot), (CUP_R_OUT - 0.5, RIB_TOP), align=None)
     rib = K._prism(rib, -RIB_T / 2, RIB_T / 2)
     for ang in RIB_ANGLES:
         part = part + Rot(0, 0, ang) * rib
-    part = part - K._cyl_z(CUP_R_IN, floor, P.J1_STATOR_Z + 1)
-    for s in (-1, 1):  # plug windows
-        h = WINDOW_TOP - floor
-        part = part - Pos(s * (CUP_R_IN + CUP_WALL / 2), 0, floor + h / 2) * Box(CUP_WALL + 4, WINDOW_W, h)
-    for x, y in _ring(4, 19.0, 45):  # J1 rear cap: 4 x M3 on a 38 mm circle, heads sunk underneath
-        part = part - Pos(x, y, floor / 2) * Cylinder(K.SCREW_R, floor + 2)
-        part = part - Pos(x, y, M3_HEAD_SINK / 2 - 0.5) * Cylinder(M3_HEAD_R, M3_HEAD_SINK + 1)
+    part = part - K._cyl_z(CUP_R_IN, -1.0, z_face)  # the motor's bore, open underneath; its roof is the flange
+    part = part - K._cyl_z(ROTOR_BORE_R, z_face - 1, z_rim + 1)
+    part = part - K._cyl_z(POCKET_R, z_seat, z_rim + 1)  # bearing pocket
+    for s in (-1, 1):  # plug windows, open to the bottom edge
+        part = part - Pos(s * (CUP_R_IN + CUP_WALL / 2), 0, WINDOW_TOP / 2 - 0.5) * Box(CUP_WALL + 4, WINDOW_W, WINDOW_TOP + 1)
+    h = CSK_R - K.SCREW_R
+    for x, y in _ring(6, STATOR_SCREW_CIRCLE, 0):  # J1 front face: 6 x M3 countersunk, heads under the lower washer
+        part = part - Pos(x, y, (z_face + z_seat) / 2) * Cylinder(K.SCREW_R, P.J1_SEAT_T + 2)
+        part = part - Pos(x, y, z_seat - h / 2) * Cone(K.SCREW_R, CSK_R, h)
+        part = part - Pos(x, y, (z_seat + z_rim) / 2 + 0.5) * Cylinder(CSK_ACCESS_R, POCKET_DEPTH + 1)
     for x in (-FLANGE_HOLE_X, FLANGE_HOLE_X):
         for y in (-FLANGE_HOLE_Y, FLANGE_HOLE_Y):
-            part = part - Pos(x, y, floor / 2) * Cylinder(FLANGE_HOLE_R, floor + 2)
-    for ang in COLLAR_HOLE_ANGLES:
-        x, y = _ring(1, COLLAR_HOLE_CIRCLE, ang)[0]
-        part = part - Pos(x, y, floor - 2.0) * Cylinder(COLLAR_HOLE_R, 5.0)
+            part = part - Pos(x, y, foot / 2) * Cylinder(FLANGE_HOLE_R, foot + 2)
     return part
 
 
 def j1_spacer():
-    part = K._cyl_z(17.0, Z_ROTOR, Z_FLOOR0)
+    """Stepped: 34 mm through the flange and the lower washer (which stands still), 34.9 mm in the cage and the upper washer."""
+    z_step = Z_FLOOR0 - (P.THRUST_STACK - P.AS3552_T)  # top of the lower washer
+    part = K._cyl_z(SPACER_R, Z_ROTOR, z_step) + K._cyl_z(SPACER_GUIDE_R, z_step, Z_FLOOR0)
     for x, y in _ring(6, 13.5, 30):
         part = part - Pos(x, y, (Z_ROTOR + Z_FLOOR0) / 2) * Cylinder(K.SCREW_R, P.J1_SPACER_T + 2)
     return part
@@ -106,9 +131,9 @@ def turret_fork():
         part = part + W._fillet_x(FORK_HX, s * FORK_IN, Z_FLOOR1, FORK_IN_FILLET, -s, 1)
         d = FORK_OUT_CHAMFER * math.sqrt(2)  # outside lower corner, 45 deg like the J5 carrier
         part = part - Pos(0, s * y_out, Z_FLOOR0) * Rot(45, 0, 0) * Box(2 * FORK_HX + 2, d, d)
-    for x, y in _ring(6, 13.5, 30):  # J1 rotor: 6 x M3 on a 27 mm circle, heads sunk flush in the floor
+    for x, y in _ring(6, 13.5, 30):  # J1 rotor: 6 x M3 on a 27 mm circle, heads sunk 1 mm below the floor
         part = part - Pos(x, y, (Z_FLOOR0 + Z_FLOOR1) / 2) * Cylinder(K.SCREW_R, P.TURRET_FLOOR_T + 2)
-        part = part - Pos(x, y, Z_FLOOR1 - M3_HEAD_SINK / 2 + 0.5) * Cylinder(M3_HEAD_R, M3_HEAD_SINK + 1)
+        part = part - Pos(x, y, Z_FLOOR1 - ROTOR_HEAD_SINK / 2 + 0.5) * Cylinder(M3_HEAD_R, ROTOR_HEAD_SINK + 1)
     # Trough for J2's outward-facing plug as it swings past the floor.
     part = part - K._cyl_y(PLUG_SWEEP_R, P.J2_PLUG_Y[0], P.J2_PLUG_Y[1])
     for x, z in _ring(6, 13.5, 30):  # J2 rotor: 6 long M4 through the -Y wall and the loose disc, heads sunk outside
@@ -128,8 +153,13 @@ def j2_spacer():
 
 
 def base_parts() -> list:
-    """In the world frame (fixed to the table)."""
-    return [("base_cup", base_cup(), "LightSteelBlue")]
+    """In the world frame (fixed to the table). The needle cage turns at half speed; it is a plain ring here."""
+    z = P.J1_SEAT_Z
+    return [
+        ("base_sleeve", base_sleeve(), "LightSteelBlue"),
+        ("as3552_j1_lower", _washer(z, z + P.AS3552_T), "Silver"),
+        ("axk3552_j1", _washer(z + P.AS3552_T, z + P.AS3552_T + P.AXK3552_T), "Goldenrod"),
+    ]
 
 
 def turret_parts(explode: float = 0.0) -> list:
@@ -137,5 +167,6 @@ def turret_parts(explode: float = 0.0) -> list:
     return [
         ("turret_fork", turret_fork(), "DarkOrange"),
         ("j1_spacer", Pos(0, 0, -explode) * j1_spacer(), "Peru"),
+        ("as3552_j1_upper", Pos(0, 0, -explode) * _washer(Z_FLOOR0 - P.AS3552_T, Z_FLOOR0), "Silver"),
         ("j2_spacer", Pos(0, -explode, 0) * j2_spacer(), "Peru"),
     ]

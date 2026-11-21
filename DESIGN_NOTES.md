@@ -282,6 +282,47 @@ commit 60eb749.
     fit and print orientation not tried; screws and nuts are holes and pockets only, no hardware list; no
     STL export of the bodies or plates.
 
+- J1 thrust bearing, EXPERIMENT (owner, 2026-11-21), branch explore/j1-thrust-bearing; not on main.
+  Code: params.py (J1 block), shoulder.py. Requirement: docs/changes/2026-11-21-j1-thrust-bearing-requirement.md.
+  Supersedes, on this branch only, "No bearing round J1" and the base cup above.
+  - Why: with no bearing the J1 motor's own output bearing takes the arm's tipping moment, about
+    12 N.m at full reach with 500 g (hand sum; printed-part mass guessed). A thrust race beside the
+    rotor turns most of that into a push on the race and a pull on the rotor of about 530 N.
+    RobStride's allowable axial and moment loads for the RS00 have not been looked up.
+  - Bearing (owner): AXK3552 needle cage (35 x 52 x 2) between two AS3552 washers (1 mm), 4 mm
+    stack; the same bearing as the J4 experiment. 40 x 60 was the agent's first pick and is dropped.
+  - base_sleeve replaces base_cup (owner: a cup that holds the bearing properly, bolted to the
+    actuator's face; the actuator goes in from under the sleeve). The sleeve is open underneath
+    and has an inward flange on top, 3.5 mm thick under the bearing. The motor's front face seats
+    under the flange: 6 x M3x8 countersunk on the 50 mm circle, heads 0.2 mm below the pocket
+    floor and under the lower washer, 4.3 mm into the stator. The motor's rear cap is 3 mm above
+    the board and touches nothing, so its length (51 +/- 1) does not reach the bearing. Plug
+    windows are notches open to the bottom edge. The four rear-cap screws and the two spare
+    collar holes are gone.
+  - Pocket in the flange's top: 52.1 mm (owner: 52.0 or 52.1, a printed pocket comes out tight;
+    52.2 would slide), 2.5 mm deep: holds the lower washer and 1.5 mm of the cage, 1.5 mm of air
+    to the fork. The stator screws sit 1 mm inside the pocket's wall, so the rim has a scallop
+    above each head.
+  - j1_spacer: 6.5 mm (was 1), stepped: 34 mm through the flange and the lower washer, 34.9 mm in
+    the cage and the upper washer, which it centres. Intended: print 6.4 / 6.5 / 6.6 and pick.
+  - turret_fork: floor 9 mm (was 6). On main the trough for J2's plug cuts 0.8 mm through the
+    6 mm floor (L_PLUG_H is still the 10 mm estimate); here 2.2 mm is left under it. The upper
+    washer bears on the fork's flat underside. Rotor screws M3x16, heads sunk 4 mm, 4.5 mm into
+    the rotor.
+  - J2 axis height 104.6 mm (99.1 on main).
+  - Checked: arm.py, all 8 poses clear with the three bearing rings in the list (skeleton_check.txt).
+    Looked at renders/j1thrust_*.png (section through the stack, exploded, sleeve from above).
+  - Not done / open:
+    - Print orientation of the sleeve. Foot down: the flange's underside, where the motor seats,
+      is an overhang inside the bore and needs supports. Flange down: the pocket floor, where the
+      bearing seats, is the overhang, and so is the foot. Either way one seat prints on supports,
+      and the two seats' parallelism sets how evenly the race closes. A separate bearing cup
+      (flat ring, both seats good, screwed to the sleeve's rim) would avoid it; not drawn.
+    - The lower washer lies over six countersunk heads and the scallops' inner edges.
+    - Only 2 mm of straight hole under each countersink carries the motor and the arm's moment.
+    - Sleeve wall is two C-halves below 21 mm (window notches); foot lobes join only through it.
+    - Nothing sized for load; no screws modelled; bearing sizes are catalogue values.
+
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
   rectangular one): J2's and J3's body-facing plugs point at the body's end wall, outside its cable opening;

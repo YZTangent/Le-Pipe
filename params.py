@@ -26,18 +26,32 @@ EL05_REAR_CLEAR = 1.0  # air behind an EL05 rear cap
 UPPER_ARM_L = 220.0  # J2 axis -> J3 axis
 FOREARM_L = UPPER_ARM_L  # J3 axis -> J5 axis; equal to the upper arm so J5 sits directly over J2 at rest
 
-# --- J1: RS00, vertical, rotor up, standing in the base cup (owner, 2026-11-21)
-BASE_FLOOR = 6.0
-J1_STATOR_Z = BASE_FLOOR + RS00_BODY_L  # 57.1, also the cup's rim: J1's front face stays open
-J1_ROTOR_Z = J1_STATOR_Z + RS00_ROTOR_H  # 58.1
-# On the J1 rotor: a thin spacer disc, then the turret fork's floor (2 mm clear of J1's fixed
-# front, as at J4). No bearing round J1 (owner, 2026-11-21).
-J1_SPACER_T = 1.0
-TURRET_FLOOR_T = RS_HUB_WEB  # 6.0
+# --- Needle thrust bearing AXK3552 between two AS3552 washers (owner, 2026-11-21: the same
+# bearing at J1 and in the J4 experiment, so one size to buy). Catalogue sizes, not measured.
+AXK3552_ID, AXK3552_OD, AXK3552_T = 35.0, 52.0, 2.0  # needle cage; its track runs from 39 to 51 mm diameter
+AS3552_T = 1.0  # washer, same bore and outside diameter as the cage
+THRUST_STACK = AXK3552_T + 2 * AS3552_T  # 4.0
+THRUST_POCKET_D = 52.1  # owner: 52.0 or 52.1, a printed pocket comes out tight; 52.2 would let the washer slide
+
+# --- J1: RS00, vertical, rotor up (EXPERIMENT, branch explore/j1-thrust-bearing, owner 2026-11-21).
+# The motor goes into the base sleeve from underneath and hangs from its front face, screwed
+# to the sleeve's top flange; its rear cap touches nothing, so the motor's length (51 +/- 1)
+# does not matter. The flange's top is the pocket for the thrust bearing.
+BASE_FOOT_T = 6.0  # foot plate on the board
+BASE_REAR_AIR = 3.0  # board to J1's rear cap
+J1_STATOR_Z = BASE_REAR_AIR + RS00_BODY_L  # 54.1, underside of the sleeve's flange
+J1_ROTOR_Z = J1_STATOR_Z + RS00_ROTOR_H  # 55.1
+J1_SEAT_T = 3.5  # flange between J1's front face and the lower washer (countersunk M3x8: 4.3 mm in the stator)
+J1_SEAT_Z = J1_STATOR_Z + J1_SEAT_T  # 57.6, floor of the bearing pocket
+# On the J1 rotor: a spacer up through the flange and the bearing, then the turret fork's floor,
+# which rests on the upper washer.
+J1_SPACER_T = J1_SEAT_T + THRUST_STACK - RS00_ROTOR_H  # 6.5 (print 6.4 / 6.5 / 6.6 and pick the fit)
+# 9 mm (was 6): leaves 2.2 mm of floor under the trough for J2's plug, which cut through before.
+TURRET_FLOOR_T = 9.0
 # The J2 motor rides on the upper arm (owner, 2026-11-21): its rotor is bolted to the fork.
 # The fork's floor clears the round ends of the upper arm's plates as they swing.
 ARM_SWING_R = RS10P_R + WALL + RUN_CLEAR  # 34.0
-J2_AXIS_Z = J1_ROTOR_Z + J1_SPACER_T + TURRET_FLOOR_T + ARM_SWING_R  # 99.1
+J2_AXIS_Z = J1_ROTOR_Z + J1_SPACER_T + TURRET_FLOOR_T + ARM_SWING_R  # 104.6 (99.1 without the bearing)
 # J2's plug that faces away from the arm swings past the fork floor.
 L_PLUG_H = 10.0  # ESTIMATE: height of a mated L-shaped plug above the motor barrel (owner to measure)
 J2_PLUG_Y = (19.0, 29.0)  # stretch along the J2 axis the plug occupies (its window is at 21.4 .. 26.6)
