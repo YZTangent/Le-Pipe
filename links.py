@@ -447,13 +447,20 @@ def _hull(points):
 def _elbow_plate(s, lobe_r):
     """Dog-leg plate on side s: round lobe on the J3 axis tapering straight down to a foot on
     the forearm body's side face (teardrop outline). The foot is 34 mm wide like every plate's
-    tongue and ELBOW_OV long, corners rounded, and stands on a pad of that same outline."""
+    tongue and ELBOW_OV long, corners rounded, and stands on a pad 34 mm x ELBOW_OV."""
     e, ov, r = P.ELBOW_OFFSET, ELBOW_OV, PLATE_CORNER_R
     arc = lambda cx, cz, rad: [
         (cx + rad * math.cos(math.radians(a)), cz + rad * math.sin(math.radians(a))) for a in range(0, 360, 5)
     ]
     foot = arc(-HW + r, r, r) + arc(HW - r, r, r) + arc(HW - r, ov - r, r) + arc(-HW + r, ov - r, r)
-    sketch = Polygon(*_hull(arc(e, 0, lobe_r) + foot), align=None) + Pos(e, 0) * Circle(lobe_r)
+    # The long edge from the lobe past the foot's near corner (HW - r, ov - r) runs straight on to the
+    # foot's far side (owner, 2026-11-21) instead of ending at that corner: one more rounded corner,
+    # on the far side, tangent to that same line. The plate so reaches a few mm past the foot's end.
+    cx, cz = HW - r, ov - r
+    ang = math.atan2(-cz, e - cx) + math.asin((lobe_r - r) / math.hypot(e - cx, cz))  # direction of that edge
+    far_z = cz + (cx - (-HW + r)) * math.tan(-ang)  # same line, at the far side's corner centre
+    outline = arc(e, 0, lobe_r) + foot + arc(-HW + r, far_z, r)
+    sketch = Polygon(*_hull(outline), align=None) + Pos(e, 0) * Circle(lobe_r)
     plate = _prism(sketch, s * ELBOW_IN, s * (ELBOW_IN + PLATE_T))
     plate = plate + _prism(Polygon(*_hull(foot), align=None), s * UA_SEAT, s * ELBOW_IN)  # pad down to the body's face
     plate = plate + _dt_pin(s, UA_SEAT, 0, ov - DT_FIT)  # stops just short of the socket's blind end

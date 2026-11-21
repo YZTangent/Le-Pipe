@@ -17,8 +17,8 @@ upper_arm_sleeve_j2          solids=1 valid=True size=7.9 x 6.5 x 7.9
 upper_arm_sleeve_j3          solids=1 valid=True size=7.9 x 6.5 x 7.9
 forearm_body                 solids=1 valid=True size=46.0 x 57.6 x 124.4
 forearm_lid                  solids=1 valid=True size=4.0 x 32.0 x 112.4
-forearm_plate_j3_drive       solids=1 valid=True size=106.5 x 17.5 x 59.0
-forearm_plate_j3_bearing     solids=1 valid=True size=102.5 x 19.5 x 55.0
+forearm_plate_j3_drive       solids=1 valid=True size=106.5 x 17.5 x 64.0
+forearm_plate_j3_bearing     solids=1 valid=True size=102.5 x 19.5 x 61.5
 forearm_j4_joint             solids=1 valid=True size=57.0 x 57.0 x 42.0
 wrist_j5_bracket             solids=1 valid=True size=57.0 x 66.6 x 65.0
 wrist_j4_spacer              solids=1 valid=True size=34.0 x 34.0 x 1.0

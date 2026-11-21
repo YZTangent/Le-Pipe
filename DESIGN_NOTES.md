@@ -264,6 +264,11 @@ commit 60eb749.
     27.4 mm. This shortens the joint that carries the J3 torque; not load-checked. Round ends (owner:
     "just a little bit bigger"): 46 mm on the drive plate (was 42), 38 mm on the bearing plate
     (was 34). Read as the round ends, not the screw recesses; owner to confirm.
+    Later the same day, branch elbow-plate-edge (owner, on the rest-pose side view): the long
+    edge that used to end at the foot's corner nearest the round end now runs straight on to the
+    foot's far side, where it meets that side in one rounded corner. The plate so reaches 5.0 mm (drive) and 6.5 mm
+    (bearing) past the end of the foot, off the body; the pad underneath stays 34 x 36. The two
+    long edges are not parallel: 4.3 deg apart on the drive plate, 2.5 deg on the bearing plate.
   - forearm_j4_joint: each leg is a flat panel throughout; over the last 7 mm a cone trims its
     outer corners to the disc's circle (was a loft, which cannot be built on the wider seat).
   - Assembly: plates go on along the link from the body's end. At each end of the upper arm the
