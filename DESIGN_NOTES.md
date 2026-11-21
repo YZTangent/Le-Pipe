@@ -106,6 +106,8 @@ Decisions made with the owner, in order. Numbers live in `params.py`.
     and blends to flat over 7 mm.
     The body's end at J4 is a plain flat face: the 45 deg cut on its two end corners and
     the matching fill inside the joint are removed (owner: bevels along the body only).
+  - Both bodies: the 8 mm sloped transitions between the wide ends and the waist are
+    replaced by square steps (owner: no faces angled toward the joints; lengthwise bevels stay).
   - Elbow plates: the round end at J3 is 42 mm (drive side, output is 35) and 50 mm (bearing
     side, 6806 is 42) instead of 65 mm.
 - All plate outline corners are rounded (6 mm).

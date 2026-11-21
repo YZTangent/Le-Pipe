@@ -44,7 +44,7 @@ LID_END = 6.0  # lid stops this far from each end of the body
 SLOT_W, SLOT_L, SLOT_FROM_END = 14.0, 24.0, 16.0  # cable slots: start at the end wall (4..28 mm from the end)
 UA_WAIST_W = 46.0  # upper arm body width in the middle (ends stay UA_BODY_W)
 FA_WAIST_W = 41.0  # forearm body width in the middle (ends stay FA_BODY_W)
-TAPER = 8.0  # length of each transition between end width and waist
+TAPER = 0.0  # length of each transition between end width and waist; 0 = a square step (owner: flat faces toward the joints)
 FA_BASE_L = 20.0  # full-width length at the J4 end of the forearm
 SPINE_Y = 13.0  # lengthwise ribs on the floor
 RIB_T, RIB_H, RIB_PITCH = 2.0, 4.0, 28.0
@@ -167,6 +167,8 @@ def _body(half_w, waist_half, z0, z1, seat, zones, wide=(), end_open=(True, True
         prev_hw = layout[i - 1][3] if i > 0 else hw
         next_hw = layout[i + 1][3] if i < len(layout) - 1 else hw
         out, s, e = [], a, b
+        if TAPER <= 0:  # square steps: no transition pieces
+            return [(a, b, hw, hw)]
         if prev_hw != hw:
             out.append((a, a + TAPER, prev_hw, hw))
             s = a + TAPER
