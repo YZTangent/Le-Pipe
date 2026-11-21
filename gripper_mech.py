@@ -1,0 +1,310 @@
+"""Gripper mechanism on the gripper motor's output face: PROTOTYPE, best-effort copy of the
+Maker Arm gripper (carryover/maker_arm_reference, meshes part_026/027/031-034/043/045).
+
+What the Maker Arm meshes show (measured, in this file's frame):
+- rail carrier (part_026): a ring bolted to the motor's front face with one arm out each side
+  along the rail. The arms are low next to the ring (the crank sweeps over them) and step up
+  to the rail seat 12.6 mm above the motor face. The rail itself bridges the gap over the crank.
+- MGN7 rail, 160 mm; one MGN7C carriage per jaw.
+- jaw = mount block on the carriage + a wedge finger screwed to it (4 corner screws).
+- each jaw's rod pin hangs off the mount block 16 mm to the side of the rail; the rod end
+  lies BESIDE the rail, at the rail's height (not under a plate).
+The crank and the rods are not in the Maker Arm meshes: those are worked out here.
+
+Differences from the Maker Arm (owner): carrier ring fits the EL05 (was RS00), finger 70 mm
+(was 80).
+
+Frame: Z = 0 at the gripper motor's output face, +Z towards the fingertips, X along the rail,
+motor axis on Z. Jaw A is on +X, jaw B is jaw A turned 180 deg about Z.
+
+Assembly order:
+1. grip_carrier -> motor front face: 8 x M3x8 countersunk (flush: the crank sweeps over them).
+2. grip_crank -> rotor: 3 x M4x8, heads sunk; the rotor's three pins in their holes.
+3. Rail -> carrier arms: 4 x M2 per arm. Carriages on the rail.
+4. Rods: 2 x 683ZZ (3 x 7 x 3) in each eye. Crank end: M3 down through the eye into a nut
+   under the crank.
+5. grip_jaw_block -> carriage: 4 x M2. Jaw end of the rod: M3 down through the block and the
+   eye, nut underneath.
+6. grip_finger -> block: 4 x M3 through the finger's foot, in the open corners beside its spine.
+   Rubber pad (2 mm, 12 mm tall, full width: 20 mm at the tip, 27.4 mm at its lower edge) glued onto the step at the tip of each gripping face.
+7. grip_end_cover (TPU) -> pushed onto each arm end from outside until its two ribs snap into
+   the grooves in the arm's sides. No screws.
+"""
+
+import math
+
+from build123d import Axis, Box, Circle, Cone, Cylinder, Plane, Polygon, Pos, RectangleRounded, Rot, extrude, fillet
+
+import lib.mgn7c_linear_guide as G
+from lib import robstride_el05 as E
+
+# --- Travel and linkage
+JAW_OPEN = 105.0  # owner: opening between the two gripping faces
+STROKE = JAW_OPEN / 2  # per jaw
+RAIL_L = 160.0
+CAR_X0 = 16.25  # carriage centre when closed (Maker Arm: carriage 5 .. 27.5 from the centre line)
+PIN_Y = 16.0  # jaw rod pin, to the side of the rail (Maker Arm)
+CRANK_R = 30.5  # crank pin radius: smallest that keeps the rod eyes 1.5 mm off the carriages
+PHI_OPEN = math.degrees(math.acos(STROKE / (2 * CRANK_R)))  # crank angle from the rail, jaws open
+PHI_CLOSED = 180.0 - PHI_OPEN
+ROD_L = math.hypot(CAR_X0 + STROKE / 2, PIN_Y - CRANK_R * math.sin(math.radians(PHI_OPEN)))
+
+# --- Heights above the motor face (Maker Arm values unless noted)
+Z_RING = 4.6  # top of the carrier ring and of the low part of the arms
+Z_CRANK0, Z_CRANK1 = 5.6, 10.6  # crank bar (worked out: between the ring and the rods)
+Z_ROD0, Z_ROD1 = 11.6, 17.6  # rods, beside the rail
+Z_SEAT = 12.6  # rail seat
+Z_STOP = Z_SEAT + 5.0  # end stops, a little above the rail's top
+Z_CAR_TOP = Z_SEAT + G.CAR_TOP  # 20.6
+Z_BLOCK0, Z_BLOCK1 = 18.1, 28.6  # jaw mount block
+Z_BLOCK_THIN = 22.0  # underside of the block on the side away from its rod: the other jaw's
+#                      crank pin head passes under it when the jaws are closed
+FINGER_L = 70.0  # owner (Maker Arm: 80), from the block's top face to the tip
+
+# --- Plan sizes
+R_MOTOR = E.STATOR_HOUSING_RADIUS  # 23
+R_BORE = 17.5  # carrier ring bore, round the rotor (15) and its hub
+ARM_HALF_W = 6.0
+X_ARM_UP = 24.0  # the arms step up to the rail seat from here out; the crank bar reaches 21.6
+X_STOP = RAIL_L / 2
+STOP_T = 3.0
+BLOCK_HALF_L = G.CAR_L / 2  # 11.25, along the rail
+BLOCK_HALF_W = 20.0
+EYE_R, BRG_R = 5.5, 3.55  # rod eye and its bore for 683ZZ bearings
+ROD_HALF_W = 3.0
+BAR_HALF_W = 5.0
+M2_R, M3_R, M4_R = 1.2, 1.7, 2.25
+M3_HEAD_R, M3_HEAD_H = 3.1, 3.2
+M4_HEAD_R = 3.6
+M4_UNDER_HEAD = 5.5  # an M4x8 then goes 2.5 mm into the rotor's 2.7 mm of thread
+M4_USED = (1, 3, 5)
+NUT_R, NUT_H = 3.3, 2.6  # round pocket for an M3 hex nut (prototype: not yet a hex)
+JAW_CORNER_R = 3.5  # plan corners of the jaw block and of the finger's foot (owner: fillet)
+
+# --- End covers (owner): TPU, one on each arm end, over the end stop
+COVER_WALL = 3.5  # TPU under and beside the arm
+COVER_END = 4.0  # TPU beyond the end stop: the bumper
+COVER_TOP = 3.4  # TPU over the end stop
+COVER_X0 = 64.0  # inner end of the sleeve part
+COVER_TALL_X0 = X_STOP  # the tall part's inner face: the jaw block lands flat on it when fully open (owner: snug)
+COVER_SLEEVE_Z1 = 11.0  # the sleeve's side walls stop below the rods (11.6) and the carriages (14.1)
+COVER_FIT = 0.1  # air between the cover and the arm
+COVER_R = 3.0  # fillet on the outside edges (owner: aggressive). The two faces that look at the
+#                mechanism (the sleeve's top and the tall part's inner face) keep square edges (owner)
+SNAP_X, SNAP_R = 70.0, 2.0  # groove in each side of the arm (owner: bigger); the cover's ribs are 0.1 smaller
+# Finger (owner): gripping face as wide as the block, 20 mm tip (Maker Arm: 24 mm finger, 8 mm
+# tip), no round access bores. The finger is a full-width foot on the block, a spine up the
+# middle, and a full-width face plate carrying the gripping face. The four screws stand on the
+# foot in the open corners beside the spine and behind the face plate, reached straight from above.
+FINGER_XY = [(x, sy * 15.5) for x in (-6.0, 6.5) for sy in (-1, 1)]  # Maker Arm: (+/-8, +/-16)
+FINGER_TIP_W = 20.0
+FINGER_SEAT = 6.4  # foot thickness = plastic under the screw heads
+FINGER_HEAD_R = 3.0  # room round an M3 cap head (5.5 mm)
+FINGER_SPINE_HW = 15.5 - FINGER_HEAD_R  # 12.5: the spine is 25 mm wide
+FINGER_WING_X = -6.0 - FINGER_HEAD_R  # -9: back of the face plate, in the jaw's frame
+FINGER_WING_Z = 16.0  # the face plate's wings start here above the block (where the gripping face steps in)
+FINGER_SLOT_W = 11.0  # slot down the middle of the finger's back (owner: leaner); leaves two 7 mm ribs
+FINGER_SLOT_X = -7.0  # the slot's floor, in the jaw's frame: 4.25 mm of wall low down, 9.25 mm behind the gripping face
+# Rubber pad (owner): 2 mm thick, across the WHOLE width of the gripping face right at the tip.
+# Its seat is a flat step as deep as the pad, open at the tip's end and at both sides; the pad
+# follows the finger's outline (20 mm wide at the tip, 27.4 mm at its lower edge) and sits FLUSH
+# with the gripping face (owner asked why it stuck out). Flush pads keep the full 105 mm opening.
+PAD_H, PAD_T = 12.0, 2.0  # along the finger, thickness
+PAD_SINK = PAD_T  # depth of the step
+FINGER_TIP_T = 4.0  # finger thickness at the tip (was 2.5, Maker Arm): leaves 2 mm behind the pad
+PAD_FIT = 0.2  # the step runs this far below the pad's lower edge
+
+def stroke_at(phi: float) -> float:
+    """Travel of one jaw from closed, for the crank at `phi` degrees from the rail."""
+    p = math.radians(phi)
+    return CRANK_R * math.cos(p) + math.sqrt(ROD_L**2 - (PIN_Y - CRANK_R * math.sin(p)) ** 2) - CAR_X0
+
+
+def phi_at(opening: float) -> float:
+    """Crank angle for a given opening between the gripping faces (bisection)."""
+    lo, hi = PHI_OPEN, PHI_CLOSED
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        lo, hi = (lo, mid) if stroke_at(mid) < opening / 2 else (mid, hi)
+    return (lo + hi) / 2
+
+
+def _cyl(r, z0, z1, x=0.0, y=0.0):
+    return Pos(x, y, (z0 + z1) / 2) * Cylinder(r, z1 - z0)
+
+
+def _box(x0, x1, y0, y1, z0, z1):
+    return Pos((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2) * Box(x1 - x0, y1 - y0, z1 - z0)
+
+
+def _prism_y(points_xz, y0, y1):
+    """Extrude an (x, z) outline along Y from y0 to y1."""
+    return Pos(0, y0, 0) * extrude(Plane.XZ * Polygon(*points_xz, align=None), y1 - y0, dir=(0, 1, 0))
+
+
+def _prism_x(points_yz, x0, x1):
+    """Extrude a (y, z) outline along X from x0 to x1."""
+    return Pos(x0, 0, 0) * extrude(Plane.YZ * Polygon(*points_yz, align=None), x1 - x0, dir=(1, 0, 0))
+
+
+def _rounded_box(x0, x1, y0, y1, z0, z1, r):
+    """Box with its four vertical corners rounded."""
+    plan = Pos((x0 + x1) / 2, (y0 + y1) / 2, z0) * RectangleRounded(x1 - x0, y1 - y0, r)
+    return extrude(plan, z1 - z0, dir=(0, 0, 1))
+
+
+def carrier():
+    """Ring on the motor's front face + two arms carrying the rail."""
+    x_fair = 45.0  # the ring fairs into the arms out to here
+    plan = Circle(R_MOTOR) + Polygon(
+        (0, R_MOTOR), (x_fair, ARM_HALF_W), (x_fair, -ARM_HALF_W), (0, -R_MOTOR),
+        (-x_fair, -ARM_HALF_W), (-x_fair, ARM_HALF_W), align=None,
+    )
+    part = extrude(plan, Z_RING, dir=(0, 0, 1))
+    for s in (-1, 1):
+        x0, x1 = sorted((s * X_ARM_UP, s * X_STOP))
+        part = part + _box(x0, x1, -ARM_HALF_W, ARM_HALF_W, 0, Z_SEAT)
+        x0, x1 = sorted((s * X_STOP, s * (X_STOP + STOP_T)))
+        part = part + _box(x0, x1, -ARM_HALF_W, ARM_HALF_W, 0, Z_STOP)
+    part = part - _cyl(R_BORE, -1, Z_RING + 1)
+    for x, y in E.STATOR_FRONT_MOUNT_HOLES_XY:  # 8 x M3 countersunk, flush
+        part = part - _cyl(M3_R, -1, Z_RING + 1, x, y)
+        part = part - Pos(x, y, Z_RING - 0.85) * Cone(M3_R, 3.1, 1.7)
+    for x in G.rail_hole_xs(RAIL_L):  # rail screws
+        if abs(x) > X_ARM_UP + 2:
+            part = part - _cyl(M2_R - 0.2, -1, Z_SEAT + 1, x, 0)
+    for sx in (-1, 1):  # grooves the TPU end covers snap into
+        for sy in (-1, 1):
+            part = part - _cyl(SNAP_R, -1, Z_SEAT + 1, sx * SNAP_X, sy * ARM_HALF_W)
+    return part
+
+
+def end_cover():
+    """TPU cover for the +X arm end: a sleeve under and beside the arm, a cap over the end stop.
+    Pushed on from the end; a rib inside each side wall snaps into the arm's grooves."""
+    hw = ARM_HALF_W + COVER_FIT + COVER_WALL
+    z0 = -COVER_FIT - COVER_WALL
+    x1 = X_STOP + STOP_T + COVER_FIT + COVER_END
+    z1 = Z_STOP + COVER_FIT + COVER_TOP
+    part = _box(COVER_X0, x1, -hw, hw, z0, COVER_SLEEVE_Z1) + _box(COVER_TALL_X0, x1, -hw, hw, z0, z1)
+
+    def inside(edge):  # lies in the sleeve's top face or in the tall part's inner face
+        pts = [edge.position_at(t) for t in (0.0, 0.5, 1.0)]
+        on_top = all(abs(q.Z - COVER_SLEEVE_Z1) < 1e-6 and q.X < COVER_TALL_X0 + 1e-6 for q in pts)
+        on_face = all(abs(q.X - COVER_TALL_X0) < 1e-6 and q.Z > COVER_SLEEVE_Z1 - 1e-6 for q in pts)
+        return on_top or on_face
+
+    part = fillet([e for e in part.edges() if not inside(e)], COVER_R)
+    in_hw = ARM_HALF_W + COVER_FIT
+    part = part - _box(COVER_X0 - 1, X_STOP + STOP_T + COVER_FIT, -in_hw, in_hw, -COVER_FIT, Z_SEAT + 0.5)  # the arm
+    part = part - _box(COVER_TALL_X0 - 4, X_STOP + STOP_T + COVER_FIT, -in_hw, in_hw, 0, Z_STOP + COVER_FIT)  # the end stop and the rail's end
+    for sy in (-1, 1):
+        part = part + (_cyl(SNAP_R - 0.1, 0, COVER_SLEEVE_Z1, SNAP_X, sy * in_hw) & _box(0, 99, -in_hw, in_hw, -1, 99))
+    return part
+
+
+def crank():
+    """On the rotor. Built with the pins on the X axis; turn it with Rot(0, 0, angle)."""
+    part = _cyl(E.ROTOR_FLANGE_RADIUS, 0, Z_CRANK1)
+    part = part + _box(-CRANK_R, CRANK_R, -BAR_HALF_W, BAR_HALF_W, Z_CRANK0, Z_CRANK1)
+    for s in (-1, 1):
+        part = part + _cyl(EYE_R, Z_CRANK0, Z_CRANK1, s * CRANK_R)
+        part = part + _cyl(2.4, Z_CRANK1, Z_ROD0 - 0.2, s * CRANK_R)  # lip under the bearing's inner ring
+        part = part - _cyl(M3_R, Z_CRANK0 - 1, Z_ROD0 + 1, s * CRANK_R)
+        part = part - _cyl(NUT_R, Z_CRANK0 - 1, Z_CRANK0 + NUT_H, s * CRANK_R)
+    for k in M4_USED:
+        x, y = E.ROTOR_MOUNT_HOLES_XY[k]
+        part = part - _cyl(M4_R, -1, Z_CRANK1 + 1, x, y)
+        part = part - _cyl(M4_HEAD_R, M4_UNDER_HEAD, Z_CRANK1 + 1, x, y)
+    for x, y in E.ROTOR_DOWEL_PINS_XY:
+        part = part - _cyl(E.ROTOR_DOWEL_SLIP_BORE_D / 2, -1, 3.6, x, y)
+    return part
+
+
+def rod():
+    """Two bearing eyes ROD_L apart. Built along X from the origin (crank end)."""
+    part = _box(0, ROD_L, -ROD_HALF_W, ROD_HALF_W, Z_ROD0, Z_ROD1)
+    for x in (0.0, ROD_L):
+        part = part + _cyl(EYE_R, Z_ROD0, Z_ROD1, x)
+    for x in (0.0, ROD_L):
+        part = part - _cyl(BRG_R, Z_ROD0 - 1, Z_ROD1 + 1, x)
+    return part
+
+
+def jaw_block():
+    """Mount block of jaw A, centred on its carriage (x = 0 is the carriage centre)."""
+    part = _rounded_box(-BLOCK_HALF_L, BLOCK_HALF_L, -BLOCK_HALF_W, BLOCK_HALF_W, Z_BLOCK0, Z_BLOCK1, JAW_CORNER_R)
+    half_car = G.CAR_W / 2 + 0.25
+    part = part - _box(-20, 20, -half_car, BLOCK_HALF_W + 1, Z_BLOCK0 - 1, Z_CAR_TOP)  # sits on the carriage
+    part = part - _box(-20, 20, half_car, BLOCK_HALF_W + 1, Z_BLOCK0 - 1, Z_BLOCK_THIN)
+    for x, y in G.CAR_HOLES_XY:  # 4 x M2 into the carriage, heads sunk
+        part = part - _cyl(M2_R, Z_BLOCK0 - 1, Z_BLOCK1 + 1, x, y)
+        part = part - _cyl(2.2, Z_BLOCK1 - 2.5, Z_BLOCK1 + 1, x, y)
+    for x, y in FINGER_XY:
+        part = part - _cyl(M3_R, Z_BLOCK0 - 1, Z_BLOCK1 + 1, x, y)
+    part = part - _cyl(M3_R, Z_BLOCK0 - 1, Z_BLOCK1 + 1, 0, -PIN_Y)  # rod pin, head sunk under the finger
+    part = part - _cyl(M3_HEAD_R, Z_BLOCK1 - M3_HEAD_H, Z_BLOCK1 + 1, 0, -PIN_Y)
+    return part
+
+
+def _finger_front(z0, top):
+    """The finger's outline seen along the rail: straight, then narrowing to the tip."""
+    hw, tip_hw = BLOCK_HALF_W, FINGER_TIP_W / 2
+    return [(-hw, z0), (-hw, z0 + 37.4), (-tip_hw, top), (tip_hw, top), (hw, z0 + 37.4), (hw, z0)]
+
+
+def finger(length: float = FINGER_L):
+    """Wedge finger of jaw A, same frame as jaw_block(). Gripping face at x = -CAR_X0."""
+    z0, top = Z_BLOCK1, Z_BLOCK1 + length
+    x_in, x_out = -CAR_X0, BLOCK_HALF_L  # gripping face, outer face at the base
+    hw, tip_t = BLOCK_HALF_W, FINGER_TIP_T
+    side = [  # seen along the rail's width: flat gripping face, sloping back
+        (-BLOCK_HALF_L, z0), (-BLOCK_HALF_L, z0 + FINGER_WING_Z), (x_in, z0 + 21.4), (x_in, top),
+        (x_in + tip_t, top), (x_out, z0 + FINGER_SEAT), (x_out, z0),  # back slope runs straight from the tip to the foot (owner: leaner; the upright heel above the foot is gone)
+    ]
+    front = _finger_front(z0, top)
+    wedge = _prism_y(side, -hw, hw)
+    spine = wedge & _box(-99, 99, -FINGER_SPINE_HW, FINGER_SPINE_HW, z0, top)
+    wings = wedge & _box(-99, FINGER_WING_X, -hw, hw, z0 + FINGER_WING_Z, top)
+    part = (spine + wings) & _prism_x(front, x_in, x_out)  # no rounding on the gripping face (owner)
+    # Foot: the only part with rounded corners, matching the block it sits on (owner).
+    part = part + _rounded_box(-BLOCK_HALF_L, x_out, -hw, hw, z0, z0 + FINGER_SEAT, JAW_CORNER_R)
+    for x, y in FINGER_XY:
+        part = part - _cyl(M3_R, z0 - 1, z0 + FINGER_SEAT + 1, x, y)
+    part = part - _box(FINGER_SLOT_X, 99, -FINGER_SLOT_W / 2, FINGER_SLOT_W / 2, z0 + FINGER_SEAT, top + 1)
+    part = part - _box(x_in - 1, x_in + PAD_SINK, -hw - 1, hw + 1, top - PAD_H - PAD_FIT, top + 1)
+    return part
+
+
+def pad():
+    """Rubber pad of jaw A, same frame as finger(): the full width of the finger at the tip."""
+    x_in, z0, top = -CAR_X0, Z_BLOCK1, Z_BLOCK1 + FINGER_L
+    slab = _box(x_in + PAD_SINK - PAD_T, x_in + PAD_SINK, -BLOCK_HALF_W, BLOCK_HALF_W, top - PAD_H, top)
+    return slab & _prism_x(_finger_front(z0, top), x_in - PAD_T, x_in + PAD_T)
+
+
+def parts(opening: float = JAW_OPEN) -> list:
+    """All parts for a given opening between the gripping faces, as (label, solid, colour)."""
+    phi = phi_at(opening)
+    s = stroke_at(phi)
+    p = math.radians(phi)
+    pin = (CRANK_R * math.cos(p), -CRANK_R * math.sin(p))  # crank pin A
+    jaw_pin = (CAR_X0 + s, -PIN_Y)
+    rod_angle = math.degrees(math.atan2(jaw_pin[1] - pin[1], jaw_pin[0] - pin[0]))
+    rail_at = Pos(0, 0, Z_SEAT)
+    out = [
+        ("grip_carrier", carrier(), "SteelBlue"),
+        ("grip_crank", Rot(0, 0, -phi) * crank(), "Tomato"),
+        ("mgn7_rail", rail_at * G.mgn7_rail(RAIL_L), "Silver"),
+    ]
+    jaw_at = Pos(CAR_X0 + s, 0, 0)
+    for name, turn in (("a", Rot(0, 0, 0)), ("b", Rot(0, 0, 180))):
+        out += [
+            (f"grip_rod_{name}", turn * Pos(pin[0], pin[1], 0) * Rot(0, 0, rod_angle) * rod(), "Goldenrod"),
+            (f"mgn7c_carriage_{name}", turn * jaw_at * rail_at * G.mgn7c_carriage(), "DarkGray"),
+            (f"grip_jaw_block_{name}", turn * jaw_at * jaw_block(), "SeaGreen"),
+            (f"grip_finger_{name}", turn * jaw_at * finger(), "MediumPurple"),
+            (f"grip_pad_{name}", turn * jaw_at * pad(), "FireBrick"),
+            (f"grip_end_cover_{name}", turn * end_cover(), "Orange"),
+        ]
+    return out
