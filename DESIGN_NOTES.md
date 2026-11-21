@@ -2,6 +2,11 @@
 
 Decisions made with the owner, in order. Numbers live in `params.py`.
 
+## Renders
+Keep every render in `renders/` (owner, 2026-11-21): they track progress. Do not delete or
+tidy them away, including ones that show an older design. Commit them along with the change
+they illustrate. If a render blocks a merge, move it aside and put it back; do not remove it.
+
 ## Settled
 - Motors: RS00 at J1, J4, J5. RS10P at J2, J3. EL05 at J6 and the gripper.
 - Joint order: PiPER (J4 roll, J5 pitch, J6 roll). J4 motor position: see 2026-11-20 below.
