@@ -1,1 +1,4 @@
 .worktree/
+__pycache__/
+*.pyc
+.fluentcad/
