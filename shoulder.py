@@ -1,7 +1,7 @@
 """Base and turret: table to the J2 axis (shape draft, owner decisions of 2026-11-21).
 
 base_cup    : cup round the J1 motor (57 mm bore, rim level with J1's open front face, windows
-              on +/-X for the plugs) with a small flange that bolts to a board the owner supplies.
+              on +/-X for the plugs) with a small rectangular flange that bolts to a board the owner supplies.
 j1_spacer   : 1 mm disc on the J1 rotor (keeps the fork's flat underside clear of J1's fixed front).
 turret_fork : one piece, floor on the J1 rotor and a wall on each side of the upper arm.
               Same coupling as J5: -Y wall bolts through a loose disc to the J2 rotor with 6 long
@@ -20,7 +20,7 @@ Assembly order:
 
 import math
 
-from build123d import Box, Circle, Cylinder, Polygon, Pos, Rot
+from build123d import Box, Circle, Cylinder, Polygon, Pos, RectangleRounded, Rot, extrude
 
 import links as K
 import params as P
@@ -32,13 +32,17 @@ CUP_WALL = P.WALL  # 4.0
 CUP_R_IN = P.RS00_R + CUP_FIT
 CUP_R_OUT = CUP_R_IN + CUP_WALL  # 32.65
 WINDOW_W, WINDOW_TOP = 20.0, 24.0  # plug window: width, and top edge above the table (plugs sit at 8.9 .. 16.6)
-FLANGE_R = 50.0  # ESTIMATE (owner gave no size): 100 mm flange
-FLANGE_HOLE_R, FLANGE_HOLE_CIRCLE = 2.75, 41.5  # 4 x M5 to the board
-FLANGE_HOLE_ANGLES = (30, 150, 210, 330)
-RIB_T, RIB_TOP = 4.0, 40.0  # ribs from the cup wall to the flange, clear of the plug windows
-RIB_ANGLES = (60, 90, 120, 240, 270, 300)
+# Flange (owner, 2026-11-21): a rectangle with rounded corners, as deep (X) as the cup's diameter,
+# so it only sticks out on +/-Y and the plug windows on +/-X open straight off its edge.
+FLANGE_D = 2 * CUP_R_OUT  # 65.3, along X
+FLANGE_L = 100.0  # ESTIMATE (owner gave no size), along Y
+FLANGE_CORNER_R = 8.0
+FLANGE_HOLE_R = 2.75  # 4 x M5 to the board
+FLANGE_HOLE_X, FLANGE_HOLE_Y = 20.0, 42.0
+RIB_T, RIB_TOP = 4.0, 40.0  # ribs from the cup wall out along the flange
+RIB_ANGLES = (78, 102, 258, 282)
 COLLAR_HOLE_R, COLLAR_HOLE_CIRCLE = 2.0, 44.0  # spare M3 insert holes for a later bearing collar (provision only)
-COLLAR_HOLE_ANGLES = (75, 105, 255, 285)
+COLLAR_HOLE_ANGLES = (90, 270)
 
 # --- Turret fork (J2 frame: J2 axis along Y through the origin, Z up, J1 axis = Z)
 FORK_IN = K.PIVOT_IN  # 36.3, inner faces of the walls
@@ -64,8 +68,8 @@ def _ring(n, radius, start):
 
 def base_cup():
     floor = P.BASE_FLOOR
-    part = K._cyl_z(CUP_R_OUT, 0.0, P.J1_STATOR_Z) + K._cyl_z(FLANGE_R, 0.0, floor)
-    rib = Polygon((CUP_R_OUT - 0.5, floor), (FLANGE_R - 2.0, floor), (CUP_R_OUT - 0.5, RIB_TOP), align=None)
+    part = K._cyl_z(CUP_R_OUT, 0.0, P.J1_STATOR_Z) + extrude(RectangleRounded(FLANGE_D, FLANGE_L, FLANGE_CORNER_R), floor)
+    rib = Polygon((CUP_R_OUT - 0.5, floor), (FLANGE_L / 2 - 2.0, floor), (CUP_R_OUT - 0.5, RIB_TOP), align=None)
     rib = K._prism(rib, -RIB_T / 2, RIB_T / 2)
     for ang in RIB_ANGLES:
         part = part + Rot(0, 0, ang) * rib
@@ -76,9 +80,9 @@ def base_cup():
     for x, y in _ring(4, 19.0, 45):  # J1 rear cap: 4 x M3 on a 38 mm circle, heads sunk underneath
         part = part - Pos(x, y, floor / 2) * Cylinder(K.SCREW_R, floor + 2)
         part = part - Pos(x, y, M3_HEAD_SINK / 2 - 0.5) * Cylinder(M3_HEAD_R, M3_HEAD_SINK + 1)
-    for ang in FLANGE_HOLE_ANGLES:
-        x, y = _ring(1, FLANGE_HOLE_CIRCLE, ang)[0]
-        part = part - Pos(x, y, floor / 2) * Cylinder(FLANGE_HOLE_R, floor + 2)
+    for x in (-FLANGE_HOLE_X, FLANGE_HOLE_X):
+        for y in (-FLANGE_HOLE_Y, FLANGE_HOLE_Y):
+            part = part - Pos(x, y, floor / 2) * Cylinder(FLANGE_HOLE_R, floor + 2)
     for ang in COLLAR_HOLE_ANGLES:
         x, y = _ring(1, COLLAR_HOLE_CIRCLE, ang)[0]
         part = part - Pos(x, y, floor - 2.0) * Cylinder(COLLAR_HOLE_R, 5.0)

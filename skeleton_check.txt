@@ -2,7 +2,7 @@ J2 axis height            : 99.1 mm
 J4 output -> J5 axis      : 37.5 mm
 J5 axis -> rail plane     : 151.5 mm (includes 14 mm estimate)
 Elbow offset              : 66.5 mm
-base_cup                     solids=1 valid=True size=100.0 x 100.0 x 57.1
+base_cup                     solids=1 valid=True size=65.3 x 100.0 x 57.1
 turret_fork                  solids=1 valid=True size=57.0 x 88.6 x 61.0
 j1_spacer                    solids=1 valid=True size=34.0 x 34.0 x 1.0
 j2_spacer                    solids=1 valid=True size=34.0 x 5.7 x 34.0
@@ -32,6 +32,6 @@ pose work      : clear
 pose wrist_up  : clear
 pose wrist_down: clear
 pose rolled    : clear
-pose folded    : CLASH el05_grip~base_cup 679 mm3; base_cup~grip_ring 48 mm3
+pose folded    : clear
 pose rest      : clear
-CLASHES (motors + printed parts): 2
+CLASHES (motors + printed parts): 0

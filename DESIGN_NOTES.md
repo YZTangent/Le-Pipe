@@ -122,9 +122,10 @@ they illustrate. If a render blocks a merge, move it aside and put it back; do n
   the owner as renders (renders/j1j2_*.png) before any checking beyond arm.py's clash list.
   - No bearing round J1. base_cup: cup round the J1 motor (57 mm bore, rim level with J1's
     front face, which stays open, windows on +/-X for the plugs), motor held by 4 x M3 up
-    through the floor. Small flange bolted to a board the owner supplies. Flange size (100 mm),
-    4 x M5, six ribs and four spare insert holes for a later bearing collar are the agent's
-    defaults, not owner numbers.
+    through the floor. Small flange bolted to a board the owner supplies: a rectangle with
+    rounded corners, as deep (along X) as the cup's diameter, 65.3 mm (owner). Its length
+    (100 mm along Y), 8 mm corners, 4 x M5, four ribs and two spare insert holes for a later
+    bearing collar are the agent's defaults, not owner numbers.
   - j1_spacer: 1 mm disc on the J1 rotor, as at J4.
   - The J2 motor's body rides on the upper arm; its rotor is bolted to the turret. Reason
     (owner): both arm plates then share the J2 torque into the body, and the upper arm is
@@ -139,8 +140,8 @@ they illustrate. If a render blocks a merge, move it aside and put it back; do n
 - All plate outline corners are rounded (6 mm).
 
 ## Open
-- J1/J2 draft, known issues: 'folded' pose clashes (gripper motor and ring into base_cup);
-  J2's and J3's body-facing plugs point at the body's end wall, outside its cable opening;
+- J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
+  rectangular one): J2's and J3's body-facing plugs point at the body's end wall, outside its cable opening;
   the pivot plate is 5 mm thick at the clamp screw's insert; rest contact (J5 bracket on the
   shoulder) not re-checked; no mated plugs in the clash list; nothing sized or load-checked.
 - Forearm: elbow bracket (66.5 mm offset) -> body -> J4 motor mount. Wrist bracket on J4's
