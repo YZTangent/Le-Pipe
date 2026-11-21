@@ -63,19 +63,18 @@ RIB_ANGLES = (78, 102, 258, 282)
 FORK_IN = K.PIVOT_IN  # 36.3, inner faces of the walls
 FORK_WALL_T = 8.0  # as the J5 carrier's legs: sinks M4 heads, holds a 7 mm bearing behind a lip
 FORK_HX = P.RS00_R  # 28.5: the fork is 57 mm wide at the floor, the motors' diameter
-FORK_LOBE_DRIVE = 21.0  # round end of the -Y wall (as the elbow drive plate)
-FORK_LOBE_PIVOT = 17.0  # round end of the +Y wall (as the elbow bearing plate)
+# Round end of both walls (owner, 2026-11-21: all four sloping wall edges at the same slope, so rest
+# blocks sit on them squarely). The +Y wall's was 17; with one radius the two walls have one outline.
+FORK_LOBE = 21.0
 FORK_IN_FILLET = 2.5
 FORK_OUT_CHAMFER = 4.0
-Z_ROTOR = -(P.J2_AXIS_Z - P.J1_ROTOR_Z)  # -49.5, J1 rotor face
-Z_FLOOR0 = Z_ROTOR + P.J1_SPACER_T  # -43, underside of the fork = top of the upper washer
-Z_FLOOR1 = Z_FLOOR0 + P.TURRET_FLOOR_T  # -34
+Z_ROTOR = -(P.J2_AXIS_Z - P.J1_ROTOR_Z)  # -61.2, J1 rotor face
+Z_FLOOR0 = Z_ROTOR + P.J1_SPACER_T  # -54.7, underside of the fork = top of the upper washer
+Z_FLOOR1 = Z_FLOOR0 + P.TURRET_FLOOR_T  # -45.7: J2's plug swings clear of it (no trough)
 M4_R, M4_HEAD_R, M4_HEAD_SINK = 2.2, 3.8, 4.2
 M3_HEAD_R = 3.0
 ROTOR_HEAD_SINK = 4.0  # J1 rotor screws: 5 mm of floor under the head + 6.5 mm spacer, M3x16 goes 4.5 mm into the rotor (limit 5)
 SPACER_SHORT = W.SPACER_SHORT  # 0.3: the screws pull the drive wall in by this much
-# Radius swept by the far corners of J2's outward-facing plug, plus air.
-PLUG_SWEEP_R = math.hypot(P.RS10P_R + P.L_PLUG_H, 8.0) + P.RUN_CLEAR  # 40.8
 SPACER_R = 17.0  # as the other rotor spacers
 SPACER_GUIDE_R = 17.45  # 34.9 mm: centres the cage and the upper washer (35 mm bores)
 
@@ -124,13 +123,13 @@ def j1_spacer():
 def turret_fork():
     y_out = FORK_IN + FORK_WALL_T
     part = Pos(0, 0, (Z_FLOOR0 + Z_FLOOR1) / 2) * Box(2 * FORK_HX, 2 * y_out, P.TURRET_FLOOR_T)
-    for s, lobe in ((-1, FORK_LOBE_DRIVE), (1, FORK_LOBE_PIVOT)):
+    for s in (-1, 1):
         # Full width up to the floor's top, then straight to the round end: the wall's edge meets the floor's
         # edge and the inside fillet ends flush with it (before: the taper started at the underside, which
         # left a ledge on the floor and the fillet's end sticking out past the wall).
         corners = [(sx * FORK_HX, z) for sx in (-1, 1) for z in (Z_FLOOR0, Z_FLOOR1)]
-        hull = K._hull(W._arc(0, 0, lobe) + corners)
-        outline = Polygon(*hull, align=None) + Circle(lobe)
+        hull = K._hull(W._arc(0, 0, FORK_LOBE) + corners)
+        outline = Polygon(*hull, align=None) + Circle(FORK_LOBE)
         part = part + K._prism(outline, s * FORK_IN, s * y_out)
         # The fillet is cut to the wall's own outline, so its ends follow the wall's sloping edges.
         part = part + (W._fillet_x(FORK_HX, s * FORK_IN, Z_FLOOR1, FORK_IN_FILLET, -s, 1) & K._prism(outline, -y_out, y_out))
@@ -139,8 +138,6 @@ def turret_fork():
     for x, y in _ring(6, 13.5, 30):  # J1 rotor: 6 x M3 on a 27 mm circle, heads sunk 1 mm below the floor
         part = part - Pos(x, y, (Z_FLOOR0 + Z_FLOOR1) / 2) * Cylinder(K.SCREW_R, P.TURRET_FLOOR_T + 2)
         part = part - Pos(x, y, Z_FLOOR1 - ROTOR_HEAD_SINK / 2 + 0.5) * Cylinder(M3_HEAD_R, ROTOR_HEAD_SINK + 1)
-    # Trough for J2's outward-facing plug as it swings past the floor.
-    part = part - K._cyl_y(PLUG_SWEEP_R, P.J2_PLUG_Y[0], P.J2_PLUG_Y[1])
     for x, z in _ring(6, 13.5, 30):  # J2 rotor: 6 long M4 through the -Y wall and the loose disc, heads sunk outside
         part = part - K._cyl_y(M4_R, -FORK_IN + 1, -y_out - 1, x, z)
         part = part - K._cyl_y(M4_HEAD_R, -y_out + M4_HEAD_SINK, -y_out - 1, x, z)

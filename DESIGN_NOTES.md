@@ -305,17 +305,25 @@ commit 60eb749.
     above each head.
   - j1_spacer: 6.5 mm (was 1), stepped: 34 mm through the flange and the lower washer, 34.9 mm in
     the cage and the upper washer, which it centres. Intended: print 6.4 / 6.5 / 6.6 and pick.
-  - turret_fork: floor 9 mm (was 6). On main the trough for J2's plug cuts 0.8 mm through the
-    6 mm floor (L_PLUG_H is still the 10 mm estimate); here 2.2 mm is left under it. The upper
-    washer bears on the fork's flat underside. Rotor screws M3x16, heads sunk 4 mm, 4.5 mm into
-    the rotor.
+  - turret_fork: floor 9 mm (was 6). The upper washer bears on the fork's flat underside. Rotor
+    screws M3x16, heads sunk 4 mm, 4.5 mm into the rotor.
+  - No trough for J2's plug (owner, on the render: "this groove isnt gna do much"; on main it
+    cuts 0.8 mm through the 6 mm floor). Instead J2 is raised until the bent XT30 (2+2) plug
+    swings clear of the floor: owner's assumption, 15 mm off the motor barrel (params.L_PLUG_H,
+    not measured; was a 10 mm estimate) plus 1.5 mm. Fork floor to J2 axis 45.7 mm (was 34.0).
+    The 9 mm floor was chosen while the trough still cut into it; 3 mm could come back out.
+  - Both fork walls have the same outline (owner: the four sloping edges at one slope, so rest
+    blocks sit squarely): 21 mm round end on both (the +Y wall's was 17), edges 9.0 deg from
+    vertical, each pair in one plane. Rest blocks themselves are not drawn.
   - turret_fork walls (owner, on the render: "fix this weird geometry"): each wall is now the floor's full
     57 mm wide up to the floor's top and tapers to its round end from there, and the inside fillet is cut
     to the wall's outline. Before, the taper started at the fork's underside, so the wall met the floor
     1.5 mm inside the floor's edge (1 mm on main, with the 6 mm floor): a ledge at each of the four wall
     ends, with the fillet's square end sticking out on it. main still has it.
-  - J2 axis height 104.6 mm (99.1 on main).
-  - Checked: arm.py, all 8 poses clear with the three bearing rings in the list (skeleton_check.txt).
+  - J2 axis height 116.3 mm (99.1 on main): +5.5 for the bearing and floor, +11.7 for the plug.
+  - Checked: arm.py, all 8 poses clear with the three bearing rings in the list (skeleton_check.txt);
+    rest_contact.txt regenerated (the wrist's gap to the base in 'folded' is still 10.85 mm).
+    The whole-arm renders (renders/arm_*.png) are main's and show the old J2 height; not redone.
     Looked at renders/j1thrust_*.png (section through the stack, exploded, sleeve from above).
   - Not done / open:
     - Print orientation of the sleeve. Foot down: the flange's underside, where the motor seats,

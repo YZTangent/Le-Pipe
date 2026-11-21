@@ -1,4 +1,4 @@
-J2 axis height            : 104.6 mm
+J2 axis height            : 116.3 mm
 J4 output -> J5 axis      : 37.5 mm
 J5 axis -> rail seat      : 150.1 mm
 J5 axis -> fingertips     : 236.1 mm
@@ -6,7 +6,7 @@ Elbow offset              : 66.5 mm
 base_sleeve                  solids=1 valid=True size=65.3 x 100.0 x 60.1
 as3552_j1_lower              solids=1 valid=True size=52.0 x 52.0 x 1.0
 axk3552_j1                   solids=1 valid=True size=52.0 x 52.0 x 2.0
-turret_fork                  solids=1 valid=True size=57.0 x 88.6 x 64.0
+turret_fork                  solids=1 valid=True size=57.0 x 88.6 x 75.7
 j1_spacer                    solids=1 valid=True size=34.9 x 34.9 x 6.5
 as3552_j1_upper              solids=1 valid=True size=52.0 x 52.0 x 1.0
 j2_spacer                    solids=1 valid=True size=34.0 x 5.7 x 34.0

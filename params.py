@@ -46,15 +46,19 @@ J1_SEAT_Z = J1_STATOR_Z + J1_SEAT_T  # 57.6, floor of the bearing pocket
 # On the J1 rotor: a spacer up through the flange and the bearing, then the turret fork's floor,
 # which rests on the upper washer.
 J1_SPACER_T = J1_SEAT_T + THRUST_STACK - RS00_ROTOR_H  # 6.5 (print 6.4 / 6.5 / 6.6 and pick the fit)
-# 9 mm (was 6): leaves 2.2 mm of floor under the trough for J2's plug, which cut through before.
+# 9 mm (was 6). Chosen when the trough for J2's plug still cut into this floor; the trough is gone
+# (below), so the 3 mm could come back out. Kept: M3x16 rotor screws sit sunk in it.
 TURRET_FLOOR_T = 9.0
 # The J2 motor rides on the upper arm (owner, 2026-11-21): its rotor is bolted to the fork.
-# The fork's floor clears the round ends of the upper arm's plates as they swing.
-ARM_SWING_R = RS10P_R + WALL + RUN_CLEAR  # 34.0
-J2_AXIS_Z = J1_ROTOR_Z + J1_SPACER_T + TURRET_FLOOR_T + ARM_SWING_R  # 104.6 (99.1 without the bearing)
-# J2's plug that faces away from the arm swings past the fork floor.
-L_PLUG_H = 10.0  # ESTIMATE: height of a mated L-shaped plug above the motor barrel (owner to measure)
-J2_PLUG_Y = (19.0, 29.0)  # stretch along the J2 axis the plug occupies (its window is at 21.4 .. 26.6)
+# J2's plug that faces away from the arm swings past the fork's floor. Owner, 2026-11-21: no trough
+# in the floor; raise J2 until the bent XT30 (2+2) plug clears it, assuming the plug and cable
+# stand 15 mm off the motor barrel, plus some leeway (RUN_CLEAR).
+L_PLUG_H = 15.0  # ASSUMED by the owner, not measured (was a 10 mm estimate)
+PLUG_HALF_W = 8.0  # half the plug's width across the barrel
+J2_PLUG_SWEEP_R = ((RS10P_R + L_PLUG_H) ** 2 + PLUG_HALF_W**2) ** 0.5 + RUN_CLEAR  # 45.7, far corners of the plug, plus air
+# Fork floor to the J2 axis: whichever swings lower, the plug or the round ends of the upper arm's plates (34.0).
+ARM_SWING_R = max(RS10P_R + WALL + RUN_CLEAR, J2_PLUG_SWEEP_R)  # 45.7
+J2_AXIS_Z = J1_ROTOR_Z + J1_SPACER_T + TURRET_FLOOR_T + ARM_SWING_R  # 116.3 (99.1 on main)
 
 # --- J2 / J3: RS10P across the link, overall length centred on Y = 0, rotor on -Y
 RS10P_STATOR_Y = -((RS10P_BODY_L + RS10P_ROTOR_H) / 2.0 - RS10P_ROTOR_H)  # -28.8

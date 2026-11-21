@@ -14,9 +14,8 @@ pose folded: 24 far parts x 9 shoulder parts, pairs closer than 15 mm:
      6.66 mm  rs00_j5 ~ upper_arm_plate_j2_motor
      9.50 mm  rs00_j5 ~ rs10p_j2
      9.50 mm  wrist_j5_bracket ~ rs10p_j2
-    10.85 mm  el05_grip ~ base_cup
-    10.85 mm  el05_j6 ~ base_cup
-    10.85 mm  grip_ring ~ base_cup
-    11.56 mm  wrist_j6_carrier ~ base_cup
+    10.85 mm  el05_grip ~ base_sleeve
+    10.85 mm  el05_j6 ~ base_sleeve
+    10.85 mm  grip_ring ~ base_sleeve
     12.00 mm  wrist_j6_carrier ~ upper_arm_plate_j2_motor
     12.00 mm  wrist_j6_carrier ~ upper_arm_plate_j2_pivot

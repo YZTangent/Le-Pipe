@@ -29,9 +29,12 @@ turret fork changes shape.
 | R6 | The motor's rear cap touches nothing (3 mm above the board), so the motor's length tolerance (51 +/- 1) does not reach the bearing. | agent |
 | R7 | Pocket 2.5 mm deep: holds the lower washer and 1.5 mm of the cage; 1.5 mm of air between its rim and the fork. Six scallops in the rim give access to the screw heads, which sit 1 mm inside the pocket wall. | agent |
 | R8 | `j1_spacer` 6.5 mm, stepped: 34 mm through the flange and the lower washer, 34.9 mm in the cage and the upper washer, which it centres. Print 6.4 / 6.5 / 6.6 and pick the fit. | agent |
-| R9 | Fork floor 9 mm (was 6): the trough for J2's plug cut 0.8 mm through the 6 mm floor, under the bearing's track. 2.2 mm is left. | agent |
+| R9 | Fork floor 9 mm (was 6). | agent |
 | R10 | Rotor screws M3x16, heads sunk 4 mm in the fork floor, 4.5 mm into the rotor (limit 5.0). | agent |
-| R11 | J2 axis height 104.6 mm (99.1 on `main`). | follows |
+| R11 | No trough in the fork floor. J2 is raised until its outward plug clears the floor, assuming the bent XT30 (2+2) plug and cable stand 15 mm off the barrel, plus 1.5 mm. | owner |
+| R12 | The four sloping edges of the fork's two walls have the same slope (both walls one outline, 21 mm round end), for rest blocks later. | owner |
+| R13 | Fork walls are full floor width up to the floor's top; the inside fillet follows the wall's outline (no ledge at the wall ends). | owner |
+| R14 | J2 axis height 116.3 mm (99.1 on `main`). | follows |
 
 ## Not in scope / not done
 
