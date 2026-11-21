@@ -114,7 +114,8 @@ they illustrate. If a render blocks a merge, move it aside and put it back; do n
   - Both bodies: the straight 8 mm slopes between the wide ends and the waist are now 16 mm
     S-curves, tangent to the wide part and to the waist (owner; a square step and a one-sided
     7 mm fillet were tried and rejected the same day). Lids follow the same outline.
-  - Cable slots in the lids and floors have 3 mm corner radii.
+  - Cable slots in the lids and floors have 3 mm corner radii; the cable opening in each
+    end wall has 5 mm corner radii.
   - Elbow plates: the round end at J3 is 42 mm (drive side, output is 35) and 50 mm (bearing
     side, 6806 is 42) instead of 65 mm.
 - 2026-11-21, J1/J2 (owner; supersedes the 6812 bearing at J1, the stepped shoulder plates

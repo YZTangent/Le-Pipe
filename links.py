@@ -13,7 +13,7 @@ Not modelled yet: plate screws/inserts in the body, motor bolt circles.
 
 import math
 
-from build123d import Box, Circle, Cone, Cylinder, Polygon, Pos, Rectangle, Rot, Solid, extrude, loft
+from build123d import Box, Circle, Cone, Cylinder, Polygon, Pos, Rectangle, RectangleRounded, Rot, Solid, extrude, loft
 
 import params as P
 
@@ -47,6 +47,7 @@ FA_WAIST_W = 41.0  # forearm body width in the middle (ends stay FA_BODY_W)
 TAPER = 16.0  # length of each transition between end width and waist: an S-curve, tangent to both
 BLEND_N = 12  # sections used to build each transition
 SLOT_CORNER_R = 3.0  # corner radius of the cable slots in the lids and floors
+CABLE_CORNER_R = 5.0  # corner radius of the cable opening in each end wall
 FA_BASE_L = 20.0  # full-width length at the J4 end of the forearm
 SPINE_Y = 13.0  # lengthwise ribs on the floor
 RIB_T, RIB_H, RIB_PITCH = 2.0, 4.0, 28.0
@@ -237,7 +238,7 @@ def _body(half_w, waist_half, z0, z1, seat, zones, wide=(), end_open=(True, True
     body = outer - cavity
     for z, is_open in ((z0, end_open[0]), (z1, end_open[1])):  # cable openings through the end walls
         if is_open:
-            body = body - Pos(0, 0, z) * Box(CABLE_H, CABLE_W, 2 * WALL_T + 2)
+            body = body - Pos(0, 0, z - WALL_T - 1) * extrude(RectangleRounded(CABLE_H, CABLE_W, CABLE_CORNER_R), 2 * WALL_T + 2)
 
     # Lid: flat panel inside the bevels of the +X face, same outline as the body, on a ledge.
     lz0, lz1 = z0 + LID_END, z1 - LID_END
