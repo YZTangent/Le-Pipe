@@ -33,7 +33,7 @@ AS3552_T = 1.0  # washer, same bore and outside diameter as the cage
 THRUST_STACK = AXK3552_T + 2 * AS3552_T  # 4.0
 THRUST_POCKET_D = 52.1  # owner: 52.0 or 52.1, a printed pocket comes out tight; 52.2 would let the washer slide
 
-# --- J1: RS00, vertical, rotor up (EXPERIMENT, branch explore/j1-thrust-bearing, owner 2026-11-21).
+# --- J1: RS00, vertical, rotor up, on a thrust bearing (owner, 2026-11-21 / 22; print-and-try, nothing sized).
 # The motor goes into the base sleeve from underneath and hangs from its front face, screwed
 # to the sleeve's top flange; its rear cap touches nothing, so the motor's length (51 +/- 1)
 # does not matter. The flange's top is the pocket for the thrust bearing.
@@ -58,7 +58,7 @@ PLUG_HALF_W = 8.0  # half the plug's width across the barrel
 J2_PLUG_SWEEP_R = ((RS10P_R + L_PLUG_H) ** 2 + PLUG_HALF_W**2) ** 0.5 + RUN_CLEAR  # 45.7, far corners of the plug, plus air
 # Fork floor to the J2 axis: whichever swings lower, the plug or the round ends of the upper arm's plates (34.0).
 ARM_SWING_R = max(RS10P_R + WALL + RUN_CLEAR, J2_PLUG_SWEEP_R)  # 45.7
-J2_AXIS_Z = J1_ROTOR_Z + J1_SPACER_T + TURRET_FLOOR_T + ARM_SWING_R  # 116.3 (99.1 on main)
+J2_AXIS_Z = J1_ROTOR_Z + J1_SPACER_T + TURRET_FLOOR_T + ARM_SWING_R  # 116.3 (99.1 before the bearing and the plug clearance)
 
 # --- J2 / J3: RS10P across the link, overall length centred on Y = 0, rotor on -Y
 RS10P_STATOR_Y = -((RS10P_BODY_L + RS10P_ROTOR_H) / 2.0 - RS10P_ROTOR_H)  # -28.8

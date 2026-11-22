@@ -2,7 +2,7 @@
 
 Branch `explore/j1-thrust-bearing`, worktree `.worktree/j1-thrust-bearing`, base `main` 954d60b.
 Owner decisions 2026-11-21. Project decision log: `DESIGN_NOTES.md` (no `docs/spec/`, no `docs/adr/`).
-Experiment: not merged into `main` until the owner has seen it and decided.
+Merged into `main` on 2026-11-22 on the owner's word (after the folder reorganisation c759a6d), as a print-and-try design.
 
 ## Why
 
@@ -14,7 +14,7 @@ for the RS00 are not in `lib/`; not looked up.
 
 ## Scope
 
-`params.py` (J1 block), `shoulder.py`, `shoulder_exploded.py`. The J2 axis rises; nothing above the
+`params.py` (J1 block), `parts/shoulder.py`, `views/shoulder_exploded.py`, `views/j1_stack_view.py`, `views/j1_stack_exploded.py`. The J2 axis rises; nothing above the
 turret fork changes shape.
 
 ## Requirements

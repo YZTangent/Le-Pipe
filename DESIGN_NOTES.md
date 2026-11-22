@@ -2,6 +2,13 @@
 
 Decisions made with the owner, in order. Numbers live in `params.py`.
 
+## Folders
+Since 2026-11-21 (owner, branch reorg-dirs) the scripts are sorted by kind: `parts/` (links, shoulder, wrist,
+gripper, gripper_mech), `checks/` (the `*_check.py` scripts, rest_contact.py and every `.txt` they and arm.py
+write), `views/` (render scripts), `export/` (export_wrist.py). `arm.py` and `params.py` stay at the top. Entries
+below written before that date name the files without their folder. Scripts are run from the top folder; the
+checks write to `checks/<name>.txt` relative to it.
+
 ## Renders
 `renders/` holds only renders of the current design (owner, 2026-11-21; replaces "keep every
 render" and the `renders/archive/` folder, both from earlier the same day). When a change makes
@@ -282,9 +289,10 @@ commit 60eb749.
     fit and print orientation not tried; screws and nuts are holes and pockets only, no hardware list; no
     STL export of the bodies or plates.
 
-- J1 thrust bearing, EXPERIMENT (owner, 2026-11-21), branch explore/j1-thrust-bearing; not on main.
-  Code: params.py (J1 block), shoulder.py. Requirement: docs/changes/2026-11-21-j1-thrust-bearing-requirement.md.
-  Supersedes, on this branch only, "No bearing round J1" and the base cup above.
+- J1 thrust bearing (owner, 2026-11-21 / 22). Drawn on branch explore/j1-thrust-bearing; merged into main on
+  2026-11-22 on the owner's word, as a print-and-try design. "main" below means main before this merge (954d60b).
+  Code: params.py (J1 block), parts/shoulder.py. Requirement: docs/changes/2026-11-21-j1-thrust-bearing-requirement.md.
+  Supersedes "No bearing round J1" and the base cup above.
   - Why: with no bearing the J1 motor's own output bearing takes the arm's tipping moment, about
     12 N.m at full reach with 500 g (hand sum; printed-part mass guessed). A thrust race beside the
     rotor turns most of that into a push on the race and a pull on the rotor of about 530 N.
@@ -332,9 +340,10 @@ commit 60eb749.
     1.5 mm inside the floor's edge (1 mm on main, with the 6 mm floor): a ledge at each of the four wall
     ends, with the fillet's square end sticking out on it. main still has it.
   - J2 axis height 116.3 mm (99.1 on main): +5.5 for the bearing and floor, +11.7 for the plug.
-  - Checked: arm.py, all 8 poses clear with the three bearing rings in the list (skeleton_check.txt);
-    rest_contact.txt regenerated (the wrist's gap to the base in 'folded' is still 10.85 mm).
-    The whole-arm renders (renders/arm_*.png) are main's and show the old J2 height; not redone.
+  - Checked: arm.py, all 8 poses clear with the three bearing rings in the list (checks/skeleton_check.txt);
+    checks/rest_contact.txt regenerated (the wrist's gap to the base in 'folded' is still 10.85 mm).
+    The whole-arm renders (renders/arm_*.png, dovetail4_arm_home_iso.png) were redone at the new J2 height
+    (arm_*: views/clean_*.py, 2400 x 1600, --distance 1150, white background).
     Looked at renders/j1thrust_*.png (section through the stack, exploded, sleeve from above).
   - Not done / open:
     - Print orientation of the sleeve. Foot down: the flange's underside, where the motor seats,

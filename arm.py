@@ -9,11 +9,11 @@ import itertools
 
 from build123d import Box, Color, Compound, Cylinder, Pos, Rot
 
-import links
-import shoulder
-import wrist
-import gripper
-import gripper_mech
+from parts import links
+from parts import shoulder
+from parts import wrist
+from parts import gripper
+from parts import gripper_mech
 import lib.mgn7c_linear_guide  # noqa: F401  (named here so the sandbox bundler ships it)
 import params as P
 import lib.robstride_rs00 as RS00
@@ -172,6 +172,7 @@ def check_clashes(threshold_mm3: float = 0.5) -> int:
 if __name__ == "__main__":
     import contextlib
     import io
+    import os
 
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
@@ -190,5 +191,6 @@ if __name__ == "__main__":
         n = check_clashes()
         print(f"CLASHES (motors + printed parts): {n}")
     print(buf.getvalue())
-    with open("skeleton_check.txt", "w") as fh:
+    os.makedirs("checks", exist_ok=True)  # checks/ was missing in the sandbox when this script was the one run
+    with open("checks/skeleton_check.txt", "w") as fh:
         fh.write(buf.getvalue())
