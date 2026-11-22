@@ -75,9 +75,9 @@
   },
   "load": "selective load",
   "timings_s": {
-    "load_s": 11.54,
-    "tessellate_s": 0.24,
-    "render_s": 1.79
+    "load_s": 17.37,
+    "tessellate_s": 0.39,
+    "render_s": 2.82
   },
   "warnings": [],
   "output_dir": "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/j4-elbow-thrust-bearing/renders/sheets"

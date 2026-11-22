@@ -532,20 +532,41 @@ def _j4_cap():
 ROLL_NECK_R = 3.0  # fillet where each leg's two side faces meet the part it stands on
 
 
-def add_roll_legs(part, ov, clip):
+def _foot_fill(w, r, under_r):
+    """(x, z) outline of the fillet at the foot of a leg's side face x = w, radius r, against the
+    underside of the part above: flat at z = 0 (under_r = 0), or rounded upward from (w, 0) with
+    radius under_r about (w, under_r). The fillet is tangent to the leg's face and to that underside."""
+    cx = w + r
+    if under_r <= 0:
+        zc, tx, tz, under = -r, cx, 0.0, []
+    else:
+        zc = under_r - math.sqrt((under_r + r) ** 2 - r**2)
+        ux, uz = r / (under_r + r), (zc - under_r) / (under_r + r)  # from the underside's centre towards the fillet's
+        tx, tz = w + under_r * ux, under_r + under_r * uz
+        a1 = math.degrees(math.atan2(uz, ux))
+        under = [(w + under_r * math.cos(math.radians(t)), under_r + under_r * math.sin(math.radians(t))) for t in (-90 + (a1 + 90) * k / 6 for k in range(1, 6))]
+    f0 = math.degrees(math.atan2(tz - zc, tx - cx))
+    arc = [(cx + r * math.cos(math.radians(t)), zc + r * math.sin(math.radians(t))) for t in (f0 + (180 - f0) * k / 12 for k in range(0, 12))]
+    return [(w, zc), (w, 0.0)] + under + arc
+
+
+def add_roll_legs(part, ov, clip=None, under_r=0.0):
     """Add the two legs that hold a part on an end of the forearm's turning body. Drawn with the
     body's end face at z = 0 and the body below: a leg on each of the body's Y faces, 34 x 5.5 mm
     in section right up to the part (owner: no neck), ov long, with one dovetail pin and four M3
-    holes; an R3 fillet at the foot of each leg's two side faces, kept inside clip (a solid over
-    z = -ROLL_NECK_R .. 0 with the outline of the part's underside); the inside corner against the
-    body stays square, so the body's plain end face sits flush in it. Printed on its side (owner:
-    the screws' axes lie in the bed plane), every layer is a U of the part and its two legs."""
+    holes; an R3 fillet at the foot of each leg's two side faces, tangent to the part's underside
+    (flat, or rounded with radius under_r where it meets the leg) and kept inside clip if given (a
+    solid with the outline of the part's underside); the inside corner against the body stays
+    square, so the body's plain end face sits flush in it. Printed on its side (owner: the screws'
+    axes lie in the bed plane), every layer is a U of the part and its two legs."""
     R, half, w, r = P.RS00_R, UA_WAIST_W / 2, J4_JOINT_X, ROLL_NECK_R
     leg = Pos(0, 0, -ov) * extrude(Pos(0, (half + R) / 2) * Rectangle(2 * w, R - half), ov)
     leg = _round_corners(leg, [(-w, -ov, -1, -1), (w, -ov, 1, -1)])
-    for sx in (-1, 1):
-        fill = Pos(sx * (w + r / 2), (half + R) / 2, -r / 2) * Box(r, R - half, r) - _cyl_y(r, half - 1, R + 1, sx * (w + r), -r)
-        leg = leg + (fill & clip)
+    pts = _foot_fill(w, r, under_r)
+    for side in (pts, [(-x, z) for x, z in reversed(pts)]):
+        # Extruded both ways from the leg's mid-plane: a polygon's winding decides which way a one-sided extrude goes.
+        fill = Pos(0, (half + R) / 2, 0) * Rot(90, 0, 0) * extrude(Polygon(*side, align=None), (R - half) / 2, both=True)
+        leg = leg + (fill if clip is None else fill & clip)
     part = part + leg + Rot(0, 0, 180) * leg
     for s in (-1, 1):
         part = part + _dt_pin(s, half, -ov + DT_FIT, 0.0)  # stops just short of the socket's blind end
@@ -565,7 +586,7 @@ def _roll_end(ov):
     (owner, 2026-11-22: round, now that the wrist end is a different part and needs no nuts here)."""
     t, R, half = J4_JOINT_T, P.RS00_R, UA_WAIST_W / 2
     outline = RectangleRounded(2 * R, 2 * R, R - half + BEVEL)
-    part = add_roll_legs(extrude(outline, t), ov, Pos(0, 0, -ROLL_NECK_R) * extrude(outline, ROLL_NECK_R))
+    part = add_roll_legs(extrude(outline, t), ov, clip=Pos(0, 0, -ROLL_NECK_R) * extrude(outline, ROLL_NECK_R))
     for x, y in _ring(6, 13.5, 30):
         part = part - Pos(x, y, t / 2) * Cylinder(SCREW_R, t + 2)
         part = part - Pos(x, y, (ROLL_POCKET - 1) / 2) * Cylinder(CAP_HEAD_R, ROLL_POCKET + 1)

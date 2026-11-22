@@ -512,6 +512,19 @@ commit 60eb749.
       gripper motor are fed is not decided. Plug size is assumed, not measured; no plug or cable is modelled.
     - Export redone: 26 + 4 STLs; wrist_j5_bracket.stl is now turned lid face up; forearm_roll_end.stl is
       replaced by forearm_roll_end_j4.stl.
+    - Later the same day (owner, on renders/arm_work_iso.png): "10 mm plug pls" and clean up the bracket's lower
+      corner. Plug under J5: params.J5_PLUG_H = 10 (J2's swing clearance keeps L_PLUG_H = 15, the agent's reading;
+      owner to confirm), so the floor is 8 mm, the body's upper end 180.5, and the numbers above for the 13 mm
+      floor are superseded: bracket 60 g, J2 at full reach 8.00 N.m, payload at J2's rated torque 0.90 kg, moving
+      mass 2884 g; the 10 mm plug box clears bracket and body by 1.0 mm. Corner: the cone on the floor's four
+      corners is removed (it met the 45 deg end cuts and the walls' bevel in small facets); the outline seen along
+      J5's axis has its two lower corners rounded with 11.5 mm, from the 57 mm sides in to the 34 mm legs, the same
+      radius as the J4 end piece's plate, and the R3 fillets at the legs' feet run tangent into it. This drops the
+      coned corners the agent had said it would keep. All checks rerun on this version: arm.py 0 clashes in 8
+      poses, body_check and dovetail_check 0 failures, j4_elbow_check 0 overlapping pairs, the rest as before.
+      A first build of this change put the foot fillets on the wrong side of the legs (four fins past the walls;
+      a polygon's winding flipped a one-sided extrude); found on the inspection sheet, not by any check, and fixed
+      before commit (links.add_roll_legs now extrudes them both ways from the leg's mid-plane).
   - Still not updated on this branch: README's text ("roll motor at the wrist").
 
 ## Open

@@ -74,12 +74,13 @@ RS10P_STATOR_Y = -((RS10P_BODY_L + RS10P_ROTOR_H) / 2.0 - RS10P_ROTOR_H)  # -28.
 # Its floor sits straight on the body's end; the frame L4 is the floor's underside. J5 is turned a
 # quarter turn about its own axis, so one of its two plugs points down into a slot through the floor:
 # a bent XT30 head sits in the slot and its cable drops through the middle into the forearm body.
-# The floor is as thick as that plug needs: L_PLUG_H (the owner's 15 mm assumption) less the SADDLE
-# gap under the barrel, plus 1 mm, so the plug's head stops short of the body's end.
+# The floor is as thick as that plug needs: J5_PLUG_H less the SADDLE gap under the barrel, plus 1 mm,
+# so the plug's head stops short of the body's end.
 J5_CLOCK = 90.0  # deg about J5's own axis: its -X plug points down (-Z of the wrist frame), its +X plug up
-WRIST_FLOOR_T = L_PLUG_H - SADDLE + 1.0  # 13.0
-J4_TO_J5 = WRIST_FLOOR_T + SADDLE + RS00_R  # 44.5, wrist frame L4 (the body's end) -> J5 axis
-WRIST_BASE_Z = FOREARM_L - J4_TO_J5  # 175.5 along the forearm from J3: origin of L4, and the turning body's upper end
+J5_PLUG_H = 10.0  # owner, 2026-11-22: the bent plug under J5 stands 10 mm off the barrel (J2's swing clearance keeps L_PLUG_H = 15)
+WRIST_FLOOR_T = J5_PLUG_H - SADDLE + 1.0  # 8.0
+J4_TO_J5 = WRIST_FLOOR_T + SADDLE + RS00_R  # 39.5, wrist frame L4 (the body's end) -> J5 axis
+WRIST_BASE_Z = FOREARM_L - J4_TO_J5  # 180.5 along the forearm from J3: origin of L4, and the turning body's upper end
 J4_CUP_H = 36.0  # cup wall up the motor, as long as the elbow plates' feet (the motor's last 15 mm stand clear)
 J4_CUP_FLOOR = 6.0  # cup floor under J4's rear cap, below z = 0
 J4_CUP_WALL, J4_CUP_FIT = 3.0, 0.15  # wall round the barrel, air round it
