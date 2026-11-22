@@ -34,7 +34,7 @@ turret fork changes shape.
 | R11 | No trough in the fork floor. J2 is raised until its outward plug clears the floor, assuming the bent XT30 (2+2) plug and cable stand 15 mm off the barrel, plus 1.5 mm. | owner |
 | R12 | The four sloping edges of the fork's two walls have the same slope (both walls one outline, 21 mm round end), for rest blocks later. | owner |
 | R13 | Fork walls are full floor width up to the floor's top; the inside fillet follows the wall's outline (no ledge at the wall ends). | owner |
-| R15 | Sleeve is square outside with rounded vertical edges (11 mm, agent's radius); the foot extends from the square into a rectangle; ribs stand square on the flat +/-Y faces. | owner |
+| R15 | Sleeve is square outside with rounded vertical edges (11 mm, agent's radius); the foot extends from the square into a rectangle; one 24 mm wide rib per side, square on the flat +/-Y face, between the foot's two screws. | owner |
 | R14 | J2 axis height 116.3 mm (99.1 on `main`). | follows |
 
 ## Not in scope / not done

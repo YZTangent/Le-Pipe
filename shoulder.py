@@ -62,8 +62,9 @@ FLANGE_L = 100.0  # ESTIMATE (owner gave no size), along Y
 FLANGE_CORNER_R = 8.0
 FLANGE_HOLE_R = 2.75  # 4 x M5 to the board
 FLANGE_HOLE_X, FLANGE_HOLE_Y = 20.0, 42.0
-RIB_T, RIB_TOP = 4.0, 40.0  # ribs from the sleeve's +/-Y faces out along the foot
-RIB_X = 10.0  # two ribs per side, square to the face, between the foot's screws (x = +/-20)
+# One wide rib per side (owner, 2026-11-22), square on the sleeve's +/-Y face, between the foot's two screws
+# (x = +/-20): 24 mm leaves 3 mm beside a 10 mm washer under each screw head.
+RIB_W, RIB_TOP = 24.0, 40.0
 
 # --- Turret fork (J2 frame: J2 axis along Y through the origin, Z up, J1 axis = Z)
 FORK_IN = K.PIVOT_IN  # 36.3, inner faces of the walls
@@ -98,11 +99,10 @@ def base_sleeve():
     z_rim = z_seat + POCKET_DEPTH
     part = extrude(RectangleRounded(2 * CUP_R_OUT, 2 * CUP_R_OUT, SLEEVE_CORNER_R), z_rim)
     part = part + extrude(RectangleRounded(FLANGE_D, FLANGE_L, FLANGE_CORNER_R), foot)
-    rib = Polygon((CUP_R_OUT - 0.5, foot), (FLANGE_L / 2 - 2.0, foot), (CUP_R_OUT - 0.5, RIB_TOP), align=None)
-    rib = K._prism(rib, -RIB_T / 2, RIB_T / 2)  # in the (x, z) plane, pointing along +X
+    rib = Polygon((CUP_R_OUT - 0.5, foot), (FLANGE_L / 2, foot), (CUP_R_OUT - 0.5, RIB_TOP), align=None)  # toe flush with the foot's edge (owner)
+    rib = K._prism(rib, -RIB_W / 2, RIB_W / 2)  # in the (x, z) plane, pointing along +X
     for ang in (90, 270):  # onto the +Y and -Y faces
-        for x in (-RIB_X, RIB_X):
-            part = part + Pos(x, 0, 0) * Rot(0, 0, ang) * rib
+        part = part + Rot(0, 0, ang) * rib
     part = part - K._cyl_z(CUP_R_IN, -1.0, z_face)  # the motor's bore, open underneath; its roof is the flange
     part = part - K._cyl_z(ROTOR_BORE_R, z_face - 1, z_rim + 1)
     part = part - K._cyl_z(POCKET_R, z_seat, z_rim + 1)  # bearing pocket
