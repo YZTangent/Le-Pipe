@@ -356,6 +356,23 @@ commit 60eb749.
     - Sleeve wall is two C-halves below 21 mm (window notches); foot lobes join only through it.
     - Nothing sized for load; no screws modelled; bearing sizes are catalogue values.
 
+- 2026-11-22, finger face plate (owner: "the big face is directly connected to the mount via a chamfer";
+  branch explore/finger-face-chamfer, docs/changes/2026-11-22-finger-face-chamfer-requirement.md):
+  - The 40 mm face plate now stands on the finger's foot. Before, it started 16 mm above the block and
+    only the 25 mm spine joined it to the foot, with a gap 9.6 mm high under each wing.
+  - One 45 deg chamfer across the full 40 mm joins the foot's front edge to the gripping face: 5 mm out
+    over 5 mm of height, 6.4 .. 11.4 mm above the block (gripper_mech.FINGER_FACE_Z). The old slope at
+    16 .. 21.4 mm is gone; the gripping face is flat and full width from 11.4 mm up.
+  - Unchanged: foot, screw positions, spine, back slope, slot, tip, pad, jaw block, linkage, opening.
+    The wings' back face is still at x = -9, the edge of the room round the screw heads.
+  - The foot's corners are rounded 3.5 mm and the wings above them are square, so at each front corner
+    the wing's lower edge stands up to 1.0 mm outside the foot's corner. Left as is for the owner to judge.
+  - Checked: views/gripper_mech_view.py at five openings, no overlap involving the fingers (it reports
+    grip_crank / el05_grip, 12 .. 113 mm3; the same on main before this change, not looked into here).
+    arm.py: all 8 poses clear, checks/skeleton_check.txt unchanged.
+    Looked at renders/grip_finger_sheet.png and renders/grip_mech_open_iso.png. The whole-arm renders
+    (renders/arm_*.png, dovetail4_arm_home_iso.png) were redone.
+
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
   rectangular one): J2's and J3's body-facing plugs point at the body's end wall, outside its cable opening;
