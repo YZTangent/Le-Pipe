@@ -1,4 +1,4 @@
-forearm_j4_mount           solids=1 valid=True volume=  48.2 cm3  z   -6.0..  36.0  x  -31.6..  31.6  y  -36.3..  36.3
+forearm_j4_mount           solids=1 valid=True volume=  46.0 cm3  z   -6.0..  36.0  x  -31.6..  31.6  y  -36.3..  36.3
 forearm_plate_j3_drive     solids=1 valid=True volume=  32.4 cm3  z  -23.0..  41.0  x  -17.0..  89.5  y  -42.3.. -30.3
 forearm_plate_j3_bearing   solids=1 valid=True volume=  24.4 cm3  z  -19.0..  42.5  x  -17.0..  85.5  y   32.3..  44.3
 forearm_j4_cap             solids=1 valid=True volume=   7.7 cm3  z   51.1..  58.6  x  -28.5..  28.5  y  -28.5..  28.5
@@ -17,4 +17,7 @@ gap forearm_roll_end_j4 ~ forearm_j4_cap: 1.50 mm
 gap forearm_roll_end_j4 ~ axk3552_stack: 0.00 mm
 gap forearm_j4_cap ~ rs00_j4: 0.00 mm
 gap forearm_j4_mount ~ rs00_j4: 0.00 mm
+bearing washer face: 1162 mm2; needle track (39..51 mm): 848 mm2
+cap under the lower washer (seat less the six counterbores): 930 mm2
+turning end piece over the upper washer: 1162 mm2
 J4 rear cap 0.0, stator face 51.1, rotor face 52.1, bearing seat 56.1, roll end piece from 60.1, wrist frame 182.5 (mm from the J3 axis along the forearm)

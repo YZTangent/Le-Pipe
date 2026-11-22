@@ -15,7 +15,7 @@ Screws: M3 through the body's wall into hex nuts in pockets inside it, for the p
 
 import math
 
-from build123d import Box, Circle, Cone, Cylinder, Polygon, Pos, Rectangle, RectangleRounded, RegularPolygon, Rot, Solid, extrude
+from build123d import Box, Circle, Cone, Cylinder, Polygon, Pos, Rectangle, RectangleRounded, RegularPolygon, Rot, Solid, extrude, fillet
 
 import params as P
 
@@ -514,7 +514,8 @@ ROLL_SPACER_R = 17.4  # spacer on the J4 rotor; the bearing's 35 mm bore runs on
 
 
 CUP_SEAT = ELBOW_IN  # 36.3: the elbow plates lie flat on the cup's two seats, no pad under them
-CUP_WINDOW_W, CUP_WINDOW_H = 20.0, 18.0  # opening in the cup wall for each of J4's two plugs (+/-X, just above the rear cap)
+CUP_SEAT_FILLET = 3.0  # radius where each seat's side face runs into the round wall
+CUP_WINDOW_W = 20.0  # width of the slot in the cup wall for each of J4's two plugs (+/-X), from the floor to the rim
 
 
 def _j4_mount():
@@ -522,12 +523,15 @@ def _j4_mount():
     wall J4_CUP_H up the barrel from a floor under the rear cap (4 x M3 up through the floor, heads
     sunk underneath). On each Y side a flat seat, 34 mm wide like every plate's foot, with the
     dovetail socket (open underneath) and four M3 holes; their nuts sit in pockets in the bore
-    wall and are trapped once the motor is in. Windows in the wall on +/-X for the two plugs."""
+    wall and are trapped once the motor is in. A slot in the wall on +/-X for each plug, open to the rim."""
     h, floor = P.J4_CUP_H, P.J4_CUP_FLOOR
     r_in = P.RS00_R + P.J4_CUP_FIT
     r_out = r_in + P.J4_CUP_WALL
-    part = _cyl_z(r_out, -floor, h)
-    part = part + Pos(0, 0, (h - floor) / 2) * Box(2 * HW, 2 * CUP_SEAT, h + floor)  # the two seats
+    section = Circle(r_out) + Rectangle(2 * HW, 2 * CUP_SEAT)  # round wall + the two seats
+    y_meet = math.sqrt(r_out**2 - HW**2)  # where each seat's side face meets the round wall
+    inside = [v for v in section.vertices() if abs(abs(v.X) - HW) < 0.01 and abs(abs(v.Y) - y_meet) < 0.01]
+    section = fillet(inside, CUP_SEAT_FILLET)  # owner, 2026-11-22: soften those four inside corners
+    part = Pos(0, 0, -floor) * extrude(section, h + floor)
     part = part - _cyl_z(r_in, 0.0, h + 1)
     nut = RegularPolygon(NUT_AF / math.sqrt(3), 6)
     for s in (-1, 1):
@@ -537,7 +541,8 @@ def _j4_mount():
             for z in (SCREW_END, h - SCREW_END):
                 part = part - _cyl_y(SCREW_R, s * (y_bore - 2), s * (CUP_SEAT + 1), x, z)
                 part = part - _prism(Pos(x, z) * nut, s * (y_bore - 2), s * (y_bore + NUT_H))
-        part = part - Pos(s * (r_in + r_out) / 2, 0, CUP_WINDOW_H / 2) * Box(P.J4_CUP_WALL + 4, CUP_WINDOW_W, CUP_WINDOW_H)
+        # Slot for each plug, open all the way up to the cup's rim (owner, 2026-11-22: nothing above the plug, so the XT30 cable can run straight up).
+        part = part - Pos(s * (r_in + r_out) / 2, 0, (h + 1) / 2) * Box(P.J4_CUP_WALL + 4, CUP_WINDOW_W, h + 1)
     for x, y in _ring(4, 19.0, 45):  # RS00 rear cap: 4 x M3 on a 38 mm circle
         part = part - Pos(x, y, -floor / 2) * Cylinder(SCREW_R, floor + 2)
         part = part - Pos(x, y, -floor + 1.6 - 1) * Cylinder(3.0, 3.2 + 2)

@@ -35,6 +35,14 @@ for a, b in (
     ("forearm_j4_mount", "rs00_j4"),
 ):
     out.append(f"gap {a} ~ {b}: {parts[a].distance_to(parts[b]):.2f} mm")
+from build123d import Pos  # noqa: E402
+
+axk, cap, end = parts["axk3552_stack"], parts["forearm_j4_cap"], parts["forearm_roll_end_j4"]
+under = (Pos(0, 0, -0.1) * axk) & cap  # 0.1 mm slice of the cap right under the bearing's lower washer
+over = (Pos(0, 0, 0.1) * axk) & end  # same, of the turning end piece right above the upper washer
+out.append(f"bearing washer face: {3.141592653589793 * (P.AXK_OUT_R**2 - P.AXK_BORE_R**2):.0f} mm2; needle track (39..51 mm): {3.141592653589793 * (25.5**2 - 19.5**2):.0f} mm2")
+out.append(f"cap under the lower washer (seat less the six counterbores): {under.volume / 0.1:.0f} mm2")
+out.append(f"turning end piece over the upper washer: {over.volume / 0.1:.0f} mm2")
 out.append(f"J4 rear cap {P.J4_STATOR_Z - P.RS00_BODY_L:.1f}, stator face {P.J4_STATOR_Z:.1f}, rotor face {P.J4_ROTOR_Z:.1f}, bearing seat {P.J4_STATOR_Z + P.J4_CAP_T:.1f}, roll end piece from {P.J4_HUB_Z:.1f}, wrist frame {P.WRIST_BASE_Z:.1f} (mm from the J3 axis along the forearm)")
 print("\n".join(out))
 os.makedirs("checks", exist_ok=True)
