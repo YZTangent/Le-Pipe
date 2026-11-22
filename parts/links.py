@@ -444,11 +444,12 @@ def _hull(points):
     return lower[:-1] + upper[:-1]
 
 
-def _elbow_plate(s, lobe_r):
+def _elbow_plate(s, lobe_r, seat=None):
     """Dog-leg plate on side s: round lobe on the J3 axis tapering straight down to a foot on
     the forearm body's side face (teardrop outline). The foot is 34 mm wide like every plate's
     tongue and ELBOW_OV long, corners rounded, and stands on a pad 34 mm x ELBOW_OV."""
     e, ov, r = P.ELBOW_OFFSET, ELBOW_OV, PLATE_CORNER_R
+    seat = UA_SEAT if seat is None else seat  # face the foot sits on
     arc = lambda cx, cz, rad: [
         (cx + rad * math.cos(math.radians(a)), cz + rad * math.sin(math.radians(a))) for a in range(0, 360, 5)
     ]
@@ -462,11 +463,12 @@ def _elbow_plate(s, lobe_r):
     outline = arc(e, 0, lobe_r) + foot + arc(-HW + r, far_z, r)
     sketch = Polygon(*_hull(outline), align=None) + Pos(e, 0) * Circle(lobe_r)
     plate = _prism(sketch, s * ELBOW_IN, s * (ELBOW_IN + PLATE_T))
-    plate = plate + _prism(Polygon(*_hull(foot), align=None), s * UA_SEAT, s * ELBOW_IN)  # pad down to the body's face
-    plate = plate + _dt_pin(s, UA_SEAT, 0, ov - DT_FIT)  # stops just short of the socket's blind end
+    if seat < ELBOW_IN - 1e-6:
+        plate = plate + _prism(Polygon(*_hull(foot), align=None), s * seat, s * ELBOW_IN)  # pad down to the seat
+    plate = plate + _dt_pin(s, seat, 0, ov - DT_FIT)  # stops just short of the socket's blind end
     for x in (-SCREW_X, SCREW_X):
         for z in (SCREW_END, ov - SCREW_END):
-            plate = plate - _cyl_y(SCREW_R, s * UA_SEAT, s * (ELBOW_IN + PLATE_T + 1), x, z)
+            plate = plate - _cyl_y(SCREW_R, s * seat, s * (ELBOW_IN + PLATE_T + 1), x, z)
     return plate
 
 
@@ -511,25 +513,34 @@ CAP_HEAD_R, CAP_HEAD_SINK = 3.0, 3.2  # M3 cap heads, 0.2 below the bearing seat
 ROLL_SPACER_R = 17.4  # spacer on the J4 rotor; the bearing's 35 mm bore runs on it
 
 
+CUP_SEAT = ELBOW_IN  # 36.3: the elbow plates lie flat on the cup's two seats, no pad under them
+CUP_WINDOW_W, CUP_WINDOW_H = 20.0, 18.0  # opening in the cup wall for each of J4's two plugs (+/-X, just above the rear cap)
+
+
 def _j4_mount():
-    """Block between the elbow plates and J4: a short piece of body section the plates' dovetail
-    pins slide into (open at z = 0) and screw onto (4 x M3 into nuts each side), with an end wall
-    bolted to J4's rear cap (4 x M3, heads inside the block). Open underneath; a cable slot in both X walls."""
-    L, t = P.J4_MOUNT_L, P.J4_MOUNT_END_T
-    part = _round_solid(0.0, L + t, HALF_T, UA_SEAT, BEVEL) + _cyl_z(P.RS00_R, L, L + t)
-    y_in = UA_SEAT - PLATE_WALL
-    part = part - Pos(0, 0, (L - 1) / 2) * Box(2 * (HALF_T - WALL_T), 2 * y_in, L + 1)
+    """Cup round the J4 motor (owner, 2026-11-22: the dovetailed part wraps the actuator). A round
+    wall J4_CUP_H up the barrel from a floor under the rear cap (4 x M3 up through the floor, heads
+    sunk underneath). On each Y side a flat seat, 34 mm wide like every plate's foot, with the
+    dovetail socket (open underneath) and four M3 holes; their nuts sit in pockets in the bore
+    wall and are trapped once the motor is in. Windows in the wall on +/-X for the two plugs."""
+    h, floor = P.J4_CUP_H, P.J4_CUP_FLOOR
+    r_in = P.RS00_R + P.J4_CUP_FIT
+    r_out = r_in + P.J4_CUP_WALL
+    part = _cyl_z(r_out, -floor, h)
+    part = part + Pos(0, 0, (h - floor) / 2) * Box(2 * HW, 2 * CUP_SEAT, h + floor)  # the two seats
+    part = part - _cyl_z(r_in, 0.0, h + 1)
     nut = RegularPolygon(NUT_AF / math.sqrt(3), 6)
     for s in (-1, 1):
-        part = part - _dt_pin(s, UA_SEAT, -1.0, L, DT_FIT)
+        part = part - _dt_pin(s, CUP_SEAT, -floor - 1, h, DT_FIT)
         for x in (-SCREW_X, SCREW_X):
-            for z in (SCREW_END, L - SCREW_END):
-                part = part - _cyl_y(SCREW_R, s * (y_in - 1), s * (UA_SEAT + 1), x, z)
-                part = part - _prism(Pos(x, z) * nut, s * (y_in - 3), s * (y_in + NUT_H))
-        part = part - _slot_x(s * (HALF_T - WALL_T / 2), WALL_T + 2, L / 2, SLOT_W, 20.0, SLOT_CORNER_R)
+            y_bore = math.sqrt(r_in**2 - x**2)  # bore wall at this screw
+            for z in (SCREW_END, h - SCREW_END):
+                part = part - _cyl_y(SCREW_R, s * (y_bore - 2), s * (CUP_SEAT + 1), x, z)
+                part = part - _prism(Pos(x, z) * nut, s * (y_bore - 2), s * (y_bore + NUT_H))
+        part = part - Pos(s * (r_in + r_out) / 2, 0, CUP_WINDOW_H / 2) * Box(P.J4_CUP_WALL + 4, CUP_WINDOW_W, CUP_WINDOW_H)
     for x, y in _ring(4, 19.0, 45):  # RS00 rear cap: 4 x M3 on a 38 mm circle
-        part = part - Pos(x, y, L + t / 2) * Cylinder(SCREW_R, t + 2)
-        part = part - Pos(x, y, L + 1.6 - 1) * Cylinder(3.0, 3.2 + 2)
+        part = part - Pos(x, y, -floor / 2) * Cylinder(SCREW_R, floor + 2)
+        part = part - Pos(x, y, -floor + 1.6 - 1) * Cylinder(3.0, 3.2 + 2)
     return part
 
 
@@ -546,18 +557,18 @@ def _j4_cap():
 
 
 def forearm_parts(explode: float = 0.0) -> list:
-    """Fixed half of the forearm (on the J3 output): elbow plates, the block they hold, the
+    """Fixed half of the forearm (on the J3 output): elbow plates, the cup they hold round J4, the
     bearing cap on J4's front, the thrust bearing. Z = forearm axis, J3 axis at x = +ELBOW_OFFSET, z = 0.
     Returns [(label, solid, colour)]."""
     e = P.ELBOW_OFFSET
-    drive = _elbow_plate(-1, ELBOW_LOBE_DRIVE)
+    drive = _elbow_plate(-1, ELBOW_LOBE_DRIVE, CUP_SEAT)
     rotor_y = P.RS10P_STATOR_Y - P.RS10P_ROTOR_H
     drive = drive + _cyl_y(17.0, -ELBOW_IN, rotor_y, e, 0.0)  # hub reaching the J3 rotor
     y_out = -ELBOW_IN - PLATE_T
     for x, z in _ring(6, 13.5, 30):  # J3 rotor: 6 x M4 on a 27 mm circle through plate and hub, cap heads sunk flush outside
         drive = drive - _cyl_y(M4_R, y_out - 1, rotor_y + 1, e + x, z)
         drive = drive - _cyl_y(M4_HEAD_R, y_out + M4_HEAD_SINK, y_out - 1, e + x, z)
-    bearing = _elbow_plate(1, ELBOW_LOBE_BEARING)
+    bearing = _elbow_plate(1, ELBOW_LOBE_BEARING, CUP_SEAT)
     bearing = bearing + _cyl_y(ELBOW_LOBE_BEARING - 3.0, ELBOW_IN + PLATE_T - 0.5, ELBOW_IN + ELBOW_BEARING_T, e, 0.0)
     bearing = b608_seat(bearing, e, 0.0, ELBOW_IN + ELBOW_BEARING_T)  # 608 seat, as at J5
     seat_z = P.J4_STATOR_Z + P.J4_CAP_T
@@ -579,17 +590,16 @@ def forearm_roll_parts() -> list:
     bolted through the spacer to the rotor, riding on the thrust bearing; a plain 46 x 46 body
     with lid; the same end piece again at the top, where the wrist bracket bolts on.
     Returns [(label, solid, colour)]."""
-    z0 = P.J4_HUB_Z + J4_JOINT_T  # 108.1, body's lower end
+    z0 = P.J4_HUB_Z + J4_JOINT_T  # 66.1, body's lower end
     z1 = P.WRIST_BASE_Z + P.J4_SPACER_T - J4_JOINT_T  # 177.5, body's upper end
-    zm, half = (z0 + z1) / 2, UA_WAIST_W / 2
-    ov = zm - z0  # the two end pieces' legs meet at mid-body
+    half, ov = UA_WAIST_W / 2, J4_JOINT_OV
     near, far = SCREW_END + J4_JOINT_FILLET, ov - SCREW_END
     body, lid = _body(
         UA_SEAT,
         half,
         z0,
         z1,
-        [(z0, zm, half, (z0 + near, z0 + far)), (zm, z1, half, (z1 - far, z1 - near))],
+        [(z0, z0 + ov, half, (z0 + near, z0 + far)), (z1 - ov, z1, half, (z1 - far, z1 - near))],
         end_open=(False, False),  # the end pieces cover both ends
     )
     end = _j4_joint(0.0, half, ov, "rotor")

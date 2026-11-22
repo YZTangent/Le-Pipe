@@ -410,32 +410,41 @@ commit 60eb749.
   - Not done: nothing sized for load (tongues are 5.7 mm thick cantilevers; the four plate screws are all behind the
     cup); print orientation and fits untried; no STL export; no cable route.
 - 2026-11-21, EXPERIMENT, branch explore/j4-elbow-thrust-bearing (owner; not merged; would replace "J4 moved to
+- 2026-11-21 / 22, EXPERIMENT, branch explore/j4-elbow-thrust-bearing (owner; not merged; would replace "J4 moved to
   the wrist end", 2026-11-20). J4 back at the elbow end of the forearm, the forearm turning on J4's rotor and leaning
   on a thrust bearing on J4's front face. Shape draft only: nothing sized for load, no print fits, no hardware list.
   - Owner decisions: AXK3552 needle thrust bearing (35 x 52 x 2) with two AS3552 washers; it sits on a printed PETG
     cap screwed to J4's stator face with the six front M3 cap screws, heads flush under the bearing (nothing runs on
-    the motor itself); J4 held by its rear cap, on a part that takes the elbow plates' dovetail + 4 screws.
-  - Fixed side (parts/links.py, forearm_parts): forearm_j4_mount, a 36 mm block of body section (57.6 wide) that the
-    two unchanged elbow plates slide onto, open underneath, cable slot in both X walls, 6 mm end wall on J4's rear cap
-    (4 x M3 from inside). forearm_j4_cap: 5 mm, 37 mm bore, 3.2 mm counterbores, 2.5 mm rim round the lower washer.
+    the motor itself); J4 held by its rear cap; the elbow plates keep their dovetail + 4 screws; and (2026-11-22, on
+    the render of the first draft) the dovetailed part wraps the actuator instead of sitting behind it.
+  - First draft (commit 1682691, rejected by the owner on its render): a 36 mm block of body section behind the
+    motor, the plates on the block, J4's rotor face 94.1 mm from the J3 axis.
+  - Fixed side now (parts/links.py, forearm_parts): forearm_j4_mount, a cup round the J4 motor: 3 mm round wall
+    36 mm up the barrel, 0.15 mm air, 6 mm floor under the rear cap (4 x M3 up through the floor, heads sunk
+    underneath), a flat seat 34 mm wide on each Y side at 36.3 mm from the axis with the dovetail socket (open
+    underneath) and four M3 holes; the nuts sit in pockets in the bore wall and are trapped by the motor; 3.5 mm of
+    wall between socket and bore; a 20 x 18 window in the wall on +/-X for each plug. The elbow plates lie flat on
+    the seats: their 7.5 mm pads are gone, nothing else about them changed. forearm_j4_cap: 5 mm, 37 mm bore,
+    3.2 mm counterbores, 2.5 mm rim round the lower washer.
   - Turning side (forearm_roll_parts): forearm_roll_spacer (8 mm, 34.8 mm, on the rotor; the bearing's bore runs on
-    it); forearm_body, a plain 46 x 46 body with lid, 69.4 mm long; one end piece used twice (57 mm disc + two legs,
-    dovetail + 4 screws each side, legs meeting at mid-body; six hex pockets on the rotor's 27 mm circle that take
-    an M3 cap head at the J4 end and an M3 nut at the wrist end). The wrist bracket bolts to the upper end piece; the
-    1 mm wrist_j4_spacer is no longer drawn. Wrist, J5, J6, gripper and the J3-to-J5 220 mm are unchanged.
-  - Stations from the J3 axis along the forearm: J4 rear cap 42.0, rotor face 94.1 (was 182.5), bearing seat 98.1,
-    turning end piece from 102.1, wrist frame 182.5. Agent's numbers, not owner's: cap 5 mm, rim, spacer 34.8, block
-    36 mm, body 46 x 46, preload by steel shims between rotor and spacer (not drawn), light preload 50-100 N.
+    it); forearm_body, a plain 46 x 46 body with lid, 111.4 mm long; one end piece used twice (57 mm disc + two
+    36 mm legs, dovetail + 4 screws each side; six hex pockets on the rotor's 27 mm circle that take an M3 cap head
+    at the J4 end and an M3 nut at the wrist end). The wrist bracket bolts to the upper end piece; the 1 mm
+    wrist_j4_spacer is no longer drawn. Wrist, J5, J6, gripper and the J3-to-J5 220 mm are unchanged.
+  - Stations from the J3 axis along the forearm: J4 rear cap 0.0, rotor face 52.1 (was 182.5), bearing seat 56.1,
+    turning end piece from 60.1, wrist frame 182.5. Agent's numbers, not owner's: cup wall, floor and height, seat
+    at 36.3, windows, cap 5 mm, rim, spacer 34.8, body 46 x 46, preload by steel shims between rotor and spacer
+    (not drawn), light preload 50-100 N.
   - Checks: checks/j4_elbow_check.txt (every part one valid solid, 0 overlapping pairs, gaps round the bearing);
     arm.py's clash check, all 8 poses clear; checks/loads.py (new: static holding torques, also run on the old
     layout in commit c3773e0). Result against the old layout, 70 % solid PETG guess, no screws or cables:
-    J2 at full reach 8.18 -> 8.16 N.m, J3 forearm level 3.54 -> 3.39 N.m, payload that brings J2 to rated torque
-    0.88 kg both; the forearm's printed parts and bearing are 63 g heavier, which eats the gain from moving the
-    motor 88 mm. Bending at J4's face 1.07 -> 2.04 N.m unloaded, 5.59 N.m with 1 kg: 91 N and 249 N on the bearing's
-    22.5 mm track.
+    J2 at full reach 8.18 -> 8.04 N.m, J3 forearm level 3.54 -> 3.25 N.m, payload that brings J2 to rated torque
+    0.88 -> 0.90 kg; moving mass 2781 -> 2856 g (the longer turning body, its two end pieces and the bearing eat
+    most of the gain from moving the motor 130 mm). Bending at J4's face 1.07 -> 2.52 N.m unloaded, 6.48 N.m with
+    1 kg: 112 N and 288 N on the bearing's 22.5 mm track.
   - Not updated on this branch (they still describe the old forearm and will fail or mislead): body_check.py,
     dovetail_check.py, rest_contact.py, forearm_view.py, forearm_whole_view.py, j4_view.py, bracket_j4_view.py,
-    exploded.py, README, and every render except renders/j4elbow_*.png.
+    exploded.py, README, and every render except renders/j4elbow_*.png and renders/sheets/.
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the

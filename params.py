@@ -65,8 +65,9 @@ RS10P_STATOR_Y = -((RS10P_BODY_L + RS10P_ROTOR_H) / 2.0 - RS10P_ROTOR_H)  # -28.
 
 # --- J4: RS00 forearm roll, at the ELBOW end of the forearm (owner, 2026-11-21, EXPERIMENT on
 # branch explore/j4-elbow-thrust-bearing; replaces "J4 at the wrist end", 2026-11-20).
-# Fixed to the elbow: a short block the two elbow plates slide onto (dovetail + 4 screws each),
-# with J4's rear cap bolted to the block's end wall. On J4's front face: a printed cap held by the
+# Fixed to the elbow: a cup round the J4 motor's body (owner, 2026-11-22: the dovetailed part wraps
+# the actuator). The two elbow plates slide onto dovetail seats on the cup's sides (4 screws each),
+# and J4's rear cap is bolted to the cup's floor. On J4's front face: a printed cap held by the
 # six stator screws; an AXK3552 needle thrust bearing (35 x 52 x 2, two 1 mm washers) sits on the
 # cap. The whole forearm beyond turns on J4's rotor and leans on that bearing.
 # The wrist is unchanged: its frame L4 stays WRIST_BASE_Z along the forearm, where J4's rotor face
@@ -75,14 +76,15 @@ J4_SPACER_T = 1.0  # wrist bracket floor starts this far above L4 (was a spacer 
 J4_BRACKET_BASE_T = 5.0  # wrist bracket floor
 J4_TO_J5 = J4_SPACER_T + J4_BRACKET_BASE_T + SADDLE + RS00_R  # 37.5, wrist frame L4 -> J5 axis
 WRIST_BASE_Z = FOREARM_L - J4_TO_J5  # 182.5 along the forearm from J3: origin of L4
-J4_MOUNT_L = 36.0  # block on the elbow plates, as long as their feet
-J4_MOUNT_END_T = 6.0  # its end wall, on J4's rear cap
-J4_STATOR_Z = J4_MOUNT_L + J4_MOUNT_END_T + RS00_BODY_L  # 93.1 (was 181.5)
-J4_ROTOR_Z = J4_STATOR_Z + RS00_ROTOR_H  # 94.1 (was 182.5)
+J4_CUP_H = 36.0  # cup wall up the motor, as long as the elbow plates' feet (the motor's last 15 mm stand clear)
+J4_CUP_FLOOR = 6.0  # cup floor under J4's rear cap, below z = 0
+J4_CUP_WALL, J4_CUP_FIT = 3.0, 0.15  # wall round the barrel, air round it
+J4_STATOR_Z = RS00_BODY_L  # 51.1: J4's rear cap is level with the J3 axis (was 181.5)
+J4_ROTOR_Z = J4_STATOR_Z + RS00_ROTOR_H  # 52.1 (was 182.5)
 J4_CAP_T = 5.0  # printed cap on the stator face: 3.2 mm counterbores for the M3 cap heads + 1.8 mm under them
 AXK_BORE_R, AXK_OUT_R, AXK_STACK = 17.5, 26.0, 4.0  # AXK3552 + 2 x AS3552
 AXK_TRACK_R = 22.5  # middle of the needle track (39 .. 51 mm)
-J4_HUB_Z = J4_STATOR_Z + J4_CAP_T + AXK_STACK  # 102.1: underside of the part that rides on the bearing
+J4_HUB_Z = J4_STATOR_Z + J4_CAP_T + AXK_STACK  # 60.1: underside of the part that rides on the bearing
 
 # --- Elbow offset (owner decision: in-plane, PiPER-style, so the arm can fold).
 # The forearm axis is shifted perpendicular to itself, in the plane of motion, so that at
