@@ -101,7 +101,9 @@ SNAP_X, SNAP_R = 70.0, 2.0  # groove in each side of the arm (owner: bigger); th
 # tip), no round access bores. The finger is a full-width foot on the block, a spine up the
 # middle, and a full-width face plate carrying the gripping face. The face plate stands on the
 # foot (owner, 2026-11-22; it started 16 mm above the block before, with a gap under its wings)
-# and a 45 deg chamfer across the full width joins the foot's front edge to the gripping face.
+# and a 45 deg chamfer across the full width joins the foot's front face to the gripping face.
+# The chamfer starts halfway up the foot (owner, same day: "more connection with the foot"; it
+# started at the foot's top first), so the face plate also lies against the foot's front face.
 # The four screws stand on the foot in the open corners beside the spine and behind the face
 # plate, reached straight from above.
 FINGER_XY = [(x, sy * 15.5) for x in (-6.0, 6.5) for sy in (-1, 1)]  # Maker Arm: (+/-8, +/-16)
@@ -110,7 +112,8 @@ FINGER_SEAT = 6.4  # foot thickness = plastic under the screw heads
 FINGER_HEAD_R = 3.0  # room round an M3 cap head (5.5 mm)
 FINGER_SPINE_HW = 15.5 - FINGER_HEAD_R  # 12.5: the spine is 25 mm wide
 FINGER_WING_X = -6.0 - FINGER_HEAD_R  # -9: back of the face plate, in the jaw's frame
-FINGER_FACE_Z = FINGER_SEAT + (CAR_X0 - BLOCK_HALF_L)  # 11.4: top of the 45 deg chamfer; the gripping face is flat and full width from here up
+FINGER_CHAMFER_Z0 = FINGER_SEAT / 2  # 3.2: the chamfer starts here on the foot's front face
+FINGER_FACE_Z = FINGER_CHAMFER_Z0 + (CAR_X0 - BLOCK_HALF_L)  # 8.2: top of the 45 deg chamfer; the gripping face is flat and full width from here up
 FINGER_SLOT_W = 11.0  # slot down the middle of the finger's back (owner: leaner); leaves two 7 mm ribs
 FINGER_SLOT_X = -7.0  # the slot's floor, in the jaw's frame: 4.25 mm of wall low down, 9.25 mm behind the gripping face
 # Rubber pad (owner): 2 mm thick, across the WHOLE width of the gripping face right at the tip.
@@ -269,13 +272,15 @@ def finger(length: float = FINGER_L):
     x_in, x_out = -CAR_X0, BLOCK_HALF_L  # gripping face, outer face at the base
     hw, tip_t = BLOCK_HALF_W, FINGER_TIP_T
     side = [  # seen along the rail's width: flat gripping face, sloping back
-        (-BLOCK_HALF_L, z0), (-BLOCK_HALF_L, z0 + FINGER_SEAT), (x_in, z0 + FINGER_FACE_Z), (x_in, top),
+        (-BLOCK_HALF_L, z0), (-BLOCK_HALF_L, z0 + FINGER_CHAMFER_Z0), (x_in, z0 + FINGER_FACE_Z), (x_in, top),
         (x_in + tip_t, top), (x_out, z0 + FINGER_SEAT), (x_out, z0),  # back slope runs straight from the tip to the foot (owner: leaner; the upright heel above the foot is gone)
     ]
     front = _finger_front(z0, top)
     wedge = _prism_y(side, -hw, hw)
     spine = wedge & _box(-99, 99, -FINGER_SPINE_HW, FINGER_SPINE_HW, z0, top)
-    wings = wedge & _box(-99, FINGER_WING_X, -hw, hw, z0 + FINGER_SEAT, top)
+    # The wings start where the chamfer does, so over the foot's upper half they fill its two front
+    # corners square: the chamfer's ends lie against solid plastic, not in front of a rounded corner.
+    wings = wedge & _box(-99, FINGER_WING_X, -hw, hw, z0 + FINGER_CHAMFER_Z0, top)
     part = (spine + wings) & _prism_x(front, x_in, x_out)  # no rounding on the gripping face (owner)
     # Foot: the only part with rounded corners, matching the block it sits on (owner).
     part = part + _rounded_box(-BLOCK_HALF_L, x_out, -hw, hw, z0, z0 + FINGER_SEAT, JAW_CORNER_R)

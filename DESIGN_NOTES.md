@@ -360,13 +360,18 @@ commit 60eb749.
   branch explore/finger-face-chamfer, docs/changes/2026-11-22-finger-face-chamfer-requirement.md):
   - The 40 mm face plate now stands on the finger's foot. Before, it started 16 mm above the block and
     only the 25 mm spine joined it to the foot, with a gap 9.6 mm high under each wing.
-  - One 45 deg chamfer across the full 40 mm joins the foot's front edge to the gripping face: 5 mm out
-    over 5 mm of height, 6.4 .. 11.4 mm above the block (gripper_mech.FINGER_FACE_Z). The old slope at
-    16 .. 21.4 mm is gone; the gripping face is flat and full width from 11.4 mm up.
+  - One 45 deg chamfer across the full 40 mm joins the foot's front face to the gripping face: 5 mm out
+    over 5 mm of height. Second round (owner, on the render: "can the chamfer start from midway of the
+    foot instead? so theres more connection with the foot"): it starts halfway up the foot, 3.2 .. 8.2 mm
+    above the block (gripper_mech.FINGER_CHAMFER_Z0, FINGER_FACE_Z); the first round started at the
+    foot's top, 6.4 .. 11.4 mm (commit e7056f8). The old slope at 16 .. 21.4 mm is gone; the gripping
+    face is flat and full width from 8.2 mm up.
   - Unchanged: foot, screw positions, spine, back slope, slot, tip, pad, jaw block, linkage, opening.
     The wings' back face is still at x = -9, the edge of the room round the screw heads.
-  - The foot's corners are rounded 3.5 mm and the wings above them are square, so at each front corner
-    the wing's lower edge stands up to 1.0 mm outside the foot's corner. Left as is for the owner to judge.
+  - The wings start where the chamfer does, so they fill the foot's two front corners square over its
+    upper half; the lower half and the rear corners stay rounded 3.5 mm. That leaves a ledge up to 1.0 mm
+    wide at each front corner, 3.2 mm above the block. My choice, not the owner's: without the fill each
+    end of the chamfer was a thin tooth in front of the rounded corner with a gap behind it.
   - Checked: views/gripper_mech_view.py at five openings, no overlap involving the fingers (it reports
     grip_crank / el05_grip, 12 .. 113 mm3; the same on main before this change, not looked into here).
     arm.py: all 8 poses clear, checks/skeleton_check.txt unchanged.
