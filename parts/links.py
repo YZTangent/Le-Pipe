@@ -15,7 +15,7 @@ Screws: M3 through the body's wall into hex nuts in pockets inside it, for the p
 
 import math
 
-from build123d import Box, Circle, Cone, Cylinder, Polygon, Pos, Rectangle, RectangleRounded, RegularPolygon, Rot, Solid, extrude, fillet
+from build123d import Axis, Box, Circle, Cone, Cylinder, Polygon, Pos, Rectangle, RectangleRounded, RegularPolygon, Rot, Solid, chamfer, extrude, fillet
 
 import params as P
 
@@ -514,6 +514,7 @@ ROLL_SPACER_R = 17.4  # spacer on the J4 rotor; the bearing's 35 mm bore runs on
 
 
 CUP_SEAT = ELBOW_IN  # 36.3: the elbow plates lie flat on the cup's two seats, no pad under them
+CUP_BASE_CHAMFER = 2.0  # 45 deg, all round the cup's underside
 CUP_SEAT_FILLET = 3.0  # radius where each seat's side face runs into the round wall
 CUP_WINDOW_W = 20.0  # width of the slot in the cup wall for each of J4's two plugs (+/-X), from the floor to the rim
 
@@ -532,6 +533,8 @@ def _j4_mount():
     inside = [v for v in section.vertices() if abs(abs(v.X) - HW) < 0.01 and abs(abs(v.Y) - y_meet) < 0.01]
     section = fillet(inside, CUP_SEAT_FILLET)  # owner, 2026-11-22: soften those four inside corners
     part = Pos(0, 0, -floor) * extrude(section, h + floor)
+    # Owner, 2026-11-22: chamfer round the face that looks at the floor (the cup's underside).
+    part = chamfer(part.edges().filter_by_position(Axis.Z, -floor - 0.01, -floor + 0.01), CUP_BASE_CHAMFER)
     part = part - _cyl_z(r_in, 0.0, h + 1)
     nut = RegularPolygon(NUT_AF / math.sqrt(3), 6)
     for s in (-1, 1):

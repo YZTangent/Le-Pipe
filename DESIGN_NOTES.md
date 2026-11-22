@@ -425,7 +425,8 @@ commit 60eb749.
     underneath) and four M3 holes; the nuts sit in pockets in the bore wall and are trapped by the motor; 3.5 mm of
     wall between socket and bore; a 20 mm slot in the wall on +/-X for each plug, open from the floor to the rim (owner, 2026-11-22: nothing above
     the plug, so the XT30 cable runs straight up; first drawn as a 20 x 18 window); R3 fillets where each seat's
-    side face meets the round wall (owner: soften those edges; read from two small crops, to be confirmed). The elbow plates lie flat on
+    side face meets the round wall (owner: soften that edge; read from a small crop, to be confirmed); a 2 mm 45 deg
+    chamfer all round the cup's underside (owner: "the edge around the face facing the floor"; size is the agent's). The elbow plates lie flat on
     the seats: their 7.5 mm pads are gone, nothing else about them changed. forearm_j4_cap: 5 mm, 37 mm bore,
     3.2 mm counterbores, 2.5 mm rim round the lower washer.
   - Turning side (forearm_roll_parts): forearm_roll_spacer (8 mm, 34.8 mm, on the rotor; the bearing's bore runs on
