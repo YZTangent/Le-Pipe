@@ -214,7 +214,7 @@ def _slot_x(x_mid, x_size, z, width, length, r):
     return cut
 
 
-def _body(half_w, waist_half, z0, z1, zones, wide=(), end_open=(True, True), lid_end=LID_END, lid_screw_end=LID_SCREW_END, slots=None, mid_lid_screws=True):
+def _body(half_w, waist_half, z0, z1, zones, wide=(), end_open=(True, True)):
     """Hollow bevelled box z0..z1 with a lid inset in its +X face. Returns (body, lid).
 
     zones: plate seats, each (a, b) at the full width, or (a, b, half_width) for a seat on a
@@ -291,7 +291,7 @@ def _body(half_w, waist_half, z0, z1, zones, wide=(), end_open=(True, True), lid
             body = body - Pos(0, 0, z - WALL_T - 1) * extrude(RectangleRounded(CABLE_H, CABLE_W, CABLE_CORNER_R), 2 * WALL_T + 2)
 
     # Lid: plain rectangular panel in the +X face, as wide as fits inside the waist's rounded edges, on a ledge.
-    lz0, lz1 = z0 + lid_end, z1 - lid_end  # lid_end: how far the lid stops from each end of the body
+    lz0, lz1 = z0 + LID_END, z1 - LID_END
     half_wall = WALL_T / 2
     x_mid = HALF_T - half_wall  # panel above, plug below
     lid_half = waist_half - BEVEL - LID_MARGIN
@@ -334,8 +334,7 @@ def _body(half_w, waist_half, z0, z1, zones, wide=(), end_open=(True, True), lid
 
     # Lid screws: one pair at each end, one pair at the middle of each waist, all on one line each side.
     lid_screw_y = lid_half - 4.0
-    mid = [(a + b) / 2 for a, b, kind, hw, st in layout if kind == "waist"] if mid_lid_screws else []
-    for z in [lz0 + lid_screw_end, lz1 - lid_screw_end] + mid:
+    for z in [lz0 + LID_SCREW_END, lz1 - LID_SCREW_END] + [(a + b) / 2 for a, b, kind, hw, st in layout if kind == "waist"]:
         lid_screw(lid_screw_y, z, hw_waist)
 
     # Plate screws: through hole in the side wall and a hex pocket for the nut in the wall's inside face.
@@ -352,7 +351,7 @@ def _body(half_w, waist_half, z0, z1, zones, wide=(), end_open=(True, True), lid
                     # Cut from 3 mm in front of the wall, so nothing inside (a floor spine at the J4 seat) stands in the nut's way.
                     body = body - _prism(Pos(x, z) * nut, s * (y_in - 3), s * (y_in + NUT_H))
     # Cable slots near each end, in the lid and in the floor opposite it.
-    for z in (z0 + SLOT_FROM_END, z1 - SLOT_FROM_END) if slots is None else slots:  # slots: z of each slot's middle
+    for z in (z0 + SLOT_FROM_END, z1 - SLOT_FROM_END):
         lid = lid - _slot_x(HALF_T - WALL_T / 2, WALL_T + 2, z, SLOT_W, SLOT_L, SLOT_CORNER_R)
         body = body - _slot_x(-HALF_T + WALL_T / 2, WALL_T + 2, z, SLOT_W, SLOT_L, SLOT_CORNER_R)
     return body, lid
@@ -565,21 +564,23 @@ def _j4_cap():
     return part
 
 
-ROLL_SLEEVE_T, ROLL_SLEEVE_FIT = 3.0, 0.15  # sleeve wall on the body's two X faces, air under it
+ROLL_NECK_R = 3.0  # fillet in the inside corner where each leg meets the plate; the body's end edges are cut 45 deg to clear it
 
 
 def _roll_end(ov):
     """End piece of the turning body, drawn with the body's end face at z = 0 and the body below:
-    a plate z = 0 .. J4_JOINT_T and a sleeve round all four sides of the body's last ov mm (owner,
-    2026-11-22: the two separate legs joined the disc through two thin slivers; the sleeve joins
-    it all the way round). The walls on the two Y faces are as the legs were (out to the motors'
-    57 mm, one dovetail pin and four M3 each); the walls on the two X faces are ROLL_SLEEVE_T.
+    a plate z = 0 .. J4_JOINT_T and two legs on the body's Y faces, one dovetail pin and four M3
+    each. Printed on its side (owner, 2026-11-22: the screws' axes lie in the bed plane), so every
+    layer is a U of plate and two legs. Each leg keeps its full 34 x 5.5 mm section right up to
+    the plate, which has two ears past the 57 mm circle for that (the first two-leg piece trimmed
+    the legs to the circle and left two thin slivers), plus a fillet in the inside corner.
     Six hex pockets on the RS00 rotor's 27 mm circle: M3 cap head (J4 end) or M3 nut (wrist end)."""
-    t, R, half = J4_JOINT_T, P.RS00_R, UA_WAIST_W / 2
-    hx = HALF_T + ROLL_SLEEVE_FIT + ROLL_SLEEVE_T
-    outer = RectangleRounded(2 * hx, 2 * R, BEVEL + ROLL_SLEEVE_T)
-    inner = RectangleRounded(2 * (HALF_T + ROLL_SLEEVE_FIT), 2 * half, BEVEL)
-    part = Pos(0, 0, -ov) * extrude(outer - inner, ov) + extrude(outer + Circle(R), t)
+    t, R, half, w, r = J4_JOINT_T, P.RS00_R, UA_WAIST_W / 2, J4_JOINT_X, ROLL_NECK_R
+    part = extrude(Circle(R) + Rectangle(2 * w, 2 * R), t)
+    leg = Pos(0, 0, -ov) * extrude(Pos(0, (half + R) / 2) * Rectangle(2 * w, R - half), ov)
+    leg = _round_corners(leg, [(-w, -ov, -1, -1), (w, -ov, 1, -1)])
+    leg = leg + (Pos(0, half - r / 2, -r / 2) * Box(2 * w, r, r) - _cyl_x(r, -w - 1, w + 1, half - r, -r))
+    part = part + leg + Rot(0, 0, 180) * leg
     for s in (-1, 1):
         part = part + _dt_pin(s, half, -ov + DT_FIT, 0.0)  # stops just short of the socket's blind end
         for x in (-SCREW_X, SCREW_X):
@@ -622,10 +623,9 @@ def forearm_parts(explode: float = 0.0) -> list:
 
 def forearm_roll_parts() -> list:
     """Turning half of the forearm (on the J4 rotor), drawn in the same frame as forearm_parts at
-    q4 = 0. A spacer on the rotor; an end piece (plate + a sleeve round the body's end, dovetail +
-    4 screws on two sides) bolted through the spacer to the rotor, riding on the thrust bearing; a
-    plain 46 x 46 body with a short lid between the sleeves; the same end piece again at the top,
-    where the wrist bracket bolts on.
+    q4 = 0. A spacer on the rotor; an end piece (plate + two legs, dovetail + 4 screws each side)
+    bolted through the spacer to the rotor, riding on the thrust bearing; a plain 46 x 46 body
+    with lid; the same end piece again at the top, where the wrist bracket bolts on.
     Returns [(label, solid, colour)]."""
     z0 = P.J4_HUB_Z + J4_JOINT_T  # 66.1, body's lower end
     z1 = P.WRIST_BASE_Z + P.J4_SPACER_T - J4_JOINT_T  # 177.5, body's upper end
@@ -637,12 +637,12 @@ def forearm_roll_parts() -> list:
         z0,
         z1,
         [(z0, z0 + ov, half, (z0 + near, z0 + far)), (z1 - ov, z1, half, (z1 - far, z1 - near))],
-        end_open=(True, True),  # for pushing the plate-screw nuts in; the end pieces then cover both openings
-        lid_end=ov + 2.0,  # the lid and the cable slots sit between the two sleeves
-        lid_screw_end=6.0,
-        slots=[(z0 + z1) / 2],
-        mid_lid_screws=False,
+        end_open=(False, False),  # the end pieces cover both ends
     )
+    # Body: 45 deg cut on the two end edges under each leg, clear of the fillet in the end piece's inside corner.
+    for z in (z0, z1):
+        for s in (-1, 1):
+            body = body - Pos(0, s * half, z) * Rot(45, 0, 0) * Box(2 * HALF_T + 4, ROLL_NECK_R * math.sqrt(2), ROLL_NECK_R * math.sqrt(2))
     end = _roll_end(ov)
     spacer = _cyl_z(ROLL_SPACER_R, P.J4_ROTOR_Z, P.J4_HUB_Z)
     for x, y in _ring(6, 13.5, 30):
