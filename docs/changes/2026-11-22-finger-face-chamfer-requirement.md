@@ -25,6 +25,7 @@ Owner: "slightly change the gripper tip such that the big face is directly conne
 | D2 | One chamfer joins the foot's front to the gripping face: 45 deg, 5 mm out over 5 mm of height. First round: starting at the foot's top (commit e7056f8). |
 | D3 | Second round, on the render: "can the chamfer start from midway of the foot instead? so theres more connection with the foot". Read as midway up the foot's height: the chamfer starts 3.2 mm above the block, on the foot's front face. |
 | D4 | Third round: "stop the fillet halfway so the part that touch the face is unfilleted". The rounding of the foot's two front corners stops where the chamfer starts; above that the corners are square. |
+| D5 | Fourth round, on the sheet: a fillet in the sharp inside corner between the face plate's back and the foot's top ("big ol fillet"). The agent first misread this as the ledge at the foot's front corner and faded that out (commit 2ba4b1b, reverted in 1ec91f1). Told that the front screw heads stand 0.25 mm from that wall, the owner chose the fillet with a round relief at each head; shown at 6 mm, then: "lets do 15mm fillet actually this is purely aesthetic". |
 
 ## Requirements
 
@@ -41,6 +42,10 @@ Owner: "slightly change the gripper tip such that the big face is directly conne
 The foot's two front corners are rounded 3.5 mm over its lower half (0 .. 3.2 mm) and square over its upper half (3.2 .. 6.4 mm), where the face plate and the chamfer lie against it. Both rear corners stay rounded over the full height. At each front corner there is a ledge at 3.2 mm, where the square half sits on the rounded half: 1.45 mm wide at the corner (3.5 x (sqrt 2 - 1); "up to 1.0 mm" was written here first, wrong). Commit 2ba4b1b faded the rounding out to remove the ledge; that came from the agent misreading an owner comment about another corner and is reverted (owner).
 
 Second round, before D4 (commit bd002fd): the wings filled those corners only as far back as x = -9, which left 0.2 mm of the rounding standing behind them.
+
+## Root fillet (D5)
+
+15 mm fillet along the corner between the face plate's back (x = -9) and the foot's top, in the two wing regions beside the spine. It reaches 15 mm up the face plate's back and back along the foot to x = 6. A 3 mm radius pocket (the room the heads had before) goes straight up through it at each of the four screws; the rear screws' heads would otherwise touch its last 0.2 mm (hand sum). For looks only: not sized, and most of it near the screws is pocket.
 
 ## Checks and records
 

@@ -376,6 +376,15 @@ commit 60eb749.
     only as far back as x = -9, leaving 0.2 mm of the rounding behind them.)
     Commit 2ba4b1b faded the rounding out to remove the ledge; that was the agent misreading a comment
     of the owner's about another corner, and it is reverted (owner).
+  - Root fillet (owner, on the sheet: the sharp inside corner between the face plate's back and the foot's
+    top, "big ol fillet", "purely aesthetic"): 15 mm (gripper_mech.FINGER_ROOT_R; 6 mm was shown first),
+    in the two wing regions beside the spine, with a 3 mm radius pocket straight up through it at each of
+    the four screw heads. The front heads stand 0.25 mm from that wall, so near them the fillet is mostly
+    pocket; an outer rib and a cusp by the spine remain. Not sized for anything.
+    For this step only the gripper check (five openings) was run and renders/grip_finger_sheet.png and
+    grip_mech_open_iso.png redone (owner: the whole suite takes too long). arm.py's clash list was not
+    re-run and the whole-arm renders (renders/arm_*.png, dovetail4_arm_home_iso.png) show the finger
+    without this fillet.
   - Checked: views/gripper_mech_view.py at five openings, no overlap involving the fingers (it reports
     grip_crank / el05_grip, 12 .. 113 mm3; the same on main before this change, not looked into here).
     arm.py: all 8 poses clear, checks/skeleton_check.txt unchanged.

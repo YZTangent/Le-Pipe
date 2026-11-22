@@ -120,6 +120,7 @@ FINGER_HEAD_R = 3.0  # room round an M3 cap head (5.5 mm)
 FINGER_SPINE_HW = 15.5 - FINGER_HEAD_R  # 12.5: the spine is 25 mm wide
 FINGER_WING_X = -6.0 - FINGER_HEAD_R  # -9: back of the face plate, in the jaw's frame
 FINGER_CHAMFER_Z0 = FINGER_SEAT / 2  # 3.2: the chamfer starts here on the foot's front face
+FINGER_ROOT_R = 15.0  # owner ("big ol fillet", purely for looks; 6 was drawn first): fillet in the inside corner between the face plate's back and the foot's top, beside the spine; cut away round the four screw heads
 FINGER_FACE_Z = FINGER_CHAMFER_Z0 + (CAR_X0 - BLOCK_HALF_L)  # 8.2: top of the 45 deg chamfer; the gripping face is flat and full width from here up
 FINGER_SLOT_W = 11.0  # slot down the middle of the finger's back (owner: leaner); leaves two 7 mm ribs
 FINGER_SLOT_X = -7.0  # the slot's floor, in the jaw's frame: 4.25 mm of wall low down, 9.25 mm behind the gripping face
@@ -308,8 +309,11 @@ def finger(length: float = FINGER_L):
     # whole width of the face plate lies against the foot.
     part = part + _rounded_box(-BLOCK_HALF_L, x_out, -hw, hw, z0, z0 + FINGER_SEAT, JAW_CORNER_R)
     part = part + _box(-BLOCK_HALF_L, 0, -hw, hw, z0 + FINGER_CHAMFER_Z0, z0 + FINGER_SEAT)
+    r, zf = FINGER_ROOT_R, z0 + FINGER_SEAT
+    part = part + (_box(FINGER_WING_X, FINGER_WING_X + r, -hw, hw, zf, zf + r) - Pos(FINGER_WING_X + r, 0, zf + r) * Rot(90, 0, 0) * Cylinder(r, 2 * hw + 2))
     for x, y in FINGER_XY:
         part = part - _cyl(M3_R, z0 - 1, z0 + FINGER_SEAT + 1, x, y)
+        part = part - _cyl(FINGER_HEAD_R, zf, zf + r + 1, x, y)  # room round the screw's head, through the fillet, open straight up
     part = part - _box(FINGER_SLOT_X, 99, -FINGER_SLOT_W / 2, FINGER_SLOT_W / 2, z0 + FINGER_SEAT, top + 1)
     part = part - _box(x_in - 1, x_in + PAD_SINK, -hw - 1, hw + 1, top - PAD_H - PAD_FIT, top + 1)
     return part
