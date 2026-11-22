@@ -400,6 +400,10 @@ commit 60eb749.
     that turns with J6 against everything that does not, J6 through a full turn in 15 deg steps, in home, wrist_up,
     wrist_down, work and rest: clear. d405_check.py (new): cup against the mesh; mount against ring, gripper motor and
     stand-in (0 overlap); a pin down each of the 6 screw axes touches no plastic; a 6 mm driver path to each is open.
+  - Rebased onto main 456e8b5 (J1 thrust bearing, J2 axis at 116.3 mm) before merging: joint_check, d405_check,
+    skeleton_check and j6_sweep_check re-run there, all clear; the whole-arm renders redone as main's (views/clean_*.py,
+    2400 x 1600, --distance 1150); joint renders renders/joint_d405_*.png, sheets renders/grip_ring_sheet.png and
+    d405_mount_sheet.png.
   - OPEN: the cup has no opening for the camera's cable, as in the mesh. Where the D405's plug is was not confirmed
     (web summaries say the back, between the two threads; not checked on a camera or the datasheet drawing). If so the
     floor covers it. Not checked either: that the camera's rear threads are 20 mm apart, and their depth.
