@@ -1,7 +1,7 @@
 """Wrist parts, J4 output to J6 motor.
 
 Assembly order (Option A: U-bracket J4-J5 + U-bracket J5-J6 with 608 bearing):
-1. j4_spacer (1 mm disc) then j5_bracket base -> J4 output (6 x M3 through both, open from +Z).
+1. j5_bracket base -> the turning forearm's upper end piece (6 x M3 into the nuts in its pockets, open from +Z).
 2. Spring the bracket walls ~1 mm and seat the J5 motor (its rotor stands 1 mm proud; owner: no entry channel);
    bolt -Y stator (6 x M3) and +Y rear cap (4 x M3).
 3. Sit j5_spacer (loose, no screws of its own) on the J5 output, inside the -Y wall's hole; its three lugs drop into the rotor's three pockets.
@@ -188,18 +188,9 @@ def j5_pivot_sleeve():
     return part
 
 
-def j4_spacer():
-    """Disc on the J4 rotor face: carries the bracket clear of the ring and screw heads on the J4 stator face."""
-    part = K._cyl_z(17.0, 0.0, J4_SPACER_T)
-    for k in range(6):
-        ang = math.radians(30 + 60 * k)
-        part = part - Pos(13.5 * math.cos(ang), 13.5 * math.sin(ang), J4_SPACER_T / 2) * Cylinder(K.SCREW_R, J4_SPACER_T + 2)
-    return part
-
-
 def j5_bracket_parts() -> list:
-    """In the J4 output frame (fixed to J5's body)."""
-    return [("wrist_j5_bracket", j5_bracket(), "DarkOrange"), ("wrist_j4_spacer", j4_spacer(), "Peru")]
+    """In the wrist frame L4 (fixed to J5's body); the bracket's floor starts J4_SPACER_T above it, on the forearm's end piece."""
+    return [("wrist_j5_bracket", j5_bracket(), "DarkOrange")]
 
 
 def j6_carrier_parts() -> list:

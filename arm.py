@@ -58,8 +58,7 @@ def _link_stock():
     if "ua" not in _STOCK:
         _STOCK["ua"], _STOCK["fa"] = links.upper_arm_parts(), links.forearm_parts()
         _STOCK["fr"] = links.forearm_roll_parts()
-        # No spacer under the wrist bracket any more: the roll body's end piece reaches up to its floor.
-        _STOCK["w4"] = [p for p in wrist.j5_bracket_parts() if p[0] != "wrist_j4_spacer"]
+        _STOCK["w4"] = wrist.j5_bracket_parts()
         _STOCK["w5"] = wrist.j6_carrier_parts()
         _STOCK["w6"] = gripper.j6_parts() + d405_mount.parts()  # joint, then the camera mount on the ring's -X pad
         _STOCK["grip"] = gripper_mech.parts()  # jaws at params.GRIP_DEFAULT_OPEN (closed)

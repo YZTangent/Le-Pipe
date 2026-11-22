@@ -11,7 +11,7 @@ import lib.robstride_el05  # noqa: F401
 import lib.robstride_rs00  # noqa: F401
 import lib.robstride_rs10p  # noqa: F401
 
-FAR = ("wrist_", "rs00_j5", "rs00_j4", "forearm_j4", "el05_", "grip_")
+FAR = ("wrist_", "rs00_j5", "rs00_j4", "forearm_j4", "forearm_roll", "forearm_body", "forearm_lid", "axk3552_j4", "el05_", "grip_")
 NEAR = ("upper_arm_plate_j2", "upper_arm_sleeve_j2", "turret_", "j1_spacer", "j2_spacer", "rs10p_j2", "base_", "rs00_j1")
 LIMIT = 15.0  # only list pairs closer than this
 

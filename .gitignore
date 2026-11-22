@@ -2,3 +2,5 @@
 __pycache__/
 *.pyc
 .fluentcad/
+exports/manifest.json
+exports/.manifest.lock

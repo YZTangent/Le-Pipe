@@ -2,7 +2,7 @@ forearm_j4_mount           solids=1 valid=True volume=  45.6 cm3  z   -6.0..  36
 forearm_plate_j3_drive     solids=1 valid=True volume=  32.4 cm3  z  -23.0..  41.0  x  -17.0..  89.5  y  -42.3.. -30.3
 forearm_plate_j3_bearing   solids=1 valid=True volume=  24.4 cm3  z  -19.0..  42.5  x  -17.0..  85.5  y   32.3..  44.3
 forearm_j4_cap             solids=1 valid=True volume=   7.7 cm3  z   51.1..  58.6  x  -28.5..  28.5  y  -28.5..  28.5
-axk3552_stack              solids=1 valid=True volume=   4.6 cm3  z   56.1..  60.1  x  -26.0..  26.0  y  -26.0..  26.0
+axk3552_j4                 solids=1 valid=True volume=   4.6 cm3  z   56.1..  60.1  x  -26.0..  26.0  y  -26.0..  26.0
 forearm_roll_spacer        solids=1 valid=True volume=   7.2 cm3  z   52.1..  60.1  x  -17.4..  17.4  y  -17.4..  17.4
 forearm_roll_end_j4        solids=1 valid=True volume=  35.1 cm3  z   60.1.. 102.1  x  -28.5..  28.5  y  -28.5..  28.5
 forearm_body               solids=1 valid=True volume=  91.6 cm3  z   66.1.. 177.5  x  -23.0..  23.0  y  -23.0..  23.0
@@ -11,10 +11,10 @@ forearm_roll_end_wrist     solids=1 valid=True volume=  35.1 cm3  z  141.5.. 183
 rs00_j4                    solids=1 valid=True volume= 128.5 cm3  z    0.0..  52.1  x  -28.5..  28.5  y  -28.5..  28.5
 overlapping pairs: 0
 gap forearm_roll_spacer ~ forearm_j4_cap: 1.10 mm
-gap forearm_roll_spacer ~ axk3552_stack: 0.10 mm
-gap axk3552_stack ~ forearm_j4_cap: 0.00 mm
+gap forearm_roll_spacer ~ axk3552_j4: 0.10 mm
+gap axk3552_j4 ~ forearm_j4_cap: 0.00 mm
 gap forearm_roll_end_j4 ~ forearm_j4_cap: 1.50 mm
-gap forearm_roll_end_j4 ~ axk3552_stack: 0.00 mm
+gap forearm_roll_end_j4 ~ axk3552_j4: 0.00 mm
 gap forearm_j4_cap ~ rs00_j4: 0.00 mm
 gap forearm_j4_mount ~ rs00_j4: 0.00 mm
 bearing washer face: 1162 mm2; needle track (39..51 mm): 848 mm2

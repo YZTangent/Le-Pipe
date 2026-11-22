@@ -416,10 +416,9 @@ def upper_arm_parts(explode: float = 0.0) -> list:
 # --- Forearm (fixed to the J3 output). Frame: forearm axis = Z, J3 axis at x = +ELBOW_OFFSET.
 ELBOW_IN = PIVOT_IN  # 36.3, inner face of the elbow plates
 ELBOW_OV = 36.0  # as long as the J4 joint's legs (owner: 45 looked far too big next to them)
-J4_JOINT_T = 6.0  # end plate between the body and the J4 motor's rear cap
-J4_JOINT_OV = 36.0  # how far its two legs run along the body
+J4_JOINT_T = 6.0  # plate of the turning body's end pieces
+J4_JOINT_OV = 36.0  # how far their two legs run along the body
 J4_JOINT_X = HW  # 17, half width of the two panels: the flat part of the body's side face
-J4_JOINT_BLEND = 7.0  # length under the disc over which each panel changes from the disc's cylinder to flat
 ELBOW_LOBE_DRIVE = 23.0  # elbow drive plate: round end, 46 mm (the six M4 heads on the J3 rotor need 35; owner: a little bigger than 42)
 ELBOW_LOBE_BEARING = 19.0  # elbow bearing plate: round end, 38 mm, round the 608 bearing (22 mm); was 34
 ELBOW_BEARING_T = 8.0  # thickness round the 608 (7 mm bearing + lip); the rest of the plate stays PLATE_T
@@ -472,43 +471,9 @@ def _elbow_plate(s, lobe_r, seat=None):
     return plate
 
 
-def _j4_joint(z_end, seat, ov=None, pattern="rear_cap"):
-    """Forearm body to J4: a 57 mm disc on the J4 motor's rear cap and two flat panels on the
-    body's side faces. Right under the disc each panel is the slice of the disc's own cylinder
-    outside the seat; over J4_JOINT_BLEND a cone opens that slice out to the full flat panel."""
-    t, ov, w, r, R = J4_JOINT_T, (J4_JOINT_OV if ov is None else ov), J4_JOINT_X, J4_JOINT_FILLET, P.RS00_R
-    z_blend, z_low = z_end - J4_JOINT_BLEND, z_end - ov
-    flat_sec = Pos(0, (seat + R) / 2) * Rectangle(2 * w, R - seat)
-    # Flat panel all the way; over the last J4_JOINT_BLEND a cone trims its outer corners down to the disc's circle.
-    leg = Pos(0, 0, z_low) * extrude(flat_sec, z_end - z_low)
-    cone = Pos(0, 0, (z_blend + z_end) / 2) * Cone(math.hypot(w, R), R, J4_JOINT_BLEND)
-    leg = leg - (Pos(0, 0, (z_blend + z_end) / 2) * Box(100, 100, J4_JOINT_BLEND) - cone)
-    leg = _round_corners(leg, [(-w, z_low, -1, -1), (w, z_low, 1, -1)])
-    joint = _cyl_z(R, z_end, z_end + t) + leg + Rot(0, 0, 180) * leg
-    for s in (-1, 1):
-        # Inside corner is square: the body ends in a flat face against the disc (owner).
-        joint = joint + _dt_pin(s, seat, z_low + DT_FIT, z_end)  # stops just short of the socket's blind end
-        for x in (-SCREW_X, SCREW_X):
-            for z in (z_end - ov + SCREW_END, z_end - SCREW_END - r):
-                joint = joint - _cyl_y(SCREW_R, s * (seat - 1), s * (R + 1), x, z)
-    if pattern == "rear_cap":
-        for k in range(4):  # RS00 rear cap: 4 x M3 on a 38 mm circle; heads sit flush on the body side
-            ang = math.radians(45 + 90 * k)
-            x, y = 19.0 * math.cos(ang), 19.0 * math.sin(ang)
-            joint = joint - Pos(x, y, z_end + t / 2) * Cylinder(SCREW_R, t + 2)
-            joint = joint - Pos(x, y, z_end + 1.6) * Cylinder(3.0, 3.2)
-    else:  # "rotor": the RS00 rotor's 6 x M3 on a 27 mm circle, with a hex pocket on the body side.
-        # The pocket takes an M3 cap head (screw into a rotor) or an M3 nut (screw from the wrist bracket).
-        hexagon = RegularPolygon(NUT_AF / math.sqrt(3), 6)
-        for x, y in _ring(6, 13.5, 30):
-            joint = joint - Pos(x, y, z_end + t / 2) * Cylinder(SCREW_R, t + 2)
-            joint = joint - Pos(x, y, z_end - 1) * extrude(hexagon, 1 + ROLL_POCKET)
-    return joint
-
-
 ROLL_POCKET = 3.2  # hex pockets in the roll body's two end pieces: M3 cap head or M3 nut
 CAP_BORE_R = 18.5  # hole in the bearing cap round the J4 rotor (35 mm)
-CAP_RIM_R, CAP_RIM_H = P.AXK_OUT_R + 0.1, 2.5  # rim round the bearing's lower washer and half the needles
+CAP_RIM_R, CAP_RIM_H = P.THRUST_POCKET_D / 2, 2.5  # rim round the bearing's lower washer and half the needles; bore as J1's pocket (owner: 52.1)
 CAP_HEAD_R, CAP_HEAD_SINK = 3.0, 3.2  # M3 cap heads, 0.2 below the bearing seat
 ROLL_SPACER_R = 17.4  # spacer on the J4 rotor; the bearing's 35 mm bore runs on it
 
@@ -625,7 +590,7 @@ def forearm_parts(explode: float = 0.0) -> list:
         ("forearm_plate_j3_drive", off * drive, "DarkOrange"),
         ("forearm_plate_j3_bearing", off * bearing, "Goldenrod"),
         ("forearm_j4_cap", _j4_cap(), "DarkOrange"),
-        ("axk3552_stack", axk, "Silver"),
+        ("axk3552_j4", axk, "Silver")  # needle cage and both washers, drawn as one ring,
     ]
 
 

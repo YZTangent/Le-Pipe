@@ -27,17 +27,17 @@ for i, a in enumerate(names):
 out.append(f"overlapping pairs: {count}")
 for a, b in (
     ("forearm_roll_spacer", "forearm_j4_cap"),
-    ("forearm_roll_spacer", "axk3552_stack"),
-    ("axk3552_stack", "forearm_j4_cap"),
+    ("forearm_roll_spacer", "axk3552_j4"),
+    ("axk3552_j4", "forearm_j4_cap"),
     ("forearm_roll_end_j4", "forearm_j4_cap"),
-    ("forearm_roll_end_j4", "axk3552_stack"),
+    ("forearm_roll_end_j4", "axk3552_j4"),
     ("forearm_j4_cap", "rs00_j4"),
     ("forearm_j4_mount", "rs00_j4"),
 ):
     out.append(f"gap {a} ~ {b}: {parts[a].distance_to(parts[b]):.2f} mm")
 from build123d import Pos  # noqa: E402
 
-axk, cap, end = parts["axk3552_stack"], parts["forearm_j4_cap"], parts["forearm_roll_end_j4"]
+axk, cap, end = parts["axk3552_j4"], parts["forearm_j4_cap"], parts["forearm_roll_end_j4"]
 under = (Pos(0, 0, -0.1) * axk) & cap  # 0.1 mm slice of the cap right under the bearing's lower washer
 over = (Pos(0, 0, 0.1) * axk) & end  # same, of the turning end piece right above the upper washer
 out.append(f"bearing washer face: {3.141592653589793 * (P.AXK_OUT_R**2 - P.AXK_BORE_R**2):.0f} mm2; needle track (39..51 mm): {3.141592653589793 * (25.5**2 - 19.5**2):.0f} mm2")

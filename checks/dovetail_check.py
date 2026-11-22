@@ -1,6 +1,7 @@
 """Fit check for the plates on the two link bodies. Writes dovetail_check.txt.
 
-Sliding dovetail, each of the 7 joints (one dovetail pin on the plate; the matching undercut
+Sliding dovetail, each of the 8 joints: 4 upper arm plates, the 2 elbow plates on the cup round J4,
+the turning forearm body's 2 end pieces (one dovetail pin on the plate; the matching undercut
 socket is cut into the body's face, nothing proud of the body):
 - overlap with the body while the plate is drawn off along the link, every 5 mm: must be 0;
 - overlap when seated: must be 0;
@@ -9,6 +10,7 @@ Screws: a pin down the axis of every screw must pass through its hole in the pla
 hole it screws into (through the body's wall to its nut pocket, motor's tapped hole) without
 touching either part; a nut-sized disc must sit in each pocket.
 """
+import math
 import sys
 
 from build123d import Pos, Rot
@@ -43,23 +45,32 @@ def pins(radius, ya, yb, points):
 
 L, E, SEAT, T = P.UPPER_ARM_L, P.ELBOW_OFFSET, links.UA_SEAT, links.PLATE_T
 ua = {label: solid for label, solid, _ in links.upper_arm_parts()}
-fa = {label: solid for label, solid, _ in links.forearm_parts()}
-fa_end = P.J4_STATOR_Z - P.RS00_BODY_L - links.J4_JOINT_T
+fa = {label: solid for label, solid, _ in links.forearm_parts()}  # fixed half: elbow plates, cup round J4
+fr = {label: solid for label, solid, _ in links.forearm_roll_parts()}  # turning half: body, its two end pieces
+fr_z0, fr_z1 = P.J4_HUB_Z + links.J4_JOINT_T, P.WRIST_BASE_Z + P.J4_SPACER_T - links.J4_JOINT_T
 X = (-links.SCREW_X, links.SCREW_X)
 rows = lambda z_a, z_b: [(x, z) for x in X for z in (z_a, z_b)]  # noqa: E731
 ua_rows_j2 = rows(links.MOTOR_GAP + links.SCREW_END, links.MOTOR_GAP + links.UA_OVERLAP - links.SCREW_END)
 ua_rows_j3 = [(x, L - z) for x, z in ua_rows_j2]
 elbow_rows = rows(links.SCREW_END, links.ELBOW_OV - links.SCREW_END)
-j4_rows = rows(fa_end - links.J4_JOINT_OV + links.SCREW_END, fa_end - links.SCREW_END - links.J4_JOINT_FILLET)
-# (plate, group, body, direction along Z in which the plate comes off, seat length, sides it sits on, face it sits on, its screws)
+end_near, end_far = links.SCREW_END + links.J4_JOINT_FILLET, links.J4_JOINT_OV - links.SCREW_END
+end_rows_j4 = rows(fr_z0 + end_near, fr_z0 + end_far)
+end_rows_wrist = rows(fr_z1 - end_far, fr_z1 - end_near)
+# Inside face of the wall each screw goes through (its nut pocket is cut into that face).
+WALL_IN = links.UA_WAIST_W / 2 - links.WALL_T  # 19: body side wall away from a seat
+BODY_IN = min(WALL_IN, SEAT - links.PLATE_WALL)  # body wall behind a full-width seat
+WAIST_IN = min(WALL_IN, links.UA_WAIST_W / 2 - links.PLATE_WALL)  # body wall behind a seat on the 46 mm width
+CUP_IN = math.sqrt((P.RS00_R + P.J4_CUP_FIT) ** 2 - links.SCREW_X**2)  # the cup's bore, at the screws
+# (plate, its group, body, the body's group, direction along Z in which the plate comes off, seat length, sides it sits on, face it sits on, its screws, inside face of the wall behind it)
 JOINTS = [
-    ("upper_arm_plate_j2_motor", ua, "upper_arm_body", -1, links.UA_OVERLAP, (-1,), SEAT, ua_rows_j2),
-    ("upper_arm_plate_j2_pivot", ua, "upper_arm_body", -1, links.UA_OVERLAP, (1,), SEAT, ua_rows_j2),
-    ("upper_arm_plate_j3_motor", ua, "upper_arm_body", 1, links.UA_OVERLAP, (-1,), SEAT, ua_rows_j3),
-    ("upper_arm_plate_j3_pivot", ua, "upper_arm_body", 1, links.UA_OVERLAP, (1,), SEAT, ua_rows_j3),
-    ("forearm_plate_j3_drive", fa, "forearm_body", -1, links.ELBOW_OV, (-1,), SEAT, elbow_rows),
-    ("forearm_plate_j3_bearing", fa, "forearm_body", -1, links.ELBOW_OV, (1,), SEAT, elbow_rows),
-    ("forearm_j4_joint", fa, "forearm_body", 1, links.J4_JOINT_OV, (-1, 1), links.UA_WAIST_W / 2, j4_rows),
+    ("upper_arm_plate_j2_motor", ua, "upper_arm_body", ua, -1, links.UA_OVERLAP, (-1,), SEAT, ua_rows_j2, BODY_IN),
+    ("upper_arm_plate_j2_pivot", ua, "upper_arm_body", ua, -1, links.UA_OVERLAP, (1,), SEAT, ua_rows_j2, BODY_IN),
+    ("upper_arm_plate_j3_motor", ua, "upper_arm_body", ua, 1, links.UA_OVERLAP, (-1,), SEAT, ua_rows_j3, BODY_IN),
+    ("upper_arm_plate_j3_pivot", ua, "upper_arm_body", ua, 1, links.UA_OVERLAP, (1,), SEAT, ua_rows_j3, BODY_IN),
+    ("forearm_plate_j3_drive", fa, "forearm_j4_mount", fa, -1, links.ELBOW_OV, (-1,), links.CUP_SEAT, elbow_rows, CUP_IN),
+    ("forearm_plate_j3_bearing", fa, "forearm_j4_mount", fa, -1, links.ELBOW_OV, (1,), links.CUP_SEAT, elbow_rows, CUP_IN),
+    ("forearm_roll_end_j4", fr, "forearm_body", fr, -1, links.J4_JOINT_OV, (-1, 1), links.UA_WAIST_W / 2, end_rows_j4, WAIST_IN),
+    ("forearm_roll_end_wrist", fr, "forearm_body", fr, 1, links.J4_JOINT_OV, (-1, 1), links.UA_WAIST_W / 2, end_rows_wrist, WAIST_IN),
 ]
 
 tip = links.DT_ROOT + 2 * links.DT_H
@@ -73,8 +84,8 @@ out.append(
 expect(wall >= 1.5, f"body left between the socket and each screw hole beside it: {wall:.2f} mm (at least 1.5)")
 expect(nut_to_socket >= 2.0, f"thinnest wall: nut pocket floor to socket floor, measured through the wall, {nut_to_socket:.2f} mm (at least 2.0)")
 
-for plate_name, group, body_name, sign, length, sides, seat, screw_xz in JOINTS:
-    plate, body = group[plate_name], group[body_name]
+for plate_name, group, body_name, body_group, sign, length, sides, seat, screw_xz, y_in in JOINTS:
+    plate, body = group[plate_name], body_group[body_name]
     expect(plate.is_valid and len(plate.solids()) == 1, f"{plate_name}: valid={plate.is_valid} solids={len(plate.solids())}")
     seated = ov(plate, body)
     expect(seated < TOL, f"{plate_name}: seated, overlap {seated:.3f} mm3")
@@ -85,7 +96,6 @@ for plate_name, group, body_name, sign, length, sides, seat, screw_xz in JOINTS:
         v = ov(Pos(*move) * plate, body)
         expect(v > 1.0, f"{plate_name}: pushed 1 mm along {axis}, overlap {v:.1f} mm3 (must be > 0)")
     for s in sides:  # plate screws: M3 through the plate into the body's insert holes
-        y_in = min(links.UA_WAIST_W / 2 - links.WALL_T, seat - links.PLATE_WALL)  # inside face of the body's wall
         pin = pins(1.5, s * (y_in - 2), s * (seat + 4), screw_xz)  # the screw: plate, wall, out into the cavity
         nuts = pins(2.75, s * (y_in - 2), s * (y_in + 2.4), screw_xz)  # an M3 nut (5.5 across flats) seated in its pocket
         expect(

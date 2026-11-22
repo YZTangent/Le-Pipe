@@ -464,9 +464,23 @@ commit 60eb749.
     most of the gain from moving the motor 130 mm). Bending at J4's face 1.07 -> 2.53 N.m unloaded, 6.49 N.m with
     1 kg: 112 N and 288 N on the bearing's 22.5 mm track. Hand estimate, nominal, at 6.5 N.m in the legs' weak
     direction: about 3 MPa along the layers at the full-section neck (about 8 MPa at the trimmed slivers).
-  - Not updated on this branch (they still describe the old forearm and will fail or mislead): body_check.py,
-    dovetail_check.py, rest_contact.py, forearm_view.py, forearm_whole_view.py, j4_view.py, bracket_j4_view.py,
-    exploded.py, README, and every render except renders/j4elbow_*.png and renders/sheets/.
+  - 2026-11-22, rebased on main (456e8b5, which brought the J1 thrust bearing and J2 at 116.3 mm). J4 uses the same
+    bearing numbers as J1 (params AXK3552_*, THRUST_STACK; the cap's rim bore is THRUST_POCKET_D, 52.1). The
+    bearing at J4 is drawn as one ring, axk3552_j4. All checks rerun on the rebased arm: arm.py 0 clashes in 8
+    poses; body_check and dovetail_check 0 failures (both rewritten for the new forearm: the turning body is 46 mm
+    all along; 8 dovetail joints, the two elbow plates now on the cup, plus the turning body's two end pieces);
+    j4_elbow_check 0 overlapping pairs; assembly, J5 fit, gripper joint and roll checks as before; rest contact
+    unchanged, 5.5 mm (still open). loads: J2 at full reach 8.06 N.m, payload at J2's rated torque 0.90 kg, moving
+    mass 2900 g (main's J1 parts added 40 g); loads.py was not rerun on main after the J1 change.
+  - Removed: views/forearm_view.py, forearm_whole_view.py, j4_view.py, bracket_j4_view.py (old forearm; use
+    views/j4_elbow_view.py), wrist.j4_spacer and its STL, renders dovetail4_forearm_*.png and
+    dovetail4_arm_home_iso.png. renders/arm_*.png redone as on main (clean_*.py, 2400 x 1600, --distance 1150,
+    white); renders/j4elbow_forearm_*.png: j4_elbow_view.py, --distance 620, white.
+  - Export (export/export_arm.py, new): exports/step/arm_home.step (whole arm, home pose, motors included, 9 MB)
+    and one STL per different printed part in exports/stl/ (26, plus the wrist's 4 from export_wrist.py);
+    exports/export_arm.txt lists them with the number of each. Bodies, lids and the forearm end piece are turned
+    lid face up (owner); the other 21 are written as drawn, print orientation not chosen.
+  - Still not updated on this branch: README's text ("roll motor at the wrist").
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the

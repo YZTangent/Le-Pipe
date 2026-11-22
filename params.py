@@ -82,7 +82,7 @@ J4_CUP_WALL, J4_CUP_FIT = 3.0, 0.15  # wall round the barrel, air round it
 J4_STATOR_Z = RS00_BODY_L  # 51.1: J4's rear cap is level with the J3 axis (was 181.5)
 J4_ROTOR_Z = J4_STATOR_Z + RS00_ROTOR_H  # 52.1 (was 182.5)
 J4_CAP_T = 5.0  # printed cap on the stator face: 3.2 mm counterbores for the M3 cap heads + 1.8 mm under them
-AXK_BORE_R, AXK_OUT_R, AXK_STACK = 17.5, 26.0, 4.0  # AXK3552 + 2 x AS3552
+AXK_BORE_R, AXK_OUT_R, AXK_STACK = AXK3552_ID / 2, AXK3552_OD / 2, THRUST_STACK  # the same bearing as at J1
 AXK_TRACK_R = 22.5  # middle of the needle track (39 .. 51 mm)
 J4_HUB_Z = J4_STATOR_Z + J4_CAP_T + AXK_STACK  # 60.1: underside of the part that rides on the bearing
 

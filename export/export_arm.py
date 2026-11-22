@@ -1,0 +1,69 @@
+"""Export the whole arm. Writes into exports/:
+- step/arm_home.step: the assembly in the home pose, printed parts and motors (no axis markers, no table);
+- stl/<part>.stl: one STL per different printed part that export_wrist.py does not already write, sat on z = 0;
+- export_arm.txt: what was written, how many of each the arm needs, and how each STL is turned.
+Bought parts (motors, rail, carriages, thrust bearing) get no STL.
+"""
+import os
+
+from build123d import Pos, Rot, export_step, export_stl
+
+import arm
+from views import clean_view
+import lib.mgn7c_linear_guide  # noqa: F401  (named here so the sandbox bundler ships lib/)
+import lib.robstride_el05  # noqa: F401
+import lib.robstride_rs00  # noqa: F401
+import lib.robstride_rs10p  # noqa: F401
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STL, STEP = os.path.join(ROOT, "exports", "stl"), os.path.join(ROOT, "exports", "step")
+os.makedirs(STL, exist_ok=True)
+os.makedirs(STEP, exist_ok=True)
+
+BOUGHT = ("mgn7", "axk3552", "as3552")
+BY_EXPORT_WRIST = ("wrist_",)
+# Parts drawn twice that are one and the same print: label in the arm -> file name.
+SAME = {
+    "upper_arm_plate_j2_motor": "upper_arm_plate_motor",
+    "upper_arm_plate_j3_motor": "upper_arm_plate_motor",
+    "upper_arm_plate_j2_pivot": "upper_arm_plate_pivot",
+    "upper_arm_plate_j3_pivot": "upper_arm_plate_pivot",
+    "upper_arm_sleeve_j2": "upper_arm_sleeve",
+    "upper_arm_sleeve_j3": "upper_arm_sleeve",
+    "forearm_roll_end_j4": "forearm_roll_end",
+    "forearm_roll_end_wrist": "forearm_roll_end",
+}
+for name in ("grip_rod", "grip_jaw_block", "grip_finger", "grip_pad", "grip_end_cover"):
+    SAME[name + "_a"] = SAME[name + "_b"] = name
+# Print orientation the owner has settled: lid face (+X) up. Everything else is written as it is drawn.
+LID_UP = ("upper_arm_body", "upper_arm_lid", "forearm_body", "forearm_lid", "forearm_roll_end")
+TURN_LID_UP = Rot(0, -90, 0)  # +X -> +Z
+
+out = []
+path = os.path.join(STEP, "arm_home.step")
+ok = export_step(clean_view.assembly, path)
+out.append(f"step/arm_home.step  ok={ok} bytes={os.path.getsize(path)}  ({len(clean_view.assembly.solids())} solids, home pose)")
+
+count, shape_of = {}, {}
+for group in arm._link_stock():
+    for label, shape, _ in group:
+        if label.startswith(BOUGHT) or label.startswith(BY_EXPORT_WRIST):
+            continue
+        name = SAME.get(label, label)
+        count[name] = count.get(name, 0) + 1
+        shape_of.setdefault(name, shape)
+for name in sorted(shape_of):
+    turned = name in LID_UP
+    s = (TURN_LID_UP * shape_of[name]) if turned else shape_of[name]
+    bb = s.bounding_box()
+    s = Pos(-(bb.min.X + bb.max.X) / 2, -(bb.min.Y + bb.max.Y) / 2, -bb.min.Z) * s
+    bb = s.bounding_box()
+    path = os.path.join(STL, name + ".stl")
+    ok = export_stl(s, path, tolerance=0.01, angular_tolerance=0.1)
+    out.append(
+        f"stl/{name + '.stl':32s} ok={ok} valid={s.is_valid} solids={len(s.solids())} x{count[name]}  "
+        f"{bb.size.X:6.1f} x {bb.size.Y:6.1f} x {bb.size.Z:6.1f}  {'lid face up' if turned else 'as drawn (print orientation not chosen)'}  bytes={os.path.getsize(path)}"
+    )
+out.append(f"{len(shape_of)} STLs; the wrist's are written by export/export_wrist.py")
+print("\n".join(out))
+open(os.path.join(ROOT, "exports", "export_arm.txt"), "w").write("\n".join(out) + "\n")
