@@ -18,7 +18,7 @@ commit 60eb749.
 
 ## Settled
 - Motors: RS00 at J1, J4, J5. RS10P at J2, J3. EL05 at J6 and the gripper.
-- Joint order: PiPER (J4 roll, J5 pitch, J6 roll). J4 motor position: see 2026-11-20 below.
+- Joint order: PiPER (J4 roll, J5 pitch, J6 roll). J4 motor position: at the elbow, see "J4 at the elbow", 2026-11-21 / 22 (the 2026-11-20 entry below is superseded).
 - Upper arm 220 mm. Forearm J3 to J5 also 220 mm, so J5 sits directly over J2 at rest.
 - Elbow: in-plane offset of 66.5 mm, sized so the forearm folds flat onto the upper arm.
 - Wrist: J5 motor centred across the forearm, J6 and gripper motors in line after it.
@@ -40,7 +40,7 @@ commit 60eb749.
   ends of the lid and of the opposite face, plus the end-wall openings.
 - No shoulder offset. J4 stays where it is along the forearm.
 
-- 2026-11-20: J4 moved to the wrist end of the forearm. The forearm body is fixed to the
+- 2026-11-20 (superseded 2026-11-22, see "J4 at the elbow"): J4 moved to the wrist end of the forearm. The forearm body is fixed to the
   elbow; the wrist bolts to J4's output with no second support and no bearing. Same
   kinematics (J4 still rolls about the forearm axis). Reason: the bearing cup at the elbow
   (84 mm) created too many stress raisers and fought the fold. The cup, sleeve and 6812
@@ -409,9 +409,8 @@ commit 60eb749.
     floor covers it. Not checked either: that the camera's rear threads are 20 mm apart, and their depth.
   - Not done: nothing sized for load (tongues are 5.7 mm thick cantilevers; the four plate screws are all behind the
     cup); print orientation and fits untried; no STL export; no cable route.
-- 2026-11-21, EXPERIMENT, branch explore/j4-elbow-thrust-bearing (owner; not merged; would replace "J4 moved to
-- 2026-11-21 / 22, EXPERIMENT, branch explore/j4-elbow-thrust-bearing (owner; not merged; would replace "J4 moved to
-  the wrist end", 2026-11-20). J4 back at the elbow end of the forearm, the forearm turning on J4's rotor and leaning
+- 2026-11-21 / 22, J4 at the elbow (owner; branch explore/j4-elbow-thrust-bearing, merged to main 2026-11-22 on the
+  owner's word; replaces "J4 moved to the wrist end", 2026-11-20). J4 back at the elbow end of the forearm, the forearm turning on J4's rotor and leaning
   on a thrust bearing on J4's front face. Shape draft only: nothing sized for load, no print fits, no hardware list.
   - Owner decisions: AXK3552 needle thrust bearing (35 x 52 x 2) with two AS3552 washers; it sits on a printed PETG
     cap screwed to J4's stator face with the six front M3 cap screws, heads flush under the bearing (nothing runs on
@@ -525,7 +524,16 @@ commit 60eb749.
       A first build of this change put the foot fillets on the wrong side of the legs (four fins past the walls;
       a polygon's winding flipped a one-sided extrude); found on the inspection sheet, not by any check, and fixed
       before commit (links.add_roll_legs now extrudes them both ways from the leg's mid-plane).
-  - Still not updated on this branch: README's text ("roll motor at the wrist").
+  - 2026-11-22, rebased again on main (0081895: accessory pads on grip_ring, D405 mount) and merged. arm.py keeps
+    main's camera mount in the J6 group. loads.py counts the camera stand-in as a 60 g camera (figure from memory
+    of the D405's datasheet, not checked) instead of printed plastic; export_arm.py writes no STL for it;
+    rest_contact.py counts d405_* as a far part. All checks rerun on the merged arm, including main's
+    d405_check and j6_sweep_check; README updated for the new forearm.
+    Results: arm.py 0 clashes in 8 poses (592 s, just under the sandbox's 600 s default); j6_sweep_check 0 clashes
+    (1459 s: run it with `fluentcad_inspect.py run --timeout 3600`, it times out at the default); body, dovetail,
+    forearm, d405 checks clear. loads with the camera on: J2 at full reach 8.51 N.m, payload at J2's rated torque
+    0.83 kg, moving mass 2978 g. Rest contact: 5.5 mm as before; folded, grip_ring is 4.85 mm from base_sleeve
+    (main's pads; a gap, not a clash). Export: 27 + 4 STLs.
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the

@@ -20,7 +20,7 @@ STL, STEP = os.path.join(ROOT, "exports", "stl"), os.path.join(ROOT, "exports", 
 os.makedirs(STL, exist_ok=True)
 os.makedirs(STEP, exist_ok=True)
 
-BOUGHT = ("mgn7", "axk3552", "as3552")
+BOUGHT = ("mgn7", "axk3552", "as3552", "d405_camera")
 BY_EXPORT_WRIST = ("wrist_",)
 # Parts drawn twice that are one and the same print: label in the arm -> file name.
 SAME = {

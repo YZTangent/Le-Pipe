@@ -32,6 +32,7 @@ PAYLOADS = (0.0, 0.5, 1.0)  # kg at the fingertips
 # Link index of each frame group, in arm._link_stock() order: base, turret, upper arm, forearm (fixed), forearm (turning), L4, L5, L6, gripper
 GROUP_LINK = (0, 1, 2, 3, 4, 4, 5, 6, 6)
 STEEL = 7.85e-6  # kg / mm3
+D405_KG = 0.060  # Intel RealSense D405, from memory of its datasheet (not checked)
 AXK_CAGE_KG = 0.008  # AXK3552 needle cage: a guess
 AXK_KG = 0.026  # AXK3552 + two AS3552 washers: steel volume of the washers + the cage
 MOTOR_LINK = {"rs00_j1": 0, "rs10p_j2": 2, "rs10p_j3": 2, "rs00_j4": 3, "rs00_j5": 4, "el05_j6": 5, "el05_grip": 6}
@@ -43,6 +44,8 @@ def part_mass(label: str, shape) -> float:
         return RAIL_KG_PER_M * gripper_mech.RAIL_L / 1000.0
     if label.startswith("mgn7c_carriage"):
         return CARRIAGE_KG
+    if label.startswith("d405_camera"):
+        return D405_KG
     if label.startswith("axk3552_j4"):  # drawn as one ring: cage and both washers
         return AXK_KG
     if label.startswith("axk3552"):  # J1: the needle cage alone

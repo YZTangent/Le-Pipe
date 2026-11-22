@@ -38,8 +38,8 @@ A 3D-printed 6-axis robot arm with RobStride actuators, a spherical wrist and a 
 
 - **Folds flat.** The forearm is offset 66.5 mm from the elbow axis, in the plane of motion, so it lies flat on the upper arm when folded.
 - **Tray-and-plate links.** Each link body is a hollow, ribbed tray with a screw-on lid and cable openings at both ends. Printed side plates carry the motors and bearings; the bodies never touch the actuators.
-- **Roll motor at the wrist.** The forearm roll motor (J4) sits at the wrist end of the forearm, so the forearm body is fixed to the elbow and only the wrist turns.
-- **Two-bracket wrist.** Two U-shaped brackets hold the pitch and roll motors, so all three wrist axes meet at one point.
+- **Roll motor at the elbow.** The forearm roll motor (J4) sits in a cup between the elbow plates, and the whole forearm turns on it. A needle thrust bearing on the motor's face takes the forearm's bending load.
+- **Two-bracket wrist.** Two U-shaped brackets hold the pitch and roll motors, so all three wrist axes meet at one point. The first slides straight onto the forearm body on dovetails, and the pitch motor's plug sits in a slot in its floor.
 - **Bolt-on accessories.** The ring that joins the gripper to the wrist carries two flat pads that turn with the gripper. A wrist camera mount bolts to the upper one.
 - **One motor, two jaws.** A crank on the gripper motor drives both jaws through a pair of rods; the jaws ride on a single linear rail.
 
@@ -52,8 +52,7 @@ The arm is written in Python with [build123d](https://github.com/gumyr/build123d
 - `parts/` draws the printed parts: links, shoulder, wrist, gripper joint (with its accessory pads), D405 camera mount, gripper mechanism.
 - `checks/` holds the fit and clearance checks, each with the `.txt` it writes.
 - `views/` holds the scripts behind the renders: single parts, exploded views, whole-arm poses.
-- `export/` writes STLs into `exports/stl/`.
+- `export/` writes the whole arm as a STEP file into `exports/step/` and one STL per printed part into `exports/stl/`; `exports/export_arm.txt` lists the parts and how many of each to print.
 - `lib/` models the bought parts: motors, bearings, linear rails.
 - Run every script from the project's top folder.
-- `exports/stl/` has STLs of the wrist parts exported so far.
 - `DESIGN_NOTES.md` records each design decision in order.

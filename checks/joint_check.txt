@@ -4,4 +4,13 @@ ring screw head 2: overlap with disc 0.000 mm3, gap to disc 0.65 mm, gap to ring
 ring screw head 3: overlap with disc 0.000 mm3, gap to disc 0.65 mm, gap to ring 0.00 mm
 disc, cylinders reaching its underside (radius mm): [2.12, 2.12, 2.12, 2.25, 2.25, 2.25, 15.0]
    -> M4 clearance holes (r 2.25): 3, pin holes (r 2.12): 3
+ring: valid=True solids=1 size 58.0 x 46.0 x 30.0 volume 22.3 cm3
+pads: insert bores (cylinders of radius 2.025) in the ring: 12 (want 12)
+pads: shell of 1.9 mm all round every insert bore: largest volume missing from the ring 0.000 mm3 (0 = the wall is there)
+pads: 1.6 mm straight under every insert bore: largest volume missing 0.000 mm3
+pads: 1.7 mm straight under every insert bore: largest volume missing 0.000 mm3
+pads: 1.8 mm straight under every insert bore: largest volume missing 0.002 mm3
+pads: thinnest plastic between an insert bore and the space round the gripper motor's barrel: 1.59 mm (want 1.5)
+pads: side screw's head bore (0 deg, through the +X pad) to the nearest insert bore: 6.47 mm
+pads: ring against the gripper motor: overlap 0.000 mm3
 bracket: valid=True solids=1 faces=285 size 57.0 x 66.6 x 104.0
