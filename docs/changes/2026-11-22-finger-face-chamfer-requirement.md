@@ -25,7 +25,6 @@ Owner: "slightly change the gripper tip such that the big face is directly conne
 | D2 | One chamfer joins the foot's front to the gripping face: 45 deg, 5 mm out over 5 mm of height. First round: starting at the foot's top (commit e7056f8). |
 | D3 | Second round, on the render: "can the chamfer start from midway of the foot instead? so theres more connection with the foot". Read as midway up the foot's height: the chamfer starts 3.2 mm above the block, on the foot's front face. |
 | D4 | Third round: "stop the fillet halfway so the part that touch the face is unfilleted". The rounding of the foot's two front corners stops where the chamfer starts; above that the corners are square. |
-| D5 | Fourth round, on the sheet (the ledge at the foot's front corner marked: "i get it now can we give this a big ol fillet"; asked which feature, the owner chose the ledge): no step. The corner's rounding fades out smoothly from the block up to the chamfer's start. |
 
 ## Requirements
 
@@ -37,13 +36,11 @@ Owner: "slightly change the gripper tip such that the big face is directly conne
 | R4 | Foot (but for its two front corners, D4), the four screw positions, the spine, the back slope and the slot in the back do not change. The four screws stay reachable straight from above: the wings stay in front of x = -9, the edge of the room round the screw heads. |
 | R5 | Jaw block, linkage, opening (105 mm) and every other part do not change. |
 
-## Foot corners (D4, D5)
+## Foot corners (D4)
 
-The foot's two front corners are square over its upper half (3.2 .. 6.4 mm), where the face plate and the chamfer lie against it. Over the lower half their rounding fades from 3.5 mm at the block to 0.05 mm at 3.2 mm, with no step: the front half of the foot's lower part is a loft between those two outlines. 0.05 and not 0 because both outlines need a corner arc for the loft. Both rear corners stay rounded 3.5 mm over the full height.
+The foot's two front corners are rounded 3.5 mm over its lower half (0 .. 3.2 mm) and square over its upper half (3.2 .. 6.4 mm), where the face plate and the chamfer lie against it. Both rear corners stay rounded over the full height. At each front corner there is a ledge at 3.2 mm, where the square half sits on the rounded half: 1.45 mm wide at the corner (3.5 x (sqrt 2 - 1); "up to 1.0 mm" was written here first, wrong). Commit 2ba4b1b faded the rounding out to remove the ledge; that came from the agent misreading an owner comment about another corner and is reverted (owner).
 
-Earlier rounds:
-- Third round (commit 5f4d2cd): the rounding stopped dead at 3.2 mm, leaving a ledge at each front corner where the square half sat on the rounded half. The ledge was 1.45 mm wide at the corner (3.5 x (sqrt 2 - 1)); "up to 1.0 mm" was written here and in the notes, which was wrong.
-- Second round (commit bd002fd): the wings filled those corners only as far back as x = -9, which left 0.2 mm of the rounding standing behind them.
+Second round, before D4 (commit bd002fd): the wings filled those corners only as far back as x = -9, which left 0.2 mm of the rounding standing behind them.
 
 ## Checks and records
 
