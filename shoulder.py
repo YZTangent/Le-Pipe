@@ -1,7 +1,8 @@
 """Base and turret: table to the J2 axis. EXPERIMENT (branch explore/j1-thrust-bearing, owner
 decisions of 2026-11-21): a needle thrust bearing between J1's front face and the turret fork.
 
-base_sleeve : sleeve round the J1 motor, open underneath, with an inward flange on top. The motor
+base_sleeve : sleeve round the J1 motor, square outside with rounded vertical edges and a round bore,
+              open underneath, with an inward flange on top. The motor
               goes in from below and hangs from its front face on the flange (6 countersunk M3);
               its rear cap touches nothing. The flange's top is a pocket for the bearing's lower
               washer and needle cage. Windows on +/-X for the plugs, open to the bottom edge. A
@@ -38,7 +39,12 @@ import wrist as W
 CUP_FIT = 0.15  # air round the J1 barrel
 CUP_WALL = P.WALL  # 4.0
 CUP_R_IN = P.RS00_R + CUP_FIT
-CUP_R_OUT = CUP_R_IN + CUP_WALL  # 32.65
+CUP_R_OUT = CUP_R_IN + CUP_WALL  # 32.65: half the sleeve's side; the wall is 4 mm at the middle of each side
+# Outside (owner, 2026-11-22): a square with rounded vertical edges, not a circle, so the ribs can stand
+# square on its flat +/-Y faces. The radius is the agent's: with 11 mm the corners reach 41.6 mm from the
+# J1 axis, and a folded wrist (EL05s, 23 mm radius, 66.5 mm out) passes them 1.9 mm clear at any J1 angle.
+# A radius under 10.1 mm would leave less than the 1.5 mm running clearance.
+SLEEVE_CORNER_R = 11.0
 ROTOR_BORE_R = 18.5  # 37 mm hole in the flange round the J1 rotor (35 mm) and the spacer
 POCKET_R = P.THRUST_POCKET_D / 2.0  # 26.05
 # The pocket's rim stops one running clearance under the fork: it holds the lower washer and
@@ -56,8 +62,8 @@ FLANGE_L = 100.0  # ESTIMATE (owner gave no size), along Y
 FLANGE_CORNER_R = 8.0
 FLANGE_HOLE_R = 2.75  # 4 x M5 to the board
 FLANGE_HOLE_X, FLANGE_HOLE_Y = 20.0, 42.0
-RIB_T, RIB_TOP = 4.0, 40.0  # ribs from the sleeve wall out along the foot
-RIB_ANGLES = (78, 102, 258, 282)
+RIB_T, RIB_TOP = 4.0, 40.0  # ribs from the sleeve's +/-Y faces out along the foot
+RIB_X = 10.0  # two ribs per side, square to the face, between the foot's screws (x = +/-20)
 
 # --- Turret fork (J2 frame: J2 axis along Y through the origin, Z up, J1 axis = Z)
 FORK_IN = K.PIVOT_IN  # 36.3, inner faces of the walls
@@ -90,11 +96,13 @@ def _washer(za, zb):
 def base_sleeve():
     foot, z_face, z_seat = P.BASE_FOOT_T, P.J1_STATOR_Z, P.J1_SEAT_Z
     z_rim = z_seat + POCKET_DEPTH
-    part = K._cyl_z(CUP_R_OUT, 0.0, z_rim) + extrude(RectangleRounded(FLANGE_D, FLANGE_L, FLANGE_CORNER_R), foot)
+    part = extrude(RectangleRounded(2 * CUP_R_OUT, 2 * CUP_R_OUT, SLEEVE_CORNER_R), z_rim)
+    part = part + extrude(RectangleRounded(FLANGE_D, FLANGE_L, FLANGE_CORNER_R), foot)
     rib = Polygon((CUP_R_OUT - 0.5, foot), (FLANGE_L / 2 - 2.0, foot), (CUP_R_OUT - 0.5, RIB_TOP), align=None)
-    rib = K._prism(rib, -RIB_T / 2, RIB_T / 2)
-    for ang in RIB_ANGLES:
-        part = part + Rot(0, 0, ang) * rib
+    rib = K._prism(rib, -RIB_T / 2, RIB_T / 2)  # in the (x, z) plane, pointing along +X
+    for ang in (90, 270):  # onto the +Y and -Y faces
+        for x in (-RIB_X, RIB_X):
+            part = part + Pos(x, 0, 0) * Rot(0, 0, ang) * rib
     part = part - K._cyl_z(CUP_R_IN, -1.0, z_face)  # the motor's bore, open underneath; its roof is the flange
     part = part - K._cyl_z(ROTOR_BORE_R, z_face - 1, z_rim + 1)
     part = part - K._cyl_z(POCKET_R, z_seat, z_rim + 1)  # bearing pocket

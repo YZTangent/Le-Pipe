@@ -299,6 +299,15 @@ commit 60eb749.
     the board and touches nothing, so its length (51 +/- 1) does not reach the bearing. Plug
     windows are notches open to the bottom edge. The four rear-cap screws and the two spare
     collar holes are gone.
+  - Sleeve outside (owner, 2026-11-22): a square, 65.3 mm a side, with rounded vertical edges,
+    instead of a circle; the bore stays round (wall 4 mm at the middle of each side). The foot is
+    the same 65.3 x 100 mm rectangle: flush with the square on +/-X, standing out on +/-Y. The
+    ribs (owner: so they can be oriented nicely) stand square on the flat +/-Y faces, two per
+    side at x = +/-10 mm between the foot's screws; they were radial at 78 / 102 / 258 / 282 deg.
+    Corner radius 11 mm is the agent's: the corners then reach 41.6 mm from the J1 axis, 1.9 mm
+    clear of a folded wrist (EL05s, 23 mm radius, 66.5 mm out) at any J1 angle. 6 mm, as on the
+    link bodies, would put the corners 0.2 mm into the wrist's path. Hand sum, not in the clash
+    check: the pose list only has the folded arm at q1 = 0.
   - Pocket in the flange's top: 52.1 mm (owner: 52.0 or 52.1, a printed pocket comes out tight;
     52.2 would slide), 2.5 mm deep: holds the lower washer and 1.5 mm of the cage, 1.5 mm of air
     to the fork. The stator screws sit 1 mm inside the pocket's wall, so the rim has a scallop
