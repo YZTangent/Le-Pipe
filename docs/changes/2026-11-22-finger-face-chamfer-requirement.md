@@ -24,6 +24,7 @@ Owner: "slightly change the gripper tip such that the big face is directly conne
 | D1 | "Big face" = the 40 mm face plate; "mount" = the finger's foot. The face plate comes down to the foot at full width; the gap under the wings goes. |
 | D2 | One chamfer joins the foot's front to the gripping face: 45 deg, 5 mm out over 5 mm of height. First round: starting at the foot's top (commit e7056f8). |
 | D3 | Second round, on the render: "can the chamfer start from midway of the foot instead? so theres more connection with the foot". Read as midway up the foot's height: the chamfer starts 3.2 mm above the block, on the foot's front face. |
+| D4 | Third round: "stop the fillet halfway so the part that touch the face is unfilleted". The rounding of the foot's two front corners stops where the chamfer starts; above that the corners are square. |
 
 ## Requirements
 
@@ -32,12 +33,14 @@ Owner: "slightly change the gripper tip such that the big face is directly conne
 | R1 | Side outline of the finger's front: x = -11.25 from 0 to 3.2 mm (half the foot's height), straight to x = -16.25 at 8.2 mm, then the flat gripping face to the tip. The slope at 16 .. 21.4 mm goes. |
 | R2 | The wings start where the chamfer does (3.2 mm) instead of 16 mm, 40 mm wide, back face at x = -9 as now. The chamfer runs the full 40 mm. |
 | R3 | The flat gripping face is 40 mm wide from 8.2 mm up (21.4 mm before this change). Its outline above that, the 20 mm tip, the pad and its step do not change. |
-| R4 | Foot (but for its two front corners, see below), the four screw positions, the spine, the back slope and the slot in the back do not change. The four screws stay reachable straight from above: the wings stay in front of x = -9, the edge of the room round the screw heads. |
+| R4 | Foot (but for its two front corners, D4), the four screw positions, the spine, the back slope and the slot in the back do not change. The four screws stay reachable straight from above: the wings stay in front of x = -9, the edge of the room round the screw heads. |
 | R5 | Jaw block, linkage, opening (105 mm) and every other part do not change. |
 
-## Known consequence
+## Foot corners (D4)
 
-The foot's plan corners are rounded 3.5 mm; the wings and the chamfer are square (owner rule: nothing on the finger but the foot is rounded). With the chamfer starting halfway up the foot, the wings fill the foot's two front corners square over its upper half (3.2 .. 6.4 mm); the lower half stays rounded, as do both rear corners. At each front corner that leaves a ledge up to 1.0 mm wide at 3.2 mm. Agent's choice, for the owner to judge on the render: without the fill, each end of the chamfer was a thin tooth standing in front of the rounded corner with a gap behind it (drawn first, not committed).
+The foot's two front corners are rounded 3.5 mm over its lower half (0 .. 3.2 mm) and square over its upper half (3.2 .. 6.4 mm), where the face plate and the chamfer lie against it. Both rear corners stay rounded over the full height. At each front corner there is a ledge up to 1.0 mm wide at 3.2 mm, where the square half sits on the rounded half.
+
+Second round, before D4 (commit bd002fd): the wings filled those corners only as far back as x = -9, which left 0.2 mm of the rounding standing behind them.
 
 ## Checks and records
 

@@ -278,12 +278,13 @@ def finger(length: float = FINGER_L):
     front = _finger_front(z0, top)
     wedge = _prism_y(side, -hw, hw)
     spine = wedge & _box(-99, 99, -FINGER_SPINE_HW, FINGER_SPINE_HW, z0, top)
-    # The wings start where the chamfer does, so over the foot's upper half they fill its two front
-    # corners square: the chamfer's ends lie against solid plastic, not in front of a rounded corner.
     wings = wedge & _box(-99, FINGER_WING_X, -hw, hw, z0 + FINGER_CHAMFER_Z0, top)
     part = (spine + wings) & _prism_x(front, x_in, x_out)  # no rounding on the gripping face (owner)
-    # Foot: the only part with rounded corners, matching the block it sits on (owner).
+    # Foot: the only part with rounded corners, matching the block it sits on (owner). The rounding of
+    # its two front corners stops where the chamfer starts (owner): above that they are square, so the
+    # whole width of the face plate lies against the foot.
     part = part + _rounded_box(-BLOCK_HALF_L, x_out, -hw, hw, z0, z0 + FINGER_SEAT, JAW_CORNER_R)
+    part = part + _box(-BLOCK_HALF_L, 0, -hw, hw, z0 + FINGER_CHAMFER_Z0, z0 + FINGER_SEAT)
     for x, y in FINGER_XY:
         part = part - _cyl(M3_R, z0 - 1, z0 + FINGER_SEAT + 1, x, y)
     part = part - _box(FINGER_SLOT_X, 99, -FINGER_SLOT_W / 2, FINGER_SLOT_W / 2, z0 + FINGER_SEAT, top + 1)

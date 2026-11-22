@@ -368,10 +368,11 @@ commit 60eb749.
     face is flat and full width from 8.2 mm up.
   - Unchanged: foot, screw positions, spine, back slope, slot, tip, pad, jaw block, linkage, opening.
     The wings' back face is still at x = -9, the edge of the room round the screw heads.
-  - The wings start where the chamfer does, so they fill the foot's two front corners square over its
-    upper half; the lower half and the rear corners stay rounded 3.5 mm. That leaves a ledge up to 1.0 mm
-    wide at each front corner, 3.2 mm above the block. My choice, not the owner's: without the fill each
-    end of the chamfer was a thin tooth in front of the rounded corner with a gap behind it.
+  - Foot corners (owner, third round: "stop the fillet halfway so the part that touch the face is
+    unfilleted"): the rounding of the foot's two front corners stops where the chamfer starts. Lower half
+    (0 .. 3.2 mm) rounded 3.5 mm, upper half square; the rear corners stay rounded over the full height.
+    A ledge up to 1.0 mm wide is left at each front corner at 3.2 mm. (Second round, commit bd002fd: the
+    wings filled those corners only as far back as x = -9, leaving 0.2 mm of the rounding behind them.)
   - Checked: views/gripper_mech_view.py at five openings, no overlap involving the fingers (it reports
     grip_crank / el05_grip, 12 .. 113 mm3; the same on main before this change, not looked into here).
     arm.py: all 8 poses clear, checks/skeleton_check.txt unchanged.
