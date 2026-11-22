@@ -564,7 +564,7 @@ def _j4_cap():
     return part
 
 
-ROLL_NECK_R = 3.0  # fillet in the inside corner where each leg meets the plate; the body's end edges are cut 45 deg to clear it
+ROLL_NECK_R = 3.0  # fillet where each leg's two side faces meet the plate
 
 
 def _roll_end(ov):
@@ -572,14 +572,22 @@ def _roll_end(ov):
     a plate z = 0 .. J4_JOINT_T and two legs on the body's Y faces, one dovetail pin and four M3
     each. Printed on its side (owner, 2026-11-22: the screws' axes lie in the bed plane), so every
     layer is a U of plate and two legs. Each leg keeps its full 34 x 5.5 mm section right up to
-    the plate, which has two ears past the 57 mm circle for that (the first two-leg piece trimmed
-    the legs to the circle and left two thin slivers), plus a fillet in the inside corner.
+    the plate (the first two-leg piece trimmed the legs to a round plate and left two thin
+    slivers), with a fillet at the foot of its two side faces.
     Six hex pockets on the RS00 rotor's 27 mm circle: M3 cap head (J4 end) or M3 nut (wrist end)."""
     t, R, half, w, r = J4_JOINT_T, P.RS00_R, UA_WAIST_W / 2, J4_JOINT_X, ROLL_NECK_R
-    part = extrude(Circle(R) + Rectangle(2 * w, 2 * R), t)
+    # Plate: a 57 mm square with corners rounded about the same centres as the body's own corners (owner,
+    # 2026-11-22: the body's corners stood 1.5 mm proud of a round plate). One smooth outline: it covers the
+    # body's whole end face, the 57 mm circle over the bearing, and the legs, whose outer faces are flush with it.
+    outline = RectangleRounded(2 * R, 2 * R, R - half + BEVEL)
+    part = extrude(outline, t)
     leg = Pos(0, 0, -ov) * extrude(Pos(0, (half + R) / 2) * Rectangle(2 * w, R - half), ov)
     leg = _round_corners(leg, [(-w, -ov, -1, -1), (w, -ov, 1, -1)])
-    leg = leg + (Pos(0, half - r / 2, -r / 2) * Box(2 * w, r, r) - _cyl_x(r, -w - 1, w + 1, half - r, -r))
+    # Fillet where each of the leg's two side faces meets the plate (owner, 2026-11-22), kept inside the plate's outline.
+    # The inside corner against the body stays square (owner): the body's end face stays plain and sits flush in it.
+    for sx in (-1, 1):
+        fill = Pos(sx * (w + r / 2), (half + R) / 2, -r / 2) * Box(r, R - half, r) - _cyl_y(r, half - 1, R + 1, sx * (w + r), -r)
+        leg = leg + (fill & (Pos(0, 0, -r) * extrude(outline, r)))
     part = part + leg + Rot(0, 0, 180) * leg
     for s in (-1, 1):
         part = part + _dt_pin(s, half, -ov + DT_FIT, 0.0)  # stops just short of the socket's blind end
@@ -639,10 +647,6 @@ def forearm_roll_parts() -> list:
         [(z0, z0 + ov, half, (z0 + near, z0 + far)), (z1 - ov, z1, half, (z1 - far, z1 - near))],
         end_open=(False, False),  # the end pieces cover both ends
     )
-    # Body: 45 deg cut on the two end edges under each leg, clear of the fillet in the end piece's inside corner.
-    for z in (z0, z1):
-        for s in (-1, 1):
-            body = body - Pos(0, s * half, z) * Rot(45, 0, 0) * Box(2 * HALF_T + 4, ROLL_NECK_R * math.sqrt(2), ROLL_NECK_R * math.sqrt(2))
     end = _roll_end(ov)
     spacer = _cyl_z(ROLL_SPACER_R, P.J4_ROTOR_Z, P.J4_HUB_Z)
     for x, y in _ring(6, 13.5, 30):

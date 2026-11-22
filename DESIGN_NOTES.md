@@ -438,8 +438,15 @@ commit 60eb749.
     (3) what stands: print orientation first. Owner: the piece prints with the plane the screws' axes lie in
     horizontal, i.e. on its side, lid face up, like the bodies, so every layer is a U of plate and two legs and the
     forearm's bending is pull along the layers. Each leg therefore keeps its full 34 x 5.5 mm section up to the
-    plate; the plate has two ears past the 57 mm circle for that; a 3 mm fillet in each inside corner, with a
-    matching 45 deg cut on the body's end edges (fillet and cut are the agent's). Six hex pockets on the rotor's
+    plate. Plate (owner: the body's corners stood 1.5 mm proud of a round 57 mm plate; fix without touching the
+    body or adding sharp edges): a 57 mm square with 11.5 mm corners struck from the same centres as the body's R6
+    corners, so it covers the body's end face, the 57 mm circle over the bearing and the legs, whose outer faces
+    are flush with it (an interim version, commit d983871, had a round plate with two ears). Its corners reach
+    35.5 mm from the axis: about 7 mm past the round bearing cap, about 2 mm past the wrist bracket's floor
+    corners. R3 fillet at the foot of each leg's two side faces (owner). The inside corner between leg and plate is
+    square (owner: so the body's end face stays plain and sits flush; an R3 fillet there with a 45 deg cut on the
+    body, commit d983871, is removed). The pockets are hex on purpose (owner asked; kept): one piece serves both
+    ends. Six hex pockets on the rotor's
     27 mm circle take an M3 cap head at the J4 end and an M3 nut at the wrist end. The wrist bracket bolts to the
     upper end piece; the 1 mm wrist_j4_spacer is no longer drawn. Wrist, J5, J6, gripper and the J3-to-J5 220 mm
     are unchanged. Not tried: the one-piece tray (plate, floor, side walls and wrist plate in one print), offered
@@ -452,9 +459,9 @@ commit 60eb749.
     the cap's seat under the lower washer is 930 mm2 of the washer's 1162 mm2, the rest is the six counterbores);
     arm.py's clash check, all 8 poses clear; checks/loads.py (new: static holding torques, also run on the old
     layout in commit c3773e0). Result against the old layout, 70 % solid PETG guess, no screws or cables:
-    J2 at full reach 8.18 -> 8.04 N.m, J3 forearm level 3.54 -> 3.25 N.m, payload that brings J2 to rated torque
-    0.88 -> 0.90 kg; moving mass 2781 -> 2855 g (the longer turning body, its two end pieces and the bearing eat
-    most of the gain from moving the motor 130 mm). Bending at J4's face 1.07 -> 2.52 N.m unloaded, 6.49 N.m with
+    J2 at full reach 8.18 -> 8.06 N.m, J3 forearm level 3.54 -> 3.25 N.m, payload that brings J2 to rated torque
+    0.88 -> 0.90 kg; moving mass 2781 -> 2860 g (the longer turning body, its two end pieces and the bearing eat
+    most of the gain from moving the motor 130 mm). Bending at J4's face 1.07 -> 2.53 N.m unloaded, 6.49 N.m with
     1 kg: 112 N and 288 N on the bearing's 22.5 mm track. Hand estimate, nominal, at 6.5 N.m in the legs' weak
     direction: about 3 MPa along the layers at the full-section neck (about 8 MPa at the trimmed slivers).
   - Not updated on this branch (they still describe the old forearm and will fail or mislead): body_check.py,
