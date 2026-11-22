@@ -57,11 +57,14 @@ Frame: J6 output frame (z = 0 at the J6 rotor face, +Z along the tool axis).
 |---|---|
 | R4.1 | One printed part, `d405_mount`: a plate on the -X pad (the upper side of the wrist in the home pose) and a cup round the camera. |
 | R4.2 | The cup is a copy of the owner's mesh: 45.5 x 45.5 x 25 mm outside, 1.5 mm walls and floor, corner radii 8.43 mm outside and 7.0 mm inside, the floor's edge rounded 3.43 mm outside and 2.0 mm inside, two 3.2 mm holes 20 mm apart on the floor's centre line. No point of the mesh lies more than 0.05 mm from the model's surface. |
-| R4.3 | The cup opens towards the fingertips; the camera looks along the tool axis. The two floor holes lie along Y, parallel to the gripper rail. |
-| R4.4 | Plate: 34 mm wide, 4 mm thick, from the pad's start to the cup's rim (z = 1.5 .. 56.5). The cup stands on its forward 25 mm with its near wall sunk into the plate; the cup's floor is level with the end of the pad (z = 31.5). |
-| R4.5 | 6 x M3 through the plate into the pad's inserts. All six heads are on the plate's open half, behind the cup, with a straight driver path. |
-| R4.6 | The camera goes in from the front; 2 x M3 from behind through the floor into the camera's rear threads, with a straight driver path behind the floor. |
-| R4.7 | The camera is drawn as a 42 x 42 x 23 mm stand-in block and is in the clash checks. |
+| R4.3 | The cup opens towards the fingertips. The two floor holes lie along Y, parallel to the gripper rail. |
+| R4.4 | Owner, second round (the first drawing had the cup upright, flat on a plate, wholly past the end of the pad: "it shouldn't overhang so much and it should be slightly elevated and slightly angled downwards"). The cup is tipped 15 deg so the camera looks down towards the tool axis; its lowest corner is 4 mm above the plate; it stands as far back as the plate's screws allow. 15 deg and 4 mm are the agent's reading of "slightly". |
+| R4.5 | Plate: 34 mm wide, 6 mm thick (owner, third round: "we can make this face thicker"; 4 mm before, 6 is the agent's number), z = 1.5 .. 43.0 on its underside (11.5 mm past the pad's end; the first drawing went 25 mm past). A wedge between the plate and the cup's tipped wall carries the cup. |
+| R4.5a | Owner, third round, on the side view: the plate's front lower corner and the corner where the wedge rises from the plate are rounded. 3 mm each (agent's number). The second one ends 1 mm clear of a driver over the nearest screw heads. |
+| R4.5b | Owner, fourth round, on the side view: the mount's front face is parallel to the camera's back. It lies in the plane of the cup's rim and leans forward by the 15 deg tilt, as the wedge's rear face does. |
+| R4.6 | 4 x M3 through the plate into the pad's two rear rows of inserts, both rows open behind the cup with a straight driver path. The pad's forward row lies under the plate, unused. |
+| R4.7 | The camera goes in from the front; 2 x M3 from behind through the floor into the camera's rear threads, with a straight driver path behind the floor. |
+| R4.8 | The camera is drawn as a 42 x 42 x 23 mm stand-in block and is in the clash checks. |
 
 ## R5. Checks and records
 
@@ -89,7 +92,9 @@ Frame: J6 output frame (z = 0 at the J6 rotor face, +Z along the tool axis).
 
 ## Risks
 
-- The tongues are cantilevers 20 mm past the ring, 5.7 mm thick at their centre line; the camera and mount hang a further 25 mm forward of the pad. Untested.
+- The tongues are cantilevers 20 mm past the ring, 5.7 mm thick at their centre line; the mount reaches a further 26.0 mm forward of the pad at its top. Untested.
 - 1.6 mm of plastic at the thinnest between the forward inserts and the space round the motor barrel: molten plastic pushed ahead of an insert could bulge towards the barrel (0.3 mm of air).
-- The camera axis is 54 mm off the tool axis and parallel to it, not aimed at the fingertips.
+- The camera axis passes 33.5 mm above the fingertips and meets the tool axis 125 mm beyond them; the fingertips are below the centre of the picture.
+- The cup's top still reaches 26.0 mm past the pad's end (it leans forward with the tilt), and the mount now stands 88.6 mm off the tool axis (77 in the first drawing).
+- Four screws, all behind the cup: a pull on the camera pries on the rear of the plate.
 - The sweep covers five poses, not every pose the arm can reach.

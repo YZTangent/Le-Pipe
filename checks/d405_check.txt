@@ -1,17 +1,18 @@
 reference mesh: size 45.50 x 45.50 x 25.00, z -13.25 .. 11.75, volume 8.425 cm3
 cup (this model): size 45.50 x 45.50 x 25.00, z -13.25 .. 11.75, volume 8.471 cm3, valid=True
 reference mesh's 848 points to the cup's surface: largest 0.041 mm, mean 0.008 mm, points further than 0.05 mm: 0
-mount: valid=True solids=1 size 48.0 x 45.5 x 55.0 volume 14.5 cm3 (about 18 g solid PETG)
-camera axis: 54.25 mm from the tool axis; cup rim at z = 56.5; gripper motor's face at 55.5; fingertips at 154.1
+mount: valid=True solids=1 size 59.6 x 45.5 x 56.0 volume 21.9 cm3 (about 28 g solid PETG)
+cup: tipped 15 deg towards the tool axis, lowest corner 4.0 mm above the plate; centre of the rim at z = 51.6, 61.0 mm from the tool axis
+mount reaches z = 57.5 (pad ends at 31.5, gripper motor's face at 55.5); plate ends at 43.0; furthest from the tool axis 88.6 mm
+camera axis at the fingertips (z = 154.1): 33.5 mm from the tool axis; it meets the tool axis at z = 279.1
+wedge: its rear face meets the plate at z = 22.80; the 3 mm fillet there starts at z = 20.50; a driver over the nearest screw heads reaches z = 19.50; plate 6 mm thick
 mount / ring: overlap 0.000 mm3, gap 0.00 mm
 mount / gripper motor: overlap 0.000 mm3, gap 6.00 mm
 mount / camera stand-in: overlap 0.000 mm3
-camera stand-in / ring: gap 5.16 mm; / gripper motor: gap 10.25 mm
+camera stand-in / ring: gap 15.08 mm; / gripper motor: gap 17.82 mm
 plate screw y=-12 z=6.5: pin overlap with mount 0.000, with ring 0.000 mm3; driver path overlap with mount 0.000 mm3
 plate screw y=+12 z=6.5: pin overlap with mount 0.000, with ring 0.000 mm3; driver path overlap with mount 0.000 mm3
 plate screw y=-12 z=16.5: pin overlap with mount 0.000, with ring 0.000 mm3; driver path overlap with mount 0.000 mm3
 plate screw y=+12 z=16.5: pin overlap with mount 0.000, with ring 0.000 mm3; driver path overlap with mount 0.000 mm3
-plate screw y=-12 z=26.5: pin overlap with mount 0.000, with ring 0.000 mm3; driver path overlap with mount 0.000 mm3
-plate screw y=+12 z=26.5: pin overlap with mount 0.000, with ring 0.000 mm3; driver path overlap with mount 0.000 mm3
-camera screw at y=-10.0: pin overlap with mount 0.000 mm3; 30 mm driver path behind the floor: overlap with mount 0.000, ring 0.000, gripper motor 0.000 mm3
-camera screw at y=+10.0: pin overlap with mount 0.000 mm3; 30 mm driver path behind the floor: overlap with mount 0.000, ring 0.000, gripper motor 0.000 mm3
+camera screw -1: pin overlap with mount 0.000 mm3; 30 mm driver path behind the floor: overlap with mount 0.000, ring 0.000, gripper motor 0.000 mm3
+camera screw +1: pin overlap with mount 0.000 mm3; 30 mm driver path behind the floor: overlap with mount 0.000, ring 0.000, gripper motor 0.000 mm3

@@ -373,24 +373,38 @@ commit 60eb749.
   - The clamp screw at 0 deg is under the +X pad: its 6 mm head bore runs out through the pad's face, 6.5 mm from the
     nearest insert bore. Same screw, same seat.
   - d405_mount (owner: a mount for an Intel RealSense D405 that couples with the pad, the wrap round the camera exactly
-    as in the owner's mesh research/d405_mount/rebotD405_camera.001.stl). One part on the -X pad: a 34 mm wide, 4 mm
-    plate from z 1.5 to 56.5, 6 x M3 into the pad's inserts, and on its forward 25 mm the cup, open towards the
-    fingertips, its near wall sunk in the plate, its floor level with the pad's end. The cup's sizes are measured
-    from the mesh: 45.5 x 45.5 x 25 outside, 1.5 mm walls and floor, corner radii 8.43 / 7.0, floor edge rounded
-    3.43 / 2.0, two 3.2 mm holes 20 mm apart; no point of the mesh is more than 0.041 mm from the model (d405_check.txt).
-    The two holes lie along Y (parallel to the rail). Camera axis 54.25 mm from the tool axis, parallel to it; cup rim
-    1 mm past the gripper motor's face, 97.6 mm short of the fingertips. Mount 14.5 cm3.
-    Placement, plate, which pad and which way the camera's long axis lies are my choices, not owner numbers.
+    as in the owner's mesh research/d405_mount/rebotD405_camera.001.stl). The cup's sizes are measured from the mesh:
+    45.5 x 45.5 x 25 outside, 1.5 mm walls and floor, corner radii 8.43 / 7.0, floor edge rounded 3.43 / 2.0, two
+    3.2 mm holes 20 mm apart; no point of the mesh is more than 0.041 mm from the model (d405_check.txt). The two holes
+    lie along Y (parallel to the rail).
+    First drawing (commit 8c6a581): cup upright on a flat plate, wholly past the pad's end (25 mm), six screws. Owner
+    on the renders: "it shouldn't overhang so much and it should be slightly elevated and slightly angled downwards".
+    Third round, owner's marks on the side view: round the plate's front lower corner and the corner where the wedge
+    rises from the plate (3 mm each, my number), and "we can make this face thicker" for the plate (6 mm, was 4; my number).
+    Fourth round, owner's mark on the side view: the mount's front face parallel to the camera's back. It now lies in
+    the plane of the cup's rim, leaning forward 15 deg like the wedge's rear face (it was upright).
+    What stands: one part on the -X pad: a 34 mm wide, 6 mm plate (underside z 1.5 .. 43.0), a wedge, and the cup on the wedge,
+    tipped 15 deg so the camera looks down towards the tool axis, its lowest corner 4 mm above the plate (15 deg and
+    4 mm are my reading of "slightly"). The cup stands as far back as the screws allow: 4 x M3x10 into the pad's two rear
+    rows of inserts, both open behind the cup for a straight driver; the forward row is under the plate, unused. The
+    fillet at the wedge's foot ends 1 mm clear of a driver over the nearest heads, which set the cup 1.0 mm further
+    forward than in the second round. The
+    plate's underside ends 11.5 mm past the pad; the cup's top, leaning forward, 26.0 mm past it. Using the rear row alone (two
+    screws) would bring both back a further 10 mm: not done. A cup right over the pad was not possible with the
+    wrap left whole: the screws under it could only be reached through holes in two of its walls.
+    Centre of the rim 61.0 mm from the tool axis; the camera axis passes 33.5 mm above the fingertips and meets the
+    tool axis 125 mm beyond them. Mount 59.6 x 45.5 x 56.0 mm, 21.9 cm3, 88.6 mm from the tool axis at its top.
+    Which pad, the plate and wedge, and which way the camera's long axis lies are my choices, not owner numbers.
   - The camera in arm.py is a 42 x 42 x 23 mm stand-in block (datasheet outside sizes), not a model of the D405.
   - Checks: skeleton_check.txt, all 8 poses clear with ring, mount and stand-in. j6_sweep_check.py (new): everything
     that turns with J6 against everything that does not, J6 through a full turn in 15 deg steps, in home, wrist_up,
     wrist_down, work and rest: clear. d405_check.py (new): cup against the mesh; mount against ring, gripper motor and
-    stand-in (0 overlap); a pin down each of the 8 screw axes touches no plastic; a 6 mm driver path to each is open.
+    stand-in (0 overlap); a pin down each of the 6 screw axes touches no plastic; a 6 mm driver path to each is open.
   - OPEN: the cup has no opening for the camera's cable, as in the mesh. Where the D405's plug is was not confirmed
     (web summaries say the back, between the two threads; not checked on a camera or the datasheet drawing). If so the
     floor covers it. Not checked either: that the camera's rear threads are 20 mm apart, and their depth.
-  - Not done: nothing sized for load (tongues are 5.7 mm thick cantilevers, the camera hangs 25 mm past the pad);
-    print orientation and fits untried; no STL export; no cable route; the camera is not aimed at the fingertips.
+  - Not done: nothing sized for load (tongues are 5.7 mm thick cantilevers; the four plate screws are all behind the
+    cup); print orientation and fits untried; no STL export; no cable route.
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the

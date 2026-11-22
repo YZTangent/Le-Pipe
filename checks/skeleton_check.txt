@@ -30,8 +30,8 @@ wrist_j5_spacer              solids=1 valid=True size=34.0 x 10.2 x 34.0
 wrist_j5_pivot_sleeve        solids=1 valid=True size=8.2 x 6.7 x 8.2
 grip_j6_disc                 solids=1 valid=True size=33.0 x 33.0 x 11.0
 grip_ring                    solids=1 valid=True size=58.0 x 46.0 x 30.0
-d405_mount                   solids=1 valid=True size=48.0 x 45.5 x 55.0
-d405_camera_stand_in         solids=1 valid=True size=42.0 x 42.0 x 23.0
+d405_mount                   solids=1 valid=True size=57.6 x 45.5 x 54.9
+d405_camera_stand_in         solids=1 valid=True size=46.1 x 42.0 x 32.6
 grip_carrier                 solids=1 valid=True size=166.0 x 46.0 x 17.6
 grip_crank                   solids=1 valid=True size=63.5 x 42.1 x 11.4
 mgn7_rail                    solids=1 valid=True size=160.0 x 7.0 x 4.8
