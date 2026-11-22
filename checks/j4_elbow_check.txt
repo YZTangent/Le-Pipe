@@ -4,10 +4,10 @@ forearm_plate_j3_bearing   solids=1 valid=True volume=  24.4 cm3  z  -19.0..  42
 forearm_j4_cap             solids=1 valid=True volume=   7.7 cm3  z   51.1..  58.6  x  -28.5..  28.5  y  -28.5..  28.5
 axk3552_stack              solids=1 valid=True volume=   4.6 cm3  z   56.1..  60.1  x  -26.0..  26.0  y  -26.0..  26.0
 forearm_roll_spacer        solids=1 valid=True volume=   7.2 cm3  z   52.1..  60.1  x  -17.4..  17.4  y  -17.4..  17.4
-forearm_roll_end_j4        solids=1 valid=True volume=  31.3 cm3  z   60.1.. 102.1  x  -28.5..  28.5  y  -28.5..  28.5
-forearm_body               solids=1 valid=True volume=  91.6 cm3  z   66.1.. 177.5  x  -23.0..  23.0  y  -23.0..  23.0
-forearm_lid                solids=1 valid=True volume=   9.2 cm3  z   72.1.. 171.5  x   19.0..  23.0  y  -16.0..  16.0
-forearm_roll_end_wrist     solids=1 valid=True volume=  31.3 cm3  z  141.5.. 183.5  x  -28.5..  28.5  y  -28.5..  28.5
+forearm_roll_end_j4        solids=1 valid=True volume=  50.1 cm3  z   60.1.. 102.1  x  -28.5..  28.5  y  -28.5..  28.5
+forearm_body               solids=1 valid=True volume=  95.7 cm3  z   66.1.. 177.5  x  -23.0..  23.0  y  -23.0..  23.0
+forearm_lid                solids=1 valid=True volume=   2.6 cm3  z  104.1.. 139.5  x   19.0..  23.0  y  -16.0..  16.0
+forearm_roll_end_wrist     solids=1 valid=True volume=  50.1 cm3  z  141.5.. 183.5  x  -28.5..  28.5  y  -28.5..  28.5
 rs00_j4                    solids=1 valid=True volume= 128.5 cm3  z    0.0..  52.1  x  -28.5..  28.5  y  -28.5..  28.5
 overlapping pairs: 0
 gap forearm_roll_spacer ~ forearm_j4_cap: 1.10 mm

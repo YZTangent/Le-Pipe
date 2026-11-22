@@ -430,10 +430,17 @@ commit 60eb749.
     the seats: their 7.5 mm pads are gone, nothing else about them changed. forearm_j4_cap: 5 mm, 37 mm bore,
     3.2 mm counterbores, 2.5 mm rim round the lower washer.
   - Turning side (forearm_roll_parts): forearm_roll_spacer (8 mm, 34.8 mm, on the rotor; the bearing's bore runs on
-    it); forearm_body, a plain 46 x 46 body with lid, 111.4 mm long; one end piece used twice (57 mm disc + two
-    36 mm legs, dovetail + 4 screws each side; six hex pockets on the rotor's 27 mm circle that take an M3 cap head
-    at the J4 end and an M3 nut at the wrist end). The wrist bracket bolts to the upper end piece; the 1 mm
-    wrist_j4_spacer is no longer drawn. Wrist, J5, J6, gripper and the J3-to-J5 220 mm are unchanged.
+    it); forearm_body, a plain 46 x 46 body, 111.4 mm long; one end piece used twice. End piece (owner, 2026-11-22,
+    replaces a 57 mm disc with two separate 36 mm legs, commit 6da7cbd: each leg joined the disc through a
+    lens-shaped sliver of about 126 mm2, "since it's 3d printed that will be very fragile"): a 6 mm plate and a
+    sleeve round all four sides of the body's last 36 mm, joined to the plate all the way round. Walls on the two Y
+    faces as the legs were (5.5 mm, out to 57 mm, one dovetail pin and four M3 each); walls on the two X faces 3 mm
+    with 0.15 mm air (agent's numbers). Six hex pockets on the rotor's 27 mm circle take an M3 cap head at the J4
+    end and an M3 nut at the wrist end. Because the sleeves cover the body's ends: the lid is 35.4 mm long, between
+    the sleeves, with one cable slot, and one slot in the floor opposite; the body's end walls have their openings
+    again so the plate-screw nuts can be pushed in from the ends, which leaves the six wrist-bracket nuts loose
+    until their screws pull them in. The wrist bracket bolts to the upper end piece; the 1 mm wrist_j4_spacer is no
+    longer drawn. Wrist, J5, J6, gripper and the J3-to-J5 220 mm are unchanged.
   - Stations from the J3 axis along the forearm: J4 rear cap 0.0, rotor face 52.1 (was 182.5), bearing seat 56.1,
     turning end piece from 60.1, wrist frame 182.5. Agent's numbers, not owner's: cup wall, floor and height, seat
     at 36.3, windows, cap 5 mm, rim, spacer 34.8, body 46 x 46, preload by steel shims between rotor and spacer
@@ -442,10 +449,10 @@ commit 60eb749.
     the cap's seat under the lower washer is 930 mm2 of the washer's 1162 mm2, the rest is the six counterbores);
     arm.py's clash check, all 8 poses clear; checks/loads.py (new: static holding torques, also run on the old
     layout in commit c3773e0). Result against the old layout, 70 % solid PETG guess, no screws or cables:
-    J2 at full reach 8.18 -> 8.04 N.m, J3 forearm level 3.54 -> 3.25 N.m, payload that brings J2 to rated torque
-    0.88 -> 0.90 kg; moving mass 2781 -> 2856 g (the longer turning body, its two end pieces and the bearing eat
-    most of the gain from moving the motor 130 mm). Bending at J4's face 1.07 -> 2.52 N.m unloaded, 6.48 N.m with
-    1 kg: 112 N and 288 N on the bearing's 22.5 mm track.
+    J2 at full reach 8.18 -> 8.14 N.m, J3 forearm level 3.54 -> 3.28 N.m, payload that brings J2 to rated torque
+    0.88 kg both; moving mass 2781 -> 2885 g. With the two-leg end pieces it was 8.04 N.m, 0.90 kg, 2856 g: the
+    sleeves cost about 17 g each. Bending at J4's face 1.07 -> 2.54 N.m unloaded, 6.51 N.m with 1 kg: 113 N and
+    289 N on the bearing's 22.5 mm track.
   - Not updated on this branch (they still describe the old forearm and will fail or mislead): body_check.py,
     dovetail_check.py, rest_contact.py, forearm_view.py, forearm_whole_view.py, j4_view.py, bracket_j4_view.py,
     exploded.py, README, and every render except renders/j4elbow_*.png and renders/sheets/.
