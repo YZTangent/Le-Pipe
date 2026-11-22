@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""robstride_piper_arm_v2 — whole arm: base, turret, links, wrist, gripper joint, gripper.
+"""robstride_piper_arm_v2 — whole arm: base, turret, links, wrist, gripper joint, camera mount, gripper.
 
 `assembly` is the home pose. `build(pose)` gives any pose in params.POSES.
 Running this file checks every pose for intersections and writes skeleton_check.txt.
@@ -12,6 +12,7 @@ from build123d import Box, Color, Compound, Cylinder, Pos, Rot
 from parts import links
 from parts import shoulder
 from parts import wrist
+from parts import d405_mount
 from parts import gripper
 from parts import gripper_mech
 import lib.mgn7c_linear_guide  # noqa: F401  (named here so the sandbox bundler ships it)
@@ -57,7 +58,7 @@ def _link_stock():
     if "ua" not in _STOCK:
         _STOCK["ua"], _STOCK["fa"] = links.upper_arm_parts(), links.forearm_parts()
         _STOCK["w4"], _STOCK["w5"] = wrist.j5_bracket_parts(), wrist.j6_carrier_parts()
-        _STOCK["w6"] = gripper.j6_parts()
+        _STOCK["w6"] = gripper.j6_parts() + d405_mount.parts()  # joint, then the camera mount on the ring's -X pad
         _STOCK["grip"] = gripper_mech.parts()  # jaws at params.GRIP_DEFAULT_OPEN (closed)
         _STOCK["grip_open"] = gripper_mech.parts(gripper_mech.JAW_OPEN)  # for the clash check only
         _STOCK["base"], _STOCK["turret"] = shoulder.base_parts(), shoulder.turret_parts()

@@ -355,6 +355,42 @@ commit 60eb749.
     - Only 2 mm of straight hole under each countersink carries the motor and the arm's moment.
     - Sleeve wall is two C-halves below 21 mm (window notches); foot lobes join only through it.
     - Nothing sized for load; no screws modelled; bearing sizes are catalogue values.
+- Accessory pads and D405 mount (owner, 2026-11-21 / 22), branch explore/grip-mount-pads. Code: gripper.py (ring),
+  d405_mount.py, sizes in params.py. Requirement: docs/changes/2026-11-22-grip-mount-pads-requirement.md.
+  - Owner: the gripper side of the J6 joint gets a place to bolt cameras and other accessories. Flat bolt pads, two of
+    them, on +X and -X of grip_ring (across the rail; -X is up in the home pose). Four shapes were drawn and shown as
+    renders (tongues forward over the gripper motor; ears sticking out sideways; the two motors moved 20 mm apart with a
+    tall ring; short pads on the 10 mm ring). Owner chose the tongues. The other three are not kept; the ears hit the
+    J1 motor and base cup in 'folded', the tall ring made the arm 20 mm longer.
+  - grip_ring, still one part: a tongue each side, 34 mm wide, 30 mm long (z 1.5 .. 31.5 past the J6 face), flat face
+    29 mm from the tool axis, 0.3 mm of air to the gripper motor's barrel past the ring. The two outer long edges of
+    each tongue are rounded 1 mm (my number; 3 mm cut into the insert lead-ins beside it). Ring: 58 x 46 x 30 mm, 22.3 cm3.
+  - Threads (owner): M3 HEAT-SET INSERTS, six per pad, y = +/-12, z = 6.5 / 16.5 / 26.5 (24 x 10 mm pattern, my
+    numbers). This is an exception to the owner's no-inserts rule; the plates and the joint's clamp screws keep their
+    hex nuts. Bore 4.05 x 6.2 mm with a 0.5 mm lead-in (FluentCAD seat schedule, insert 5.7 mm long). The face is at
+    29 mm, not the prototype's 28, for the plastic under the forward bores: 1.7 mm straight under, 1.59 mm at the
+    thinnest to the space round the motor barrel, 1.9 mm or more round every bore (joint_check.txt).
+  - The clamp screw at 0 deg is under the +X pad: its 6 mm head bore runs out through the pad's face, 6.5 mm from the
+    nearest insert bore. Same screw, same seat.
+  - d405_mount (owner: a mount for an Intel RealSense D405 that couples with the pad, the wrap round the camera exactly
+    as in the owner's mesh research/d405_mount/rebotD405_camera.001.stl). One part on the -X pad: a 34 mm wide, 4 mm
+    plate from z 1.5 to 56.5, 6 x M3 into the pad's inserts, and on its forward 25 mm the cup, open towards the
+    fingertips, its near wall sunk in the plate, its floor level with the pad's end. The cup's sizes are measured
+    from the mesh: 45.5 x 45.5 x 25 outside, 1.5 mm walls and floor, corner radii 8.43 / 7.0, floor edge rounded
+    3.43 / 2.0, two 3.2 mm holes 20 mm apart; no point of the mesh is more than 0.041 mm from the model (d405_check.txt).
+    The two holes lie along Y (parallel to the rail). Camera axis 54.25 mm from the tool axis, parallel to it; cup rim
+    1 mm past the gripper motor's face, 97.6 mm short of the fingertips. Mount 14.5 cm3.
+    Placement, plate, which pad and which way the camera's long axis lies are my choices, not owner numbers.
+  - The camera in arm.py is a 42 x 42 x 23 mm stand-in block (datasheet outside sizes), not a model of the D405.
+  - Checks: skeleton_check.txt, all 8 poses clear with ring, mount and stand-in. j6_sweep_check.py (new): everything
+    that turns with J6 against everything that does not, J6 through a full turn in 15 deg steps, in home, wrist_up,
+    wrist_down, work and rest: clear. d405_check.py (new): cup against the mesh; mount against ring, gripper motor and
+    stand-in (0 overlap); a pin down each of the 8 screw axes touches no plastic; a 6 mm driver path to each is open.
+  - OPEN: the cup has no opening for the camera's cable, as in the mesh. Where the D405's plug is was not confirmed
+    (web summaries say the back, between the two threads; not checked on a camera or the datasheet drawing). If so the
+    floor covers it. Not checked either: that the camera's rear threads are 20 mm apart, and their depth.
+  - Not done: nothing sized for load (tongues are 5.7 mm thick cantilevers, the camera hangs 25 mm past the pad);
+    print orientation and fits untried; no STL export; no cable route; the camera is not aimed at the fingertips.
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the

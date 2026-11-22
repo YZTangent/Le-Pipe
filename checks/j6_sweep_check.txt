@@ -1,0 +1,6 @@
+pose home       with q6 = 0..345 in 15 deg steps: clear
+pose wrist_up   with q6 = 0..345 in 15 deg steps: clear
+pose wrist_down with q6 = 0..345 in 15 deg steps: clear
+pose work       with q6 = 0..345 in 15 deg steps: clear
+pose rest       with q6 = 0..345 in 15 deg steps: clear
+CLASHES: 0

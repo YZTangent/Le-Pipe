@@ -105,6 +105,14 @@ GRIP_FIT = 0.15  # air between the disc and the ring
 GRIP_GAP_TO_J6 = 11.5  # J6 output face to the gripper motor's rear cap = top of the ring
 GRIP_MOTOR_CLOCK = 8.0  # deg: gripper motor turned about its axis so its rear screws fall at 45/135/225/315
 GRIP_FACE_Z = GRIP_GAP_TO_J6 + EL05_BODY_L  # 55.5 from the J6 output face
+# Accessory pads on the gripper motor's ring (owner, 2026-11-22): one tongue on +X and one on -X of
+# grip_ring, running forward along the gripper motor's barrel, each with six M3 heat-set inserts.
+PAD_HALF_W = 17.0  # 34 mm wide, as the arm's plate tongues
+PAD_FACE_X = 29.0  # mounting face, from the tool axis: 6 mm outside the motors' barrel (leaves 1.7 mm under the insert bores)
+PAD_LEN = 30.0  # along the tool axis, from the ring's lower edge
+PAD_BARREL_AIR = 0.3  # between a tongue and the gripper motor's barrel
+PAD_INSERT_Y = 12.0  # inserts at y = +/-12 ...
+PAD_INSERT_Z = (6.5, 16.5, 26.5)  # ... and these heights above the J6 output face (24 x 10 mm pattern)
 # Gripper mechanism (gripper_mech.py) sits on the gripper motor's output face: the L6 frame moved
 # out by GRIP_FACE_Z and turned by GRIP_RAIL_CLOCK about the tool axis.
 GRIP_RAIL_CLOCK = 90.0  # deg (owner): at q6 = 0 the rail lies along L6's Y, parallel to the J5 axis (was X)

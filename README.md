@@ -17,6 +17,7 @@ A 3D-printed 6-axis robot arm with RobStride actuators, a spherical wrist and a 
 | Wrist to fingertips | 236.1 mm (J5 axis to fingertips) |
 | Reach | about 680 mm from the shoulder axis to the fingertips, fully extended |
 | Gripper | Parallel-jaw, double slider-crank on an MGN7 linear rail; 105 mm opening, 70 mm fingers |
+| Accessories | Two bolt pads on the wrist, each with six M3 heat-set inserts (24 x 10 mm pattern); a mount for an Intel RealSense D405 on the upper one |
 | Material | PETG |
 
 ## Gallery
@@ -39,6 +40,7 @@ A 3D-printed 6-axis robot arm with RobStride actuators, a spherical wrist and a 
 - **Tray-and-plate links.** Each link body is a hollow, ribbed tray with a screw-on lid and cable openings at both ends. Printed side plates carry the motors and bearings; the bodies never touch the actuators.
 - **Roll motor at the wrist.** The forearm roll motor (J4) sits at the wrist end of the forearm, so the forearm body is fixed to the elbow and only the wrist turns.
 - **Two-bracket wrist.** Two U-shaped brackets hold the pitch and roll motors, so all three wrist axes meet at one point.
+- **Bolt-on accessories.** The ring that joins the gripper to the wrist carries two flat pads that turn with the gripper. A wrist camera mount bolts to the upper one.
 - **One motor, two jaws.** A crank on the gripper motor drives both jaws through a pair of rods; the jaws ride on a single linear rail.
 
 ## Build it
@@ -47,7 +49,7 @@ The arm is written in Python with [build123d](https://github.com/gumyr/build123d
 
 - `arm.py` builds the whole arm. Run on its own, it also checks every pose in `params.py` for parts cutting into each other and writes the result to `checks/skeleton_check.txt`.
 - `params.py` holds every dimension and the joint frames.
-- `parts/` draws the printed parts: links, shoulder, wrist, gripper joint, gripper mechanism.
+- `parts/` draws the printed parts: links, shoulder, wrist, gripper joint (with its accessory pads), D405 camera mount, gripper mechanism.
 - `checks/` holds the fit and clearance checks, each with the `.txt` it writes.
 - `views/` holds the scripts behind the renders: single parts, exploded views, whole-arm poses.
 - `export/` writes STLs into `exports/stl/`.

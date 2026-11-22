@@ -9,13 +9,18 @@ Assembly order:
 2. grip_ring (a plain donut, as tall as the disc) -> gripper motor's rear cap: 4 x M3 up
    through the ring's wall from its underside, heads sunk.
 3. Slip the ring over the disc and drive 3 x M3 in from the side, into the nuts.
-No heat-set inserts (owner: they cost wall thickness in a printed part). The side screws are
-at mid height of both parts.
+No heat-set inserts in the joint itself (owner: they cost wall thickness in a printed part). The
+side screws are at mid height of both parts.
+
+Accessory pads (owner, 2026-11-22): grip_ring carries two tongues, on +X and -X, that run forward
+along the gripper motor's barrel. Each has a flat face with six M3 heat-set inserts (owner: inserts
+here, the one exception to the rule above), pressed in from the face. The side screw at 0 deg lies
+under the +X tongue: its head bore runs out through the tongue's face. parts/d405_mount.py bolts on.
 """
 
 import math
 
-from build123d import Box, Cylinder, Pos, Rot
+from build123d import Axis, Box, Cone, Cylinder, Pos, Rot, fillet
 
 from parts import links as K
 import params as P
@@ -46,6 +51,12 @@ Z_DISC = Z_TOP - 0.5  # top of the disc
 Z_RING_LOW = Z_BOSS + 0.5  # ring stops 1.5 mm above J6's fixed front face
 Z_SIDE = (Z_RING_LOW + Z_TOP) / 2  # side screws at the ring's mid height
 
+# Accessory pads
+PAD_Z1 = Z_RING_LOW + P.PAD_LEN  # 31.5: forward end of the tongues
+PAD_EDGE_R = 1.0  # rounding of each tongue's two outer edges along the tool axis; no more, so 1.9 mm of plastic stays round the insert bores next to them
+INSERT_R, INSERT_DEPTH, INSERT_LEAD = 2.025, 6.2, 0.5  # bore for an M3 heat-set insert 5.7 mm long, 0.5 mm x 45 deg lead-in
+PAD_INSERTS = [(s, y, z) for s in (1, -1) for z in P.PAD_INSERT_Z for y in (-P.PAD_INSERT_Y, P.PAD_INSERT_Y)]  # (side, y, z)
+
 
 def _hole(r, z0, z1, x, y):
     return Pos(x, y, (z0 + z1) / 2) * Cylinder(r, z1 - z0)
@@ -75,15 +86,35 @@ def j6_disc():
     return part
 
 
+def _pad(sign):
+    """One tongue: a block out to the mounting face, less the ring's own cylinder and, past the
+    ring, less the gripper motor's barrel and its air gap."""
+    block = Pos(sign * P.PAD_FACE_X / 2, 0, (Z_RING_LOW + PAD_Z1) / 2) * Box(P.PAD_FACE_X, 2 * P.PAD_HALF_W, PAD_Z1 - Z_RING_LOW)
+    block = fillet(block.edges().filter_by(Axis.Z), PAD_EDGE_R)
+    block = block - K._cyl_z(R_OUT - 0.5, Z_RING_LOW - 1, Z_TOP)  # 0.5 mm into the ring, so the two fuse
+    return block - K._cyl_z(R_OUT + P.PAD_BARREL_AIR, Z_TOP, PAD_Z1 + 1)
+
+
+def insert_bore(sign, y, z):
+    """Bore for one heat-set insert, in from the mounting face along X, with its lead-in."""
+    tool = Pos(0, 0, -INSERT_DEPTH / 2) * Cylinder(INSERT_R, INSERT_DEPTH)
+    tool = tool + Pos(0, 0, -INSERT_LEAD / 2) * Cone(INSERT_R, INSERT_R + INSERT_LEAD, INSERT_LEAD)
+    tool = tool + Pos(0, 0, 0.5) * Cylinder(INSERT_R + INSERT_LEAD, 1.0)
+    return Pos(sign * P.PAD_FACE_X, y, z) * Rot(0, sign * 90, 0) * tool
+
+
 def ring():
-    """On the gripper motor's rear cap: a plain donut that slips over the disc."""
-    part = K._cyl_z(R_OUT, Z_RING_LOW, Z_TOP) - K._cyl_z(R_RING_IN, Z_RING_LOW - 1, Z_TOP + 1)
+    """On the gripper motor's rear cap: a donut that slips over the disc, with the two accessory pads."""
+    part = K._cyl_z(R_OUT, Z_RING_LOW, Z_TOP) + _pad(1) + _pad(-1)
+    part = part - K._cyl_z(R_RING_IN, Z_RING_LOW - 1, Z_TOP + 1)
     for x, y in REAR_XY:  # 4 x M3 up through the wall into the gripper motor's rear cap, heads sunk underneath
         part = part - _hole(K.SCREW_R, Z_RING_LOW - 1, Z_TOP + 1, x, y)
         part = part - _hole(M3_HEAD_R, Z_RING_LOW - 1, Z_RING_LOW + M3_HEAD_SINK, x, y)
-    for a in SIDE_ANGLES:  # side screws through the wall, heads sunk
+    for a in SIDE_ANGLES:  # side screws through the wall, heads sunk; at 0 deg the head bore runs out through the +X pad
         part = part - _radial(K.SCREW_R, R_RING_IN - 1, R_OUT + 1, a, Z_SIDE)
-        part = part - _radial(M3_HEAD_R, R_OUT - M3_HEAD_SINK, R_OUT + 1, a, Z_SIDE)
+        part = part - _radial(M3_HEAD_R, R_OUT - M3_HEAD_SINK, P.PAD_FACE_X + 1, a, Z_SIDE)
+    for sign, y, z in PAD_INSERTS:
+        part = part - insert_bore(sign, y, z)
     return part
 
 
