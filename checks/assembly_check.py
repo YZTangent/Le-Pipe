@@ -16,7 +16,7 @@ def ov(a, b):
 
 
 bracket = wrist.j5_bracket()
-motor = Pos(0, P.J5_STATOR_Y, P.J4_TO_J5) * Rot(90, 0, 0) * robstride_rs00()
+motor = P.j5_motor_at() * robstride_rs00()
 mb = motor.bounding_box()
 out.append(f"J5 motor Y extent {mb.min.Y:.2f} .. {mb.max.Y:.2f}; bracket inner faces {wrist.Y_NEG - 0:.2f} .. {wrist.Y_POS:.2f}")
 out.append("-- J5 motor lowered along Z into wrist_j5_bracket (dz = height above seat)")

@@ -35,8 +35,8 @@ ua = {label: solid for label, solid, _ in links.upper_arm_parts()}["upper_arm_bo
 fa = {label: solid for label, solid, _ in links.forearm_roll_parts()}["forearm_body"]
 ua_z0, ua_z1 = links.MOTOR_GAP, P.UPPER_ARM_L - links.MOTOR_GAP
 ua_a, ua_b, ua_mid = ua_z0 + links.UA_OVERLAP, ua_z1 - links.UA_OVERLAP, (ua_z0 + ua_z1) / 2
-fa_z0, fa_end = P.J4_HUB_Z + links.J4_JOINT_T, P.WRIST_BASE_Z + P.J4_SPACER_T - links.J4_JOINT_T  # the turning body
-fa_a, fa_b = fa_z0 + links.J4_JOINT_OV, fa_end - links.J4_JOINT_OV  # between its two end pieces' seats
+fa_z0, fa_end = P.J4_HUB_Z + links.J4_JOINT_T, P.WRIST_BASE_Z  # the turning body
+fa_a, fa_b = fa_z0 + links.J4_JOINT_OV, fa_end - links.J4_JOINT_OV  # between the seats of the J4 end piece and the J5 bracket
 W, N, T = 2 * links.UA_SEAT, links.UA_WAIST_W, links.TAPER
 
 for name, body, W_ in (("upper_arm_body", ua, 2 * links.UA_SEAT), ("forearm_body", fa, links.UA_WAIST_W)):
@@ -70,7 +70,7 @@ for name, body, z, half_w in (
         expect(got == want, f"{name}: point {rad:.1f} mm from the corner's arc centre at z = {z:.1f}: inside={got} (R{r:.0f} fillet: {want})")
 
 # Inside: one plain rectangle end to end (probe points beside the side wall, away from ribs and
-# lid-screw columns); in the forearm's turning body it steps in at the two end pieces' seats.
+# lid-screw columns); in the forearm's turning body it steps in at the two seats.
 in_half = N / 2 - links.WALL_T
 j4_half = N / 2 - links.PLATE_WALL
 probes = [("upper_arm_body", ua, z, in_half) for z in (60.0, 70.0, 85.0, 105.0, 130.0, 150.0, 160.0)]

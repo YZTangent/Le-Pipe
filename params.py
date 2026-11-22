@@ -70,12 +70,16 @@ RS10P_STATOR_Y = -((RS10P_BODY_L + RS10P_ROTOR_H) / 2.0 - RS10P_ROTOR_H)  # -28.
 # and J4's rear cap is bolted to the cup's floor. On J4's front face: a printed cap held by the
 # six stator screws; an AXK3552 needle thrust bearing (35 x 52 x 2, two 1 mm washers) sits on the
 # cap. The whole forearm beyond turns on J4's rotor and leans on that bearing.
-# The wrist is unchanged: its frame L4 stays WRIST_BASE_Z along the forearm, where J4's rotor face
-# used to be, and the wrist bracket's floor still starts J4_SPACER_T above it.
-J4_SPACER_T = 1.0  # wrist bracket floor starts this far above L4 (was a spacer disc on the rotor; now the roll body's end piece reaches up to it)
-J4_BRACKET_BASE_T = 5.0  # wrist bracket floor
-J4_TO_J5 = J4_SPACER_T + J4_BRACKET_BASE_T + SADDLE + RS00_R  # 37.5, wrist frame L4 -> J5 axis
-WRIST_BASE_Z = FOREARM_L - J4_TO_J5  # 182.5 along the forearm from J3: origin of L4
+# Wrist end (owner, 2026-11-22): the J5 bracket and the turning body's upper end piece are one part.
+# Its floor sits straight on the body's end; the frame L4 is the floor's underside. J5 is turned a
+# quarter turn about its own axis, so one of its two plugs points down into a slot through the floor:
+# a bent XT30 head sits in the slot and its cable drops through the middle into the forearm body.
+# The floor is as thick as that plug needs: L_PLUG_H (the owner's 15 mm assumption) less the SADDLE
+# gap under the barrel, plus 1 mm, so the plug's head stops short of the body's end.
+J5_CLOCK = 90.0  # deg about J5's own axis: its -X plug points down (-Z of the wrist frame), its +X plug up
+WRIST_FLOOR_T = L_PLUG_H - SADDLE + 1.0  # 13.0
+J4_TO_J5 = WRIST_FLOOR_T + SADDLE + RS00_R  # 44.5, wrist frame L4 (the body's end) -> J5 axis
+WRIST_BASE_Z = FOREARM_L - J4_TO_J5  # 175.5 along the forearm from J3: origin of L4, and the turning body's upper end
 J4_CUP_H = 36.0  # cup wall up the motor, as long as the elbow plates' feet (the motor's last 15 mm stand clear)
 J4_CUP_FLOOR = 6.0  # cup floor under J4's rear cap, below z = 0
 J4_CUP_WALL, J4_CUP_FIT = 3.0, 0.15  # wall round the barrel, air round it
@@ -95,9 +99,6 @@ ELBOW_OFFSET = (RS10P_R + WALL) + RUN_CLEAR + (RS00_R + WALL)  # 66.5
 # --- J5: RS00 wrist pitch, across the forearm, overall length centred on Y = 0, rotor on -Y
 J5_STATOR_Y = -((RS00_BODY_L + RS00_ROTOR_H) / 2.0 - RS00_ROTOR_H)  # -25.05
 WRIST_BRACKET_HX = RS00_R  # 28.5: the wrist bracket is 57 mm wide, walls and floor alike (owner), the motors' diameter
-# Radius swept by the wrist bracket's floor corners as J4 rolls. The ring and legs of the
-# forearm's front J4 piece use the same radius, so the bracket's corners stay flush with it.
-J4_SEAT_R = ((WRIST_BRACKET_HX**2 + (RS00_BODY_L + J5_STATOR_Y) ** 2) ** 0.5) - J4_BRACKET_BASE_T  # 33.6: cone that rounds the bracket floor's four lower corners
 
 # --- J6: EL05 tool roll, in line, right after the J5 barrel.
 # Between the J5 barrel and J6's rear cap: 3.5 mm of air (the J5 bracket's lobes swing
@@ -161,6 +162,11 @@ def frames(q1=0.0, q2=0.0, q3=0.0, q4=0.0, q5=0.0, q6=0.0) -> dict[str, Location
     return {"L0": Location(), "L1": l1, "L2": l2, "L3": l3, "L3F": l3f, "L4": l4, "L5": l5, "L6": l6}
 
 
+def j5_motor_at(z: float = None) -> Location:
+    """J5 motor in the wrist frame: across the forearm, rotor on -Y, turned J5_CLOCK about its own axis."""
+    return Pos(0, J5_STATOR_Y, J4_TO_J5 if z is None else z) * Rot(90, 0, 0) * Rot(0, 0, J5_CLOCK)
+
+
 def motor_mounts(f: dict[str, Location]) -> dict[str, Location]:
     """Placement of each actuator's own origin (stator front face, +Z out)."""
     to_neg_y = Rot(90, 0, 0)  # motor +Z -> link -Y
@@ -169,7 +175,7 @@ def motor_mounts(f: dict[str, Location]) -> dict[str, Location]:
         "rs10p_j2": f["L2"] * Pos(0, RS10P_STATOR_Y, 0) * to_neg_y,  # body on the upper arm, rotor on the fork
         "rs10p_j3": f["L2"] * Pos(0, RS10P_STATOR_Y, UPPER_ARM_L) * to_neg_y,
         "rs00_j4": f["L3F"] * Pos(0, 0, J4_STATOR_Z),
-        "rs00_j5": f["L4"] * Pos(0, J5_STATOR_Y, J4_TO_J5) * to_neg_y,
+        "rs00_j5": f["L4"] * j5_motor_at(),
         "el05_j6": f["L5"] * Pos(0, 0, J6_FACE_Z),
         "el05_grip": f["L6"] * Pos(0, 0, GRIP_FACE_Z) * Rot(0, 0, GRIP_MOTOR_CLOCK),
     }

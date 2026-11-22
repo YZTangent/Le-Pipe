@@ -1,7 +1,8 @@
 """Wrist parts, J4 output to J6 motor.
 
 Assembly order (Option A: U-bracket J4-J5 + U-bracket J5-J6 with 608 bearing):
-1. j5_bracket base -> the turning forearm's upper end piece (6 x M3 into the nuts in its pockets, open from +Z).
+1. j5_bracket: slide its two legs down onto the dovetails of the turning forearm body's upper end (4 x M3 into nuts each side).
+   The cable for J5 comes up through the body's end and the slot in the bracket's floor; plug its bent head in from below.
 2. Spring the bracket walls ~1 mm and seat the J5 motor (its rotor stands 1 mm proud; owner: no entry channel);
    bolt -Y stator (6 x M3) and +Y rear cap (4 x M3).
 3. Sit j5_spacer (loose, no screws of its own) on the J5 output, inside the -Y wall's hole; its three lugs drop into the rotor's three pockets.
@@ -27,10 +28,10 @@ WALL_POS_T = 6.0  # +Y wall on J5's rear cap
 BR_LOBE = P.WRIST_BRACKET_HX  # 28.5, wall lobe radius (J5 stator bolts on r = 25: 0.5 mm rim outside their recesses)
 BR_BASE_HX = P.WRIST_BRACKET_HX  # floor half width: same 57 mm as the walls, straight sides
 BR_EDGE_BEVEL = 1.0  # 45 deg bevel round the outer outline of each wall
-J4_SPACER_T = P.J4_SPACER_T  # separate spacer disc between the J4 rotor and the bracket's flat underside
-BR_SEAT_H = 20.0  # height of the 45 deg cone that rounds the four lower corners
-BR_CHAMFER = 4.5  # 45 deg cut on the U's outside lower corners (brings the base ends in to the J4 motor)
-BR_FLOOR_SINK = 1.0  # head recess for all six floor screws
+BR_LEG_OUT = P.RS00_R  # 28.5: outer face of the two legs on the forearm body; the 45 deg cuts on the U's outside lower corners start there
+PLUG_SLOT_W = 2 * P.PLUG_HALF_W + 4.0  # 20: slot through the floor for J5's bent plug, across the forearm
+PLUG_SLOT_END = 2.0  # the slot runs this far past the plug's far edge, and as far the other way (owner: centred, as long as needed)
+PLUG_SLOT_R = 3.0  # its corner radius
 BR_IN_FILLET = 2.5  # wall-to-base fillet on the motor side (the J5 barrel is 3 mm above the base)
 
 # --- J6 carrier (frame: J5 axis along Y through the origin, tool axis = +Z)
@@ -66,22 +67,28 @@ def _fillet_x(hx, y, z, r, sy, sz):
 
 
 def j5_bracket():
-    """One U: base on the J4 output, a wall on each end of the J5 motor.
+    """One part (owner, 2026-11-22): the U round the J5 motor and the two legs that hold it on the
+    forearm's turning body. Frame: the body's end face at z = 0, J5 axis along Y at z = J4_TO_J5.
+    A floor on the body's end, a wall on each end of the J5 motor, and under the floor a leg on each
+    of the body's Y faces (dovetail pin + 4 x M3, links.add_roll_legs). J5 is turned a quarter turn,
+    so one plug points down: a slot through the floor, centred, takes the bent plug's head, and its
+    cable drops through the middle into the body. Printed on its side, lid face up.
 
     Built as two crossed extrusions so every edge is a clean line or arc:
     the U seen along X (inside fillets) and the outline seen along Y (round lobe about the
     J5 axis, tapering to the J4 motor's diameter at the base). The ends are cut at 45 deg
     and a 45 deg cone rounds the four lower corners. No added fillet blocks, no foot beyond the walls.
     """
-    a, top = P.J4_TO_J5, P.J4_SPACER_T + P.J4_BRACKET_BASE_T
+    a, top = P.J4_TO_J5, P.WRIST_FLOOR_T
     y_in, y_out = Y_NEG, Y_NEG - WALL_T
     yp_in, yp_out = Y_POS, Y_POS + WALL_POS_T
-    z0, z1, r, c = J4_SPACER_T, a + BR_LOBE + 1, BR_IN_FILLET, BR_CHAMFER
+    z0, z1, r = 0.0, a + BR_LOBE + 1, BR_IN_FILLET
+    cn, cp = -BR_LEG_OUT - y_out, yp_out - BR_LEG_OUT  # 4.55, 3.55: each cut ends on its leg's outer face
     # U profile in (y, z)
-    pts = [(y_out + c, z0), (yp_out - c, z0), (yp_out, z0 + c), (yp_out, z1), (yp_in, z1)]
+    pts = [(y_out + cn, z0), (yp_out - cp, z0), (yp_out, z0 + cp), (yp_out, z1), (yp_in, z1)]
     pts += [(yp_in - r + r * math.cos(math.radians(t)), top + r + r * math.sin(math.radians(t))) for t in range(0, -91, -10)]
     pts += [(y_in + r + r * math.cos(math.radians(t)), top + r + r * math.sin(math.radians(t))) for t in range(-90, -181, -10)]
-    pts += [(y_in, z1), (y_out, z1), (y_out, z0 + c)]
+    pts += [(y_in, z1), (y_out, z1), (y_out, z0 + cn)]
     u_shape = Rot(0, 0, 90) * K._prism(Polygon(*pts, align=None), -BR_LOBE - 1, BR_LOBE + 1)
     # Outline in (x, z)
     hull = K._hull(_arc(0, a, BR_LOBE) + [(-BR_BASE_HX, z0), (BR_BASE_HX, z0)])
@@ -92,28 +99,28 @@ def j5_bracket():
     cap_neg = Pos(0, y_out + c, 0) * Rot(90, 0, 0) * loft([full, Pos(0, 0, c) * small])
     cap_pos = Pos(0, yp_out, 0) * Rot(90, 0, 0) * loft([small, Pos(0, 0, c) * full])
     part = u_shape & (K._prism(outline, y_out + c, yp_out - c) + cap_neg + cap_pos)
-    # Rounded seat: a 45 deg cone (prints without support) trims the four lower corners. It is
-    # sized to pass through the floor's top outer corners, so the floor between the walls keeps
-    # its full top face and no thin wedge is left.
-    h = BR_SEAT_H
-    r0 = P.J4_SEAT_R  # passes through the floor's top outer corners; same radius as the forearm's J4 ring
-    cone = Pos(0, 0, z0 + h / 2) * Cone(r0, r0 + h, h)
-    part = part - (Pos(0, 0, z0 + h / 2) * Box(200, 200, h) - cone)
+    # Rounded seat (owner: looks): a cone trims the floor's four corners, from the circle through the
+    # legs' outer corners at the underside to the floor's own top outer corners, so the floor keeps
+    # its full top face. (45 deg while the bracket printed floor down; the floor is thicker now.)
+    r0 = math.hypot(K.J4_JOINT_X, BR_LEG_OUT)  # 33.2
+    r1 = math.hypot(BR_BASE_HX, max(-y_in, yp_in))  # 38.6
+    cone = Pos(0, 0, z0 + top / 2) * Cone(r0, r1, top)
+    part = part - (Pos(0, 0, z0 + top / 2) * Box(200, 200, top) - cone)
+    part = K.add_roll_legs(part, K.J4_JOINT_OV, Pos(0, 0, -K.ROLL_NECK_R / 2) * Cylinder(r0, K.ROLL_NECK_R))
     part = part + K._cyl_y(6.0, yp_out - 0.5, CA_Y_POS, 0, a)  # 12 mm OD standoff boss for 608 inner race
-    for k in range(6):  # J4 rotor: 6 x M3 on a 27 mm circle
-        ang = math.radians(30 + 60 * k)
-        x, y = 13.5 * math.cos(ang), 13.5 * math.sin(ang)
-        part = part - Pos(x, y, top / 2) * Cylinder(K.SCREW_R, top + 2)
-        # All six heads sunk 1 mm (the two on the centreline have only 3.0 mm under the J5 barrel).
-        part = part - Pos(x, y, top - BR_FLOOR_SINK / 2 + 0.5) * Cylinder(3.0, BR_FLOOR_SINK + 1)
+    # Slot through the floor for the plug that points down. The plug sits y_a .. y_b along J5's axis;
+    # the slot is centred on the floor and long enough to reach PLUG_SLOT_END past it.
+    y_b = Y_NEG - RS00.CONNECTOR_SHROUD_Z_MIN  # 22.9: far edge of the plug's shroud (y_a = 16.6)
+    half_l = y_b + PLUG_SLOT_END
+    part = part - extrude(K.RectangleRounded(PLUG_SLOT_W, 2 * half_l, PLUG_SLOT_R), top + 1)  # from the floor's underside up: the legs below are not cut
     part = part - K._cyl_y(19.0, y_in + 1, y_out - 1, 0, a)  # the spacer passes through here
-    for k in range(6):  # J5 stator front: 6 x M3 on a 50 mm circle, heads sunk 3.5 mm
-        ang = math.radians(60 * k)
+    for k in range(6):  # J5 stator front: 6 x M3 on a 50 mm circle (turned with the motor by J5_CLOCK), heads sunk 3.5 mm
+        ang = math.radians(60 * k + P.J5_CLOCK)
         x, z = 25 * math.cos(ang), a + 25 * math.sin(ang)
         part = part - K._cyl_y(K.SCREW_R, y_in + 1, y_out - 1, x, z)
         part = part - K._cyl_y(3.0, y_out + 3.5, y_out - 1, x, z)
-    for k in range(4):  # J5 rear cap: 4 x M3 on a 38 mm circle, heads sunk 3.2 mm
-        ang = math.radians(45 + 90 * k)
+    for k in range(4):  # J5 rear cap: 4 x M3 on a 38 mm circle (turned with the motor), heads sunk 3.2 mm
+        ang = math.radians(45 + 90 * k + P.J5_CLOCK)
         x, z = 19 * math.cos(ang), a + 19 * math.sin(ang)
         part = part - K._cyl_y(K.SCREW_R, yp_in - 1, yp_out + 1, x, z)
         part = part - K._cyl_y(3.0, yp_out - 3.2, yp_out + 1, x, z)
@@ -189,7 +196,7 @@ def j5_pivot_sleeve():
 
 
 def j5_bracket_parts() -> list:
-    """In the wrist frame L4 (fixed to J5's body); the bracket's floor starts J4_SPACER_T above it, on the forearm's end piece."""
+    """In the wrist frame L4 (fixed to J5's body): the turning forearm body's upper end face."""
     return [("wrist_j5_bracket", j5_bracket(), "DarkOrange")]
 
 

@@ -1,12 +1,12 @@
-step/arm_home.step  ok=True bytes=9134823  (53 solids, home pose)
+step/arm_home.step  ok=True bytes=9302916  (52 solids, home pose)
 stl/base_sleeve.stl                  ok=True valid=True solids=1 x1    65.3 x  100.0 x   60.1  as drawn (print orientation not chosen)  bytes=631784
-stl/forearm_body.stl                 ok=True valid=True solids=1 x1   111.4 x   46.0 x   46.0  lid face up  bytes=686084
+stl/forearm_body.stl                 ok=True valid=True solids=1 x1   109.4 x   46.0 x   46.0  lid face up  bytes=713084
 stl/forearm_j4_cap.stl               ok=True valid=True solids=1 x1    57.0 x   57.0 x    7.5  as drawn (print orientation not chosen)  bytes=375084
 stl/forearm_j4_mount.stl             ok=True valid=True solids=1 x1    63.3 x   72.6 x   42.0  as drawn (print orientation not chosen)  bytes=511884
-stl/forearm_lid.stl                  ok=True valid=True solids=1 x1    99.4 x   32.0 x    4.0  lid face up  bytes=187484
+stl/forearm_lid.stl                  ok=True valid=True solids=1 x1    97.4 x   32.0 x    4.0  lid face up  bytes=187484
 stl/forearm_plate_j3_bearing.stl     ok=True valid=True solids=1 x1   102.5 x   12.0 x   61.5  as drawn (print orientation not chosen)  bytes=198684
 stl/forearm_plate_j3_drive.stl       ok=True valid=True solids=1 x1   106.5 x   12.0 x   64.0  as drawn (print orientation not chosen)  bytes=452284
-stl/forearm_roll_end.stl             ok=True valid=True solids=1 x2    42.0 x   57.0 x   57.0  lid face up  bytes=443484
+stl/forearm_roll_end_j4.stl          ok=True valid=True solids=1 x1    42.0 x   57.0 x   57.0  lid face up  bytes=587484
 stl/forearm_roll_spacer.stl          ok=True valid=True solids=1 x1    34.8 x   34.8 x    8.0  as drawn (print orientation not chosen)  bytes=177484
 stl/grip_carrier.stl                 ok=True valid=True solids=1 x1   166.0 x   46.0 x   17.6  as drawn (print orientation not chosen)  bytes=741284
 stl/grip_crank.stl                   ok=True valid=True solids=1 x1    63.5 x   42.1 x   11.4  as drawn (print orientation not chosen)  bytes=422284

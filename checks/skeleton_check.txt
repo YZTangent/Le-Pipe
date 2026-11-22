@@ -1,6 +1,6 @@
 J2 axis height            : 116.3 mm
 J4 rotor face (from J3)   : 52.1 mm
-Wrist frame -> J5 axis    : 37.5 mm
+Wrist frame -> J5 axis    : 44.5 mm
 J5 axis -> rail seat      : 150.1 mm
 J5 axis -> fingertips     : 236.1 mm
 Elbow offset              : 66.5 mm
@@ -26,10 +26,9 @@ forearm_j4_cap               solids=1 valid=True size=57.0 x 57.0 x 7.5
 axk3552_j4                   solids=1 valid=True size=52.0 x 52.0 x 4.0
 forearm_roll_spacer          solids=1 valid=True size=34.8 x 34.8 x 8.0
 forearm_roll_end_j4          solids=1 valid=True size=57.0 x 57.0 x 42.0
-forearm_body                 solids=1 valid=True size=46.0 x 46.0 x 111.4
-forearm_lid                  solids=1 valid=True size=4.0 x 32.0 x 99.4
-forearm_roll_end_wrist       solids=1 valid=True size=57.0 x 57.0 x 42.0
-wrist_j5_bracket             solids=1 valid=True size=57.0 x 66.6 x 65.0
+forearm_body                 solids=1 valid=True size=46.0 x 46.0 x 109.4
+forearm_lid                  solids=1 valid=True size=4.0 x 32.0 x 97.4
+wrist_j5_bracket             solids=1 valid=True size=57.0 x 66.6 x 109.0
 wrist_j6_carrier             solids=1 valid=True size=46.0 x 84.1 x 60.0
 wrist_j5_spacer              solids=1 valid=True size=34.0 x 10.2 x 34.0
 wrist_j5_pivot_sleeve        solids=1 valid=True size=8.2 x 6.7 x 8.2

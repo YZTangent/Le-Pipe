@@ -2,11 +2,11 @@ J5 motor Y extent -26.05 .. 26.05; bracket inner faces -25.05 .. 26.05
 -- J5 motor lowered along Z into wrist_j5_bracket (dz = height above seat)
 dz=  0.0  overlap=    0.00 mm3
 dz=  2.0  overlap=    8.70 mm3
-dz=  5.0  overlap=   91.90 mm3
-dz= 10.0  overlap=  201.69 mm3
-dz= 20.0  overlap=  224.04 mm3
-dz= 30.0  overlap=  184.70 mm3
-dz= 40.0  overlap=   70.51 mm3
+dz=  5.0  overlap=  100.83 mm3
+dz= 10.0  overlap=  198.13 mm3
+dz= 20.0  overlap=  221.14 mm3
+dz= 30.0  overlap=  217.83 mm3
+dz= 40.0  overlap=   52.62 mm3
 dz= 50.0  overlap=    0.00 mm3
 dz= 60.0  overlap=    0.00 mm3
 -- wrist_j6_carrier lowered along Z over bracket + motor + spacer

@@ -22,7 +22,7 @@ for group, loc in ((wrist.j5_bracket_parts(), Pos(0, 0, 0)), (wrist.j6_carrier_p
         s.label, s.color = label, Color(color)
         parts.append(s)
 
-m5 = Pos(0, P.J5_STATOR_Y, P.J4_TO_J5) * Rot(90, 0, 0) * robstride_rs00()
+m5 = P.j5_motor_at() * robstride_rs00()
 m5.label, m5.color = "rs00_j5", Color("DimGray")
 
 b608 = Pos(0, 68, P.J4_TO_J5) * Rot(90, 0, 0) * (Cylinder(11.0, 7.0) - Cylinder(4.0, 9.0))

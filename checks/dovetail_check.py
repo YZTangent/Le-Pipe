@@ -1,7 +1,7 @@
 """Fit check for the plates on the two link bodies. Writes dovetail_check.txt.
 
 Sliding dovetail, each of the 8 joints: 4 upper arm plates, the 2 elbow plates on the cup round J4,
-the turning forearm body's 2 end pieces (one dovetail pin on the plate; the matching undercut
+the turning forearm body's J4 end piece and the J5 bracket (one dovetail pin on the plate; the matching undercut
 socket is cut into the body's face, nothing proud of the body):
 - overlap with the body while the plate is drawn off along the link, every 5 mm: must be 0;
 - overlap when seated: must be 0;
@@ -15,7 +15,7 @@ import sys
 
 from build123d import Pos, Rot
 
-from parts import links
+from parts import links, wrist
 import params as P
 import lib.robstride_rs10p as RS10P
 from lib.robstride_rs10p import robstride_rs10p
@@ -46,8 +46,9 @@ def pins(radius, ya, yb, points):
 L, E, SEAT, T = P.UPPER_ARM_L, P.ELBOW_OFFSET, links.UA_SEAT, links.PLATE_T
 ua = {label: solid for label, solid, _ in links.upper_arm_parts()}
 fa = {label: solid for label, solid, _ in links.forearm_parts()}  # fixed half: elbow plates, cup round J4
-fr = {label: solid for label, solid, _ in links.forearm_roll_parts()}  # turning half: body, its two end pieces
-fr_z0, fr_z1 = P.J4_HUB_Z + links.J4_JOINT_T, P.WRIST_BASE_Z + P.J4_SPACER_T - links.J4_JOINT_T
+fr = {label: solid for label, solid, _ in links.forearm_roll_parts()}  # turning half: body, its J4 end piece
+fr_z0, fr_z1 = P.J4_HUB_Z + links.J4_JOINT_T, P.WRIST_BASE_Z
+w4 = {label: Pos(0, 0, fr_z1) * solid for label, solid, _ in wrist.j5_bracket_parts()}  # J5 bracket, on the body's upper end
 X = (-links.SCREW_X, links.SCREW_X)
 rows = lambda z_a, z_b: [(x, z) for x in X for z in (z_a, z_b)]  # noqa: E731
 ua_rows_j2 = rows(links.MOTOR_GAP + links.SCREW_END, links.MOTOR_GAP + links.UA_OVERLAP - links.SCREW_END)
@@ -70,7 +71,7 @@ JOINTS = [
     ("forearm_plate_j3_drive", fa, "forearm_j4_mount", fa, -1, links.ELBOW_OV, (-1,), links.CUP_SEAT, elbow_rows, CUP_IN),
     ("forearm_plate_j3_bearing", fa, "forearm_j4_mount", fa, -1, links.ELBOW_OV, (1,), links.CUP_SEAT, elbow_rows, CUP_IN),
     ("forearm_roll_end_j4", fr, "forearm_body", fr, -1, links.J4_JOINT_OV, (-1, 1), links.UA_WAIST_W / 2, end_rows_j4, WAIST_IN),
-    ("forearm_roll_end_wrist", fr, "forearm_body", fr, 1, links.J4_JOINT_OV, (-1, 1), links.UA_WAIST_W / 2, end_rows_wrist, WAIST_IN),
+    ("wrist_j5_bracket", w4, "forearm_body", fr, 1, links.J4_JOINT_OV, (-1, 1), links.UA_WAIST_W / 2, end_rows_wrist, WAIST_IN),
 ]
 
 tip = links.DT_ROOT + 2 * links.DT_H

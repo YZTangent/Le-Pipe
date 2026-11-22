@@ -30,13 +30,11 @@ SAME = {
     "upper_arm_plate_j3_pivot": "upper_arm_plate_pivot",
     "upper_arm_sleeve_j2": "upper_arm_sleeve",
     "upper_arm_sleeve_j3": "upper_arm_sleeve",
-    "forearm_roll_end_j4": "forearm_roll_end",
-    "forearm_roll_end_wrist": "forearm_roll_end",
 }
 for name in ("grip_rod", "grip_jaw_block", "grip_finger", "grip_pad", "grip_end_cover"):
     SAME[name + "_a"] = SAME[name + "_b"] = name
 # Print orientation the owner has settled: lid face (+X) up. Everything else is written as it is drawn.
-LID_UP = ("upper_arm_body", "upper_arm_lid", "forearm_body", "forearm_lid", "forearm_roll_end")
+LID_UP = ("upper_arm_body", "upper_arm_lid", "forearm_body", "forearm_lid", "forearm_roll_end_j4")
 TURN_LID_UP = Rot(0, -90, 0)  # +X -> +Z
 
 out = []

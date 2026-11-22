@@ -480,6 +480,38 @@ commit 60eb749.
     and one STL per different printed part in exports/stl/ (26, plus the wrist's 4 from export_wrist.py);
     exports/export_arm.txt lists them with the number of each. Bodies, lids and the forearm end piece are turned
     lid face up (owner); the other 21 are written as drawn, print orientation not chosen.
+  - 2026-11-22 (owner), wrist end: the J5 bracket and the turning body's upper end piece are one part,
+    wrist_j5_bracket (parts/wrist.py; legs from links.add_roll_legs). Supersedes, for the wrist end only, the
+    "one end piece used twice" above and its hex pockets; the six floor screws and nuts are gone.
+    - Owner: fold the two into one; a hole in the middle for the cable; J4 end piece's pockets round. Owner: turn J5
+      a quarter turn (params.J5_CLOCK = 90) so one plug points down, and use the floor as a slot for a bent XT30
+      head whose cable goes into that hole; slot centred, as long as needed. Owner agreed: outline as the bracket
+      had (57 mm, straight sides), legs as they were, printed on its side, lid face up; coned floor corners kept
+      (they are the owner's styling, not a printing leftover as the agent first said).
+    - Floor: 13 mm (WRIST_FLOOR_T = L_PLUG_H 15, the owner's assumed plug height off the barrel, less the 3 mm
+      gap under the barrel, plus 1). The owner had agreed 6 mm, proposed by the agent from the older 10 mm plug
+      estimate; 13 is what keeps a 15 mm plug's head inside the floor, since the plug sits over the body's side
+      wall and cannot go down into it. Body upper end at 175.5 (was 177.5); J3 to J5 still 220.
+    - Slot: through the floor, centred, 20 x 49.8 mm, R3 corners: 2 mm past the plug's far edge (plug shroud at
+      y = 16.6 .. 22.9 along J5's axis) and as far the other way, which is almost wall to wall; the floor is two
+      rails 18.5 mm wide. The body's wrist-end wall has its cable opening again.
+    - J5's six stator holes in the bracket wall turned with the motor (30 + 60k deg); the four rear holes fall on
+      themselves; J5's zero is a software offset. The 45 deg cuts on the U's outside lower corners now end on the
+      legs' outer faces (4.55 / 3.55 mm). The cone on the floor's corners runs from 33.2 mm (the legs' outer
+      corners) at the underside to the floor's top outer corners, steeper than 45 deg.
+    - forearm_roll_end_j4: its own part again, six round counterbores for the M3 cap heads.
+    - Checks, all rerun: arm.py 0 clashes in 8 poses; body_check and dovetail_check 0 failures (the bracket is now
+      the 8th dovetail joint); j4_elbow_check 0 overlapping pairs, and a 16 x 6.3 x 15 mm box for the down plug
+      clears the bracket and the body by 1.0 mm; assembly_check: J5 seated 0 overlap, the proud rotor still cuts
+      the -Y wall on the way down (walls sprung, as before); j5_fit_check unchanged (it draws J5 without its
+      quarter turn: rotor against spacer); rest contact unchanged, 5.5 mm. loads: wrist_j5_bracket 72 g (was
+      43 g + 31 g end piece), J2 at full reach 8.04 N.m, payload at J2's rated torque 0.90 kg, moving mass 2894 g.
+    - Open (existed before this change, owner): J5's other plug now points up at the J6 carrier's bridge, 3.5 mm
+      above the barrel, so nothing can be plugged there; with the plugs sideways, as before, the bridge swept over
+      them beyond about +/-45 deg of pitch (hand geometry, plugs are not in the clash check). How J6 and the
+      gripper motor are fed is not decided. Plug size is assumed, not measured; no plug or cable is modelled.
+    - Export redone: 26 + 4 STLs; wrist_j5_bracket.stl is now turned lid face up; forearm_roll_end.stl is
+      replaced by forearm_roll_end_j4.stl.
   - Still not updated on this branch: README's text ("roll motor at the wrist").
 
 ## Open

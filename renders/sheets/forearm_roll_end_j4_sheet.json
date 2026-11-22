@@ -70,14 +70,14 @@
     "context_tolerance_mm": null,
     "context_angular_tolerance_rad": null,
     "feature_angle_deg": 25.0,
-    "mesh_cache_hits": 1,
+    "mesh_cache_hits": 0,
     "parts_meshed": 1
   },
   "load": "selective load",
   "timings_s": {
-    "load_s": 9.84,
-    "tessellate_s": 0.08,
-    "render_s": 2.4
+    "load_s": 11.86,
+    "tessellate_s": 0.2,
+    "render_s": 1.8
   },
   "warnings": [],
   "output_dir": "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/j4-elbow-thrust-bearing/renders/sheets"

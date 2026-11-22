@@ -471,7 +471,7 @@ def _elbow_plate(s, lobe_r, seat=None):
     return plate
 
 
-ROLL_POCKET = 3.2  # hex pockets in the roll body's two end pieces: M3 cap head or M3 nut
+ROLL_POCKET = 3.2  # counterbores for the six M3 cap heads in the J4 end piece
 CAP_BORE_R = 18.5  # hole in the bearing cap round the J4 rotor (35 mm)
 CAP_RIM_R, CAP_RIM_H = P.THRUST_POCKET_D / 2, 2.5  # rim round the bearing's lower washer and half the needles; bore as J1's pocket (owner: 52.1)
 CAP_HEAD_R, CAP_HEAD_SINK = 3.0, 3.2  # M3 cap heads, 0.2 below the bearing seat
@@ -529,40 +529,46 @@ def _j4_cap():
     return part
 
 
-ROLL_NECK_R = 3.0  # fillet where each leg's two side faces meet the plate
+ROLL_NECK_R = 3.0  # fillet where each leg's two side faces meet the part it stands on
 
 
-def _roll_end(ov):
-    """End piece of the turning body, drawn with the body's end face at z = 0 and the body below:
-    a plate z = 0 .. J4_JOINT_T and two legs on the body's Y faces, one dovetail pin and four M3
-    each. Printed on its side (owner, 2026-11-22: the screws' axes lie in the bed plane), so every
-    layer is a U of plate and two legs. Each leg keeps its full 34 x 5.5 mm section right up to
-    the plate (the first two-leg piece trimmed the legs to a round plate and left two thin
-    slivers), with a fillet at the foot of its two side faces.
-    Six hex pockets on the RS00 rotor's 27 mm circle: M3 cap head (J4 end) or M3 nut (wrist end)."""
-    t, R, half, w, r = J4_JOINT_T, P.RS00_R, UA_WAIST_W / 2, J4_JOINT_X, ROLL_NECK_R
-    # Plate: a 57 mm square with corners rounded about the same centres as the body's own corners (owner,
-    # 2026-11-22: the body's corners stood 1.5 mm proud of a round plate). One smooth outline: it covers the
-    # body's whole end face, the 57 mm circle over the bearing, and the legs, whose outer faces are flush with it.
-    outline = RectangleRounded(2 * R, 2 * R, R - half + BEVEL)
-    part = extrude(outline, t)
+def add_roll_legs(part, ov, clip):
+    """Add the two legs that hold a part on an end of the forearm's turning body. Drawn with the
+    body's end face at z = 0 and the body below: a leg on each of the body's Y faces, 34 x 5.5 mm
+    in section right up to the part (owner: no neck), ov long, with one dovetail pin and four M3
+    holes; an R3 fillet at the foot of each leg's two side faces, kept inside clip (a solid over
+    z = -ROLL_NECK_R .. 0 with the outline of the part's underside); the inside corner against the
+    body stays square, so the body's plain end face sits flush in it. Printed on its side (owner:
+    the screws' axes lie in the bed plane), every layer is a U of the part and its two legs."""
+    R, half, w, r = P.RS00_R, UA_WAIST_W / 2, J4_JOINT_X, ROLL_NECK_R
     leg = Pos(0, 0, -ov) * extrude(Pos(0, (half + R) / 2) * Rectangle(2 * w, R - half), ov)
     leg = _round_corners(leg, [(-w, -ov, -1, -1), (w, -ov, 1, -1)])
-    # Fillet where each of the leg's two side faces meets the plate (owner, 2026-11-22), kept inside the plate's outline.
-    # The inside corner against the body stays square (owner): the body's end face stays plain and sits flush in it.
     for sx in (-1, 1):
         fill = Pos(sx * (w + r / 2), (half + R) / 2, -r / 2) * Box(r, R - half, r) - _cyl_y(r, half - 1, R + 1, sx * (w + r), -r)
-        leg = leg + (fill & (Pos(0, 0, -r) * extrude(outline, r)))
+        leg = leg + (fill & clip)
     part = part + leg + Rot(0, 0, 180) * leg
     for s in (-1, 1):
         part = part + _dt_pin(s, half, -ov + DT_FIT, 0.0)  # stops just short of the socket's blind end
         for x in (-SCREW_X, SCREW_X):
             for z in (-ov + SCREW_END, -SCREW_END - J4_JOINT_FILLET):
                 part = part - _cyl_y(SCREW_R, s * (half - 1), s * (R + 1), x, z)
-    hexagon = RegularPolygon(NUT_AF / math.sqrt(3), 6)
+    return part
+
+
+def _roll_end(ov):
+    """J4 end piece of the turning body, drawn with the body's end face at z = 0 and the body
+    below: a plate z = 0 .. J4_JOINT_T on the J4 rotor (through the spacer) and the two legs.
+    Plate: a 57 mm square with corners rounded about the same centres as the body's own corners
+    (owner: the body's corners stood 1.5 mm proud of a round plate); it covers the body's end
+    face and the 57 mm circle over the bearing, and the legs' outer faces are flush with it.
+    Six M3 cap screws into the rotor's 27 mm circle, heads in round counterbores on the body side
+    (owner, 2026-11-22: round, now that the wrist end is a different part and needs no nuts here)."""
+    t, R, half = J4_JOINT_T, P.RS00_R, UA_WAIST_W / 2
+    outline = RectangleRounded(2 * R, 2 * R, R - half + BEVEL)
+    part = add_roll_legs(extrude(outline, t), ov, Pos(0, 0, -ROLL_NECK_R) * extrude(outline, ROLL_NECK_R))
     for x, y in _ring(6, 13.5, 30):
         part = part - Pos(x, y, t / 2) * Cylinder(SCREW_R, t + 2)
-        part = part - Pos(x, y, -1) * extrude(hexagon, 1 + ROLL_POCKET)
+        part = part - Pos(x, y, (ROLL_POCKET - 1) / 2) * Cylinder(CAP_HEAD_R, ROLL_POCKET + 1)
     return part
 
 
@@ -598,10 +604,10 @@ def forearm_roll_parts() -> list:
     """Turning half of the forearm (on the J4 rotor), drawn in the same frame as forearm_parts at
     q4 = 0. A spacer on the rotor; an end piece (plate + two legs, dovetail + 4 screws each side)
     bolted through the spacer to the rotor, riding on the thrust bearing; a plain 46 x 46 body
-    with lid; the same end piece again at the top, where the wrist bracket bolts on.
+    with lid. The body's upper end takes the J5 bracket's own two legs (parts/wrist.py).
     Returns [(label, solid, colour)]."""
     z0 = P.J4_HUB_Z + J4_JOINT_T  # 66.1, body's lower end
-    z1 = P.WRIST_BASE_Z + P.J4_SPACER_T - J4_JOINT_T  # 177.5, body's upper end
+    z1 = P.WRIST_BASE_Z  # 175.5, body's upper end: the J5 bracket's floor sits on it
     half, ov = UA_WAIST_W / 2, J4_JOINT_OV
     near, far = SCREW_END + J4_JOINT_FILLET, ov - SCREW_END
     body, lid = _body(
@@ -610,7 +616,7 @@ def forearm_roll_parts() -> list:
         z0,
         z1,
         [(z0, z0 + ov, half, (z0 + near, z0 + far)), (z1 - ov, z1, half, (z1 - far, z1 - near))],
-        end_open=(False, False),  # the end pieces cover both ends
+        end_open=(False, True),  # J4 end: covered by the end piece; wrist end: the J5 plug's cable comes down through it
     )
     end = _roll_end(ov)
     spacer = _cyl_z(ROLL_SPACER_R, P.J4_ROTOR_Z, P.J4_HUB_Z)
@@ -621,5 +627,4 @@ def forearm_roll_parts() -> list:
         ("forearm_roll_end_j4", Pos(0, 0, z0) * Rot(180, 0, 0) * end, "DarkOrange"),
         ("forearm_body", body, "LightSteelBlue"),
         ("forearm_lid", lid, "SteelBlue"),
-        ("forearm_roll_end_wrist", Pos(0, 0, z1) * end, "DarkOrange"),
     ]

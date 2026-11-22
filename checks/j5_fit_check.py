@@ -17,7 +17,9 @@ def ov(a, b):
     return 0.0 if r is None else r.volume
 
 
-# J5 output frame: J5 axis along Y through the origin.
+# J5 output frame: J5 axis along Y through the origin. The motor is drawn here without its quarter turn
+# (params.J5_CLOCK): the model does not turn its rotor, and what this checks is the rotor against the
+# spacer, with the rotor turned to where the lugs meet its pockets.
 motor = Pos(0, P.J5_STATOR_Y, 0) * Rot(90, 0, 0) * robstride_rs00()
 spacer = wrist.j5_spacer()
 y_rotor = wrist.Y_NEG - P.RS00_ROTOR_H

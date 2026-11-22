@@ -1,13 +1,15 @@
 """Forearm with J4 at the elbow: every part valid and in one piece, no two parts overlapping,
-and the gaps that matter round the thrust bearing. Writes checks/j4_elbow_check.txt."""
+the gaps that matter round the thrust bearing, and room for J5's bent plug in the bracket's floor.
+Writes checks/j4_elbow_check.txt."""
 import os
 
 import params as P
 from parts import links
-from views.j4_elbow_view import children, motor
+from views.j4_elbow_view import children, motors
+import lib.robstride_rs00 as RS00
 import lib.robstride_rs00  # noqa: F401  (named here so the sandbox bundler ships it)
 
-parts = {c.label: c for c in children + [motor]}
+parts = {c.label: c for c in children + motors}
 names = list(parts)
 out = []
 for n, c in parts.items():
@@ -43,6 +45,17 @@ over = (Pos(0, 0, 0.1) * axk) & end  # same, of the turning end piece right abov
 out.append(f"bearing washer face: {3.141592653589793 * (P.AXK_OUT_R**2 - P.AXK_BORE_R**2):.0f} mm2; needle track (39..51 mm): {3.141592653589793 * (25.5**2 - 19.5**2):.0f} mm2")
 out.append(f"cap under the lower washer (seat less the six counterbores): {under.volume / 0.1:.0f} mm2")
 out.append(f"turning end piece over the upper washer: {over.volume / 0.1:.0f} mm2")
+# J5's plug that points down: a box the size the owner assumes for a bent XT30 (2+2) head and its cable
+# (2 x PLUG_HALF_W across, L_PLUG_H off the barrel), as long as the plug's shroud, straight under the barrel.
+from build123d import Box  # noqa: E402
+from parts import wrist  # noqa: E402
+
+z_axis = P.WRIST_BASE_Z + P.J4_TO_J5
+y_a, y_b = wrist.Y_NEG - RS00.CONNECTOR_SHROUD_Z_MAX, wrist.Y_NEG - RS00.CONNECTOR_SHROUD_Z_MIN
+plug = Pos(0, (y_a + y_b) / 2, z_axis - P.RS00_R - P.L_PLUG_H / 2) * Box(2 * P.PLUG_HALF_W, y_b - y_a, P.L_PLUG_H)
+for name in ("wrist_j5_bracket", "forearm_body", "forearm_lid"):
+    common = plug & parts[name]
+    out.append(f"J5 down plug ({2 * P.PLUG_HALF_W:.0f} x {y_b - y_a:.1f} x {P.L_PLUG_H:.0f} mm box, y {y_a:.1f} .. {y_b:.1f}) ~ {name}: overlap {0.0 if common is None else common.volume:.1f} mm3, gap {plug.distance_to(parts[name]):.2f} mm")
 out.append(f"J4 rear cap {P.J4_STATOR_Z - P.RS00_BODY_L:.1f}, stator face {P.J4_STATOR_Z:.1f}, rotor face {P.J4_ROTOR_Z:.1f}, bearing seat {P.J4_STATOR_Z + P.J4_CAP_T:.1f}, roll end piece from {P.J4_HUB_Z:.1f}, wrist frame {P.WRIST_BASE_Z:.1f} (mm from the J3 axis along the forearm)")
 print("\n".join(out))
 os.makedirs("checks", exist_ok=True)
