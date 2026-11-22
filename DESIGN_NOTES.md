@@ -379,6 +379,26 @@ commit 60eb749.
     Looked at renders/grip_finger_sheet.png and renders/grip_mech_open_iso.png. The whole-arm renders
     (renders/arm_*.png, dovetail4_arm_home_iso.png) were redone.
 
+- 2026-11-22, open stop for the gripper crank (owner: "design the rail mount to physically ensure the center
+  disk cannot spin more than the open width of the jaw"; open end only; same branch,
+  docs/changes/2026-11-22-crank-open-stop-requirement.md):
+  - Before: the only stop at 105 mm was the jaw blocks landing on the TPU end covers. The carrier would have
+    stopped the crank about 8.5 deg later, the round eye at the crank pin against a rail arm (hand sum).
+  - grip_carrier: a gusset on the -Y side of the +X arm and on the +Y side of the -X arm
+    (gripper_mech._open_stop). Its face is the crank's outline at PHI_OPEN: the bar's flat flank from the
+    riser's inner face outwards, then round the eye. z = 0 .. 10.6, 1 mm under the rods. The two contacts
+    are point-symmetric about the motor axis.
+  - Not the flat face first shown to the owner (8 mm long, 20 .. 28 mm radius): a countersunk motor screw
+    lies under its inner part. Flat 3.3 mm + arc 3.5 mm instead, 5 mm high (hand sum).
+  - Outer edge at y = 11.5, 1.3 mm short of the M3 nut under the jaw's rod pin (nut not modelled).
+  - Checked (views/gripper_mech_view.py): crank against carrier at full open, gap 0.000 mm and no overlap;
+    1 mm short of full open, gap 0.781 mm; 1 deg past full open, overlap 35.91 mm3. Nothing new in the
+    five-opening overlap list. arm.py: all 8 poses clear.
+    Looked at renders/grip_open_stop_top.png and grip_open_stop_iso.png (views/gripper_stop_view.py).
+  - Not done / open: no stop at the closed end; nothing sized for load (hand sum: about 95 N per side and
+    3 MPa at 5.5 N.m); the TPU covers and the gussets both act at 105 mm nominal, which touches first is
+    not known; it is a hard stop, and nothing limits the speed or torque the motor meets it with.
+
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
   rectangular one): J2's and J3's body-facing plugs point at the body's end wall, outside its cable opening;

@@ -47,6 +47,13 @@ def check() -> None:
                 vol = common.volume if common is not None else 0.0
                 if vol > 0.01:
                     print(f"   OVERLAP {a[0]} / {b[0]}: {vol:.2f} mm3")
+    # Open stop: the crank lands on the carrier's two gussets at full open and cannot turn further.
+    carrier = M.carrier()
+    for label, phi in (("full open", M.PHI_OPEN), ("1 mm short of full open", M.phi_at(M.JAW_OPEN - 1.0)), ("1 deg past full open", M.PHI_OPEN - 1.0)):
+        crank = Rot(0, 0, -phi) * M.crank()
+        common = crank & carrier
+        vol = common.volume if common is not None else 0.0
+        print(f"open stop, crank {phi:6.2f} deg ({label}): gap to the carrier {crank.distance_to(carrier):.3f} mm, overlap {vol:.2f} mm3")
 
 
 assembly = build()

@@ -22,6 +22,7 @@ holes are turned by that angle.
 
 Assembly order:
 1. grip_carrier -> motor front face: 8 x M3x8 countersunk (flush: the crank sweeps over them).
+   The gusset on the side of each rail arm is the crank's stop at full open.
 2. grip_crank -> rotor: 3 x M4x8, heads sunk; the rotor's three pins in their holes.
 3. Rail -> carrier arms: 4 x M2 per arm. Carriages on the rail.
 4. Rods: 2 x 683ZZ (3 x 7 x 3) in each eye. Crank end: M3 down through the eye into a nut
@@ -85,6 +86,12 @@ M4_UNDER_HEAD = 5.5  # an M4x8 then goes 2.5 mm into the rotor's 2.7 mm of threa
 M4_USED = (1, 3, 5)
 NUT_R, NUT_H = 3.3, 2.6  # round pocket for an M3 hex nut (prototype: not yet a hex)
 JAW_CORNER_R = 3.5  # plan corners of the jaw block and of the finger's foot (owner: fillet)
+# Open stop (owner, 2026-11-22): a gusset on the side of each rail arm that the crank lands on at
+# full open, so the carrier itself keeps the crank from turning further. Its face is the crank's own
+# outline at PHI_OPEN: the bar's flat flank, then round the eye. Only the open end has one.
+OPEN_STOP_Y = PIN_Y - 3.2 - 1.3  # 11.5: the gusset's outer edge, 1.3 mm short of the M3 nut (6.4 across corners) under the jaw's rod pin, which passes at y = 16
+OPEN_STOP_LAND = 1.5  # flat past the end of the face, before the gusset slopes back to the arm
+OPEN_STOP_RUN = 3.5  # length of that slope along the arm
 
 # --- End covers (owner): TPU, one on each arm end, over the end stop
 COVER_WALL = 3.5  # TPU under and beside the arm
@@ -177,6 +184,8 @@ def carrier():
         part = part + _box(x0, x1, -ARM_HALF_W, ARM_HALF_W, 0, Z_SEAT)
         x0, x1 = sorted((s * X_STOP, s * (X_STOP + STOP_T)))
         part = part + _box(x0, x1, -ARM_HALF_W, ARM_HALF_W, 0, Z_STOP)
+    for turn in (0, 180):
+        part = part + Rot(0, 0, turn) * _open_stop()
     part = part - _cyl(R_BORE, -1, Z_RING + 1)
     c, sn = math.cos(math.radians(MOTOR_ANGLE)), math.sin(math.radians(MOTOR_ANGLE))
     for mx, my in E.STATOR_FRONT_MOUNT_HOLES_XY:  # 8 x M3 countersunk, flush; the motor is clocked
@@ -190,6 +199,20 @@ def carrier():
         for sy in (-1, 1):
             part = part - _cyl(SNAP_R, -1, Z_SEAT + 1, sx * SNAP_X, sy * ARM_HALF_W)
     return part
+
+
+def _open_stop():
+    """Gusset on the -Y side of the +X arm: stops crank end A at PHI_OPEN. The other arm's is this
+    one turned 180 deg about Z, so the two contacts load the rotor with a pure couple."""
+    p = math.radians(PHI_OPEN)
+    x_face_end = CRANK_R * math.cos(p) + math.sqrt(EYE_R**2 - (OPEN_STOP_Y - CRANK_R * math.sin(p)) ** 2)  # where the eye's circle crosses the outer edge
+    x_land = x_face_end + OPEN_STOP_LAND
+    blank = extrude(Polygon(
+        (X_ARM_UP, -ARM_HALF_W), (X_ARM_UP, -OPEN_STOP_Y), (x_land, -OPEN_STOP_Y),
+        (x_land + OPEN_STOP_RUN, -ARM_HALF_W), align=None,
+    ), Z_CRANK1, dir=(0, 0, 1))
+    swept = _box(-CRANK_R, CRANK_R, -BAR_HALF_W, BAR_HALF_W, -1, Z_CRANK1 + 1) + _cyl(EYE_R, -1, Z_CRANK1 + 1, CRANK_R)
+    return blank - Rot(0, 0, -PHI_OPEN) * swept
 
 
 def end_cover():
