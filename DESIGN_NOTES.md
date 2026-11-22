@@ -368,11 +368,15 @@ commit 60eb749.
     face is flat and full width from 8.2 mm up.
   - Unchanged: foot, screw positions, spine, back slope, slot, tip, pad, jaw block, linkage, opening.
     The wings' back face is still at x = -9, the edge of the room round the screw heads.
-  - Foot corners (owner, third round: "stop the fillet halfway so the part that touch the face is
-    unfilleted"): the rounding of the foot's two front corners stops where the chamfer starts. Lower half
-    (0 .. 3.2 mm) rounded 3.5 mm, upper half square; the rear corners stay rounded over the full height.
-    A ledge up to 1.0 mm wide is left at each front corner at 3.2 mm. (Second round, commit bd002fd: the
-    wings filled those corners only as far back as x = -9, leaving 0.2 mm of the rounding behind them.)
+  - Foot corners. Owner, third round: "stop the fillet halfway so the part that touch the face is
+    unfilleted"; fourth round, on the ledge that left: "give this a big ol fillet", no step. The foot's
+    two front corners are square over the upper half (3.2 .. 6.4 mm); over the lower half their rounding
+    fades from 3.5 mm at the block to 0.05 mm at 3.2 mm (a loft between the two outlines; 0.05 and not 0
+    so both outlines have a corner arc). The rear corners stay rounded over the full height.
+    Earlier: commit 5f4d2cd stopped the rounding dead at 3.2 mm, a ledge 1.45 mm wide at the corner
+    (first written here as "up to 1.0 mm", wrong); commit bd002fd filled the corners only back to x = -9.
+    A first try at the fade, a cone united with the foot, came out as the corner piece alone (the union
+    failed); seen on the inspection sheet, not committed.
   - Checked: views/gripper_mech_view.py at five openings, no overlap involving the fingers (it reports
     grip_crank / el05_grip, 12 .. 113 mm3; the same on main before this change, not looked into here).
     arm.py: all 8 poses clear, checks/skeleton_check.txt unchanged.

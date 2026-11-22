@@ -37,7 +37,7 @@ Assembly order:
 
 import math
 
-from build123d import Axis, Box, Circle, Cone, Cylinder, Plane, Polygon, Pos, RectangleRounded, Rot, extrude, fillet
+from build123d import Axis, Box, Circle, Cone, Cylinder, Plane, Polygon, Pos, Rectangle, RectangleRounded, Rot, extrude, fillet, loft
 
 import lib.mgn7c_linear_guide as G
 import params as P
@@ -120,6 +120,7 @@ FINGER_HEAD_R = 3.0  # room round an M3 cap head (5.5 mm)
 FINGER_SPINE_HW = 15.5 - FINGER_HEAD_R  # 12.5: the spine is 25 mm wide
 FINGER_WING_X = -6.0 - FINGER_HEAD_R  # -9: back of the face plate, in the jaw's frame
 FINGER_CHAMFER_Z0 = FINGER_SEAT / 2  # 3.2: the chamfer starts here on the foot's front face
+FOOT_CORNER_R_TOP = 0.05  # the foot's front corners fade from JAW_CORNER_R at the block to this at FINGER_CHAMFER_Z0 (not 0: both outlines need a corner arc for the loft)
 FINGER_FACE_Z = FINGER_CHAMFER_Z0 + (CAR_X0 - BLOCK_HALF_L)  # 8.2: top of the 45 deg chamfer; the gripping face is flat and full width from here up
 FINGER_SLOT_W = 11.0  # slot down the middle of the finger's back (owner: leaner); leaves two 7 mm ribs
 FINGER_SLOT_X = -7.0  # the slot's floor, in the jaw's frame: 4.25 mm of wall low down, 9.25 mm behind the gripping face
@@ -303,11 +304,19 @@ def finger(length: float = FINGER_L):
     spine = wedge & _box(-99, 99, -FINGER_SPINE_HW, FINGER_SPINE_HW, z0, top)
     wings = wedge & _box(-99, FINGER_WING_X, -hw, hw, z0 + FINGER_CHAMFER_Z0, top)
     part = (spine + wings) & _prism_x(front, x_in, x_out)  # no rounding on the gripping face (owner)
-    # Foot: the only part with rounded corners, matching the block it sits on (owner). The rounding of
-    # its two front corners stops where the chamfer starts (owner): above that they are square, so the
-    # whole width of the face plate lies against the foot.
+    # Foot: the only part with rounded corners, matching the block it sits on (owner). Above the
+    # chamfer's start its two front corners are square, so the whole width of the face plate lies
+    # against the foot. Below it their rounding fades out (owner: no step): 3.5 mm at the block,
+    # FOOT_CORNER_R_TOP where the chamfer starts. The front half of the foot's lower part is lofted
+    # between those two outlines.
     part = part + _rounded_box(-BLOCK_HALF_L, x_out, -hw, hw, z0, z0 + FINGER_SEAT, JAW_CORNER_R)
     part = part + _box(-BLOCK_HALF_L, 0, -hw, hw, z0 + FINGER_CHAMFER_Z0, z0 + FINGER_SEAT)
+
+    def front_half(r, z):  # the foot's front half in plan, its two front corners rounded r
+        plan = Pos(-BLOCK_HALF_L / 2, 0) * Rectangle(BLOCK_HALF_L, 2 * hw)
+        return Pos(0, 0, z) * fillet([v for v in plan.vertices() if v.X < -BLOCK_HALF_L / 2], r)
+
+    part = part + loft([front_half(JAW_CORNER_R, z0), front_half(FOOT_CORNER_R_TOP, z0 + FINGER_CHAMFER_Z0)], ruled=True)
     for x, y in FINGER_XY:
         part = part - _cyl(M3_R, z0 - 1, z0 + FINGER_SEAT + 1, x, y)
     part = part - _box(FINGER_SLOT_X, 99, -FINGER_SLOT_W / 2, FINGER_SLOT_W / 2, z0 + FINGER_SEAT, top + 1)
