@@ -534,6 +534,11 @@ commit 60eb749.
     forearm, d405 checks clear. loads with the camera on: J2 at full reach 8.51 N.m, payload at J2's rated torque
     0.83 kg, moving mass 2978 g. Rest contact: 5.5 mm as before; folded, grip_ring is 4.85 mm from base_sleeve
     (main's pads; a gap, not a clash). Export: 27 + 4 STLs.
+  - 2026-11-23 (owner: regenerate the renders and update the README after the merge; no checks rerun). All 34
+    renders redone from main 75e9ef5 with the settings they were first made with; 33 came out byte for byte as
+    committed, i.e. they were already current. joint_d405_iso.png is re-framed (--distance 290: the camera mount
+    was cut off at the top). README: payload (about 0.8 kg at full reach, from checks/loads.txt), moving mass and
+    bearings in the specs, a gallery row (forearm, camera mount), a "Sliding dovetails" highlight.
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the

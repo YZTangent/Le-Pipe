@@ -16,6 +16,9 @@ A 3D-printed 6-axis robot arm with RobStride actuators, a spherical wrist and a 
 | Forearm | 220 mm (J3 axis to J5 axis), with a 66.5 mm elbow offset |
 | Wrist to fingertips | 236.1 mm (J5 axis to fingertips) |
 | Reach | about 680 mm from the shoulder axis to the fingertips, fully extended |
+| Payload | about 0.8 kg at full reach on the shoulder motor's rated torque, with the camera fitted (static estimate from the CAD; screws and cables not counted) |
+| Moving mass | about 3.0 kg (same estimate) |
+| Bearings | Needle thrust bearings (AXK3552) under the base and forearm roll joints; 608 ball bearings on the off side of the shoulder, elbow and wrist pitch joints |
 | Gripper | Parallel-jaw, double slider-crank on an MGN7 linear rail; 105 mm opening, 70 mm fingers |
 | Accessories | Two bolt pads on the wrist, each with six M3 heat-set inserts (24 x 10 mm pattern); a mount for an Intel RealSense D405 on the upper one |
 | Material | PETG |
@@ -34,11 +37,16 @@ A 3D-printed 6-axis robot arm with RobStride actuators, a spherical wrist and a 
 |---|---|
 | ![Side view](renders/arm_home_front.png) | ![Top view](renders/arm_home_top.png) |
 
+| Forearm and roll motor | Wrist camera mount |
+|---|---|
+| ![Forearm with the roll motor at the elbow](renders/j4elbow_forearm_iso.png) | ![Gripper joint with the D405 mount](renders/joint_d405_iso.png) |
+
 ## Design highlights
 
 - **Folds flat.** The forearm is offset 66.5 mm from the elbow axis, in the plane of motion, so it lies flat on the upper arm when folded.
 - **Tray-and-plate links.** Each link body is a hollow, ribbed tray with a screw-on lid and cable openings at both ends. Printed side plates carry the motors and bearings; the bodies never touch the actuators.
-- **Roll motor at the elbow.** The forearm roll motor (J4) sits in a cup between the elbow plates, and the whole forearm turns on it. A needle thrust bearing on the motor's face takes the forearm's bending load.
+- **Sliding dovetails.** The side plates and the first wrist bracket slide onto the link bodies along dovetails, and the elbow plates slide onto the roll motor's cup the same way. Four screws into nuts pocketed inside lock each one, so the screws only hold the joint shut.
+- **Roll motor at the elbow.** The forearm roll motor (J4) sits in a cup between the elbow plates, and the whole forearm turns on it. A needle thrust bearing on a printed cap on the motor's face takes the forearm's bending load. The base joint uses the same bearing.
 - **Two-bracket wrist.** Two U-shaped brackets hold the pitch and roll motors, so all three wrist axes meet at one point. The first slides straight onto the forearm body on dovetails, and the pitch motor's plug sits in a slot in its floor.
 - **Bolt-on accessories.** The ring that joins the gripper to the wrist carries two flat pads that turn with the gripper. A wrist camera mount bolts to the upper one.
 - **One motor, two jaws.** A crank on the gripper motor drives both jaws through a pair of rods; the jaws ride on a single linear rail.
@@ -50,7 +58,7 @@ The arm is written in Python with [build123d](https://github.com/gumyr/build123d
 - `arm.py` builds the whole arm. Run on its own, it also checks every pose in `params.py` for parts cutting into each other and writes the result to `checks/skeleton_check.txt`.
 - `params.py` holds every dimension and the joint frames.
 - `parts/` draws the printed parts: links, shoulder, wrist, gripper joint (with its accessory pads), D405 camera mount, gripper mechanism.
-- `checks/` holds the fit and clearance checks, each with the `.txt` it writes.
+- `checks/` holds the fit and clearance checks, each with the `.txt` it writes. `checks/loads.py` estimates the holding torque at every joint and the payload.
 - `views/` holds the scripts behind the renders: single parts, exploded views, whole-arm poses.
 - `export/` writes the whole arm as a STEP file into `exports/step/` and one STL per printed part into `exports/stl/`; `exports/export_arm.txt` lists the parts and how many of each to print.
 - `lib/` models the bought parts: motors, bearings, linear rails.

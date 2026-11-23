@@ -1,14 +1,14 @@
 {
   "status": "ok",
   "name": "forearm_roll_end_j4",
-  "sheet": "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/j4-elbow-thrust-bearing/renders/sheets/forearm_roll_end_j4_sheet.png",
+  "sheet": "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/renders-readme/renders/sheets/forearm_roll_end_j4_sheet.png",
   "tiles": [
-    "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/j4-elbow-thrust-bearing/renders/sheets/forearm_roll_end_j4_1_iso_front.png",
-    "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/j4-elbow-thrust-bearing/renders/sheets/forearm_roll_end_j4_2_iso_back.png",
-    "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/j4-elbow-thrust-bearing/renders/sheets/forearm_roll_end_j4_3_front.png",
-    "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/j4-elbow-thrust-bearing/renders/sheets/forearm_roll_end_j4_4_back.png",
-    "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/j4-elbow-thrust-bearing/renders/sheets/forearm_roll_end_j4_5_top.png",
-    "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/j4-elbow-thrust-bearing/renders/sheets/forearm_roll_end_j4_6_iso_bottom.png"
+    "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/renders-readme/renders/sheets/forearm_roll_end_j4_1_iso_front.png",
+    "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/renders-readme/renders/sheets/forearm_roll_end_j4_2_iso_back.png",
+    "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/renders-readme/renders/sheets/forearm_roll_end_j4_3_front.png",
+    "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/renders-readme/renders/sheets/forearm_roll_end_j4_4_back.png",
+    "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/renders-readme/renders/sheets/forearm_roll_end_j4_5_top.png",
+    "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/renders-readme/renders/sheets/forearm_roll_end_j4_6_iso_bottom.png"
   ],
   "views": [
     {
@@ -70,15 +70,15 @@
     "context_tolerance_mm": null,
     "context_angular_tolerance_rad": null,
     "feature_angle_deg": 25.0,
-    "mesh_cache_hits": 0,
+    "mesh_cache_hits": 1,
     "parts_meshed": 1
   },
   "load": "selective load",
   "timings_s": {
-    "load_s": 17.91,
-    "tessellate_s": 0.23,
-    "render_s": 1.9
+    "load_s": 15.33,
+    "tessellate_s": 0.1,
+    "render_s": 1.37
   },
   "warnings": [],
-  "output_dir": "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/j4-elbow-thrust-bearing/renders/sheets"
+  "output_dir": "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/renders-readme/renders/sheets"
 }

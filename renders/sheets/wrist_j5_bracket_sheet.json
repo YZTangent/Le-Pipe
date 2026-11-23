@@ -1,14 +1,14 @@
 {
   "status": "ok",
   "name": "wrist_j5_bracket",
-  "sheet": "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/j4-elbow-thrust-bearing/renders/sheets/wrist_j5_bracket_sheet.png",
+  "sheet": "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/renders-readme/renders/sheets/wrist_j5_bracket_sheet.png",
   "tiles": [
-    "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/j4-elbow-thrust-bearing/renders/sheets/wrist_j5_bracket_1_iso_front.png",
-    "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/j4-elbow-thrust-bearing/renders/sheets/wrist_j5_bracket_2_iso_back.png",
-    "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/j4-elbow-thrust-bearing/renders/sheets/wrist_j5_bracket_3_front.png",
-    "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/j4-elbow-thrust-bearing/renders/sheets/wrist_j5_bracket_4_back.png",
-    "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/j4-elbow-thrust-bearing/renders/sheets/wrist_j5_bracket_5_top.png",
-    "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/j4-elbow-thrust-bearing/renders/sheets/wrist_j5_bracket_6_iso_bottom.png"
+    "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/renders-readme/renders/sheets/wrist_j5_bracket_1_iso_front.png",
+    "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/renders-readme/renders/sheets/wrist_j5_bracket_2_iso_back.png",
+    "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/renders-readme/renders/sheets/wrist_j5_bracket_3_front.png",
+    "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/renders-readme/renders/sheets/wrist_j5_bracket_4_back.png",
+    "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/renders-readme/renders/sheets/wrist_j5_bracket_5_top.png",
+    "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/renders-readme/renders/sheets/wrist_j5_bracket_6_iso_bottom.png"
   ],
   "views": [
     {
@@ -70,15 +70,15 @@
     "context_tolerance_mm": null,
     "context_angular_tolerance_rad": null,
     "feature_angle_deg": 25.0,
-    "mesh_cache_hits": 0,
+    "mesh_cache_hits": 1,
     "parts_meshed": 1
   },
   "load": "selective load",
   "timings_s": {
-    "load_s": 17.37,
-    "tessellate_s": 0.39,
-    "render_s": 2.82
+    "load_s": 15.3,
+    "tessellate_s": 0.14,
+    "render_s": 1.58
   },
   "warnings": [],
-  "output_dir": "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/j4-elbow-thrust-bearing/renders/sheets"
+  "output_dir": "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/.worktree/renders-readme/renders/sheets"
 }
