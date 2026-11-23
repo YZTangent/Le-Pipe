@@ -540,6 +540,65 @@ commit 60eb749.
     was cut off at the top). README: payload (about 0.8 kg at full reach, from checks/loads.txt), moving mass and
     bearings in the specs, a gallery row (forearm, camera mount), a "Sliding dovetails" highlight.
 
+- 2026-11-22, finger face plate (owner: "the big face is directly connected to the mount via a chamfer";
+  branch explore/finger-face-chamfer, docs/changes/2026-11-22-finger-face-chamfer-requirement.md):
+  - The 40 mm face plate now stands on the finger's foot. Before, it started 16 mm above the block and
+    only the 25 mm spine joined it to the foot, with a gap 9.6 mm high under each wing.
+  - One 45 deg chamfer across the full 40 mm joins the foot's front face to the gripping face: 5 mm out
+    over 5 mm of height. Second round (owner, on the render: "can the chamfer start from midway of the
+    foot instead? so theres more connection with the foot"): it starts halfway up the foot, 3.2 .. 8.2 mm
+    above the block (gripper_mech.FINGER_CHAMFER_Z0, FINGER_FACE_Z); the first round started at the
+    foot's top, 6.4 .. 11.4 mm (commit e7056f8). The old slope at 16 .. 21.4 mm is gone; the gripping
+    face is flat and full width from 8.2 mm up.
+  - Unchanged: foot, screw positions, spine, back slope, slot, tip, pad, jaw block, linkage, opening.
+    The wings' back face is still at x = -9, the edge of the room round the screw heads.
+  - Foot corners (owner, third round: "stop the fillet halfway so the part that touch the face is
+    unfilleted"): the rounding of the foot's two front corners stops where the chamfer starts. Lower half
+    (0 .. 3.2 mm) rounded 3.5 mm, upper half square; the rear corners stay rounded over the full height.
+    A ledge is left at each front corner at 3.2 mm, 1.45 mm wide at the corner (3.5 x (sqrt 2 - 1); first
+    written here as "up to 1.0 mm", wrong). (Second round, commit bd002fd: the wings filled those corners
+    only as far back as x = -9, leaving 0.2 mm of the rounding behind them.)
+    Commit 2ba4b1b faded the rounding out to remove the ledge; that was the agent misreading a comment
+    of the owner's about another corner, and it is reverted (owner).
+  - Root fillet (owner, on the sheet: the sharp inside corner between the face plate's back and the foot's
+    top, "big ol fillet", "purely aesthetic"): 15 mm (gripper_mech.FINGER_ROOT_R; 6 mm was shown first),
+    in the two wing regions beside the spine, with a 3 mm radius pocket straight up through it at each of
+    the four screw heads. The front heads stand 0.25 mm from that wall, so near them the fillet is mostly
+    pocket; an outer rib and a cusp by the spine remain. Not sized for anything.
+    For this step only the gripper check (five openings) was run and renders/grip_finger_sheet.png and
+    grip_mech_open_iso.png redone (owner: the whole suite takes too long). arm.py's clash list was not
+    re-run and the whole-arm renders (renders/arm_*.png, dovetail4_arm_home_iso.png) show the finger
+    without this fillet.
+    Merged into main 2026-11-23 (owner). main had moved (accessory pads, D405 mount, J4 at the elbow); the
+    whole-arm renders conflicted and main's were kept, so they show the current arm with the OLD finger and
+    carrier (none of this branch's changes). arm.py's clash list was not re-run on the merge; only the
+    gripper check was.
+  - Checked: views/gripper_mech_view.py at five openings, no overlap involving the fingers (it reports
+    grip_crank / el05_grip, 12 .. 113 mm3; the same on main before this change, not looked into here).
+    arm.py: all 8 poses clear, checks/skeleton_check.txt unchanged.
+    Looked at renders/grip_finger_sheet.png and renders/grip_mech_open_iso.png. The whole-arm renders
+    (renders/arm_*.png, dovetail4_arm_home_iso.png) were redone.
+
+- 2026-11-22, open stop for the gripper crank (owner: "design the rail mount to physically ensure the center
+  disk cannot spin more than the open width of the jaw"; open end only; same branch,
+  docs/changes/2026-11-22-crank-open-stop-requirement.md):
+  - Before: the only stop at 105 mm was the jaw blocks landing on the TPU end covers. The carrier would have
+    stopped the crank about 8.5 deg later, the round eye at the crank pin against a rail arm (hand sum).
+  - grip_carrier: a gusset on the -Y side of the +X arm and on the +Y side of the -X arm
+    (gripper_mech._open_stop). Its face is the crank's outline at PHI_OPEN: the bar's flat flank from the
+    riser's inner face outwards, then round the eye. z = 0 .. 10.6, 1 mm under the rods. The two contacts
+    are point-symmetric about the motor axis.
+  - Not the flat face first shown to the owner (8 mm long, 20 .. 28 mm radius): a countersunk motor screw
+    lies under its inner part. Flat 3.3 mm + arc 3.5 mm instead, 5 mm high (hand sum).
+  - Outer edge at y = 11.5, 1.3 mm short of the M3 nut under the jaw's rod pin (nut not modelled).
+  - Checked (views/gripper_mech_view.py): crank against carrier at full open, gap 0.000 mm and no overlap;
+    1 mm short of full open, gap 0.781 mm; 1 deg past full open, overlap 35.91 mm3. Nothing new in the
+    five-opening overlap list. arm.py: all 8 poses clear.
+    Looked at renders/grip_open_stop_top.png and grip_open_stop_iso.png (views/gripper_stop_view.py).
+  - Not done / open: no stop at the closed end; nothing sized for load (hand sum: about 95 N per side and
+    3 MPa at 5.5 N.m); the TPU covers and the gussets both act at 105 mm nominal, which touches first is
+    not known; it is a hard stop, and nothing limits the speed or torque the motor meets it with.
+
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
   rectangular one): J2's and J3's body-facing plugs point at the body's end wall, outside its cable opening;

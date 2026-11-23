@@ -22,6 +22,7 @@ holes are turned by that angle.
 
 Assembly order:
 1. grip_carrier -> motor front face: 8 x M3x8 countersunk (flush: the crank sweeps over them).
+   The gusset on the side of each rail arm is the crank's stop at full open.
 2. grip_crank -> rotor: 3 x M4x8, heads sunk; the rotor's three pins in their holes.
 3. Rail -> carrier arms: 4 x M2 per arm. Carriages on the rail.
 4. Rods: 2 x 683ZZ (3 x 7 x 3) in each eye. Crank end: M3 down through the eye into a nut
@@ -85,6 +86,12 @@ M4_UNDER_HEAD = 5.5  # an M4x8 then goes 2.5 mm into the rotor's 2.7 mm of threa
 M4_USED = (1, 3, 5)
 NUT_R, NUT_H = 3.3, 2.6  # round pocket for an M3 hex nut (prototype: not yet a hex)
 JAW_CORNER_R = 3.5  # plan corners of the jaw block and of the finger's foot (owner: fillet)
+# Open stop (owner, 2026-11-22): a gusset on the side of each rail arm that the crank lands on at
+# full open, so the carrier itself keeps the crank from turning further. Its face is the crank's own
+# outline at PHI_OPEN: the bar's flat flank, then round the eye. Only the open end has one.
+OPEN_STOP_Y = PIN_Y - 3.2 - 1.3  # 11.5: the gusset's outer edge, 1.3 mm short of the M3 nut (6.4 across corners) under the jaw's rod pin, which passes at y = 16
+OPEN_STOP_LAND = 1.5  # flat past the end of the face, before the gusset slopes back to the arm
+OPEN_STOP_RUN = 3.5  # length of that slope along the arm
 
 # --- End covers (owner): TPU, one on each arm end, over the end stop
 COVER_WALL = 3.5  # TPU under and beside the arm
@@ -99,15 +106,22 @@ COVER_R = 3.0  # fillet on the outside edges (owner: aggressive). The two faces 
 SNAP_X, SNAP_R = 70.0, 2.0  # groove in each side of the arm (owner: bigger); the cover's ribs are 0.1 smaller
 # Finger (owner): gripping face as wide as the block, 20 mm tip (Maker Arm: 24 mm finger, 8 mm
 # tip), no round access bores. The finger is a full-width foot on the block, a spine up the
-# middle, and a full-width face plate carrying the gripping face. The four screws stand on the
-# foot in the open corners beside the spine and behind the face plate, reached straight from above.
+# middle, and a full-width face plate carrying the gripping face. The face plate stands on the
+# foot (owner, 2026-11-22; it started 16 mm above the block before, with a gap under its wings)
+# and a 45 deg chamfer across the full width joins the foot's front face to the gripping face.
+# The chamfer starts halfway up the foot (owner, same day: "more connection with the foot"; it
+# started at the foot's top first), so the face plate also lies against the foot's front face.
+# The four screws stand on the foot in the open corners beside the spine and behind the face
+# plate, reached straight from above.
 FINGER_XY = [(x, sy * 15.5) for x in (-6.0, 6.5) for sy in (-1, 1)]  # Maker Arm: (+/-8, +/-16)
 FINGER_TIP_W = 20.0
 FINGER_SEAT = 6.4  # foot thickness = plastic under the screw heads
 FINGER_HEAD_R = 3.0  # room round an M3 cap head (5.5 mm)
 FINGER_SPINE_HW = 15.5 - FINGER_HEAD_R  # 12.5: the spine is 25 mm wide
 FINGER_WING_X = -6.0 - FINGER_HEAD_R  # -9: back of the face plate, in the jaw's frame
-FINGER_WING_Z = 16.0  # the face plate's wings start here above the block (where the gripping face steps in)
+FINGER_CHAMFER_Z0 = FINGER_SEAT / 2  # 3.2: the chamfer starts here on the foot's front face
+FINGER_ROOT_R = 15.0  # owner ("big ol fillet", purely for looks; 6 was drawn first): fillet in the inside corner between the face plate's back and the foot's top, beside the spine; cut away round the four screw heads
+FINGER_FACE_Z = FINGER_CHAMFER_Z0 + (CAR_X0 - BLOCK_HALF_L)  # 8.2: top of the 45 deg chamfer; the gripping face is flat and full width from here up
 FINGER_SLOT_W = 11.0  # slot down the middle of the finger's back (owner: leaner); leaves two 7 mm ribs
 FINGER_SLOT_X = -7.0  # the slot's floor, in the jaw's frame: 4.25 mm of wall low down, 9.25 mm behind the gripping face
 # Rubber pad (owner): 2 mm thick, across the WHOLE width of the gripping face right at the tip.
@@ -171,6 +185,8 @@ def carrier():
         part = part + _box(x0, x1, -ARM_HALF_W, ARM_HALF_W, 0, Z_SEAT)
         x0, x1 = sorted((s * X_STOP, s * (X_STOP + STOP_T)))
         part = part + _box(x0, x1, -ARM_HALF_W, ARM_HALF_W, 0, Z_STOP)
+    for turn in (0, 180):
+        part = part + Rot(0, 0, turn) * _open_stop()
     part = part - _cyl(R_BORE, -1, Z_RING + 1)
     c, sn = math.cos(math.radians(MOTOR_ANGLE)), math.sin(math.radians(MOTOR_ANGLE))
     for mx, my in E.STATOR_FRONT_MOUNT_HOLES_XY:  # 8 x M3 countersunk, flush; the motor is clocked
@@ -184,6 +200,20 @@ def carrier():
         for sy in (-1, 1):
             part = part - _cyl(SNAP_R, -1, Z_SEAT + 1, sx * SNAP_X, sy * ARM_HALF_W)
     return part
+
+
+def _open_stop():
+    """Gusset on the -Y side of the +X arm: stops crank end A at PHI_OPEN. The other arm's is this
+    one turned 180 deg about Z, so the two contacts load the rotor with a pure couple."""
+    p = math.radians(PHI_OPEN)
+    x_face_end = CRANK_R * math.cos(p) + math.sqrt(EYE_R**2 - (OPEN_STOP_Y - CRANK_R * math.sin(p)) ** 2)  # where the eye's circle crosses the outer edge
+    x_land = x_face_end + OPEN_STOP_LAND
+    blank = extrude(Polygon(
+        (X_ARM_UP, -ARM_HALF_W), (X_ARM_UP, -OPEN_STOP_Y), (x_land, -OPEN_STOP_Y),
+        (x_land + OPEN_STOP_RUN, -ARM_HALF_W), align=None,
+    ), Z_CRANK1, dir=(0, 0, 1))
+    swept = _box(-CRANK_R, CRANK_R, -BAR_HALF_W, BAR_HALF_W, -1, Z_CRANK1 + 1) + _cyl(EYE_R, -1, Z_CRANK1 + 1, CRANK_R)
+    return blank - Rot(0, 0, -PHI_OPEN) * swept
 
 
 def end_cover():
@@ -266,18 +296,24 @@ def finger(length: float = FINGER_L):
     x_in, x_out = -CAR_X0, BLOCK_HALF_L  # gripping face, outer face at the base
     hw, tip_t = BLOCK_HALF_W, FINGER_TIP_T
     side = [  # seen along the rail's width: flat gripping face, sloping back
-        (-BLOCK_HALF_L, z0), (-BLOCK_HALF_L, z0 + FINGER_WING_Z), (x_in, z0 + 21.4), (x_in, top),
+        (-BLOCK_HALF_L, z0), (-BLOCK_HALF_L, z0 + FINGER_CHAMFER_Z0), (x_in, z0 + FINGER_FACE_Z), (x_in, top),
         (x_in + tip_t, top), (x_out, z0 + FINGER_SEAT), (x_out, z0),  # back slope runs straight from the tip to the foot (owner: leaner; the upright heel above the foot is gone)
     ]
     front = _finger_front(z0, top)
     wedge = _prism_y(side, -hw, hw)
     spine = wedge & _box(-99, 99, -FINGER_SPINE_HW, FINGER_SPINE_HW, z0, top)
-    wings = wedge & _box(-99, FINGER_WING_X, -hw, hw, z0 + FINGER_WING_Z, top)
+    wings = wedge & _box(-99, FINGER_WING_X, -hw, hw, z0 + FINGER_CHAMFER_Z0, top)
     part = (spine + wings) & _prism_x(front, x_in, x_out)  # no rounding on the gripping face (owner)
-    # Foot: the only part with rounded corners, matching the block it sits on (owner).
+    # Foot: the only part with rounded corners, matching the block it sits on (owner). The rounding of
+    # its two front corners stops where the chamfer starts (owner): above that they are square, so the
+    # whole width of the face plate lies against the foot.
     part = part + _rounded_box(-BLOCK_HALF_L, x_out, -hw, hw, z0, z0 + FINGER_SEAT, JAW_CORNER_R)
+    part = part + _box(-BLOCK_HALF_L, 0, -hw, hw, z0 + FINGER_CHAMFER_Z0, z0 + FINGER_SEAT)
+    r, zf = FINGER_ROOT_R, z0 + FINGER_SEAT
+    part = part + (_box(FINGER_WING_X, FINGER_WING_X + r, -hw, hw, zf, zf + r) - Pos(FINGER_WING_X + r, 0, zf + r) * Rot(90, 0, 0) * Cylinder(r, 2 * hw + 2))
     for x, y in FINGER_XY:
         part = part - _cyl(M3_R, z0 - 1, z0 + FINGER_SEAT + 1, x, y)
+        part = part - _cyl(FINGER_HEAD_R, zf, zf + r + 1, x, y)  # room round the screw's head, through the fillet, open straight up
     part = part - _box(FINGER_SLOT_X, 99, -FINGER_SLOT_W / 2, FINGER_SLOT_W / 2, z0 + FINGER_SEAT, top + 1)
     part = part - _box(x_in - 1, x_in + PAD_SINK, -hw - 1, hw + 1, top - PAD_H - PAD_FIT, top + 1)
     return part
