@@ -573,6 +573,10 @@ commit 60eb749.
     whole-arm renders conflicted and main's were kept, so they show the current arm with the OLD finger and
     carrier (none of this branch's changes). arm.py's clash list was not re-run on the merge; only the
     gripper check was.
+    Same day (owner: only the README's renders): arm_home_iso_front, arm_work_iso, arm_reach_iso, arm_rest_iso,
+    arm_home_gripper_open_iso, arm_home_front and arm_home_top were redone on main and show the new finger
+    and carrier. arm_home_iso_back, arm_home_right and arm_rest_side were not and still show the old ones.
+    README: a gripper row in the gallery and the open stop and fingers in the highlights.
   - Checked: views/gripper_mech_view.py at five openings, no overlap involving the fingers (it reports
     grip_crank / el05_grip, 12 .. 113 mm3; the same on main before this change, not looked into here).
     arm.py: all 8 poses clear, checks/skeleton_check.txt unchanged.

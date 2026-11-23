@@ -41,6 +41,10 @@ A 3D-printed 6-axis robot arm with RobStride actuators, a spherical wrist and a 
 |---|---|
 | ![Forearm with the roll motor at the elbow](renders/j4elbow_forearm_iso.png) | ![Gripper joint with the D405 mount](renders/joint_d405_iso.png) |
 
+| Gripper mechanism | Crank on its open stops |
+|---|---|
+| ![Gripper mechanism with the jaws open](renders/grip_mech_open_iso.png) | ![Gripper crank against the two stops on the rail carrier](renders/grip_open_stop_top.png) |
+
 ## Design highlights
 
 - **Folds flat.** The forearm is offset 66.5 mm from the elbow axis, in the plane of motion, so it lies flat on the upper arm when folded.
@@ -49,7 +53,8 @@ A 3D-printed 6-axis robot arm with RobStride actuators, a spherical wrist and a 
 - **Roll motor at the elbow.** The forearm roll motor (J4) sits in a cup between the elbow plates, and the whole forearm turns on it. A needle thrust bearing on a printed cap on the motor's face takes the forearm's bending load. The base joint uses the same bearing.
 - **Two-bracket wrist.** Two U-shaped brackets hold the pitch and roll motors, so all three wrist axes meet at one point. The first slides straight onto the forearm body on dovetails, and the pitch motor's plug sits in a slot in its floor.
 - **Bolt-on accessories.** The ring that joins the gripper to the wrist carries two flat pads that turn with the gripper. A wrist camera mount bolts to the upper one.
-- **One motor, two jaws.** A crank on the gripper motor drives both jaws through a pair of rods; the jaws ride on a single linear rail.
+- **One motor, two jaws.** A crank on the gripper motor drives both jaws through a pair of rods; the jaws ride on a single linear rail. At full opening the crank lands on two stops on the rail carrier, so the motor cannot turn it further.
+- **Fingers.** Each finger's 40 mm gripping plate stands on its screw-down foot and meets it through a 45 degree chamfer in front and a 15 mm fillet behind. A 2 mm rubber pad sits flush in the tip.
 
 ## Build it
 
