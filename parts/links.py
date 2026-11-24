@@ -9,13 +9,14 @@ Link frame: long direction +Z, joint (pitch) axis along Y, thickness along X.
 Each body is a hollow box, ribbed inside. Its +X face (the one tucked between the two
 links when the arm is folded) has a flat lid set inside the rounded edges, screwed into inserts.
 Cable openings: both end walls, plus two slots in the lid and two in the opposite face.
-Screws: M3 through the body's wall into hex nuts in pockets inside it, for the plate screws; countersunk M4 into each RS10P's stator
-(motor plates), countersunk M3 into its rear cap (pivot plates), M4 into the J3 rotor (elbow).
+Screws: M3 through the body's wall into hex nuts in pockets inside it, for the plate screws; M4 cap screws into each RS10P's stator
+(motor plates), M3 cap screws into its rear cap (pivot plates), M4 into the J3 rotor (elbow). Every head sits in a round
+counterbore; no countersunk screws (owner, 2026-11-24).
 """
 
 import math
 
-from build123d import Axis, Box, Circle, Cone, Cylinder, Polygon, Pos, Rectangle, RectangleRounded, RegularPolygon, Rot, Solid, chamfer, extrude, fillet
+from build123d import Axis, Box, Circle, Cylinder, Polygon, Pos, Rectangle, RectangleRounded, RegularPolygon, Rot, Solid, chamfer, extrude, fillet
 
 import params as P
 
@@ -30,6 +31,9 @@ HW = HALF_T - BEVEL  # 17, half width of the flat side face the plates sit on
 
 # --- Plates
 PLATE_T = 6.0
+# Upper-arm side plates (owner, 2026-11-24: cap screws, no countersinks): 8 mm so the counterbored heads keep
+# 3.8 mm (M4, motor plate) and 3.3 mm (M3, pivot plate, behind the rear-cap pocket) of plate under them (was 6, countersunk).
+UA_PLATE_T = 8.0
 R_LOBE = P.RS10P_R + P.WALL  # 32.5, round end of every plate (sets the fold clearance)
 MOTOR_GAP = P.RS10P_R + P.RUN_CLEAR  # 30, body end stays this far from a housed motor axis
 UA_OVERLAP = 45.0
@@ -42,8 +46,7 @@ DT_FIT = 0.15  # air between the pin and the socket, on every face
 # Plate screws (owner, 2026-11-21): M3 through the body's side wall into a hex nut pushed into a
 # pocket from inside the body. No heat-set inserts.
 NUT_AF, NUT_H = 5.7, 3.0  # pocket for an M3 hex nut (5.5 across flats, 2.4 thick): across flats, depth
-M4_R, M4_CSK_R = 2.2, 4.2  # countersunk (flat head) M4: through hole, head
-M3_CSK_R = 3.2  # countersunk M3 head
+M4_R = 2.2  # M4 through hole
 M4_HEAD_R, M4_HEAD_SINK = 3.8, 4.2  # M4 cap head sunk flush
 # x = 13.5: beside the dovetail's socket (was 11). 7.5 from the seat's ends (was 6): the nut then clears the body's end wall.
 SCREW_R, SCREW_X, SCREW_END = 1.7, 13.5, 7.5
@@ -72,7 +75,7 @@ CABLE_W, CABLE_H = 30.0, 26.0  # opening in each end wall (Y x X)
 
 # --- Upper arm, Y stations
 UA_SEAT = -P.RS10P_STATOR_Y  # 28.8, plate seat on the body = J3 stator face
-PIVOT_IN = UA_SEAT + PLATE_T + P.RUN_CLEAR  # 36.3, inner face of whatever straddles the upper arm (fork walls, elbow plates)
+PIVOT_IN = UA_SEAT + UA_PLATE_T + P.RUN_CLEAR  # 38.3 (36.3 with 6 mm plates), inner face of whatever straddles the upper arm (fork walls, elbow plates)
 
 # --- Off-side pivot at J2 and J3 (owner, 2026-11-21: same as the J5 coupling). A 608 bearing
 # (8 x 22 x 7) sits in the straddling part, pressed in from inside against a lip. The upper
@@ -143,11 +146,9 @@ def _dt_pin(s, seat, za, zb, grow=0.0):
     return pin if s > 0 else Rot(0, 0, 180) * pin  # the section is symmetric about x = 0
 
 
-def _csk_y(shank_r, head_r, y_face, s, x, z):
-    """Cutter for a countersunk screw along Y: through hole 12 mm deep and a 90 deg cone, head flush with a face at y_face that points to s (+1/-1)."""
-    h = head_r - shank_r
-    cone = Pos(x, y_face - s * h / 2, z) * Rot(90, 0, 0) * (Cone(head_r, shank_r, h) if s > 0 else Cone(shank_r, head_r, h))
-    return cone + _cyl_y(shank_r, y_face - s * 12, y_face + s, x, z) + _cyl_y(head_r, y_face, y_face + s, x, z)
+def _cbore_y(shank_r, head_r, sink, y_face, s, x, z):
+    """Cutter for a cap screw along Y: through hole 14 mm deep and a round counterbore sink deep, into a face at y_face that points to s (+1/-1)."""
+    return _cyl_y(shank_r, y_face - s * 14, y_face + s, x, z) + _cyl_y(head_r, y_face - s * sink, y_face + s, x, z)
 
 
 def _ring(n, radius, start):
@@ -184,9 +185,9 @@ def _plate_sketch(a, ov):
     return Circle(R_LOBE) + taper + Pos(0, a + ov / 2) * Rectangle(2 * HW, ov)
 
 
-def _side_plate(s, a, ov, seat, inner):
-    """Plate on side s (+1/-1). Sits on the body at |y| = seat; flat part starts at |y| = inner."""
-    y_in, y_out = s * inner, s * (inner + PLATE_T)
+def _side_plate(s, a, ov, seat, inner, t=PLATE_T):
+    """Plate on side s (+1/-1), t thick. Sits on the body at |y| = seat; flat part starts at |y| = inner."""
+    y_in, y_out = s * inner, s * (inner + t)
     plate = _prism(_plate_sketch(a, ov), y_in, y_out)
     tongue = Pos(0, a + ov / 2) * Rectangle(2 * HW, ov)
     if inner > seat + 1e-6:  # stepped plate: pad between the body and the flat part
@@ -194,7 +195,7 @@ def _side_plate(s, a, ov, seat, inner):
     plate = plate + _dt_pin(s, seat, a, a + ov - DT_FIT)  # stops just short of the socket's blind end
     for x in (-SCREW_X, SCREW_X):
         for z in (a + SCREW_END, a + ov - SCREW_END):
-            plate = plate - _cyl_y(SCREW_R, s * seat, s * (inner + PLATE_T + 1), x, z)
+            plate = plate - _cyl_y(SCREW_R, s * seat, s * (inner + t + 1), x, z)
     return _round_corners(plate, [(-HW, a + ov, -1, 1), (HW, a + ov, 1, 1)])
 
 
@@ -385,16 +386,16 @@ def upper_arm_parts(explode: float = 0.0) -> list:
     z0, z1 = MOTOR_GAP, L - MOTOR_GAP
     body, lid = _body(UA_SEAT, UA_WAIST_W / 2, z0, z1, [(z0, z0 + UA_OVERLAP), (z1 - UA_OVERLAP, z1)])
 
-    motor = _side_plate(-1, MOTOR_GAP, UA_OVERLAP, UA_SEAT, UA_SEAT)
-    motor = motor - _cyl_y(20.0, -UA_SEAT + 1, -UA_SEAT - PLATE_T - 1)  # rotor (and the loose disc on it) passes through
-    for x, z in _ring(6, 25.5, 30):  # RS10P stator: 6 x M4 on a 51 mm circle, countersunk flush (1.5 mm to the part that straddles)
-        motor = motor - _csk_y(M4_R, M4_CSK_R, -UA_SEAT - PLATE_T, -1, x, z)
-    pivot = _side_plate(1, MOTOR_GAP, UA_OVERLAP, UA_SEAT, UA_SEAT)
+    motor = _side_plate(-1, MOTOR_GAP, UA_OVERLAP, UA_SEAT, UA_SEAT, UA_PLATE_T)
+    motor = motor - _cyl_y(20.0, -UA_SEAT + 1, -UA_SEAT - UA_PLATE_T - 1)  # rotor (and the loose disc on it) passes through
+    for x, z in _ring(6, 25.5, 30):  # RS10P stator: 6 x M4 cap screws on a 51 mm circle, heads sunk flush (1.5 mm to the part that straddles)
+        motor = motor - _cbore_y(M4_R, M4_HEAD_R, M4_HEAD_SINK, -UA_SEAT - UA_PLATE_T, -1, x, z)
+    pivot = _side_plate(1, MOTOR_GAP, UA_OVERLAP, UA_SEAT, UA_SEAT, UA_PLATE_T)
     pivot = pivot - _cyl_y(P.RS10P_R + 0.5, UA_SEAT - 1, UA_SEAT + REAR_RELIEF)  # room for the motor's rear cap
-    pivot = pivot + _cyl_y(PIVOT_BOSS_R, UA_SEAT + PLATE_T - 0.5, PIVOT_IN)  # boss up to the 608's inner ring
+    pivot = pivot + _cyl_y(PIVOT_BOSS_R, UA_SEAT + UA_PLATE_T - 0.5, PIVOT_IN)  # boss up to the 608's inner ring
     pivot = pivot - _cyl_y(PIVOT_INSERT_R, UA_SEAT + REAR_RELIEF - 1, PIVOT_IN + 1)  # insert for the clamp screw
-    for x, z in _ring(4, 19.0, 45):  # RS10P rear cap: 4 x M3 on a 38 mm circle, countersunk flush
-        pivot = pivot - _csk_y(SCREW_R, M3_CSK_R, UA_SEAT + PLATE_T, 1, x, z)
+    for x, z in _ring(4, 19.0, 45):  # RS10P rear cap: 4 x M3 cap screws on a 38 mm circle, heads sunk flush
+        pivot = pivot - _cbore_y(SCREW_R, CAP_HEAD_R, CAP_HEAD_SINK, UA_SEAT + UA_PLATE_T, 1, x, z)
     sleeve = pivot_sleeve()
 
     # Exploded: the plates slide off their dovetails along the link; the sleeves also move out along Y.
@@ -414,7 +415,7 @@ def upper_arm_parts(explode: float = 0.0) -> list:
 
 
 # --- Forearm (fixed to the J3 output). Frame: forearm axis = Z, J3 axis at x = +ELBOW_OFFSET.
-ELBOW_IN = PIVOT_IN  # 36.3, inner face of the elbow plates
+ELBOW_IN = PIVOT_IN  # 38.3, inner face of the elbow plates
 ELBOW_OV = 36.0  # as long as the J4 joint's legs (owner: 45 looked far too big next to them)
 J4_JOINT_T = 6.0  # plate of the turning body's end pieces
 J4_JOINT_OV = 36.0  # how far their two legs run along the body
@@ -478,7 +479,7 @@ CAP_HEAD_R, CAP_HEAD_SINK = 3.0, 3.2  # M3 cap heads, 0.2 below the bearing seat
 ROLL_SPACER_R = 17.4  # spacer on the J4 rotor; the bearing's 35 mm bore runs on it
 
 
-CUP_SEAT = ELBOW_IN  # 36.3: the elbow plates lie flat on the cup's two seats, no pad under them
+CUP_SEAT = ELBOW_IN  # 38.3: the elbow plates lie flat on the cup's two seats, no pad under them
 CUP_BASE_CHAMFER = 2.0  # 45 deg, all round the cup's underside
 CUP_SEAT_FILLET = 3.0  # radius where each seat's side face runs into the round wall
 CUP_WINDOW_W = 20.0  # width of the slot in the cup wall for each of J4's two plugs (+/-X), from the floor to the rim

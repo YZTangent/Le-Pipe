@@ -44,6 +44,7 @@ def pins(radius, ya, yb, points):
 
 
 L, E, SEAT, T = P.UPPER_ARM_L, P.ELBOW_OFFSET, links.UA_SEAT, links.PLATE_T
+T_UA = links.UA_PLATE_T  # upper-arm side plates
 ua = {label: solid for label, solid, _ in links.upper_arm_parts()}
 fa = {label: solid for label, solid, _ in links.forearm_parts()}  # fixed half: elbow plates, cup round J4
 fr = {label: solid for label, solid, _ in links.forearm_roll_parts()}  # turning half: body, its J4 end piece
@@ -110,11 +111,11 @@ y_rear = P.RS10P_STATOR_Y + P.RS10P_BODY_L
 for joint, z in (("j2", 0.0), ("j3", L)):
     m = Pos(0, 0, z) * motor
     mp, pp = ua[f"upper_arm_plate_{joint}_motor"], ua[f"upper_arm_plate_{joint}_pivot"]
-    front = pins(1.5, -SEAT - T - 1, -SEAT + 4, [(x, z + dz) for x, dz in links._ring(6, 25.5, 30)])
+    front = pins(1.5, -SEAT - T_UA - 1, -SEAT + 4, [(x, z + dz) for x, dz in links._ring(6, 25.5, 30)])
     expect(ov(front, mp) < TOL and ov(front, m) < TOL, f"{joint} motor plate: 6 x M4 into the stator, pin vs plate {ov(front, mp):.3f}, vs motor {ov(front, m):.3f} mm3")
     # The RS10P model has no rear holes cut in it; lib/robstride_rs10p.py only lists where they are
     # (motor x, y -> link x, z). So: pins at the listed places must pass through the plate's holes.
-    rear = pins(1.1, y_rear, SEAT + T + 1, [(x, z + dz) for x, dz, _ in RS10P.robstride_rs10p_stator_mount_holes("rear")])
+    rear = pins(1.1, y_rear, SEAT + T_UA + 1, [(x, z + dz) for x, dz, _ in RS10P.robstride_rs10p_stator_mount_holes("rear")])
     expect(ov(rear, pp) < TOL, f"{joint} pivot plate: 4 x M3 at the rear cap holes listed in the motor model (not cut in it), pin vs plate {ov(rear, pp):.3f} mm3")
     expect(ov(mp, m) < TOL and ov(pp, m) < TOL, f"{joint}: motor vs motor plate {ov(mp, m):.3f}, vs pivot plate {ov(pp, m):.3f} mm3")
     expect(pp.distance_to(m) < 0.01, f"{joint}: pivot plate to the motor's rear cap {pp.distance_to(m):.3f} mm (seated: 0)")

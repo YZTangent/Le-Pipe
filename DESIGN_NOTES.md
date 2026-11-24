@@ -606,10 +606,36 @@ commit 60eb749.
     3 MPa at 5.5 N.m); the TPU covers and the gussets both act at 105 mm nominal, which touches first is
     not known; it is a hard stop, and nothing limits the speed or torque the motor meets it with.
 
+- 2026-11-24, cap screws only (owner: "i notice we have several counter sunk screwheads. i want hex head only";
+  branch explore/hex-head-screws, docs/changes/2026-11-24-hex-head-screws-requirement.md):
+  - Owner: ISO 4762 socket head cap screws in round counterbores (as forearm_j4_cap); heads stay flush, the parts
+    get thicker and their neighbours follow; the motors' own factory countersinks stay. No countersunk cutter is
+    left in parts/.
+  - base_sleeve flange 3.5 -> 5.0 mm (J1_SEAT_T, as J4_CAP_T): 6 x M3x6 (was M3x8 countersunk), 3.2 mm
+    counterbores, 1.8 mm under the heads, 4.2 mm into the stator; rim scallops kept. j1_spacer 6.5 -> 8.0; fork
+    floor head sink 4.0 -> 3.5 and J1 rotor screws M3x16 -> M3x18 (still 4.5 mm into the rotor). J2 axis
+    116.3 -> 117.8 mm.
+  - Upper-arm side plates 6 -> 8 mm (links.UA_PLATE_T; every other PLATE_T stays 6). Motor plates: 6 x M4 cap
+    screws, 4.2 mm counterbores, 3.8 mm under the heads (countersunk had 4.0 under the cone). Pivot plates: 4 x M3,
+    3.2 mm counterbores, 3.3 mm under the heads behind the 1.5 mm rear-cap pocket; plate at the clamp screw's
+    insert 5 -> 7 mm. PIVOT_IN 36.3 -> 38.3: turret fork 88.6 -> 92.6 mm across, j2_spacer 5.7 -> 7.7, elbow
+    plates and the J4 cup's seats 2 mm further out each side, elbow hub 2 mm longer. The long M4s through the
+    fork into J2 and the M4s through the elbow drive plate into J3 are 2 mm longer (lengths not listed before).
+  - grip_carrier ring 4.6 -> 6.1 mm (gripper_mech.GRIP_LIFT = 1.5): 8 x M3x8 cap screws, 3.2 mm counterbores,
+    2.9 mm under the heads (same as the countersink's straight part). Everything above the ring is 1.5 mm higher
+    (GRIP_RAIL_SEAT 12.6 -> 14.1): crank, rods, rail, carriages, blocks, fingers, end covers. The ring is 25 mm
+    radius (was 23, flush with the motor) and its bore 16.5 (was 17.5) so each counterbore keeps about 1.3 mm of
+    wall both sides. J5 axis -> fingertips 236.1 -> 237.6 mm.
+  - Checked: arm.py all 8 poses clear (0 clashes); body, dovetail, d405, j4_elbow, j5_fit, joint, roll,
+    rest_contact, assembly, j6_sweep checks rerun, no failures (j6 sweep: 0 clashes); a 5.5 x 3 head at each of the four sites cuts nothing
+    (scratch check). views/gripper_mech_view.py: overlap list and open stop numbers as before (grip_crank /
+    el05_grip 12 .. 113 mm3, pre-existing). loads.txt: moving mass 2984 -> 3029 g, payload at J2 0.82 -> 0.81 kg.
+  - Not done: renders/ and exports/ still show the countersunk parts.
+
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
   rectangular one): J2's and J3's body-facing plugs point at the body's end wall, outside its cable opening;
-  the pivot plate is 5 mm thick at the clamp screw's insert; rest contact (J5 bracket on the
+  the pivot plate is 7 mm thick at the clamp screw's insert (5 before the 8 mm cap-screw plates); rest contact (J5 bracket on the
   shoulder) is missing: 5.5 mm gap when folded, see rest_contact.txt (6.95 mm before this change;
   elbow offset 66.5 - 32.5 plate end - 28.5 bracket end). Owner: fix on a later branch; no mated plugs in the clash list; nothing sized or load-checked.
 - Forearm: elbow bracket (66.5 mm offset) -> body -> J4 motor mount. Wrist bracket on J4's
