@@ -245,7 +245,7 @@ commit 60eb749.
     both ends of the forearm) less 0.15. The body has the matching undercut socket cut into its side face, 0.15 mm clear on
     every face (untested in print), open at the body's end and blind at the other. The body's
     two overhanging edges are the tails; nothing stands proud of the body.
-  - Plate screws: still 4 per plate (owner), at x = +/-13.5 (were 11) beside the socket, 7.5 mm
+  - Plate screws: still 4 per plate (owner), at x = +/-13.5 (were 11; 12.6 since 2026-11-24) beside the socket, 7.5 mm
     from the seat's ends (were 6); rows 30 mm apart on the upper arm, 21 mm on the elbow, 17 mm on
     the J4 legs. Owner: no heat-set inserts; each M3 goes through the body's side wall into a hex
     nut pushed into a pocket from inside the body. Pocket: 5.7 mm across flats, 3 mm deep; wall
@@ -630,6 +630,14 @@ commit 60eb749.
     rest_contact, assembly, j6_sweep checks rerun, no failures (j6 sweep: 0 clashes); a 5.5 x 3 head at each of the four sites cuts nothing
     (scratch check). views/gripper_mech_view.py: overlap list and open stop numbers as before (grip_crank /
     el05_grip 12 .. 113 mm3, pre-existing). loads.txt: moving mass 2984 -> 3029 g, payload at J2 0.82 -> 0.81 kg.
+  - Second round (owner: "for all the dovetails, the screw caps on the plates should be flushed in also"): the
+    four M3 lock screws of every dovetailed part now sit in 5.8 x 3.2 mm counterbores flush with its outer face:
+    upper-arm side plates (4.8 mm under the heads), elbow plates (2.8), roll legs of forearm_roll_end_j4 and
+    wrist_j5_bracket (2.3; owner: no thickening). The screws move in to x = +/-12.6 (were 13.5; owner chose 12.5, 12.6 so dovetail_check's 1.5 mm hole-to-socket minimum holds) so each
+    counterbore keeps 1.5 mm of wall at the 34 mm foot's edge; body holes, nut pockets and the J4 cup's holes
+    follow, 1.54 mm of body between hole and socket. Each screw is 3.2 mm shorter than before.
+    Checked: arm.py 0 clashes; body, dovetail, j4_elbow, j5_fit, assembly checks no failures; a 5.5 x 3 head
+    at the plate screws of each part type cuts nothing (scratch check).
   - Not done: renders/ and exports/ still show the countersunk parts.
 
 ## Open

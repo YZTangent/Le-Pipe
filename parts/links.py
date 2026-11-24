@@ -48,8 +48,12 @@ DT_FIT = 0.15  # air between the pin and the socket, on every face
 NUT_AF, NUT_H = 5.7, 3.0  # pocket for an M3 hex nut (5.5 across flats, 2.4 thick): across flats, depth
 M4_R = 2.2  # M4 through hole
 M4_HEAD_R, M4_HEAD_SINK = 3.8, 4.2  # M4 cap head sunk flush
-# x = 13.5: beside the dovetail's socket (was 11). 7.5 from the seat's ends (was 6): the nut then clears the body's end wall.
-SCREW_R, SCREW_X, SCREW_END = 1.7, 13.5, 7.5
+# x = 12.6: beside the dovetail's socket, 1.54 mm of body between them (dovetail_check wants 1.5) (was 13.5, and 11 before that; owner,
+# 2026-11-24: moved in so the flush cap heads keep 1.5 mm of wall at the 34 mm foot's edge). 7.5 from the seat's
+# ends (was 6): the nut then clears the body's end wall.
+SCREW_R, SCREW_X, SCREW_END = 1.7, 12.6, 7.5
+# Plate screws' M3 cap heads (5.5 x 3) sit flush in counterbores in every dovetailed plate, foot and leg (owner, 2026-11-24).
+PLATE_HEAD_R, PLATE_HEAD_SINK = 2.9, 3.2  # 5.8 mm: 1.5 mm of wall left at the foot's edge
 REAR_RELIEF = P.RS10P_STATOR_Y + P.RS10P_BODY_L + P.RS10P_STATOR_Y  # 1.5: pocket in the pivot plate; the motor's rear cap seats on its floor (was 2.5, 1 mm of air)
 
 # --- Hollow body
@@ -196,6 +200,7 @@ def _side_plate(s, a, ov, seat, inner, t=PLATE_T):
     for x in (-SCREW_X, SCREW_X):
         for z in (a + SCREW_END, a + ov - SCREW_END):
             plate = plate - _cyl_y(SCREW_R, s * seat, s * (inner + t + 1), x, z)
+            plate = plate - _cyl_y(PLATE_HEAD_R, s * (inner + t - PLATE_HEAD_SINK), s * (inner + t + 1), x, z)
     return _round_corners(plate, [(-HW, a + ov, -1, 1), (HW, a + ov, 1, 1)])
 
 
@@ -469,6 +474,7 @@ def _elbow_plate(s, lobe_r, seat=None):
     for x in (-SCREW_X, SCREW_X):
         for z in (SCREW_END, ov - SCREW_END):
             plate = plate - _cyl_y(SCREW_R, s * seat, s * (ELBOW_IN + PLATE_T + 1), x, z)
+            plate = plate - _cyl_y(PLATE_HEAD_R, s * (ELBOW_IN + PLATE_T - PLATE_HEAD_SINK), s * (ELBOW_IN + PLATE_T + 1), x, z)
     return plate
 
 
@@ -555,7 +561,7 @@ def add_roll_legs(part, ov, clip=None, under_r=0.0):
     """Add the two legs that hold a part on an end of the forearm's turning body. Drawn with the
     body's end face at z = 0 and the body below: a leg on each of the body's Y faces, 34 x 5.5 mm
     in section right up to the part (owner: no neck), ov long, with one dovetail pin and four M3
-    holes; an R3 fillet at the foot of each leg's two side faces, tangent to the part's underside
+    holes, heads in counterbores flush with the leg's outer face; an R3 fillet at the foot of each leg's two side faces, tangent to the part's underside
     (flat, or rounded with radius under_r where it meets the leg) and kept inside clip if given (a
     solid with the outline of the part's underside); the inside corner against the body stays
     square, so the body's plain end face sits flush in it. Printed on its side (owner: the screws'
@@ -574,6 +580,7 @@ def add_roll_legs(part, ov, clip=None, under_r=0.0):
         for x in (-SCREW_X, SCREW_X):
             for z in (-ov + SCREW_END, -SCREW_END - J4_JOINT_FILLET):
                 part = part - _cyl_y(SCREW_R, s * (half - 1), s * (R + 1), x, z)
+                part = part - _cyl_y(PLATE_HEAD_R, s * (R - PLATE_HEAD_SINK), s * (R + 1), x, z)
     return part
 
 

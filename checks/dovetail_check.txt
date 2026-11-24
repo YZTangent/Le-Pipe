@@ -1,5 +1,5 @@
 pin (plate): 4.0 mm tall, 10.0 mm wide where it leaves the plate, 18.0 mm at its tip, 45 deg flanks; socket (body): 0.15 mm clear on every face, 18.72 mm at its widest, 4.15 mm deep
-ok   body left between the socket and each screw hole beside it: 2.44 mm (at least 1.5)
+ok   body left between the socket and each screw hole beside it: 1.54 mm (at least 1.5)
 ok   thinnest wall: nut pocket floor to socket floor, measured through the wall, 2.35 mm (at least 2.0)
 ok   upper_arm_plate_j2_motor: valid=True solids=1
 ok   upper_arm_plate_j2_motor: seated, overlap 0.000 mm3
