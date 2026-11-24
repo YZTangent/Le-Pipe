@@ -577,6 +577,9 @@ commit 60eb749.
     arm_home_gripper_open_iso, arm_home_front and arm_home_top were redone on main and show the new finger
     and carrier. arm_home_iso_back, arm_home_right and arm_rest_side were not and still show the old ones.
     README: a gripper row in the gallery and the open stop and fingers in the highlights.
+    2026-11-24: remaining whole-arm renders (arm_home_iso_back, arm_home_right, arm_rest_side), whole-arm STEP +
+    printed-part STLs (export_arm.py, export_wrist.py: grip_carrier.stl and grip_finger.stl updated, other 29 STLs
+    unchanged) and loads.txt (moving mass 2984 g, payload at J2 rated torque 0.82 kg) redone on main.
   - Checked: views/gripper_mech_view.py at five openings, no overlap involving the fingers (it reports
     grip_crank / el05_grip, 12 .. 113 mm3; the same on main before this change, not looked into here).
     arm.py: all 8 poses clear, checks/skeleton_check.txt unchanged.

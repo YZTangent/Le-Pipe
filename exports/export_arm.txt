@@ -1,4 +1,4 @@
-step/arm_home.step  ok=True bytes=10568117  (54 solids, home pose)
+step/arm_home.step  ok=True bytes=10908016  (54 solids, home pose)
 stl/base_sleeve.stl                  ok=True valid=True solids=1 x1    65.3 x  100.0 x   60.1  as drawn (print orientation not chosen)  bytes=631784
 stl/d405_mount.stl                   ok=True valid=True solids=1 x1    59.6 x   45.5 x   56.0  as drawn (print orientation not chosen)  bytes=1074484
 stl/forearm_body.stl                 ok=True valid=True solids=1 x1   114.4 x   46.0 x   46.0  lid face up  bytes=713084
@@ -9,10 +9,10 @@ stl/forearm_plate_j3_bearing.stl     ok=True valid=True solids=1 x1   102.5 x   
 stl/forearm_plate_j3_drive.stl       ok=True valid=True solids=1 x1   106.5 x   12.0 x   64.0  as drawn (print orientation not chosen)  bytes=452284
 stl/forearm_roll_end_j4.stl          ok=True valid=True solids=1 x1    42.0 x   57.0 x   57.0  lid face up  bytes=582684
 stl/forearm_roll_spacer.stl          ok=True valid=True solids=1 x1    34.8 x   34.8 x    8.0  as drawn (print orientation not chosen)  bytes=177484
-stl/grip_carrier.stl                 ok=True valid=True solids=1 x1   166.0 x   46.0 x   17.6  as drawn (print orientation not chosen)  bytes=741284
+stl/grip_carrier.stl                 ok=True valid=True solids=1 x1   166.0 x   46.0 x   17.6  as drawn (print orientation not chosen)  bytes=748884
 stl/grip_crank.stl                   ok=True valid=True solids=1 x1    63.5 x   42.1 x   11.4  as drawn (print orientation not chosen)  bytes=422284
 stl/grip_end_cover.stl               ok=True valid=True solids=1 x2    23.1 x   19.2 x   24.7  as drawn (print orientation not chosen)  bytes=394984
-stl/grip_finger.stl                  ok=True valid=True solids=1 x2    27.5 x   40.0 x   70.0  as drawn (print orientation not chosen)  bytes=131484
+stl/grip_finger.stl                  ok=True valid=True solids=1 x2    27.5 x   40.0 x   70.0  as drawn (print orientation not chosen)  bytes=219684
 stl/grip_j6_disc.stl                 ok=True valid=True solids=1 x1    33.0 x   33.0 x   11.0  as drawn (print orientation not chosen)  bytes=452484
 stl/grip_jaw_block.stl               ok=True valid=True solids=1 x2    22.5 x   40.0 x   10.5  as drawn (print orientation not chosen)  bytes=381684
 stl/grip_pad.stl                     ok=True valid=True solids=1 x2     2.0 x   27.4 x   12.0  as drawn (print orientation not chosen)  bytes=684
