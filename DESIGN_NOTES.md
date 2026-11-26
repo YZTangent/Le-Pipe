@@ -645,6 +645,15 @@ commit 60eb749.
     twice), 2.1 mm long, pressed into a 0.6 mm recess (0.05 mm larger radius) in the plate before the arm drops
     into the fork; the clamp screw passes through it. On the sleeve itself it could not pass the 608's 8 mm bore.
     Checked: arm.py 0 clashes; dovetail and rest_contact checks no failures; loads payload 0.81 kg.
+  - Fourth round (owner, 2026-11-26): upper-arm body is now a straight 55 x 55 mm box (UA_BODY_T = UA_BODY_W = 55,
+    no waist; was 46 x 57.6 at the seats narrowing to 46 x 46 in the middle). Each RS10P's 59.1 mm barrel is
+    centred on Y = 0 (RS10P_STATOR_Y = -29.55, was -28.8) and cups 2.05 mm into each 8 mm side plate (58 mm bore:
+    1.75 mm left under the M4 heads on the motor plate, 2.75 mm under the M3 heads on the pivot plate, 3.5 mm radial
+    rim round the 57 mm barrel). Upper-arm plate tongues widen from 34 to 43 mm (UA_HW = 21.5) to stay edge-to-edge
+    with the R6 body corners; lid widens from 32 to 41 mm. PIVOT_IN moves in from 38.3 to 37.0 (turret fork 90.0 mm
+    wide, forearm_j4_mount 74.0 mm, j2_spacer back to 5.7 mm). Forearm stays 46 x 46.
+    Checked: arm.py 0 clashes; body, dovetail, j4_elbow, rest_contact, j6_sweep checks 0 failures/clashes;
+    moving mass 3032 g, payload 0.81 kg.
   - Not done: renders/ and exports/ still show the countersunk parts.
 
 ## Open

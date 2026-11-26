@@ -60,8 +60,8 @@ J2_PLUG_SWEEP_R = ((RS10P_R + L_PLUG_H) ** 2 + PLUG_HALF_W**2) ** 0.5 + RUN_CLEA
 ARM_SWING_R = max(RS10P_R + WALL + RUN_CLEAR, J2_PLUG_SWEEP_R)  # 45.7
 J2_AXIS_Z = J1_ROTOR_Z + J1_SPACER_T + TURRET_FLOOR_T + ARM_SWING_R  # 117.8 (116.3 before the cap-screw flange, 99.1 before the bearing and the plug clearance)
 
-# --- J2 / J3: RS10P across the link, overall length centred on Y = 0, rotor on -Y
-RS10P_STATOR_Y = -((RS10P_BODY_L + RS10P_ROTOR_H) / 2.0 - RS10P_ROTOR_H)  # -28.8
+# --- J2 / J3: RS10P across the link, 59.1 mm body centred on Y = 0 (owner, 2026-11-26; was overall 60.6 centred, -28.8), rotor on -Y
+RS10P_STATOR_Y = -RS10P_BODY_L / 2.0  # -29.55
 
 # --- J4: RS00 forearm roll, at the ELBOW end of the forearm (owner, 2026-11-21, EXPERIMENT on
 # branch explore/j4-elbow-thrust-bearing; replaces "J4 at the wrist end", 2026-11-20).

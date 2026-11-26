@@ -68,7 +68,7 @@ FLANGE_HOLE_X, FLANGE_HOLE_Y = 20.0, 42.0
 RIB_W, RIB_TOP = 24.0, 40.0
 
 # --- Turret fork (J2 frame: J2 axis along Y through the origin, Z up, J1 axis = Z)
-FORK_IN = K.PIVOT_IN  # 38.3, inner faces of the walls
+FORK_IN = K.PIVOT_IN  # 37.0, inner faces of the walls
 FORK_WALL_T = 8.0  # as the J5 carrier's legs: sinks M4 heads, holds a 7 mm bearing behind a lip
 FORK_HX = P.RS00_R  # 28.5: the fork is 57 mm wide at the floor, the motors' diameter
 # Round end of both walls (owner, 2026-11-21: all four sloping wall edges at the same slope, so rest

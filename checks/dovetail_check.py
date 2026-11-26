@@ -59,9 +59,10 @@ end_near, end_far = links.SCREW_END + links.J4_JOINT_FILLET, links.J4_JOINT_OV -
 end_rows_j4 = rows(fr_z0 + end_near, fr_z0 + end_far)
 end_rows_wrist = rows(fr_z1 - end_far, fr_z1 - end_near)
 # Inside face of the wall each screw goes through (its nut pocket is cut into that face).
-WALL_IN = links.UA_WAIST_W / 2 - links.WALL_T  # 19: body side wall away from a seat
-BODY_IN = min(WALL_IN, SEAT - links.PLATE_WALL)  # body wall behind a full-width seat
-WAIST_IN = min(WALL_IN, links.UA_WAIST_W / 2 - links.PLATE_WALL)  # body wall behind a seat on the 46 mm width
+UA_WALL_IN = links.UA_WAIST_W / 2 - links.WALL_T  # upper-arm cavity wall
+FA_WALL_IN = links.FA_BODY_W / 2 - links.WALL_T  # forearm cavity wall
+BODY_IN = min(UA_WALL_IN, SEAT - links.PLATE_WALL)  # upper-arm wall behind a plate seat
+WAIST_IN = min(FA_WALL_IN, links.FA_BODY_W / 2 - links.PLATE_WALL)  # forearm wall behind a seat
 CUP_IN = math.sqrt((P.RS00_R + P.J4_CUP_FIT) ** 2 - links.SCREW_X**2)  # the cup's bore, at the screws
 # (plate, its group, body, the body's group, direction along Z in which the plate comes off, seat length, sides it sits on, face it sits on, its screws, inside face of the wall behind it)
 JOINTS = [
@@ -71,8 +72,8 @@ JOINTS = [
     ("upper_arm_plate_j3_pivot", ua, "upper_arm_body", ua, 1, links.UA_OVERLAP, (1,), SEAT, ua_rows_j3, BODY_IN),
     ("forearm_plate_j3_drive", fa, "forearm_j4_mount", fa, -1, links.ELBOW_OV, (-1,), links.CUP_SEAT, elbow_rows, CUP_IN),
     ("forearm_plate_j3_bearing", fa, "forearm_j4_mount", fa, -1, links.ELBOW_OV, (1,), links.CUP_SEAT, elbow_rows, CUP_IN),
-    ("forearm_roll_end_j4", fr, "forearm_body", fr, -1, links.J4_JOINT_OV, (-1, 1), links.UA_WAIST_W / 2, end_rows_j4, WAIST_IN),
-    ("wrist_j5_bracket", w4, "forearm_body", fr, 1, links.J4_JOINT_OV, (-1, 1), links.UA_WAIST_W / 2, end_rows_wrist, WAIST_IN),
+    ("forearm_roll_end_j4", fr, "forearm_body", fr, -1, links.J4_JOINT_OV, (-1, 1), links.FA_BODY_W / 2, end_rows_j4, WAIST_IN),
+    ("wrist_j5_bracket", w4, "forearm_body", fr, 1, links.J4_JOINT_OV, (-1, 1), links.FA_BODY_W / 2, end_rows_wrist, WAIST_IN),
 ]
 
 tip = links.DT_ROOT + 2 * links.DT_H
@@ -111,13 +112,13 @@ y_rear = P.RS10P_STATOR_Y + P.RS10P_BODY_L
 for joint, z in (("j2", 0.0), ("j3", L)):
     m = Pos(0, 0, z) * motor
     mp, pp = ua[f"upper_arm_plate_{joint}_motor"], ua[f"upper_arm_plate_{joint}_pivot"]
-    front = pins(1.5, -SEAT - T_UA - 1, -SEAT + 4, [(x, z + dz) for x, dz in links._ring(6, 25.5, 30)])
+    front = pins(1.5, -SEAT - T_UA - 1, P.RS10P_STATOR_Y + 4, [(x, z + dz) for x, dz in links._ring(6, 25.5, 30)])
     expect(ov(front, mp) < TOL and ov(front, m) < TOL, f"{joint} motor plate: 6 x M4 into the stator, pin vs plate {ov(front, mp):.3f}, vs motor {ov(front, m):.3f} mm3")
     # The RS10P model has no rear holes cut in it; lib/robstride_rs10p.py only lists where they are
     # (motor x, y -> link x, z). So: pins at the listed places must pass through the plate's holes.
     rear = pins(1.1, y_rear, SEAT + T_UA + 1, [(x, z + dz) for x, dz, _ in RS10P.robstride_rs10p_stator_mount_holes("rear")])
     expect(ov(rear, pp) < TOL, f"{joint} pivot plate: 4 x M3 at the rear cap holes listed in the motor model (not cut in it), pin vs plate {ov(rear, pp):.3f} mm3")
-    expect(ov(mp, m) < TOL and ov(pp, m) < TOL, f"{joint}: motor vs motor plate {ov(mp, m):.3f}, vs pivot plate {ov(pp, m):.3f} mm3")
+    expect(ov(mp, m) < TOL and ov(pp, m) < TOL and mp.distance_to(m) < 0.01, f"{joint}: motor vs motor plate {ov(mp, m):.3f} (gap {mp.distance_to(m):.3f}), vs pivot plate {ov(pp, m):.3f} mm3")
     expect(pp.distance_to(m) < 0.01, f"{joint}: pivot plate to the motor's rear cap {pp.distance_to(m):.3f} mm (seated: 0)")
 # Forearm frame at q3 = 0: J3 axis at x = E.
 m3 = Pos(E, 0, 0) * motor
