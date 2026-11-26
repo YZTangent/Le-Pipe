@@ -3,12 +3,12 @@ Assumed: PETG 1.27 g/cm3 x 0.7 solid; no screws, nuts, bearings or cables.
 Masses (g)
   link 0:   441.3   base_sleeve 114, as3552_j1_lower 9, axk3552_j1 8, rs00_j1 310
   link 1:    99.9   turret_fork 79, j1_spacer 6, as3552_j1_upper 9, j2_spacer 6
-  link 2:  1183.7   upper_arm_body 133, upper_arm_lid 13, upper_arm_plate_j2_motor 26, upper_arm_plate_j2_pivot 32, upper_arm_plate_j3_motor 26, upper_arm_plate_j3_pivot 32, upper_arm_sleeve_j2 0, upper_arm_sleeve_j3 0, rs10p_j2 460, rs10p_j3 460
-  link 3:   440.3   forearm_j4_mount 45, forearm_plate_j3_drive 30, forearm_plate_j3_bearing 22, forearm_j4_cap 7, axk3552_j4 26, rs00_j4 310
-  link 4:   495.7   forearm_roll_spacer 6, forearm_roll_end_j4 31, forearm_body 80, forearm_lid 8, wrist_j5_bracket 60, rs00_j5 310
+  link 2:  1182.7   upper_arm_body 133, upper_arm_lid 13, upper_arm_plate_j2_motor 26, upper_arm_plate_j2_pivot 32, upper_arm_plate_j3_motor 26, upper_arm_plate_j3_pivot 32, upper_arm_sleeve_j2 0, upper_arm_sleeve_j3 0, upper_arm_ring_j2 0, upper_arm_ring_j3 0, rs10p_j2 460, rs10p_j3 460
+  link 3:   439.9   forearm_j4_mount 46, forearm_plate_j3_drive 30, forearm_plate_j3_bearing 22, forearm_j4_cap 7, axk3552_j4 26, rs00_j4 310
+  link 4:   495.0   forearm_roll_spacer 6, forearm_roll_end_j4 31, forearm_body 80, forearm_lid 8, wrist_j5_bracket 59, rs00_j5 310
   link 5:   293.6   wrist_j6_carrier 45, wrist_j5_spacer 7, wrist_j5_pivot_sleeve 0, el05_j6 242
   link 6:   515.3   grip_j6_disc 7, grip_ring 20, d405_mount 19, d405_camera_stand_in 60, grip_carrier 25, grip_crank 8, mgn7_rail 35, grip_rod_a 2, mgn7c_carriage_a 10, grip_jaw_block_a 6, grip_finger_a 27, grip_pad_a 1, grip_end_cover_a 5, grip_rod_b 2, mgn7c_carriage_b 10, grip_jaw_block_b 6, grip_finger_b 27, grip_pad_b 1, grip_end_cover_b 5, el05_grip 242
-  moving (link 1 and beyond): 3029
+  moving (link 1 and beyond): 3026
 
 pose home: holding torque about each joint axis, N.m, payload 0 / 0.5 / 1 kg
   J1:    0.00 /    0.00 /    0.00
@@ -22,7 +22,7 @@ pose home: holding torque about each joint axis, N.m, payload 0 / 0.5 / 1 kg
 
 pose reach: holding torque about each joint axis, N.m, payload 0 / 0.5 / 1 kg
   J1:    0.00 /    0.00 /    0.00
-  J2:    8.63 /   11.95 /   15.27
+  J2:    8.62 /   11.95 /   15.27
   J3:    3.58 /    5.83 /    8.07
   J4:    0.00 /    0.00 /    0.00
   J5:    0.82 /    1.98 /    3.15
@@ -62,8 +62,8 @@ pose wrist_down: holding torque about each joint axis, N.m, payload 0 / 0.5 / 1 
 
 pose rolled: holding torque about each joint axis, N.m, payload 0 / 0.5 / 1 kg
   J1:    0.00 /    0.00 /    0.00
-  J2:    3.18 /    4.84 /    6.50
-  J3:    3.18 /    4.84 /    6.50
+  J2:    3.17 /    4.84 /    6.50
+  J3:    3.17 /    4.84 /    6.50
   J4:   -0.71 /   -1.72 /   -2.73
   J5:    0.00 /    0.00 /    0.00
   J6:    0.00 /    0.00 /    0.00
@@ -92,7 +92,7 @@ pose rest: holding torque about each joint axis, N.m, payload 0 / 0.5 / 1 kg
 
 Worst pose per joint, no payload, against the motor's rated / peak torque
   J1:   0.00 N.m in ''   rated 5, peak 14     0.0 % of rated
-  J2:   8.63 N.m in 'reach'   rated 14, peak 42    61.6 % of rated
+  J2:   8.62 N.m in 'reach'   rated 14, peak 42    61.6 % of rated
   J3:   3.58 N.m in 'home'   rated 14, peak 42    25.6 % of rated
   J4:   0.71 N.m in 'rolled'   rated 5, peak 14    14.1 % of rated
   J5:   0.82 N.m in 'home'   rated 5, peak 14    16.3 % of rated
@@ -100,6 +100,6 @@ Worst pose per joint, no payload, against the motor's rated / peak torque
   J4 face bending, no payload: 2.81 N.m in 'home'
 
 Payload at the fingertips that brings a joint to its rated torque
-  J2 in 'reach': 8.63 N.m unloaded + 6.65 N.m per kg -> 0.81 kg
+  J2 in 'reach': 8.62 N.m unloaded + 6.65 N.m per kg -> 0.81 kg
   J3 in 'home': 3.58 N.m unloaded + 4.49 N.m per kg -> 2.32 kg
   J5 in 'home': 0.82 N.m unloaded + 2.33 N.m per kg -> 1.80 kg

@@ -14,11 +14,13 @@ j2_spacer                    solids=1 valid=True size=34.0 x 7.7 x 34.0
 upper_arm_body               solids=1 valid=True size=46.0 x 57.6 x 160.0
 upper_arm_lid                solids=1 valid=True size=4.0 x 32.0 x 148.0
 upper_arm_plate_j2_motor     solids=1 valid=True size=65.0 x 12.0 x 107.5
-upper_arm_plate_j2_pivot     solids=1 valid=True size=65.0 x 13.5 x 107.5
+upper_arm_plate_j2_pivot     solids=1 valid=True size=65.0 x 12.0 x 107.5
 upper_arm_plate_j3_motor     solids=1 valid=True size=65.0 x 12.0 x 107.5
-upper_arm_plate_j3_pivot     solids=1 valid=True size=65.0 x 13.5 x 107.5
+upper_arm_plate_j3_pivot     solids=1 valid=True size=65.0 x 12.0 x 107.5
 upper_arm_sleeve_j2          solids=1 valid=True size=7.9 x 6.5 x 7.9
 upper_arm_sleeve_j3          solids=1 valid=True size=7.9 x 6.5 x 7.9
+upper_arm_ring_j2            solids=1 valid=True size=12.0 x 2.1 x 12.0
+upper_arm_ring_j3            solids=1 valid=True size=12.0 x 2.1 x 12.0
 forearm_j4_mount             solids=1 valid=True size=63.3 x 76.6 x 42.0
 forearm_plate_j3_drive       solids=1 valid=True size=106.5 x 14.0 x 64.0
 forearm_plate_j3_bearing     solids=1 valid=True size=102.5 x 12.0 x 61.5

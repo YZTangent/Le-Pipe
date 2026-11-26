@@ -638,6 +638,13 @@ commit 60eb749.
     follow, 1.54 mm of body between hole and socket. Each screw is 3.2 mm shorter than before.
     Checked: arm.py 0 clashes; body, dovetail, j4_elbow, j5_fit, assembly checks no failures; a 5.5 x 3 head
     at the plate screws of each part type cuts nothing (scratch check).
+  - Third round (owner, 2026-11-26): upper-arm motor plates get a 1 mm x 45 deg chamfer round the outside
+    face's outline (links.MOTOR_PLATE_CHAMFER; holes not chamfered). Upper-arm pivot plates: the 1.5 mm boss
+    to the 608's inner ring is off the plate, so its outside face is flat and prints face down. The stand-off is
+    a separate 12 mm ring at the bottom of the sleeve (links.pivot_ring, upper_arm_ring_j2 / _j3, one print
+    twice), 2.1 mm long, pressed into a 0.6 mm recess (0.05 mm larger radius) in the plate before the arm drops
+    into the fork; the clamp screw passes through it. On the sleeve itself it could not pass the 608's 8 mm bore.
+    Checked: arm.py 0 clashes; dovetail and rest_contact checks no failures; loads payload 0.81 kg.
   - Not done: renders/ and exports/ still show the countersunk parts.
 
 ## Open

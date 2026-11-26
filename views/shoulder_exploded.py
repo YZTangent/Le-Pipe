@@ -17,6 +17,7 @@ offsets = {
     "turret_fork": Pos(0, 0, 60),
     "j2_spacer": Pos(0, -62, 130),
     "upper_arm_sleeve_j2": Pos(0, 60, 60),
+    "upper_arm_ring_j2": Pos(0, 30, 60),
 }
 arm_up = Pos(0, 0, 130)
 parts = []

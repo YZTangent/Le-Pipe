@@ -88,7 +88,13 @@ PIVOT_IN = UA_SEAT + UA_PLATE_T + P.RUN_CLEAR  # 38.3 (36.3 with 6 mm plates), i
 B608_BORE_R = 11.1  # pocket for the 22 mm outer ring
 B608_LIP_R = 9.0  # opening left by the 0.9 mm lip
 B608_W = 7.1
-PIVOT_BOSS_R = 6.0  # 12 mm boss against the inner ring
+PIVOT_BOSS_R = 6.0  # 12 mm stand-off ring against the inner ring
+# Owner, 2026-11-26: the pivot plate's outside face stays flat so it prints face down. The 1.5 mm stand-off to
+# the 608's inner ring is a separate 12 mm ring at the bottom of the sleeve, pressed into a shallow recess in the
+# plate (it goes on before the arm drops into the fork: a ring on the sleeve itself could not pass the 8 mm bore).
+PIVOT_RING_RECESS = 0.6  # recess in the plate's outside face that holds the ring
+PIVOT_RING_FIT = 0.05  # the recess is this much larger in radius: light press
+MOTOR_PLATE_CHAMFER = 1.0  # owner, 2026-11-26: 45 deg round the motor plates' outside face
 PIVOT_SLEEVE_R = 3.95  # 8 mm sleeve in the inner ring
 PIVOT_INSERT_R = 2.3  # M3 heat-set insert for the clamp screw
 
@@ -368,6 +374,12 @@ def _far_end(length):
     return Pos(0, 0, length) * Rot(0, 180, 0)
 
 
+def pivot_ring(x=0.0, z=0.0):
+    """12 mm stand-off ring between the pivot plate and the 608's inner ring, at the bottom of the sleeve; the clamp screw passes through it."""
+    y0 = UA_SEAT + UA_PLATE_T - PIVOT_RING_RECESS
+    return _cyl_y(PIVOT_BOSS_R, y0, PIVOT_IN, x, z) - _cyl_y(SCREW_R, y0 - 1, PIVOT_IN + 1, x, z)
+
+
 def pivot_sleeve(x=0.0, z=0.0):
     """8 mm sleeve slipped into a 608's inner ring from outside (+Y), clamped by an M3 screw and washer."""
     part = _cyl_y(PIVOT_SLEEVE_R, PIVOT_IN + 0.2, PIVOT_IN + 6.7, x, z)
@@ -392,16 +404,20 @@ def upper_arm_parts(explode: float = 0.0) -> list:
     body, lid = _body(UA_SEAT, UA_WAIST_W / 2, z0, z1, [(z0, z0 + UA_OVERLAP), (z1 - UA_OVERLAP, z1)])
 
     motor = _side_plate(-1, MOTOR_GAP, UA_OVERLAP, UA_SEAT, UA_SEAT, UA_PLATE_T)
+    y_face = -UA_SEAT - UA_PLATE_T  # outside face, away from the motor
+    face = max((f for f in motor.faces() if abs(f.center().Y - y_face) < 1e-6 and abs(abs(f.normal_at().Y) - 1) < 1e-6), key=lambda f: f.area)
+    motor = chamfer(face.outer_wire().edges(), MOTOR_PLATE_CHAMFER)
     motor = motor - _cyl_y(20.0, -UA_SEAT + 1, -UA_SEAT - UA_PLATE_T - 1)  # rotor (and the loose disc on it) passes through
     for x, z in _ring(6, 25.5, 30):  # RS10P stator: 6 x M4 cap screws on a 51 mm circle, heads sunk flush (1.5 mm to the part that straddles)
         motor = motor - _cbore_y(M4_R, M4_HEAD_R, M4_HEAD_SINK, -UA_SEAT - UA_PLATE_T, -1, x, z)
     pivot = _side_plate(1, MOTOR_GAP, UA_OVERLAP, UA_SEAT, UA_SEAT, UA_PLATE_T)
     pivot = pivot - _cyl_y(P.RS10P_R + 0.5, UA_SEAT - 1, UA_SEAT + REAR_RELIEF)  # room for the motor's rear cap
-    pivot = pivot + _cyl_y(PIVOT_BOSS_R, UA_SEAT + UA_PLATE_T - 0.5, PIVOT_IN)  # boss up to the 608's inner ring
+    pivot = pivot - _cyl_y(PIVOT_BOSS_R + PIVOT_RING_FIT, UA_SEAT + UA_PLATE_T - PIVOT_RING_RECESS, UA_SEAT + UA_PLATE_T + 1)  # recess for the stand-off ring
     pivot = pivot - _cyl_y(PIVOT_INSERT_R, UA_SEAT + REAR_RELIEF - 1, PIVOT_IN + 1)  # insert for the clamp screw
     for x, z in _ring(4, 19.0, 45):  # RS10P rear cap: 4 x M3 cap screws on a 38 mm circle, heads sunk flush
         pivot = pivot - _cbore_y(SCREW_R, CAP_HEAD_R, CAP_HEAD_SINK, UA_SEAT + UA_PLATE_T, 1, x, z)
     sleeve = pivot_sleeve()
+    ring = pivot_ring()
 
     # Exploded: the plates slide off their dovetails along the link; the sleeves also move out along Y.
     off2, off3 = Pos(0, 0, -explode), Pos(0, 0, explode)
@@ -416,6 +432,8 @@ def upper_arm_parts(explode: float = 0.0) -> list:
         ("upper_arm_plate_j3_pivot", off3 * far * pivot, "Goldenrod"),
         ("upper_arm_sleeve_j2", off2 * side * sleeve, "Peru"),
         ("upper_arm_sleeve_j3", off3 * side * far * sleeve, "Peru"),
+        ("upper_arm_ring_j2", off2 * side * ring, "Peru"),
+        ("upper_arm_ring_j3", off3 * side * far * ring, "Peru"),
     ]
 
 

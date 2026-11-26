@@ -1,4 +1,4 @@
-pose rest: 31 far parts x 9 shoulder parts, pairs closer than 15 mm:
+pose rest: 31 far parts x 10 shoulder parts, pairs closer than 15 mm:
      5.50 mm  wrist_j5_bracket ~ upper_arm_plate_j2_motor
      5.50 mm  wrist_j5_bracket ~ upper_arm_plate_j2_pivot
      6.15 mm  rs00_j5 ~ upper_arm_plate_j2_pivot
@@ -7,7 +7,7 @@ pose rest: 31 far parts x 9 shoulder parts, pairs closer than 15 mm:
      9.50 mm  wrist_j5_bracket ~ rs10p_j2
     12.00 mm  wrist_j6_carrier ~ upper_arm_plate_j2_motor
     12.00 mm  wrist_j6_carrier ~ upper_arm_plate_j2_pivot
-pose folded: 31 far parts x 9 shoulder parts, pairs closer than 15 mm:
+pose folded: 31 far parts x 10 shoulder parts, pairs closer than 15 mm:
      4.85 mm  grip_ring ~ base_sleeve
      5.50 mm  wrist_j5_bracket ~ upper_arm_plate_j2_motor
      5.50 mm  wrist_j5_bracket ~ upper_arm_plate_j2_pivot
