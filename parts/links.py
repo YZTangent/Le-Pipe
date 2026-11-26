@@ -179,6 +179,7 @@ def _cyl_x(radius, xa, xb, y, z):
 
 
 PLATE_CORNER_R = 6.0  # every square corner of a plate's outline is rounded to this
+PLATE_NECK_R = 15.0  # owner, 2026-11-26: fillet where a plate's tongue meets the taper to the motor lobe
 
 
 def _round_corners(part, corners, r=PLATE_CORNER_R):
@@ -211,7 +212,9 @@ def _side_plate(s, a, ov, seat, inner, t=PLATE_T, hw=HW):
         for z in (a + SCREW_END, a + ov - SCREW_END):
             plate = plate - _cyl_y(SCREW_R, s * seat, s * (inner + t + 1), x, z)
             plate = plate - _cyl_y(PLATE_HEAD_R, s * (inner + t - PLATE_HEAD_SINK), s * (inner + t + 1), x, z)
-    return _round_corners(plate, [(-hw, a + ov, -1, 1), (hw, a + ov, 1, 1)])
+    plate = _round_corners(plate, [(-hw, a + ov, -1, 1), (hw, a + ov, 1, 1)])
+    neck = [e for e in plate.edges().filter_by(Axis.Y) if abs(abs(e.center().X) - hw) < 0.05 and abs(e.center().Z - a) < 0.05]
+    return fillet(neck, PLATE_NECK_R) if neck else plate
 
 
 def _blend(za, zb, wa, wb, n=None):
