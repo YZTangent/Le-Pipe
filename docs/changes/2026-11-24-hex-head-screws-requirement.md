@@ -17,7 +17,7 @@ Owner: "i notice we have several counter sunk screwheads. i want hex head only".
 | D4 | Second round: "for all the dovetails, the screw caps on the plates should be flushed in also". The four M3 lock screws of every dovetailed plate, foot and leg get flush counterbores. |
 | D5 | Those screws move in from x = +/-13.5 to +/-12.6 so each counterbore keeps 1.5 mm of wall at the 34 mm foot's edge (0.5 mm at 13.5). |
 | D8 | Fourth round: upper-arm body straight 55 x 55 mm (no waist); RS10P 59.1 mm barrel centred and cupped 2.05 mm into each side plate; plate tongues 43 mm wide. |
-| D7 | Third round: 1 mm x 45 deg chamfer round the outside face of the upper-arm motor plates. Pivot plates: outside face flat; the 1.5 mm stand-off becomes a 12 mm ring at the bottom of the sleeve. |
+| D7 | Third round: 3 mm x 45 deg chamfer round the outside face of the upper-arm motor plates (bumped from 1 mm after the 55 x 55 widening). Pivot plates: outside face flat; the 1.5 mm stand-off becomes a 12 mm ring at the bottom of the sleeve. |
 | D6 | Elbow plates and roll legs keep their thickness (2.8 and 2.3 mm under the heads; the J4 cap has 1.8). |
 
 ## Now (countersunk)
