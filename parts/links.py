@@ -98,7 +98,7 @@ PIVOT_BOSS_R = 6.0  # 12 mm stand-off ring against the inner ring
 # plate (it goes on before the arm drops into the fork: a ring on the sleeve itself could not pass the 8 mm bore).
 PIVOT_RING_RECESS = 0.6  # recess in the plate's outside face that holds the ring
 PIVOT_RING_FIT = 0.05  # the recess is this much larger in radius: light press
-MOTOR_PLATE_CHAMFER = 3.0  # owner, 2026-11-26: 3 mm x 45 deg round the motor plates' outside face (was 1.0)
+MOTOR_PLATE_CHAMFER = 2.0  # owner, 2026-11-26: 2 mm x 45 deg round the motor plates' outside face
 PIVOT_SLEEVE_R = 3.95  # 8 mm sleeve in the inner ring
 PIVOT_INSERT_R = 2.3  # M3 heat-set insert for the clamp screw
 

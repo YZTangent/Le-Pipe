@@ -638,7 +638,7 @@ commit 60eb749.
     follow, 1.54 mm of body between hole and socket. Each screw is 3.2 mm shorter than before.
     Checked: arm.py 0 clashes; body, dovetail, j4_elbow, j5_fit, assembly checks no failures; a 5.5 x 3 head
     at the plate screws of each part type cuts nothing (scratch check).
-  - Third round (owner, 2026-11-26): upper-arm motor plates get a 3 mm x 45 deg chamfer (1 mm at first; bumped to 3 mm once the 43 mm tongue gave 3 mm of margin round every counterbore) round the outside
+  - Third round (owner, 2026-11-26): upper-arm motor plates get a 2 mm x 45 deg chamfer (1 -> 3 -> 2 mm on render) round the outside
     face's outline (links.MOTOR_PLATE_CHAMFER; holes not chamfered). Upper-arm pivot plates: the 1.5 mm boss
     to the 608's inner ring is off the plate, so its outside face is flat and prints face down. The stand-off is
     a separate 12 mm ring at the bottom of the sleeve (links.pivot_ring, upper_arm_ring_j2 / _j3, one print
