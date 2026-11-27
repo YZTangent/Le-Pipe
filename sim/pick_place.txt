@@ -1,0 +1,22 @@
+pick and place: cube 40 mm, 50 g, from x 290 y -140 to the mark at x 260 y 180 mm
+    2.50 s  rest -> home                         cube at x  290.0  y -140.0  z  20.0 mm   jaws   0.0 mm apart
+    5.00 s  home -> above the cube, jaws open    cube at x  290.0  y -140.0  z  20.0 mm   jaws  68.0 mm apart
+    6.50 s  down to the cube                     cube at x  290.0  y -140.0  z  20.0 mm   jaws  68.0 mm apart
+    7.30 s  close                                cube at x  290.0  y -140.0  z  20.0 mm   jaws  40.2 mm apart
+    8.80 s  lift                                 cube at x  289.9  y -140.0  z 107.6 mm   jaws  40.2 mm apart
+   11.30 s  across to above the mark             cube at x  260.1  y  180.0  z 107.5 mm   jaws  40.2 mm apart
+   12.80 s  down to the mark                     cube at x  260.0  y  179.9  z  20.4 mm   jaws  40.2 mm apart
+   13.60 s  open                                 cube at x  260.0  y  179.9  z  20.0 mm   jaws  68.0 mm apart
+   14.80 s  up                                   cube at x  260.0  y  179.9  z  20.0 mm   jaws  68.0 mm apart
+   17.30 s  back home, jaws closed               cube at x  260.0  y  179.9  z  20.0 mm   jaws  -0.0 mm apart
+   19.80 s  home -> rest                         cube at x  260.0  y  179.9  z  20.0 mm   jaws   0.0 mm apart
+   20.80 s  settle                               cube at x  260.0  y  179.9  z  20.0 mm   jaws   0.0 mm apart
+video: sim/renders/pick_place.mp4 (624 frames)
+  ok    cube was lifted: highest centre 107.6 mm
+  ok    cube centre 0.1 mm from the mark's centre (allowed 15)
+  ok    cube flat on the floor: centre height 19.96 mm, tilt 0.00 deg
+  ok    cube at rest: speed 6.8e-10
+  ok    arm not touching the cube
+  ok    arm back in the rest pose: largest joint value 0.00 deg
+  ok    motor torque, worst share of peak per joint: 1% 13% 9% 0% 6% 1%
+PICK AND PLACE: PASS

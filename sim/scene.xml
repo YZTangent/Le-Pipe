@@ -1,0 +1,28 @@
+<!-- Written by sim/build_model.py. Arm on a floor. -->
+<mujoco model="le_pipe scene">
+  <include file="le_pipe.xml"/>
+  <statistic center="0.15 0 0.2" extent="0.9"/>
+  <visual>
+    <global offwidth="1920" offheight="1080" azimuth="135" elevation="-20"/>
+    <headlight ambient="0.35 0.35 0.35" diffuse="0.55 0.55 0.55" specular="0.1 0.1 0.1"/>
+    <map znear="0.005"/>
+    <quality shadowsize="4096"/>
+    <rgba haze="0.9 0.92 0.95 1"/>
+  </visual>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.9 0.92 0.95" rgb2="0.6 0.68 0.78" width="256" height="1536"/>
+    <texture name="board" type="2d" builtin="checker" rgb1="0.82 0.82 0.8" rgb2="0.74 0.74 0.72" width="256" height="256"/>
+    <material name="board" texture="board" texuniform="true" texrepeat="10 10"/>
+  </asset>
+  <worldbody>
+    <light pos="0.4 -0.6 1.6" dir="-0.2 0.35 -1" diffuse="0.6 0.6 0.6" castshadow="true"/>
+    <light pos="-0.6 0.6 1.4" dir="0.35 -0.35 -1" diffuse="0.3 0.3 0.3" castshadow="false"/>
+    <!-- the board the base stands on; 0.1 m squares -->
+    <geom name="floor" type="plane" size="0 0 0.05" material="board" friction="1 0.01 0.001" condim="4"/>
+  </worldbody>
+  <keyframe>
+    <key name="rest" qpos="0 0 0 0 0 0 0 0 0 0 0" ctrl="0 0 0 0 0 0 0"/>
+    <key name="home" qpos="0 1.5708 1.5708 0 0 0 0 0 0 0 0" ctrl="0 1.5708 1.5708 0 0 0 0"/>
+    <key name="work" qpos="0.523599 2.0944 1.74533 0 0.698132 0 0 0 0 0 0" ctrl="0.523599 2.0944 1.74533 0 0.698132 0 0"/>
+  </keyframe>
+</mujoco>

@@ -1,0 +1,64 @@
+C1  models load in MuJoCo 3.14.0
+  ok    le_pipe.xml: bodies 12, joints 11, actuators 7, geoms 396, meshes 394
+  ok    scene.xml: bodies 12, joints 11, actuators 7, geoms 397, meshes 394
+  ok    pick_place.xml: bodies 13, joints 12, actuators 7, geoms 399, meshes 394
+  ok    le_pipe.urdf: bodies 13, joints 11, actuators 0, geoms 396, meshes 394
+
+C2  link frames against params.frames (worst over the 8 CAD poses + 300 random joint values inside the ranges)
+  ok    le_pipe.xml: position 3.24e-08 mm, rotation 1.50e-05 deg
+  ok    le_pipe.urdf: position 2.25e-06 mm, rotation 1.49e-05 deg
+      all joints 0 = CAD 'rest': tool centre point at x 230.1, y 0.0, z 182.8 mm
+  ok    gripper linkage closes: rod eye to jaw pin, worst over the travel 6.32e-09 mm
+  ok    quartics in the MJCF: jaw travel within 0.0792 mm, rod turn within 0.034 deg of the linkage
+      URDF mimic (straight lines): crank within 7.6 deg, rod within 17.8 deg: rough, as noted in the URDF
+
+C3  joint ranges read back (deg)
+  ok    le_pipe.xml: J1 -210..210, J2 0..180, J3 0..270, J4 -90..90, J5 -90..90, J6 -90..90
+  ok    le_pipe.urdf: J1 -210..210, J2 0..180, J3 0..270, J4 -90..90, J5 -90..90, J6 -90..90
+  ok    le_pipe.xml: actuator control ranges equal the joint ranges
+  ok    jaw travel 0..52.5 mm each (105 mm opening)
+
+C4  mass
+  ok    le_pipe.xml: moving mass 2983.8 g (checks/loads.txt: 2984), base 437.5 g (437.5)
+  ok    le_pipe.urdf: moving mass 2983.8 g (checks/loads.txt: 2984), base 437.5 g (437.5)
+
+C5  contacts with the arm placed in each CAD pose (jaws closed and open). Arm against arm must be clear, as in the CAD.
+      Arm against the floor is reported only: the CAD has no floor.
+  ok    home       [0, 90, 90, 0, 0, 0]: arm clear
+  ok    reach      [0, 180, 180, 0, 0, 0]: arm clear
+  ok    work       [30, 120, 100, 0, 40, 0]: arm clear
+  ok    wrist_up   [0, 90, 90, 0, -90, 0]: arm clear
+  ok    wrist_down [0, 90, 90, 0, 90, 0]: arm clear
+  ok    rolled     [0, 90, 90, 90, 60, 90]: arm clear
+  ok    folded     [0, 90, 0, 0, 0, 0]: arm clear; BELOW THE FLOOR: ['jaw_a', 'jaw_b', 'link6'], deepest -119.8 mm (pose needs the base at a table edge)
+  ok    rest       [0, 0, 0, 0, 0, 0]: arm clear
+
+C6  holding each CAD pose under gravity for 3 s, position servos commanded to the pose, no feed-forward
+      (torque as a share of the motor's peak; droop = joint value reached minus commanded; poses below the floor run without it)
+  ok    home       torque N.m  0.00  3.69  3.60  0.00  0.81  0.00  worst share   9 %  droop deg +0.00 +0.84 -0.82 +0.00 +0.38 -0.00  speed 3.2e-11 rad/s
+  ok    reach      torque N.m  0.00  0.01  3.57  0.00  0.80  0.00  worst share   9 %  droop deg +0.00 +0.00 -0.82 +0.00 +0.38 -0.00  speed 7.2e-10 rad/s
+  ok    work       torque N.m  0.00  6.01  3.40  0.00  0.42  0.00  worst share  14 %  droop deg +0.00 +1.37 -0.78 +0.00 +0.20 -0.00  speed 9.9e-11 rad/s
+  ok    wrist_up   torque N.m  0.00  2.82  2.76  0.00  0.00  0.00  worst share   7 %  droop deg +0.00 +0.64 -0.63 +0.00 -0.00 -0.00  speed 7.6e-12 rad/s
+  ok    wrist_down torque N.m  0.00  2.87  2.81  0.00  0.00  0.00  worst share   7 %  droop deg -0.00 +0.66 -0.64 +0.00 +0.00 +0.00  speed 1.1e-10 rad/s
+  ok    rolled     torque N.m  0.01  3.26  3.19  0.70  0.02  0.00  worst share   8 %  droop deg -0.00 +0.74 -0.73 -0.33 -0.01 -0.00  speed 4.5e-11 rad/s
+  ok    folded     torque N.m  0.00  1.17  0.00  0.00  0.04  0.00  worst share   3 %  droop deg +0.00 +0.27 -0.00 -0.00 +0.02 +0.00  speed 4.4e-13 rad/s
+  ok    rest       torque N.m  0.00  0.00  0.00  0.00  0.80  0.00  worst share   6 %  droop deg +0.00 -0.00 -0.00 +0.00 +0.38 -0.00  speed 3.2e-11 rad/s
+
+C6b joint stops: each joint driven to both ends of its range in turn, the others at 'home' (command ramped over 2 s, held 1 s; no floor).
+      J2 and J3 move with the other of the two set so that the arm does not fold into itself: J2 with J3 = 180, J3 with J2 = 90.
+  ok    J1: commanded -210 -> reached -210.00; commanded 210 -> reached 210.00
+  ok    J2: commanded 0 -> reached -0.00; commanded 180 -> reached 180.00
+  ok    J3: commanded 0 -> reached -0.00; commanded 270 -> reached 270.00
+  ok    J4: commanded -90 -> reached -90.00; commanded 90 -> reached 90.00
+  ok    J5: commanded -90 -> reached -90.00; commanded 90 -> reached 90.00
+  ok    J6: commanded -90 -> reached -90.00; commanded 90 -> reached 90.00
+
+C6c gripper: open and close under the servo (home pose), linkage error while moving
+      (crank at 119.11 deg, rods at -119.28 deg)
+      (crank at 0.00 deg, rods at -0.00 deg)
+      (crank at 64.09 deg, rods at -43.68 deg)
+  ok    commanded 52.50 mm per jaw -> jaw_a 52.500, jaw_b 52.500 mm; worst jaw-to-crank constraint error on the way 0.524 mm
+  ok    commanded  0.00 mm per jaw -> jaw_a  0.000, jaw_b  0.000 mm; worst jaw-to-crank constraint error on the way 0.776 mm
+  ok    commanded 26.25 mm per jaw -> jaw_a 26.250, jaw_b 26.250 mm; worst jaw-to-crank constraint error on the way 0.524 mm
+
+ALL CHECKS PASS

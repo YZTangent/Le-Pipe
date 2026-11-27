@@ -1,0 +1,62 @@
+sim/build_model.py
+parts 54, visual meshes 54, collision meshes 340
+body masses (g): base 437.5, link1 95.5, link2 1156.0, link3 433.9, link4 495.7, link5 293.6, link6 412.1, jaw_a 43.2, jaw_b 43.2, crank 7.4, rod_a 1.6, rod_b 1.6
+moving mass (all but base): 2983.8 g   (checks/loads.txt: 2984)
+gripper, quartic in the crank turn (MJCF): jaw travel worst error 0.0792 mm, rod turn worst error 0.0344 deg
+gripper, straight line in the jaw travel (URDF mimic): crank worst error 7.59 deg, rod worst error 17.82 deg
+crank turn closed -> open: 118.78 deg; rod turn relative to the crank: -118.78 .. 0.00 deg
+
+base_sleeve                  base     110.4 g  faces   4078  watertight True   collision pieces 10
+as3552_j1_lower              base       9.1 g  faces    336  watertight True   collision pieces 10
+axk3552_j1                   base       8.0 g  faces    336  watertight True   collision pieces 10
+turret_fork                  link1     77.1 g  faces   4712  watertight True   collision pieces 10
+j1_spacer                    link1      5.1 g  faces   1364  watertight True   collision pieces 1
+as3552_j1_upper              link1      9.1 g  faces    336  watertight True   collision pieces 10
+j2_spacer                    link1      4.1 g  faces   1196  watertight True   collision pieces 1
+upper_arm_body               link2    133.4 g  faces   6888  watertight True   collision pieces 10
+upper_arm_lid                link2     13.3 g  faces   1332  watertight True   collision pieces 3
+upper_arm_plate_j2_motor     link2     20.3 g  faces   3144  watertight True   collision pieces 10
+upper_arm_plate_j2_pivot     link2     24.0 g  faces   2800  watertight True   collision pieces 6
+upper_arm_plate_j3_motor     link2     20.3 g  faces   3144  watertight True   collision pieces 10
+upper_arm_plate_j3_pivot     link2     24.0 g  faces   2800  watertight True   collision pieces 6
+upper_arm_sleeve_j2          link2      0.2 g  faces    336  watertight True   collision pieces 9
+upper_arm_sleeve_j3          link2      0.2 g  faces    336  watertight True   collision pieces 9
+forearm_j4_mount             link3     40.6 g  faces   3796  watertight True   collision pieces 10
+forearm_plate_j3_drive       link3     28.8 g  faces   3156  watertight True   collision pieces 10
+forearm_plate_j3_bearing     link3     21.7 g  faces   1452  watertight True   collision pieces 10
+forearm_j4_cap               link3      6.8 g  faces   2536  watertight True   collision pieces 10
+axk3552_j4                   link3     26.0 g  faces    336  watertight True   collision pieces 10
+forearm_roll_spacer          link4      6.4 g  faces   1196  watertight True   collision pieces 1
+forearm_roll_end_j4          link4     31.2 g  faces   4276  watertight True   collision pieces 10
+forearm_body                 link4     80.2 g  faces   5532  watertight True   collision pieces 10
+forearm_lid                  link4      8.5 g  faces   1332  watertight True   collision pieces 3
+wrist_j5_bracket             link4     59.6 g  faces   6884  watertight True   collision pieces 10
+wrist_j6_carrier             link5     44.9 g  faces   4304  watertight True   collision pieces 10
+wrist_j5_spacer              link5      6.5 g  faces   1820  watertight True   collision pieces 10
+wrist_j5_pivot_sleeve        link5      0.2 g  faces    588  watertight True   collision pieces 10
+grip_j6_disc                 link6      6.6 g  faces   3072  watertight True   collision pieces 10
+grip_ring                    link6     19.8 g  faces   5968  watertight True   collision pieces 10
+d405_mount                   link6     19.4 g  faces   3708  watertight True   collision pieces 10
+d405_camera_stand_in         link6     60.0 g  faces   1244  watertight True   collision pieces 1
+grip_carrier                 link6     20.6 g  faces   4840  watertight True   collision pieces 10
+grip_crank                   crank      7.4 g  faces   2864  watertight True   collision pieces 0
+mgn7_rail                    link6     35.2 g  faces   3752  watertight True   collision pieces 1
+grip_rod_a                   rod_a      1.6 g  faces    628  watertight True   collision pieces 0
+mgn7c_carriage_a             jaw_a     10.0 g  faces    700  watertight True   collision pieces 10
+grip_jaw_block_a             jaw_a      5.9 g  faces   2592  watertight True   collision pieces 10
+grip_finger_a                jaw_a     26.7 g  faces   1558  watertight True   collision pieces 10
+grip_pad_a                   jaw_a      0.5 g  faces     12  watertight True   collision pieces 0
+grip_end_cover_a             link6      4.3 g  faces   1334  watertight False  collision pieces 1
+grip_rod_b                   rod_b      1.6 g  faces    628  watertight True   collision pieces 0
+mgn7c_carriage_b             jaw_b     10.0 g  faces    700  watertight True   collision pieces 10
+grip_jaw_block_b             jaw_b      5.9 g  faces   2592  watertight True   collision pieces 10
+grip_finger_b                jaw_b     26.7 g  faces   1558  watertight True   collision pieces 10
+grip_pad_b                   jaw_b      0.5 g  faces     12  watertight True   collision pieces 0
+grip_end_cover_b             link6      4.3 g  faces   1334  watertight False  collision pieces 1
+rs00_j1                      base     310.0 g  faces   3636  watertight True   collision pieces 1
+rs10p_j2                     link2    460.0 g  faces   2804  watertight True   collision pieces 1
+rs10p_j3                     link2    460.0 g  faces   2804  watertight True   collision pieces 1
+rs00_j4                      link3    310.0 g  faces   3636  watertight True   collision pieces 1
+rs00_j5                      link4    310.0 g  faces   3636  watertight True   collision pieces 1
+el05_j6                      link5    242.0 g  faces   3828  watertight True   collision pieces 1
+el05_grip                    link6    242.0 g  faces   3828  watertight True   collision pieces 1

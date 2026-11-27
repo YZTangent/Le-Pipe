@@ -606,6 +606,30 @@ commit 60eb749.
   - Not done / open: no stop at the closed end; nothing sized for load (hand sum: about 95 N per side and
     3 MPa at 5.5 N.m); the TPU covers and the gussets both act at 105 mm nominal, which touches first is
     not known; it is a hard stop, and nothing limits the speed or torque the motor meets it with.
+- 2026-11-27, simulation model (branch mujoco-sim; requirement docs/changes/2026-11-27-mujoco-sim-requirement.md,
+  docs/adr/0001). Owner: joint ranges J1 -210..210, J2 0..180, J3 0..270, J4, J5, J6 -90..90 deg, "where 0 is the
+  rest position"; a URDF / MJCF; accepted when it opens in MuJoCo and runs a simple simulation such as pick and place.
+  Done unattended: everything else here was ASSUMED, not decided by the owner.
+  - `sim/build_model.py` writes sim/le_pipe.xml, scene.xml, pick_place.xml, le_pipe.urdf and the meshes from arm.py.
+    The CAD (params.py, parts, checks) is unchanged.
+  - Joint value 0 = pose 'rest': q2 = s2 - 90, q3 = 180 - s3, others equal (ASSUMED reading of "rest position").
+  - Masses as checks/loads.py; position servos with the gains of lib/*_spec.json and the motors' peak torque as
+    the limit; RS00 rotor inertia 0.004 kg.m2 ASSUMED (not in its spec); gripper 40 N per jaw and 0.2 m/s ASSUMED.
+  - Gripper: slides for the jaws, crank and rods held to them by constraints (quartic fit of the slider-crank,
+    0.08 mm). URDF: mimic joints, crank up to 8 deg and rods up to 18 deg off.
+  - Collision: 340 convex pieces; pads as boxes 0.5 mm proud of the face (drawn flush), friction 1.5 ASSUMED.
+  - sim/checks.txt (sim/verify.py): link frames equal params.frames in the 8 poses and 300 random joint sets,
+    MJCF and URDF; ranges read back as given; moving mass 2983.8 g (loads.txt 2984); no contact between arm parts
+    in any of the 8 poses; each pose held under gravity, worst torque 14 % of peak (J2 in 'work', 6.0 N.m), droop
+    without feed-forward up to 1.4 deg (J2 in 'work'); each joint reaches both ends of its range; gripper opens
+    and closes with the linkage within 0.8 mm while moving.
+  - sim/pick_place.txt (sim/pick_place.py): 40 mm, 50 g cube carried 321 mm, set down 0.1 mm from the mark, arm
+    back at rest; worst torque 13 % of peak. Video sim/renders/pick_place.mp4.
+  - Found on the way: pose 'folded' puts the gripper 120 mm below the board the base stands on (the CAD clash
+    check has no floor). Top-down grasps only reach to about 0.36 m from the J1 axis at 110 mm height.
+  - Not done / open: nothing compared with hardware; no friction, backlash, speed limit or torque-speed curve
+    (a step command drove J3 into the fold fast enough to overshoot its stop by 4 deg and wedge the wrist
+    against the upper arm; commands must be ramped); cables and plugs not modelled; rotors do not turn.
 
 - 2026-11-24, cap screws only (owner: "i notice we have several counter sunk screwheads. i want hex head only";
   branch explore/hex-head-screws, docs/changes/2026-11-24-hex-head-screws-requirement.md):

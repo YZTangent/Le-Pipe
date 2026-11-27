@@ -4,3 +4,4 @@ __pycache__/
 .fluentcad/
 exports/manifest.json
 exports/.manifest.lock
+sim/.cache/
