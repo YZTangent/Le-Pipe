@@ -630,6 +630,20 @@ commit 60eb749.
   - Not done / open: nothing compared with hardware; no friction, backlash, speed limit or torque-speed curve
     (a step command drove J3 into the fold fast enough to overshoot its stop by 4 deg and wedge the wrist
     against the upper arm; commands must be ramped); cables and plugs not modelled; rotors do not turn.
+- 2026-11-28, showcase motion (branch mujoco-sim; docs/changes/2026-11-28-showcase-motion-requirement.md). Owner:
+  "a motion that can show off all 6 dof". `sim/showcase.py`: each joint to both ends of its range in turn, then the
+  fingertips held on one point while the tool runs round a 20 deg cone (all six joints, 35 .. 73 deg of swing each),
+  then a level 160 mm circle with the tool straight down. sim/showcase.txt: all checks pass; no contact; worst
+  torque 26 % of peak (J2); fingertips within 0.2 mm of the point. Video sim/renders/showcase.mp4. Model unchanged.
+  The order, speeds (110 deg/s at most), the point and the cone were ASSUMED, not the owner's.
+  - Found on the way: with the tool near straight down, J5's +90 deg end and the +/-90 deg of J4 and J6 leave
+    little room for the cone. Closest joint to an end of its range, by the IK over one turn: 60 mm up and 200 mm
+    out, 10 deg to spare at a 20 deg cone, 5.6 at 25, 1.1 at 30; 240 mm out, 6.8 at 20 and 1.3 at 25; at 100 mm
+    up only 20 deg at 200 mm out (0.4 to spare); nothing at 140 mm up. Cones about an axis tilted 30 .. 60 deg
+    forward: three cases solved, each with the joint values jumping 20 deg or more between neighbouring points.
+  - Straight arm laid back (J2 = 0, J3 = 180) is not used: by hand sum from params.py the forearm axis is then
+    about 50 mm above the board with the camera mount on its underside. Not run.
+  - `pick_place.Arm.command` can also feed forward the servos' damping term (used by the showcase only).
 
 - 2026-11-24, cap screws only (owner: "i notice we have several counter sunk screwheads. i want hex head only";
   branch explore/hex-head-screws, docs/changes/2026-11-24-hex-head-screws-requirement.md):

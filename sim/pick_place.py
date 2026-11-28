@@ -51,6 +51,7 @@ class Arm:
         self.grip = model.actuator("gripper").id
         self.lo, self.hi = model.jnt_range[[model.joint(f"joint{k}").id for k in range(1, 7)]].T
         self.kp = model.actuator_gainprm[self.act, 0]
+        self.kv = -model.actuator_biasprm[self.act, 2]
 
     # --- kinematics on a scratch copy, so planning never disturbs the running simulation
     def fk(self, q):
@@ -105,10 +106,14 @@ class Arm:
         return best
 
     # --- control
-    def command(self, q, jaw):
+    def command(self, q, jaw, qd=None):
+        """Wanted joint values and jaw travel. With qd (wanted joint speeds) the servos' own damping
+        term is fed forward as well, so the joints do not trail behind while moving."""
         ctrl = np.array(q, dtype=float)
         if self.ff:
             ctrl = ctrl + self.d.qfrc_bias[self.vadr] / self.kp
+            if qd is not None:
+                ctrl = ctrl + self.kv * np.asarray(qd) / self.kp
         self.d.ctrl[self.act] = np.clip(ctrl, self.lo, self.hi)
         self.d.ctrl[self.grip] = jaw
 
@@ -221,7 +226,8 @@ def setup(feedforward=True):
 
 
 class Video:
-    """Frames piped to ffmpeg."""
+    """Frames piped to ffmpeg. `camera` is a camera's name or an MjvCamera. Text in `label` is
+    drawn on every frame, and a small ball for each (position, radius, rgba) in `markers`."""
 
     def __init__(self, model, path, width=1280, height=720, fps=30, camera="overview"):
         self.model, self.fps, self.camera = model, fps, camera
@@ -232,11 +238,25 @@ class Video:
             stdin=subprocess.PIPE,
         )
         self.frames = 0
+        self.label = ""
+        self.markers = []
 
     def maybe_frame(self, data):
         if data.time * self.fps >= self.frames:
             self.renderer.update_scene(data, camera=self.camera)
-            self.proc.stdin.write(self.renderer.render().tobytes())
+            scene = self.renderer.scene
+            for pos, radius, rgba in self.markers:
+                mujoco.mjv_initGeom(scene.geoms[scene.ngeom], mujoco.mjtGeom.mjGEOM_SPHERE, np.array([radius, 0, 0]),
+                                    np.array(pos, dtype=float), np.eye(3).flatten(), np.array(rgba, dtype=np.float32))
+                scene.ngeom += 1
+            frame = self.renderer.render()
+            if self.label:
+                from PIL import Image, ImageDraw, ImageFont
+
+                img = Image.fromarray(frame)
+                ImageDraw.Draw(img).text((24, 20), self.label, fill=(20, 20, 20), font=ImageFont.load_default(size=30))
+                frame = np.asarray(img)
+            self.proc.stdin.write(frame.tobytes())
             self.frames += 1
 
     def close(self):
@@ -267,9 +287,9 @@ def main():
     steps_plan = plan(arm, cube_xy, target_xy)
 
     if args.viewer:
-        import mujoco.viewer
+        from mujoco import viewer as mj_viewer  # here, not at the top: it needs a display
 
-        with mujoco.viewer.launch_passive(model, data) as viewer:
+        with mj_viewer.launch_passive(model, data) as viewer:
             viewer.cam.azimuth, viewer.cam.elevation, viewer.cam.distance = 140, -25, 1.5
             viewer.cam.lookat[:] = (0.2, 0, 0.15)
             while viewer.is_running():

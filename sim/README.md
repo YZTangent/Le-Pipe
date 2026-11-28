@@ -18,6 +18,7 @@ python -m mujoco.viewer --mjcf=sim/scene.xml        # open the arm; drag the sli
 python sim/pick_place.py --viewer                   # watch the pick and place (add --loop to repeat)
 python sim/pick_place.py                            # same, no window; prints PASS / FAIL
 python sim/pick_place.py --video out.mp4            # same, to a video (needs ffmpeg)
+python sim/showcase.py --viewer                     # every joint through its range, then all six together
 python sim/verify.py                                # the checks behind checks.txt
 ```
 
@@ -41,7 +42,8 @@ the collision pieces (group 3), 2 to hide the visual meshes.
 | `build_model.py` | Writes all of the above. About 1 minute once `sim/.cache/` holds the convex pieces, 12 the first time. |
 | `conventions.py` | Joint ranges, the mapping to the CAD angles, the gripper linkage. |
 | `verify.py` -> `checks.txt` | Model against the CAD. |
-| `pick_place.py` -> `pick_place.txt` | The demonstration. |
+| `pick_place.py` -> `pick_place.txt` | Pick and place. Video: `renders/pick_place.mp4`. |
+| `showcase.py` -> `showcase.txt` | All six joints. Video: `renders/showcase.mp4`. |
 | `render_views.py` -> `renders/` | The stills. |
 | `build_model.txt`, `model_info.json` | Part list with masses and piece counts; tool centre point. |
 
@@ -99,3 +101,20 @@ straight down, jaws closing along Y), moves between them with smooth joint blend
 With the tool pointing straight down, the inverse kinematics finds the tool centre point out to
 0.42 m from the J1 axis at cube height and out to 0.36 m at 110 mm (tried from 0.14 m outwards in
 20 mm steps, straight ahead). The cube and the mark are inside that.
+
+## Showcase: all six joints
+
+`showcase.py` (69 s of motion; same options as `pick_place.py`):
+
+1. One joint at a time, each to both ends of its range: J3 unfolds from rest, J2 lifts to home,
+   J2 and J3 go on to 180 / 180 (full reach) and 90 / 270, then J1 +/-210, J5 +/-90, and with the
+   wrist bent 45 deg J4 +/-90 and J6 +/-90 (jaws open).
+2. All six together: the fingertips stay on one point (60 mm above the floor, 200 mm out) while
+   the tool leans round a 20 deg cone, twice. Every joint swings 35 .. 73 deg and the fingertips
+   stay within 0.2 mm of the point.
+3. Tool straight down round a level 160 mm circle, twice (five joints; J4 is not needed for it).
+
+It checks itself as it runs (`showcase.txt`): every joint within 1 deg of both ends of its range,
+no contact with itself or the floor, worst torque 26 % of peak (J2), joints at most 0.5 deg behind
+their commands. J4 stops at +/-89.75: the gravity feed-forward is clipped at the end of the
+control range, so the servo droops a quarter of a degree there.

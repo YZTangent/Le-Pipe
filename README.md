@@ -51,7 +51,7 @@ A 3D-printed 6-axis robot arm with RobStride actuators, a spherical wrist and a 
 |---|---|
 | ![The arm in MuJoCo, working pose](sim/renders/sim_work.png) | ![Collision pieces of the arm, home pose](sim/renders/collision_home.png) |
 
-`sim/` has a URDF and a MuJoCo model of the arm, generated from the CAD, and a script that picks up a cube and sets it down on a mark ([video](sim/renders/pick_place.mp4)). Joint value 0 is the folded pose; ranges: J1 +/-210, J2 0..180, J3 0..270, J4, J5, J6 +/-90 degrees. Details and how to run it: [sim/README.md](sim/README.md).
+`sim/` has a URDF and a MuJoCo model of the arm, generated from the CAD, a script that picks up a cube and sets it down on a mark ([video](sim/renders/pick_place.mp4)), and one that runs every joint through its range and then moves all six together ([video](sim/renders/showcase.mp4)). Joint value 0 is the folded pose; ranges: J1 +/-210, J2 0..180, J3 0..270, J4, J5, J6 +/-90 degrees. Details and how to run it: [sim/README.md](sim/README.md).
 
 ## Design highlights
 
