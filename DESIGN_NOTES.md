@@ -654,7 +654,26 @@ commit 60eb749.
     wide, forearm_j4_mount 74.0 mm, j2_spacer back to 5.7 mm). Forearm stays 46 x 46.
     Checked: arm.py 0 clashes; body, dovetail, j4_elbow, rest_contact, j6_sweep checks 0 failures/clashes;
     moving mass 3030 g, payload 0.81 kg.
-  - Not done: renders/ and exports/ still show the countersunk parts.
+  - Not done at the merge into main (2026-11-29, owner): renders/ and exports/ still show the arm before this
+    whole entry and the next one; README numbers other than wrist-to-fingertips not revisited.
+
+- 2026-11-29, forearm turning body 55 x 55 (owner; branch explore/forearm-55 on top of explore/hex-head-screws;
+  PROTOTYPE, judged on renders):
+  - forearm_body: 55 x 55, straight, the upper arm's section (was 46 x 46). FA_BODY_T / FA_BODY_W.
+  - End pieces' legs stand outside the body now (were inside the 57 mm circle): 5.55 mm thick (5.5 before; owner:
+    not to be compromised; 6.0 drawn first), 43 mm wide (34), 2.35 mm under the M3 heads. forearm_roll_end_j4's
+    plate is 55 x 66.1.
+  - wrist_j5_bracket: the floor's underside starts on the body's own section (R6 corners included) and opens out
+    at 45 deg all round to the walls (BR_BLEND_H); before, it rounded in to the legs' width. Legs level with both
+    walls (owner): +Y wall 6 -> 7 mm (WALL_POS_T), so the J6 carrier's bearing leg is 1 mm further out and J5's
+    four rear-cap screws 1 mm longer; the walls' edge bevel is filled across the top of each leg. R3 fillet each
+    side of a leg where it meets the blend, built as a prism along Y (a kernel edge fillet fails there). No R3
+    foot fillets on this part's legs any more (the J4 end piece keeps them).
+  - Checked: arm.py 0 clashes, j6 sweep 0 clashes, j5_fit, assembly, dovetail, body checks no failures, all before
+    the bevel fill and the R3 fillets went in. loads, rest_contact, j4_elbow, d405, joint, roll checks not rerun
+    on this branch: their .txt files are from before the forearm change.
+  - Open: the J4 end piece still has a ledge beside its legs (plate wider than the body); the inside of both
+    bodies (ribs, three cable openings per end, lid short of the ends) is as before, owner wants it redone.
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
