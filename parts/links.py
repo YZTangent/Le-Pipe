@@ -21,12 +21,17 @@ from build123d import Axis, Box, Circle, Cylinder, Polygon, Pos, Rectangle, Rect
 import params as P
 
 # --- Section
-BODY_T = 46.0  # forearm body thickness (X) and width (Y)
+BODY_T = 46.0  # (historic) 46 mm section: still sets HW, the 34 mm feet of the elbow plates on the J4 cup
 # Owner, 2026-11-26: the upper-arm body is a straight 55 x 55 mm box (no waist). Each RS10P's 59.1 mm barrel is
 # centred on Y = 0 and cups 2.05 mm into each side plate (a 58 mm x 2.05 mm pocket round the 57 mm barrel).
 UA_BODY_T = 55.0
 UA_BODY_W = 55.0
-FA_BODY_W = 46.0  # forearm turning body width (Y)
+# Owner, 2026-11-29 (prototype): the forearm's turning body is the same 55 x 55 section as the upper arm (was 46 x 46).
+FA_BODY_T = 55.0  # forearm turning body thickness (X)
+FA_BODY_W = 55.0  # forearm turning body width (Y)
+# Its end pieces' legs keep their thickness (owner: not to be compromised; 5.5 before, inside the 57 mm circle) and now
+# stand outside the body: the J4 end plate is 55 (X) x 67 (Y).
+ROLL_LEG_T = 6.0
 BEVEL = 6.0  # radius of the body's four long edges (owner, 2026-11-21: fillets; was a 45 deg bevel this size)
 HALF_T = BODY_T / 2.0
 HW = HALF_T - BEVEL  # 17, half width of a 46 mm body's flat side face
@@ -450,7 +455,7 @@ ELBOW_IN = PIVOT_IN  # 37.0, inner face of the elbow plates
 ELBOW_OV = 36.0  # as long as the J4 joint's legs (owner: 45 looked far too big next to them)
 J4_JOINT_T = 6.0  # plate of the turning body's end pieces
 J4_JOINT_OV = 36.0  # how far their two legs run along the body
-J4_JOINT_X = HW  # 17, half width of the two panels: the flat part of the body's side face
+J4_JOINT_X = UA_HW  # 21.5, half width of the two legs: the flat part of the 55 mm body's side face
 ELBOW_LOBE_DRIVE = 23.0  # elbow drive plate: round end, 46 mm (the six M4 heads on the J3 rotor need 35; owner: a little bigger than 42)
 ELBOW_LOBE_BEARING = 19.0  # elbow bearing plate: round end, 38 mm, round the 608 bearing (22 mm); was 34
 ELBOW_BEARING_T = 8.0  # thickness round the 608 (7 mm bearing + lip); the rest of the plate stays PLATE_T
@@ -592,7 +597,8 @@ def add_roll_legs(part, ov, clip=None, under_r=0.0):
     solid with the outline of the part's underside); the inside corner against the body stays
     square, so the body's plain end face sits flush in it. Printed on its side (owner: the screws'
     axes lie in the bed plane), every layer is a U of the part and its two legs."""
-    R, half, w, r = P.RS00_R, FA_BODY_W / 2, J4_JOINT_X, ROLL_NECK_R
+    half, w, r = FA_BODY_W / 2, J4_JOINT_X, ROLL_NECK_R
+    R = half + ROLL_LEG_T  # 33.5: the legs' outer faces
     leg = Pos(0, 0, -ov) * extrude(Pos(0, (half + R) / 2) * Rectangle(2 * w, R - half), ov)
     leg = _round_corners(leg, [(-w, -ov, -1, -1), (w, -ov, 1, -1)])
     pts = _foot_fill(w, r, under_r)
@@ -618,8 +624,8 @@ def _roll_end(ov):
     face and the 57 mm circle over the bearing, and the legs' outer faces are flush with it.
     Six M3 cap screws into the rotor's 27 mm circle, heads in round counterbores on the body side
     (owner, 2026-11-22: round, now that the wrist end is a different part and needs no nuts here)."""
-    t, R, half = J4_JOINT_T, P.RS00_R, FA_BODY_W / 2
-    outline = RectangleRounded(2 * R, 2 * R, R - half + BEVEL)
+    t = J4_JOINT_T
+    outline = RectangleRounded(FA_BODY_T, FA_BODY_W + 2 * ROLL_LEG_T, BEVEL)  # 55 x 67: the body's section, plus the two legs on +/-Y
     part = add_roll_legs(extrude(outline, t), ov, clip=Pos(0, 0, -ROLL_NECK_R) * extrude(outline, ROLL_NECK_R))
     for x, y in _ring(6, 13.5, 30):
         part = part - Pos(x, y, t / 2) * Cylinder(SCREW_R, t + 2)
@@ -671,6 +677,7 @@ def forearm_roll_parts() -> list:
         z0,
         z1,
         [(z0, z0 + ov, half, (z0 + near, z0 + far)), (z1 - ov, z1, half, (z1 - far, z1 - near))],
+        half_t=FA_BODY_T / 2,
         end_open=(False, True),  # J4 end: covered by the end piece; wrist end: the J5 plug's cable comes down through it
     )
     end = _roll_end(ov)

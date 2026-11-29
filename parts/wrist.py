@@ -27,9 +27,9 @@ WALL_T = 8.0  # -Y wall on J5's front face; thick enough to sink M3 heads
 WALL_POS_T = 6.0  # +Y wall on J5's rear cap
 BR_LOBE = P.WRIST_BRACKET_HX  # 28.5, wall lobe radius (J5 stator bolts on r = 25: 0.5 mm rim outside their recesses)
 BR_BASE_HX = P.WRIST_BRACKET_HX  # floor half width: same 57 mm as the walls, straight sides
-BR_FOOT_R = BR_BASE_HX - K.J4_JOINT_X  # 11.5: the outline's two lower corners, rounded from the 57 mm sides in to the 34 mm legs
+BR_FOOT_R = BR_BASE_HX - K.J4_JOINT_X  # 7.0: the outline's two lower corners, rounded from the 57 mm sides in to the 43 mm legs (11.5 with 34 mm legs)
 BR_EDGE_BEVEL = 1.0  # 45 deg bevel round the outer outline of each wall
-BR_LEG_OUT = P.RS00_R  # 28.5: outer face of the two legs on the forearm body; the 45 deg cuts on the U's outside lower corners start there
+BR_LEG_OUT = K.FA_BODY_W / 2 + K.ROLL_LEG_T  # 33.5: outer face of the two legs on the 55 mm forearm body (28.5 on the 46 mm body)
 PLUG_SLOT_W = 2 * P.PLUG_HALF_W + 4.0  # 20: slot through the floor for J5's bent plug, across the forearm
 PLUG_SLOT_END = 2.0  # the slot runs this far past the plug's far edge, and as far the other way (owner: centred, as long as needed)
 PLUG_SLOT_R = 3.0  # its corner radius
@@ -84,12 +84,14 @@ def j5_bracket():
     y_in, y_out = Y_NEG, Y_NEG - WALL_T
     yp_in, yp_out = Y_POS, Y_POS + WALL_POS_T
     z0, z1, r = 0.0, a + BR_LOBE + 1, BR_IN_FILLET
-    cn, cp = -BR_LEG_OUT - y_out, yp_out - BR_LEG_OUT  # 4.55, 3.55: each cut ends on its leg's outer face
+    # The legs now stand outside the walls (0.45 mm on -Y, 1.45 mm on +Y), so the 45 deg cuts on the U's outside lower corners are gone.
+    cn, cp = max(0.0, -BR_LEG_OUT - y_out), max(0.0, yp_out - BR_LEG_OUT)
     # U profile in (y, z)
     pts = [(y_out + cn, z0), (yp_out - cp, z0), (yp_out, z0 + cp), (yp_out, z1), (yp_in, z1)]
     pts += [(yp_in - r + r * math.cos(math.radians(t)), top + r + r * math.sin(math.radians(t))) for t in range(0, -91, -10)]
     pts += [(y_in + r + r * math.cos(math.radians(t)), top + r + r * math.sin(math.radians(t))) for t in range(-90, -181, -10)]
     pts += [(y_in, z1), (y_out, z1), (y_out, z0 + cn)]
+    pts = [q for i, q in enumerate(pts) if q != pts[i - 1]]  # a cut of zero length leaves the same point twice
     u_shape = Rot(0, 0, 90) * K._prism(Polygon(*pts, align=None), -BR_LOBE - 1, BR_LOBE + 1)
     # Outline in (x, z)
     # Lower corners rounded with BR_FOOT_R, like the J4 end piece's plate (owner, 2026-11-22: clean up the

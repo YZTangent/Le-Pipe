@@ -40,7 +40,7 @@ fa_a, fa_b = fa_z0 + links.J4_JOINT_OV, fa_end - links.J4_JOINT_OV  # between th
 W, N, T = 2 * links.UA_SEAT, links.UA_WAIST_W, links.TAPER
 FN = links.FA_BODY_W
 
-for name, body, T_, W_ in (("upper_arm_body", ua, links.UA_BODY_T, 2 * links.UA_SEAT), ("forearm_body", fa, links.BODY_T, FN)):
+for name, body, T_, W_ in (("upper_arm_body", ua, links.UA_BODY_T, 2 * links.UA_SEAT), ("forearm_body", fa, links.FA_BODY_T, FN)):
     expect(body.is_valid and len(body.solids()) == 1, f"{name}: valid={body.is_valid} solids={len(body.solids())}")
     size = body.bounding_box().size
     expect(abs(size.Y - W_) < 0.01 and abs(size.X - T_) < 0.01, f"{name}: {size.X:.2f} x {size.Y:.2f} overall; nothing stands proud of the {T_:.0f} x {W_:.1f} section")
@@ -60,8 +60,8 @@ r = links.BEVEL
 for name, body, z, half_t, half_w in (
     ("upper_arm_body", ua, ua_mid, links.UA_BODY_T / 2, N / 2),
     ("upper_arm_body", ua, ua_z0 + 20.0, links.UA_BODY_T / 2, W / 2),  # in a plate seat: the rounded edge runs to the body's end
-    ("forearm_body", fa, fa_b - 6, links.HALF_T, FN / 2),
-    ("forearm_body", fa, fa_z0 + 20.0, links.HALF_T, FN / 2),  # in an end piece's seat
+    ("forearm_body", fa, fa_b - 6, links.FA_BODY_T / 2, FN / 2),
+    ("forearm_body", fa, fa_z0 + 20.0, links.FA_BODY_T / 2, FN / 2),  # in an end piece's seat
 ):
     solid = body.solids()[0]
     for rad, want in ((r - 0.5, True), (r + 0.5, False)):
