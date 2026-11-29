@@ -13,7 +13,7 @@ Assembly order (Option A: U-bracket J4-J5 + U-bracket J5-J6 with 608 bearing):
 
 import math
 
-from build123d import Box, Circle, Cone, Cylinder, extrude, loft, offset, Plane, Polygon, Pos, Rot
+from build123d import Box, Circle, Cone, Cylinder, Plane, Polygon, Pos, Rot, extrude, fillet, loft, offset
 
 from parts import links as K
 import params as P
@@ -30,6 +30,7 @@ BR_BASE_HX = P.WRIST_BRACKET_HX  # floor half width: same 57 mm as the walls, st
 # Owner, 2026-11-29: the floor's two lower edges along the body chamfer onto the 55 mm body (45 deg, from the 57 mm sides in to
 # the body's own faces). Before: rounded in to the legs' width, which left the body's end face showing beside the legs.
 BR_FOOT_CHAMFER = BR_BASE_HX - K.FA_BODY_T / 2  # 1.0
+BR_NECK_R = 3.0  # fillet between each leg's side faces and the blend under the walls
 BR_BLEND_H = 6.0  # height over which the floor's underside opens out from the body's section (the walls' outer faces are 5.55 out)
 BR_EDGE_BEVEL = 1.0  # 45 deg bevel round the outer outline of each wall
 BR_LEG_OUT = K.FA_BODY_W / 2 + K.ROLL_LEG_T  # 33.05: outer face of the two legs on the 55 mm forearm body, level with both walls (28.5 on the 46 mm body)
@@ -128,6 +129,17 @@ def j5_bracket():
         if abs(leg) > abs(wall) + 1e-6:
             wedge = Polygon((wall, z0), (leg, z0), (wall, z0 + abs(leg) - abs(wall)), align=None)
             part = part + extrude(Plane.YZ * wedge, K.J4_JOINT_X, both=True)
+    # Owner, 2026-11-29: fillet in the inside corner each side of a leg, where its side face meets the 45 deg blend under
+    # the wall. Seen square on the wall it is an arc of BR_NECK_R from the leg's side to the blend's top edge; it is a plain
+    # prism along Y (an edge fillet between those two faces fails in the kernel), so it runs back into the blend.
+    w, r = K.J4_JOINT_X, BR_NECK_R
+    for wall in (y_out, yp_out):
+        zc = z0 + abs(wall) - K.FA_BODY_W / 2  # where the blend meets this wall's outer face
+        arc = [(w + r - r * math.cos(math.radians(t)), zc - r + r * math.sin(math.radians(t))) for t in range(0, 91, 10)]
+        for sx in (-1, 1):
+            pts_f = [(sx * x, z) for x, z in [(w, zc)] + arc]
+            fill = Polygon(*(pts_f if sx > 0 else pts_f[::-1]), align=None)  # same winding both sides: it decides which way the prism goes
+            part = part + K._prism(fill, math.copysign(K.FA_BODY_W / 2, wall), wall)
     part = part + K._cyl_y(6.0, yp_out - 0.5, CA_Y_POS, 0, a)  # 12 mm OD standoff boss for 608 inner race
     # Slot through the floor for the plug that points down. The plug sits y_a .. y_b along J5's axis;
     # the slot is centred on the floor and long enough to reach PLUG_SLOT_END past it.
