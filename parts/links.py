@@ -30,8 +30,8 @@ UA_BODY_W = 55.0
 FA_BODY_T = 55.0  # forearm turning body thickness (X)
 FA_BODY_W = 55.0  # forearm turning body width (Y)
 # Its end pieces' legs keep their thickness (owner: not to be compromised; 5.5 before, inside the 57 mm circle) and now
-# stand outside the body: the J4 end plate is 55 (X) x 67 (Y).
-ROLL_LEG_T = 6.0
+# stand outside the body: the J4 end plate is 55 (X) x 66.1 (Y).
+ROLL_LEG_T = 5.55  # owner, 2026-11-29: level with the J5 bracket's walls (both 33.05 from the axis); 2.35 mm under the M3 heads (2.3 on the old 5.5 mm legs)
 BEVEL = 6.0  # radius of the body's four long edges (owner, 2026-11-21: fillets; was a 45 deg bevel this size)
 HALF_T = BODY_T / 2.0
 HW = HALF_T - BEVEL  # 17, half width of a 46 mm body's flat side face
@@ -598,7 +598,7 @@ def add_roll_legs(part, ov, clip=None, under_r=0.0, foot=True):
     square, so the body's plain end face sits flush in it. Printed on its side (owner: the screws'
     axes lie in the bed plane), every layer is a U of the part and its two legs."""
     half, w, r = FA_BODY_W / 2, J4_JOINT_X, ROLL_NECK_R
-    R = half + ROLL_LEG_T  # 33.5: the legs' outer faces
+    R = half + ROLL_LEG_T  # 33.05: the legs' outer faces
     leg = Pos(0, 0, -ov) * extrude(Pos(0, (half + R) / 2) * Rectangle(2 * w, R - half), ov)
     leg = _round_corners(leg, [(-w, -ov, -1, -1), (w, -ov, 1, -1)])
     pts = _foot_fill(w, r, under_r)
@@ -625,7 +625,7 @@ def _roll_end(ov):
     Six M3 cap screws into the rotor's 27 mm circle, heads in round counterbores on the body side
     (owner, 2026-11-22: round, now that the wrist end is a different part and needs no nuts here)."""
     t = J4_JOINT_T
-    outline = RectangleRounded(FA_BODY_T, FA_BODY_W + 2 * ROLL_LEG_T, BEVEL)  # 55 x 67: the body's section, plus the two legs on +/-Y
+    outline = RectangleRounded(FA_BODY_T, FA_BODY_W + 2 * ROLL_LEG_T, BEVEL)  # 55 x 66.1: the body's section, plus the two legs on +/-Y
     part = add_roll_legs(extrude(outline, t), ov, clip=Pos(0, 0, -ROLL_NECK_R) * extrude(outline, ROLL_NECK_R))
     for x, y in _ring(6, 13.5, 30):
         part = part - Pos(x, y, t / 2) * Cylinder(SCREW_R, t + 2)

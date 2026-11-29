@@ -24,15 +24,15 @@ Y_POS = Y_NEG + P.RS00_BODY_L  # +26.05, J5 rear cap
 
 # --- J5 U-bracket (frame: z = 0 at the J4 rotor face, J5 axis along Y at z = J4_TO_J5)
 WALL_T = 8.0  # -Y wall on J5's front face; thick enough to sink M3 heads
-WALL_POS_T = 6.0  # +Y wall on J5's rear cap
+WALL_POS_T = 7.0  # +Y wall on J5's rear cap (owner, 2026-11-29: 6 -> 7, so its outer face is level with the leg under it, as on -Y)
 BR_LOBE = P.WRIST_BRACKET_HX  # 28.5, wall lobe radius (J5 stator bolts on r = 25: 0.5 mm rim outside their recesses)
 BR_BASE_HX = P.WRIST_BRACKET_HX  # floor half width: same 57 mm as the walls, straight sides
 # Owner, 2026-11-29: the floor's two lower edges along the body chamfer onto the 55 mm body (45 deg, from the 57 mm sides in to
 # the body's own faces). Before: rounded in to the legs' width, which left the body's end face showing beside the legs.
 BR_FOOT_CHAMFER = BR_BASE_HX - K.FA_BODY_T / 2  # 1.0
-BR_BLEND_H = 6.0  # height over which the floor's underside opens out from the body's section (the walls' outer faces are 5.55 and 4.55 out)
+BR_BLEND_H = 6.0  # height over which the floor's underside opens out from the body's section (the walls' outer faces are 5.55 out)
 BR_EDGE_BEVEL = 1.0  # 45 deg bevel round the outer outline of each wall
-BR_LEG_OUT = K.FA_BODY_W / 2 + K.ROLL_LEG_T  # 33.5: outer face of the two legs on the 55 mm forearm body (28.5 on the 46 mm body)
+BR_LEG_OUT = K.FA_BODY_W / 2 + K.ROLL_LEG_T  # 33.05: outer face of the two legs on the 55 mm forearm body, level with both walls (28.5 on the 46 mm body)
 PLUG_SLOT_W = 2 * P.PLUG_HALF_W + 4.0  # 20: slot through the floor for J5's bent plug, across the forearm
 PLUG_SLOT_END = 2.0  # the slot runs this far past the plug's far edge, and as far the other way (owner: centred, as long as needed)
 PLUG_SLOT_R = 3.0  # its corner radius
@@ -44,7 +44,7 @@ CA_X = 22.0  # half width, and radius of the leg lobes
 CA_GAP = P.RUN_CLEAR
 J6_SEAT_R = 23.0  # EL05 body radius (46 mm OD)
 CA_Y_NEG = Y_NEG - WALL_T - CA_GAP  # -34.55, inner face of the drive leg
-CA_Y_POS = Y_POS + WALL_POS_T + CA_GAP  # +33.55, inner face of the bearing leg
+CA_Y_POS = Y_POS + WALL_POS_T + CA_GAP  # +34.55, inner face of the bearing leg
 SPACER_SHORT = 0.3  # the screws pull the drive leg in by this much
 HEAD_SINK = 3.2  # depth of the M3 cap-head recesses
 
@@ -118,7 +118,12 @@ def j5_bracket():
     column = part & (Pos(0, 0, h / 2) * Box(2 * K.J4_JOINT_X, 200, h))  # above each leg: kept as it was
     part = part - (slab - loft([body, wide])) + column
     part = K.add_roll_legs(part, K.J4_JOINT_OV, foot=False)
-    # The legs stand outside the walls (0.45 mm on -Y, 1.45 mm on +Y): a 45 deg chamfer above each leg runs that step out.
+    # The walls' 1 mm edge bevel also ran along their lower edge, which left a V groove across the top of each leg:
+    # filled over the legs' width, so wall and leg are one flat face (owner, 2026-11-29: level).
+    for wall in (y_out, yp_out):
+        sgn = 1 if wall > 0 else -1
+        part = part + Pos(0, wall - sgn * c / 2, z0 + c / 2) * Box(2 * K.J4_JOINT_X, c, c)
+    # Legs and walls are level now; this only acts if a leg is set to stand outside its wall again (45 deg chamfer above it).
     for wall, leg in ((y_out, -BR_LEG_OUT), (yp_out, BR_LEG_OUT)):
         if abs(leg) > abs(wall) + 1e-6:
             wedge = Polygon((wall, z0), (leg, z0), (wall, z0 + abs(leg) - abs(wall)), align=None)

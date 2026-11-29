@@ -6,7 +6,7 @@ ok   upper_arm_plate_j2_motor: seated, overlap 0.000 mm3
 ok   upper_arm_plate_j2_motor: drawn off along -Z by 5 .. 55 mm, largest overlap 0.000 mm3
 ok   upper_arm_plate_j2_motor: pushed 1 mm along +X, overlap 141.3 mm3 (must be > 0)
 ok   upper_arm_plate_j2_motor: pushed 1 mm along -X, overlap 141.3 mm3 (must be > 0)
-ok   upper_arm_plate_j2_motor: pushed 1 mm along +Y, overlap 2022.9 mm3 (must be > 0)
+ok   upper_arm_plate_j2_motor: pushed 1 mm along +Y, overlap 2023.9 mm3 (must be > 0)
 ok   upper_arm_plate_j2_motor: pushed 1 mm along -Y, overlap 212.0 mm3 (must be > 0)
 ok   upper_arm_plate_j2_motor: 4 plate screws on the -Y side, pin vs plate 0.000, vs body 0.000, nut vs body 0.000 mm3
 ok   upper_arm_plate_j2_pivot: valid=True solids=1
@@ -15,14 +15,14 @@ ok   upper_arm_plate_j2_pivot: drawn off along -Z by 5 .. 55 mm, largest overlap
 ok   upper_arm_plate_j2_pivot: pushed 1 mm along +X, overlap 141.3 mm3 (must be > 0)
 ok   upper_arm_plate_j2_pivot: pushed 1 mm along -X, overlap 141.3 mm3 (must be > 0)
 ok   upper_arm_plate_j2_pivot: pushed 1 mm along +Y, overlap 212.0 mm3 (must be > 0)
-ok   upper_arm_plate_j2_pivot: pushed 1 mm along -Y, overlap 2022.9 mm3 (must be > 0)
+ok   upper_arm_plate_j2_pivot: pushed 1 mm along -Y, overlap 2023.9 mm3 (must be > 0)
 ok   upper_arm_plate_j2_pivot: 4 plate screws on the +Y side, pin vs plate 0.000, vs body 0.000, nut vs body 0.000 mm3
 ok   upper_arm_plate_j3_motor: valid=True solids=1
 ok   upper_arm_plate_j3_motor: seated, overlap 0.000 mm3
 ok   upper_arm_plate_j3_motor: drawn off along +Z by 5 .. 55 mm, largest overlap 0.000 mm3
 ok   upper_arm_plate_j3_motor: pushed 1 mm along +X, overlap 141.3 mm3 (must be > 0)
 ok   upper_arm_plate_j3_motor: pushed 1 mm along -X, overlap 141.3 mm3 (must be > 0)
-ok   upper_arm_plate_j3_motor: pushed 1 mm along +Y, overlap 2022.9 mm3 (must be > 0)
+ok   upper_arm_plate_j3_motor: pushed 1 mm along +Y, overlap 2023.9 mm3 (must be > 0)
 ok   upper_arm_plate_j3_motor: pushed 1 mm along -Y, overlap 212.0 mm3 (must be > 0)
 ok   upper_arm_plate_j3_motor: 4 plate screws on the -Y side, pin vs plate 0.000, vs body 0.000, nut vs body 0.000 mm3
 ok   upper_arm_plate_j3_pivot: valid=True solids=1
@@ -31,7 +31,7 @@ ok   upper_arm_plate_j3_pivot: drawn off along +Z by 5 .. 55 mm, largest overlap
 ok   upper_arm_plate_j3_pivot: pushed 1 mm along +X, overlap 141.3 mm3 (must be > 0)
 ok   upper_arm_plate_j3_pivot: pushed 1 mm along -X, overlap 141.3 mm3 (must be > 0)
 ok   upper_arm_plate_j3_pivot: pushed 1 mm along +Y, overlap 212.0 mm3 (must be > 0)
-ok   upper_arm_plate_j3_pivot: pushed 1 mm along -Y, overlap 2022.9 mm3 (must be > 0)
+ok   upper_arm_plate_j3_pivot: pushed 1 mm along -Y, overlap 2023.9 mm3 (must be > 0)
 ok   upper_arm_plate_j3_pivot: 4 plate screws on the +Y side, pin vs plate 0.000, vs body 0.000, nut vs body 0.000 mm3
 ok   forearm_plate_j3_drive: valid=True solids=1
 ok   forearm_plate_j3_drive: seated, overlap 0.000 mm3
@@ -54,8 +54,8 @@ ok   forearm_roll_end_j4: seated, overlap 0.000 mm3
 ok   forearm_roll_end_j4: drawn off along -Z by 5 .. 45 mm, largest overlap 0.000 mm3
 ok   forearm_roll_end_j4: pushed 1 mm along +X, overlap 226.0 mm3 (must be > 0)
 ok   forearm_roll_end_j4: pushed 1 mm along -X, overlap 226.0 mm3 (must be > 0)
-ok   forearm_roll_end_j4: pushed 1 mm along +Y, overlap 1456.7 mm3 (must be > 0)
-ok   forearm_roll_end_j4: pushed 1 mm along -Y, overlap 1456.7 mm3 (must be > 0)
+ok   forearm_roll_end_j4: pushed 1 mm along +Y, overlap 1780.7 mm3 (must be > 0)
+ok   forearm_roll_end_j4: pushed 1 mm along -Y, overlap 1780.7 mm3 (must be > 0)
 ok   forearm_roll_end_j4: 4 plate screws on the -Y side, pin vs plate 0.000, vs body 0.000, nut vs body 0.000 mm3
 ok   forearm_roll_end_j4: 4 plate screws on the +Y side, pin vs plate 0.000, vs body 0.000, nut vs body 0.000 mm3
 ok   wrist_j5_bracket: valid=True solids=1
@@ -63,8 +63,8 @@ ok   wrist_j5_bracket: seated, overlap 0.000 mm3
 ok   wrist_j5_bracket: drawn off along +Z by 5 .. 45 mm, largest overlap 0.000 mm3
 ok   wrist_j5_bracket: pushed 1 mm along +X, overlap 226.0 mm3 (must be > 0)
 ok   wrist_j5_bracket: pushed 1 mm along -X, overlap 226.0 mm3 (must be > 0)
-ok   wrist_j5_bracket: pushed 1 mm along +Y, overlap 1455.5 mm3 (must be > 0)
-ok   wrist_j5_bracket: pushed 1 mm along -Y, overlap 1455.5 mm3 (must be > 0)
+ok   wrist_j5_bracket: pushed 1 mm along +Y, overlap 1777.0 mm3 (must be > 0)
+ok   wrist_j5_bracket: pushed 1 mm along -Y, overlap 1777.0 mm3 (must be > 0)
 ok   wrist_j5_bracket: 4 plate screws on the -Y side, pin vs plate 0.000, vs body 0.000, nut vs body 0.000 mm3
 ok   wrist_j5_bracket: 4 plate screws on the +Y side, pin vs plate 0.000, vs body 0.000, nut vs body 0.000 mm3
 ok   j2 motor plate: 6 x M4 into the stator, pin vs plate 0.000, vs motor 0.000 mm3

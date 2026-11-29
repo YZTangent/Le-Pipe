@@ -27,11 +27,11 @@ forearm_plate_j3_bearing     solids=1 valid=True size=102.5 x 12.0 x 61.5
 forearm_j4_cap               solids=1 valid=True size=57.0 x 57.0 x 7.5
 axk3552_j4                   solids=1 valid=True size=52.0 x 52.0 x 4.0
 forearm_roll_spacer          solids=1 valid=True size=34.8 x 34.8 x 8.0
-forearm_roll_end_j4          solids=1 valid=True size=55.0 x 67.0 x 42.0
+forearm_roll_end_j4          solids=1 valid=True size=55.0 x 66.1 x 42.0
 forearm_body                 solids=1 valid=True size=55.0 x 55.0 x 114.4
 forearm_lid                  solids=1 valid=True size=4.0 x 41.0 x 102.4
-wrist_j5_bracket             solids=1 valid=True size=57.0 x 67.1 x 104.0
-wrist_j6_carrier             solids=1 valid=True size=46.0 x 84.1 x 60.0
+wrist_j5_bracket             solids=1 valid=True size=57.0 x 67.6 x 104.0
+wrist_j6_carrier             solids=1 valid=True size=46.0 x 85.1 x 60.0
 wrist_j5_spacer              solids=1 valid=True size=34.0 x 10.2 x 34.0
 wrist_j5_pivot_sleeve        solids=1 valid=True size=8.2 x 6.7 x 8.2
 grip_j6_disc                 solids=1 valid=True size=33.0 x 33.0 x 11.0
