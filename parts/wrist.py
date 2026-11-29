@@ -27,7 +27,9 @@ WALL_T = 8.0  # -Y wall on J5's front face; thick enough to sink M3 heads
 WALL_POS_T = 6.0  # +Y wall on J5's rear cap
 BR_LOBE = P.WRIST_BRACKET_HX  # 28.5, wall lobe radius (J5 stator bolts on r = 25: 0.5 mm rim outside their recesses)
 BR_BASE_HX = P.WRIST_BRACKET_HX  # floor half width: same 57 mm as the walls, straight sides
-BR_FOOT_R = BR_BASE_HX - K.J4_JOINT_X  # 7.0: the outline's two lower corners, rounded from the 57 mm sides in to the 43 mm legs (11.5 with 34 mm legs)
+# Owner, 2026-11-29: the floor's two lower edges along the body chamfer onto the 55 mm body (45 deg, from the 57 mm sides in to
+# the body's own faces). Before: rounded in to the legs' width, which left the body's end face showing beside the legs.
+BR_FOOT_CHAMFER = BR_BASE_HX - K.FA_BODY_T / 2  # 1.0
 BR_EDGE_BEVEL = 1.0  # 45 deg bevel round the outer outline of each wall
 BR_LEG_OUT = K.FA_BODY_W / 2 + K.ROLL_LEG_T  # 33.5: outer face of the two legs on the 55 mm forearm body (28.5 on the 46 mm body)
 PLUG_SLOT_W = 2 * P.PLUG_HALF_W + 4.0  # 20: slot through the floor for J5's bent plug, across the forearm
@@ -94,10 +96,10 @@ def j5_bracket():
     pts = [q for i, q in enumerate(pts) if q != pts[i - 1]]  # a cut of zero length leaves the same point twice
     u_shape = Rot(0, 0, 90) * K._prism(Polygon(*pts, align=None), -BR_LOBE - 1, BR_LOBE + 1)
     # Outline in (x, z)
-    # Lower corners rounded with BR_FOOT_R, like the J4 end piece's plate (owner, 2026-11-22: clean up the
+    # (historic) Lower corners were rounded with BR_FOOT_R, like the J4 end piece's plate (owner, 2026-11-22: clean up the
     # corner; this replaces a cone on the floor's four corners, which met the 45 deg end cuts in facets).
-    fx = BR_BASE_HX - BR_FOOT_R
-    hull = K._hull(_arc(0, a, BR_LOBE) + _arc(-fx, z0 + BR_FOOT_R, BR_FOOT_R) + _arc(fx, z0 + BR_FOOT_R, BR_FOOT_R))
+    fc = BR_FOOT_CHAMFER
+    hull = K._hull(_arc(0, a, BR_LOBE) + [(sx * (BR_BASE_HX - fc), z0) for sx in (-1, 1)] + [(sx * BR_BASE_HX, z0 + fc) for sx in (-1, 1)])
     outline = Polygon(*hull, align=None) + Pos(0, a) * Circle(BR_LOBE)
     # Limit by the outline, with a 45 deg bevel round the outer outline of each wall (sides and lobe).
     c = BR_EDGE_BEVEL
@@ -105,7 +107,7 @@ def j5_bracket():
     cap_neg = Pos(0, y_out + c, 0) * Rot(90, 0, 0) * loft([full, Pos(0, 0, c) * small])
     cap_pos = Pos(0, yp_out, 0) * Rot(90, 0, 0) * loft([small, Pos(0, 0, c) * full])
     part = u_shape & (K._prism(outline, y_out + c, yp_out - c) + cap_neg + cap_pos)
-    part = K.add_roll_legs(part, K.J4_JOINT_OV, under_r=BR_FOOT_R)
+    part = K.add_roll_legs(part, K.J4_JOINT_OV)  # the floor's underside is flat where the legs leave it
     part = part + K._cyl_y(6.0, yp_out - 0.5, CA_Y_POS, 0, a)  # 12 mm OD standoff boss for 608 inner race
     # Slot through the floor for the plug that points down. The plug sits y_a .. y_b along J5's axis;
     # the slot is centred on the floor and long enough to reach PLUG_SLOT_END past it.
