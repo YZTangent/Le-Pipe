@@ -13,7 +13,7 @@ Assembly order (Option A: U-bracket J4-J5 + U-bracket J5-J6 with 608 bearing):
 
 import math
 
-from build123d import Box, Circle, Cone, Cylinder, Polygon, Pos, Rot, extrude, loft, offset
+from build123d import Box, Circle, Cone, Cylinder, extrude, loft, offset, Plane, Polygon, Pos, Rot
 
 from parts import links as K
 import params as P
@@ -30,6 +30,7 @@ BR_BASE_HX = P.WRIST_BRACKET_HX  # floor half width: same 57 mm as the walls, st
 # Owner, 2026-11-29: the floor's two lower edges along the body chamfer onto the 55 mm body (45 deg, from the 57 mm sides in to
 # the body's own faces). Before: rounded in to the legs' width, which left the body's end face showing beside the legs.
 BR_FOOT_CHAMFER = BR_BASE_HX - K.FA_BODY_T / 2  # 1.0
+BR_BLEND_H = 6.0  # height over which the floor's underside opens out from the body's section (the walls' outer faces are 5.55 and 4.55 out)
 BR_EDGE_BEVEL = 1.0  # 45 deg bevel round the outer outline of each wall
 BR_LEG_OUT = K.FA_BODY_W / 2 + K.ROLL_LEG_T  # 33.5: outer face of the two legs on the 55 mm forearm body (28.5 on the 46 mm body)
 PLUG_SLOT_W = 2 * P.PLUG_HALF_W + 4.0  # 20: slot through the floor for J5's bent plug, across the forearm
@@ -107,7 +108,21 @@ def j5_bracket():
     cap_neg = Pos(0, y_out + c, 0) * Rot(90, 0, 0) * loft([full, Pos(0, 0, c) * small])
     cap_pos = Pos(0, yp_out, 0) * Rot(90, 0, 0) * loft([small, Pos(0, 0, c) * full])
     part = u_shape & (K._prism(outline, y_out + c, yp_out - c) + cap_neg + cap_pos)
-    part = K.add_roll_legs(part, K.J4_JOINT_OV)  # the floor's underside is flat where the legs leave it
+    # Owner, 2026-11-29: the floor blends onto the 55 mm body all round. Its underside starts on the body's own section
+    # (55 x 55, R6 corners) and opens out at 45 deg, corners and all, up to the walls' outer faces. Only the two legs'
+    # width runs straight down past it.
+    h = BR_BLEND_H
+    body = K.RectangleRounded(K.FA_BODY_T, K.FA_BODY_W, K.BEVEL).faces()[0]
+    wide = Pos(0, 0, h) * K.RectangleRounded(K.FA_BODY_T + 2 * h, K.FA_BODY_W + 2 * h, K.BEVEL + h).faces()[0]
+    slab = Pos(0, 0, h / 2) * Box(200, 200, h)
+    column = part & (Pos(0, 0, h / 2) * Box(2 * K.J4_JOINT_X, 200, h))  # above each leg: kept as it was
+    part = part - (slab - loft([body, wide])) + column
+    part = K.add_roll_legs(part, K.J4_JOINT_OV, foot=False)
+    # The legs stand outside the walls (0.45 mm on -Y, 1.45 mm on +Y): a 45 deg chamfer above each leg runs that step out.
+    for wall, leg in ((y_out, -BR_LEG_OUT), (yp_out, BR_LEG_OUT)):
+        if abs(leg) > abs(wall) + 1e-6:
+            wedge = Polygon((wall, z0), (leg, z0), (wall, z0 + abs(leg) - abs(wall)), align=None)
+            part = part + extrude(Plane.YZ * wedge, K.J4_JOINT_X, both=True)
     part = part + K._cyl_y(6.0, yp_out - 0.5, CA_Y_POS, 0, a)  # 12 mm OD standoff boss for 608 inner race
     # Slot through the floor for the plug that points down. The plug sits y_a .. y_b along J5's axis;
     # the slot is centred on the floor and long enough to reach PLUG_SLOT_END past it.

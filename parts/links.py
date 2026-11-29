@@ -588,7 +588,7 @@ def _foot_fill(w, r, under_r):
     return [(w, zc), (w, 0.0)] + under + arc
 
 
-def add_roll_legs(part, ov, clip=None, under_r=0.0):
+def add_roll_legs(part, ov, clip=None, under_r=0.0, foot=True):
     """Add the two legs that hold a part on an end of the forearm's turning body. Drawn with the
     body's end face at z = 0 and the body below: a leg on each of the body's Y faces, 34 x 5.5 mm
     in section right up to the part (owner: no neck), ov long, with one dovetail pin and four M3
@@ -602,7 +602,7 @@ def add_roll_legs(part, ov, clip=None, under_r=0.0):
     leg = Pos(0, 0, -ov) * extrude(Pos(0, (half + R) / 2) * Rectangle(2 * w, R - half), ov)
     leg = _round_corners(leg, [(-w, -ov, -1, -1), (w, -ov, 1, -1)])
     pts = _foot_fill(w, r, under_r)
-    for side in (pts, [(-x, z) for x, z in reversed(pts)]):
+    for side in (pts, [(-x, z) for x, z in reversed(pts)]) if foot else ():  # foot=False: plain legs, no fillet at their feet
         # Extruded both ways from the leg's mid-plane: a polygon's winding decides which way a one-sided extrude goes.
         fill = Pos(0, (half + R) / 2, 0) * Rot(90, 0, 0) * extrude(Polygon(*side, align=None), (R - half) / 2, both=True)
         leg = leg + (fill if clip is None else fill & clip)
