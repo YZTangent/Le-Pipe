@@ -29,7 +29,7 @@ Assembly order:
    under the crank.
 5. grip_jaw_block -> carriage: 4 x M2. Jaw end of the rod: M3 down through the block and the
    eye, nut underneath.
-6. grip_finger -> block: 4 x M3 through the finger's foot, in the open corners beside its spine.
+6. grip_finger -> block: 4 x M3 through the finger's foot, in the open corners beside its core.
    Rubber pad (2 mm, 12 mm tall, full width: 20 mm at the tip, 27.4 mm at its lower edge) glued onto the step at the tip of each gripping face.
 7. grip_end_cover (TPU) -> pushed onto each arm end from outside until its two ribs snap into
    the grooves in the arm's sides. No screws.
@@ -105,25 +105,23 @@ COVER_R = 3.0  # fillet on the outside edges (owner: aggressive). The two faces 
 #                mechanism (the sleeve's top and the tall part's inner face) keep square edges (owner)
 SNAP_X, SNAP_R = 70.0, 2.0  # groove in each side of the arm (owner: bigger); the cover's ribs are 0.1 smaller
 # Finger (owner): gripping face as wide as the block, 20 mm tip (Maker Arm: 24 mm finger, 8 mm
-# tip), no round access bores. The finger is a full-width foot on the block, a spine up the
-# middle, and a full-width face plate carrying the gripping face. The face plate stands on the
-# foot (owner, 2026-11-22; it started 16 mm above the block before, with a gap under its wings)
-# and a 45 deg chamfer across the full width joins the foot's front face to the gripping face.
-# The chamfer starts halfway up the foot (owner, same day: "more connection with the foot"; it
-# started at the foot's top first), so the face plate also lies against the foot's front face.
-# The four screws stand on the foot in the open corners beside the spine and behind the face
-# plate, reached straight from above.
+# tip), no round access bores. The finger is a full-width foot on the block, a solid core up the
+# middle as deep as the block, and a full-width face plate carrying the gripping face. The four
+# screws stand on the foot in the open corners beside the core and behind the face plate, reached
+# straight from above.
+# 2026-11-29 (owner: "i dont like how thin the connection between the face and the base is"; picked
+# from six rendered looks, after the Maker Arm's solid wedge): the slot down the core's back is
+# gone, the 15 mm root fillet and its four screw-head pockets are gone, and the corner between the
+# face plate's back and the core's side is one fillet centred on the front screw. A 45 deg chamfer
+# across the full width joins the finger's underside to the gripping face (owner, same day: "start
+# from the bottom"; it started halfway up the foot before, at the foot's top before that).
 FINGER_XY = [(x, sy * 15.5) for x in (-6.0, 6.5) for sy in (-1, 1)]  # Maker Arm: (+/-8, +/-16)
 FINGER_TIP_W = 20.0
 FINGER_SEAT = 6.4  # foot thickness = plastic under the screw heads
-FINGER_HEAD_R = 3.0  # room round an M3 cap head (5.5 mm)
-FINGER_SPINE_HW = 15.5 - FINGER_HEAD_R  # 12.5: the spine is 25 mm wide
+FINGER_HEAD_R = 3.0  # room round an M3 cap head (5.5 mm); also the radius of the fillet round each front screw (the largest that clears the head with the face plate and the core where they are)
+FINGER_SPINE_HW = 15.5 - FINGER_HEAD_R  # 12.5: the core is 25 mm wide
 FINGER_WING_X = -6.0 - FINGER_HEAD_R  # -9: back of the face plate, in the jaw's frame
-FINGER_CHAMFER_Z0 = FINGER_SEAT / 2  # 3.2: the chamfer starts here on the foot's front face
-FINGER_ROOT_R = 15.0  # owner ("big ol fillet", purely for looks; 6 was drawn first): fillet in the inside corner between the face plate's back and the foot's top, beside the spine; cut away round the four screw heads
-FINGER_FACE_Z = FINGER_CHAMFER_Z0 + (CAR_X0 - BLOCK_HALF_L)  # 8.2: top of the 45 deg chamfer; the gripping face is flat and full width from here up
-FINGER_SLOT_W = 11.0  # slot down the middle of the finger's back (owner: leaner); leaves two 7 mm ribs
-FINGER_SLOT_X = -7.0  # the slot's floor, in the jaw's frame: 4.25 mm of wall low down, 9.25 mm behind the gripping face
+FINGER_FACE_Z = CAR_X0 - BLOCK_HALF_L  # 5.0: top of the 45 deg chamfer, which starts at the finger's underside; the gripping face is flat and full width from here up
 # Rubber pad (owner): 2 mm thick, across the WHOLE width of the gripping face right at the tip.
 # Its seat is a flat step as deep as the pad, open at the tip's end and at both sides; the pad
 # follows the finger's outline (20 mm wide at the tip, 27.4 mm at its lower edge) and sits FLUSH
@@ -294,27 +292,23 @@ def finger(length: float = FINGER_L):
     """Wedge finger of jaw A, same frame as jaw_block(). Gripping face at x = -CAR_X0."""
     z0, top = Z_BLOCK1, Z_BLOCK1 + length
     x_in, x_out = -CAR_X0, BLOCK_HALF_L  # gripping face, outer face at the base
-    hw, tip_t = BLOCK_HALF_W, FINGER_TIP_T
-    side = [  # seen along the rail's width: flat gripping face, sloping back
-        (-BLOCK_HALF_L, z0), (-BLOCK_HALF_L, z0 + FINGER_CHAMFER_Z0), (x_in, z0 + FINGER_FACE_Z), (x_in, top),
-        (x_in + tip_t, top), (x_out, z0 + FINGER_SEAT), (x_out, z0),  # back slope runs straight from the tip to the foot (owner: leaner; the upright heel above the foot is gone)
+    hw, zf = BLOCK_HALF_W, z0 + FINGER_SEAT
+    side = [  # seen along the rail's width: chamfer from the underside, flat gripping face, back sloping straight from the tip to the foot
+        (-BLOCK_HALF_L, z0), (x_in, z0 + FINGER_FACE_Z), (x_in, top), (x_in + FINGER_TIP_T, top), (x_out, zf), (x_out, z0),
     ]
-    front = _finger_front(z0, top)
-    wedge = _prism_y(side, -hw, hw)
-    spine = wedge & _box(-99, 99, -FINGER_SPINE_HW, FINGER_SPINE_HW, z0, top)
-    wings = wedge & _box(-99, FINGER_WING_X, -hw, hw, z0 + FINGER_CHAMFER_Z0, top)
-    part = (spine + wings) & _prism_x(front, x_in, x_out)  # no rounding on the gripping face (owner)
-    # Foot: the only part with rounded corners, matching the block it sits on (owner). The rounding of
-    # its two front corners stops where the chamfer starts (owner): above that they are square, so the
-    # whole width of the face plate lies against the foot.
-    part = part + _rounded_box(-BLOCK_HALF_L, x_out, -hw, hw, z0, z0 + FINGER_SEAT, JAW_CORNER_R)
-    part = part + _box(-BLOCK_HALF_L, 0, -hw, hw, z0 + FINGER_CHAMFER_Z0, z0 + FINGER_SEAT)
-    r, zf = FINGER_ROOT_R, z0 + FINGER_SEAT
-    part = part + (_box(FINGER_WING_X, FINGER_WING_X + r, -hw, hw, zf, zf + r) - Pos(FINGER_WING_X + r, 0, zf + r) * Rot(90, 0, 0) * Cylinder(r, 2 * hw + 2))
+    # The two rear corners are rounded like the block's over the whole height; the front ones are
+    # square down to the block (no rounding on the gripping face, owner), so each overhangs the
+    # block's rounded front corner by 1.45 mm.
+    wedge = _prism_y(side, -hw, hw) & _prism_x(_finger_front(z0, top), x_in - 1, x_out + 1)
+    wedge = wedge & _rounded_box(x_in - JAW_CORNER_R - 1, x_out, -hw, hw, z0, top + 1, JAW_CORNER_R)
+    part = wedge & _box(-99, 99, -FINGER_SPINE_HW, FINGER_SPINE_HW, z0, top)  # core
+    part = part + (wedge & _box(-99, FINGER_WING_X, -hw, hw, z0, top))  # face plate
+    part = part + (wedge & _box(-99, 99, -hw, hw, z0, zf))  # foot
     for x, y in FINGER_XY:
-        part = part - _cyl(M3_R, z0 - 1, z0 + FINGER_SEAT + 1, x, y)
-        part = part - _cyl(FINGER_HEAD_R, zf, zf + r + 1, x, y)  # room round the screw's head, through the fillet, open straight up
-    part = part - _box(FINGER_SLOT_X, 99, -FINGER_SLOT_W / 2, FINGER_SLOT_W / 2, z0 + FINGER_SEAT, top + 1)
+        if x < 0:  # front screws: one fillet between the face plate's back and the core's side, centred on the screw
+            y0, y1 = sorted((math.copysign(FINGER_SPINE_HW, y), y))
+            part = part + ((_box(FINGER_WING_X, x, y0, y1, zf, top) - _cyl(FINGER_HEAD_R, z0, top + 1, x, y)) & wedge)
+        part = part - _cyl(M3_R, z0 - 1, zf + 1, x, y)
     part = part - _box(x_in - 1, x_in + PAD_SINK, -hw - 1, hw + 1, top - PAD_H - PAD_FIT, top + 1)
     return part
 
