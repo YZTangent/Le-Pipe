@@ -675,6 +675,36 @@ commit 60eb749.
   - Open: the J4 end piece still has a ledge beside its legs (plate wider than the body); the inside of both
     bodies (ribs, three cable openings per end, lid short of the ends) is as before, owner wants it redone.
 
+- 2026-11-29, finger with a solid core (owner: "still not very satisfied" with the gripper, "just the looks on
+  the finger and maybe the mounting block", then "i dont like how thin the connection between the face and the
+  base is"; branch explore/finger-looks, docs/changes/2026-11-29-finger-solid-core-requirement.md):
+  - Six looks were drawn on the mechanism and shown as renders (not kept). A blade + fin, B one-piece jaw with
+    a curved fin, C open frame: rejected, all thinner. Then, after the Maker Arm, YAM and SO-101 jaws (owner's
+    references; all join the face to the base with a full-depth body): D solid core, E A-frame, F one-piece
+    solid wedge. Owner: D ("still the cleanest"). E needs four bores through its back member, F four bores for
+    the carriage screws and a rod pin from below.
+  - grip_finger now: the 11 mm slot down the back is gone, so the core is solid, 25 mm wide and as deep as the
+    block at the foot. The 15 mm root fillet and its four screw-head pockets are gone. Each side has one 3 mm
+    fillet between the face plate's back and the core's side, centred on the front screw (owner: "just one
+    nice fillet instead of this fillet + hole cutout"; 3 mm is the head's room and the largest that clears the
+    head with the face plate 7.25 mm thick and the core 25 mm wide). The 45 deg chamfer starts at the finger's
+    underside and reaches the gripping face 5 mm up (owner: "start from the bottom"; 3.2 .. 8.2 mm before).
+    The two rear corners are rounded 3.5 mm over the whole height.
+  - Unchanged: block, screw positions, pad, tip, taper, length, gripping face plane, linkage, opening.
+  - Accepted: the finger's front corners are square down to the block, whose corners are rounded, so each
+    overhangs it by 1.45 mm (the ledge was halfway up the foot before). Squaring the block's front corners was
+    offered and not taken up.
+  - Checked: views/gripper_mech_view.py at five openings, on the branch (base 9220f85) and again on main after
+    the merge (with the 1.5 mm lift and the counterbored carrier): nothing involving the fingers; only
+    grip_crank / el05_grip, 12 .. 113 mm3, as before.
+  - Not done (owner: skip the renders and the clash checks, merge): arm.py's clash list, j6_sweep_check,
+    d405_check; checks/loads.py (loads.txt and the README's payload and moving mass are for the old, lighter
+    finger); export_arm.py (exports/stl/grip_finger.stl and the STEP hold the old finger).
+  - Renders: grip_finger_sheet.png, grip_mech_open_iso.png and the ten arm_*.png were redone on the branch's
+    base, 9220f85. They show the new finger on the arm as it was before the cap-screw and 55 x 55 changes;
+    of the ten only arm_home_gripper_open_iso.png was looked at. renders/ was already behind main in the same
+    way before this merge.
+
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
   rectangular one): J2's and J3's body-facing plugs point at the body's end wall, outside its cable opening;

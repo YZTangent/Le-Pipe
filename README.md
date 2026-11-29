@@ -54,7 +54,7 @@ A 3D-printed 6-axis robot arm with RobStride actuators, a spherical wrist and a 
 - **Two-bracket wrist.** Two U-shaped brackets hold the pitch and roll motors, so all three wrist axes meet at one point. The first slides straight onto the forearm body on dovetails, and the pitch motor's plug sits in a slot in its floor.
 - **Bolt-on accessories.** The ring that joins the gripper to the wrist carries two flat pads that turn with the gripper. A wrist camera mount bolts to the upper one.
 - **One motor, two jaws.** A crank on the gripper motor drives both jaws through a pair of rods; the jaws ride on a single linear rail. At full opening the crank lands on two stops on the rail carrier, so the motor cannot turn it further.
-- **Fingers.** Each finger's 40 mm gripping plate stands on its screw-down foot and meets it through a 45 degree chamfer in front and a 15 mm fillet behind. A 2 mm rubber pad sits flush in the tip.
+- **Fingers.** Each finger is a 40 mm gripping plate backed by a solid 25 mm core as deep as its screw-down foot. A 45 degree chamfer runs from the foot's underside to the gripping face, and a 2 mm rubber pad sits flush in the tip.
 
 ## Build it
 
