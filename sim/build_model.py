@@ -43,7 +43,7 @@ from parts import gripper_mech as GM  # noqa: E402
 
 sys.path.insert(0, SIM)
 from conventions import (  # noqa: E402
-    AXIS, DEG, FRAME, JAW_STROKE, JOINT_MOTOR, MM, RANGE_DEG, _rod_angle, cad_angles, grip_fits, mat, sim_angles,
+    AXIS, DEG, FRAME, JAW_STROKE, JOINT_MOTOR, MM, RANGE_DEG, _rod_angle, cad_angles, grip_fits, loads_masses, mat, sim_angles,
 )
 
 # --- Actuators. kp, kv, armature from the `mujoco` block of lib/*_spec.json; peak torque as the limit.
@@ -251,11 +251,14 @@ def build():
     write_scenes()
 
     moving = sum(inertial[b][0] for b in BODIES if b != "base")
+    # The same sums straight from the part list (checks/loads.py's masses of the CAD as it is now), for verify.py
+    cad_moving = sum(kg for _, body, _, _, _, kg in parts if body != "base")
+    cad_base = sum(kg for _, body, _, _, _, kg in parts if body == "base")
     lines = [
         "sim/build_model.py",
         f"parts {len(parts)}, visual meshes {len(parts)}, collision meshes {sum(len(model[b]['collision']) for b in BODIES)}",
         "body masses (g): " + ", ".join(f"{b} {inertial[b][0] * 1000:.1f}" for b in BODIES),
-        f"moving mass (all but base): {moving * 1000:.1f} g   (checks/loads.txt: 2984)",
+        f"moving mass (all but base): {moving * 1000:.1f} g   (part list: {cad_moving * 1000:.1f}; checks/loads.txt as committed: {loads_masses()[0]:g})",
         f"gripper, quartic in the crank turn (MJCF): jaw travel worst error {fits['jaw_err_mm']:.4f} mm, rod turn worst error {fits['rod_err_deg']:.4f} deg",
         f"gripper, straight line in the jaw travel (URDF mimic): crank worst error {fits['lin_crank_err_deg']:.2f} deg, rod worst error {fits['lin_rod_err_deg']:.2f} deg",
         f"crank turn closed -> open: {fits['crank_max'] / DEG:.2f} deg; rod turn relative to the crank: {fits['rod_min'] / DEG:.2f} .. {fits['rod_max'] / DEG:.2f} deg",
@@ -263,7 +266,7 @@ def build():
     ] + report
     open(os.path.join(SIM, "build_model.txt"), "w").write("\n".join(lines) + "\n")
     json.dump(
-        dict(tcp_in_link6=tcp.tolist(), jaw_stroke_m=JAW_STROKE, range_deg={f"joint{k}": v for k, v in RANGE_DEG.items()}),
+        dict(cad_moving_g=cad_moving * 1000, cad_base_g=cad_base * 1000, tcp_in_link6=tcp.tolist(), jaw_stroke_m=JAW_STROKE, range_deg={f"joint{k}": v for k, v in RANGE_DEG.items()}),
         open(os.path.join(SIM, "model_info.json"), "w"), indent=1,
     )
     print("\n".join(lines[:8]))

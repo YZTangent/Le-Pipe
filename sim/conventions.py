@@ -34,6 +34,14 @@ JOINT_MOTOR = {1: "rs00", 2: "rs10p", 3: "rs10p", 4: "rs00", 5: "rs00", 6: "el05
 JAW_STROKE = GM.STROKE * MM  # 0.0525 m per jaw
 
 
+def loads_masses():
+    """(moving mass, base mass) in g as checks/loads.txt states them."""
+    import re
+
+    text = open(os.path.join(ROOT, "checks", "loads.txt")).read()
+    return float(re.search(r"moving \(link 1 and beyond\):\s*([\d.]+)", text).group(1)), float(re.search(r"link 0:\s*([\d.]+)", text).group(1))
+
+
 def cad_angles(s):
     """Model joint values (deg, J1..J6) -> keyword arguments of params.frames."""
     return dict(q1=s[0], q2=s[1] - 90.0, q3=180.0 - s[2], q4=s[3], q5=s[4], q6=s[5])

@@ -1,13 +1,13 @@
 C1  models load in MuJoCo 3.14.0
-  ok    le_pipe.xml: bodies 12, joints 11, actuators 7, geoms 396, meshes 394
-  ok    scene.xml: bodies 12, joints 11, actuators 7, geoms 397, meshes 394
-  ok    pick_place.xml: bodies 13, joints 12, actuators 7, geoms 399, meshes 394
-  ok    le_pipe.urdf: bodies 13, joints 11, actuators 0, geoms 396, meshes 394
+  ok    le_pipe.xml: bodies 12, joints 11, actuators 7, geoms 400, meshes 398
+  ok    scene.xml: bodies 12, joints 11, actuators 7, geoms 401, meshes 398
+  ok    pick_place.xml: bodies 13, joints 12, actuators 7, geoms 403, meshes 398
+  ok    le_pipe.urdf: bodies 13, joints 11, actuators 0, geoms 400, meshes 398
 
 C2  link frames against params.frames (worst over the 8 CAD poses + 300 random joint values inside the ranges)
   ok    le_pipe.xml: position 3.24e-08 mm, rotation 1.50e-05 deg
   ok    le_pipe.urdf: position 2.25e-06 mm, rotation 1.49e-05 deg
-      all joints 0 = CAD 'rest': tool centre point at x 230.1, y 0.0, z 182.8 mm
+      all joints 0 = CAD 'rest': tool centre point at x 231.6, y 0.0, z 184.3 mm
   ok    gripper linkage closes: rod eye to jaw pin, worst over the travel 6.32e-09 mm
   ok    quartics in the MJCF: jaw travel within 0.0792 mm, rod turn within 0.034 deg of the linkage
       URDF mimic (straight lines): crank within 7.6 deg, rod within 17.8 deg: rough, as noted in the URDF
@@ -18,9 +18,10 @@ C3  joint ranges read back (deg)
   ok    le_pipe.xml: actuator control ranges equal the joint ranges
   ok    jaw travel 0..52.5 mm each (105 mm opening)
 
-C4  mass
-  ok    le_pipe.xml: moving mass 2983.8 g (checks/loads.txt: 2984), base 437.5 g (437.5)
-  ok    le_pipe.urdf: moving mass 2983.8 g (checks/loads.txt: 2984), base 437.5 g (437.5)
+C4  mass, against the sum over the CAD's parts with the masses of checks/loads.py (written by build_model.py)
+  ok    le_pipe.xml: moving mass 3083.0 g (CAD 3083.0), base 441.3 g (441.3)
+  ok    le_pipe.urdf: moving mass 3083.0 g (CAD 3083.0), base 441.3 g (441.3)
+      NOTE: checks/loads.txt as committed says moving 3030 g, base 441.3 g: it is older than the CAD (rerun checks/loads.py)
 
 C5  contacts with the arm placed in each CAD pose (jaws closed and open). Arm against arm must be clear, as in the CAD.
       Arm against the floor is reported only: the CAD has no floor.
@@ -35,14 +36,14 @@ C5  contacts with the arm placed in each CAD pose (jaws closed and open). Arm ag
 
 C6  holding each CAD pose under gravity for 3 s, position servos commanded to the pose, no feed-forward
       (torque as a share of the motor's peak; droop = joint value reached minus commanded; poses below the floor run without it)
-  ok    home       torque N.m  0.00  3.69  3.60  0.00  0.81  0.00  worst share   9 %  droop deg +0.00 +0.84 -0.82 +0.00 +0.38 -0.00  speed 3.2e-11 rad/s
-  ok    reach      torque N.m  0.00  0.01  3.57  0.00  0.80  0.00  worst share   9 %  droop deg +0.00 +0.00 -0.82 +0.00 +0.38 -0.00  speed 7.2e-10 rad/s
-  ok    work       torque N.m  0.00  6.01  3.40  0.00  0.42  0.00  worst share  14 %  droop deg +0.00 +1.37 -0.78 +0.00 +0.20 -0.00  speed 9.9e-11 rad/s
-  ok    wrist_up   torque N.m  0.00  2.82  2.76  0.00  0.00  0.00  worst share   7 %  droop deg +0.00 +0.64 -0.63 +0.00 -0.00 -0.00  speed 7.6e-12 rad/s
-  ok    wrist_down torque N.m  0.00  2.87  2.81  0.00  0.00  0.00  worst share   7 %  droop deg -0.00 +0.66 -0.64 +0.00 +0.00 +0.00  speed 1.1e-10 rad/s
-  ok    rolled     torque N.m  0.01  3.26  3.19  0.70  0.02  0.00  worst share   8 %  droop deg -0.00 +0.74 -0.73 -0.33 -0.01 -0.00  speed 4.5e-11 rad/s
-  ok    folded     torque N.m  0.00  1.17  0.00  0.00  0.04  0.00  worst share   3 %  droop deg +0.00 +0.27 -0.00 -0.00 +0.02 +0.00  speed 4.4e-13 rad/s
-  ok    rest       torque N.m  0.00  0.00  0.00  0.00  0.80  0.00  worst share   6 %  droop deg +0.00 -0.00 -0.00 +0.00 +0.38 -0.00  speed 3.2e-11 rad/s
+  ok    home       torque N.m  0.00  3.82  3.72  0.00  0.84  0.00  worst share   9 %  droop deg -0.00 +0.87 -0.85 -0.00 +0.40 -0.00  speed 2.0e-11 rad/s
+  ok    reach      torque N.m  0.00  0.01  3.69  0.00  0.83  0.00  worst share   9 %  droop deg +0.00 +0.00 -0.85 -0.00 +0.40 -0.00  speed 8.7e-10 rad/s
+  ok    work       torque N.m  0.00  6.22  3.51  0.00  0.43  0.00  worst share  15 %  droop deg +0.00 +1.42 -0.80 -0.00 +0.20 -0.00  speed 1.7e-10 rad/s
+  ok    wrist_up   torque N.m  0.00  2.92  2.85  0.00  0.00  0.00  worst share   7 %  droop deg +0.00 +0.66 -0.65 -0.00 -0.00 -0.00  speed 5.2e-12 rad/s
+  ok    wrist_down torque N.m  0.00  2.96  2.90  0.00  0.00  0.00  worst share   7 %  droop deg -0.00 +0.68 -0.66 -0.00 +0.00 +0.00  speed 8.1e-11 rad/s
+  ok    rolled     torque N.m  0.01  3.37  3.29  0.72  0.02  0.00  worst share   8 %  droop deg -0.00 +0.77 -0.75 -0.34 -0.01 -0.00  speed 1.8e-11 rad/s
+  ok    folded     torque N.m  0.00  1.21  0.00  0.00  0.04  0.00  worst share   3 %  droop deg -0.00 +0.28 -0.00 +0.00 +0.02 +0.00  speed 3.5e-13 rad/s
+  ok    rest       torque N.m  0.00  0.00  0.00  0.00  0.83  0.00  worst share   6 %  droop deg +0.00 -0.00 -0.00 -0.00 +0.40 -0.00  speed 6.6e-11 rad/s
 
 C6b joint stops: each joint driven to both ends of its range in turn, the others at 'home' (command ramped over 2 s, held 1 s; no floor).
       J2 and J3 move with the other of the two set so that the arm does not fold into itself: J2 with J3 = 180, J3 with J2 = 90.
@@ -57,8 +58,8 @@ C6c gripper: open and close under the servo (home pose), linkage error while mov
       (crank at 119.11 deg, rods at -119.28 deg)
       (crank at 0.00 deg, rods at -0.00 deg)
       (crank at 64.09 deg, rods at -43.68 deg)
-  ok    commanded 52.50 mm per jaw -> jaw_a 52.500, jaw_b 52.500 mm; worst jaw-to-crank constraint error on the way 0.524 mm
-  ok    commanded  0.00 mm per jaw -> jaw_a  0.000, jaw_b  0.000 mm; worst jaw-to-crank constraint error on the way 0.776 mm
-  ok    commanded 26.25 mm per jaw -> jaw_a 26.250, jaw_b 26.250 mm; worst jaw-to-crank constraint error on the way 0.524 mm
+  ok    commanded 52.50 mm per jaw -> jaw_a 52.500, jaw_b 52.500 mm; worst jaw-to-crank constraint error on the way 0.445 mm
+  ok    commanded  0.00 mm per jaw -> jaw_a  0.000, jaw_b  0.000 mm; worst jaw-to-crank constraint error on the way 0.675 mm
+  ok    commanded 26.25 mm per jaw -> jaw_a 26.250, jaw_b 26.250 mm; worst jaw-to-crank constraint error on the way 0.445 mm
 
 ALL CHECKS PASS

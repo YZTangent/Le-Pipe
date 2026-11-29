@@ -80,7 +80,7 @@ Gains and inertias are the `mujoco` blocks of `lib/*_spec.json`; the limits are 
 
 - **Bodies:** base, link1 .. link6, jaw_a, jaw_b, crank, rod_a, rod_b. Each motor is one rigid piece
   on the link that carries its body; rotors do not turn.
-- **Mass:** as `checks/loads.py` (PETG 1.27 g/cm3 x 0.7; motor masses from the specs). Each part's
+- **Mass:** as `checks/loads.py` works it out from the CAD as it is (PETG 1.27 g/cm3 x 0.7; motor masses from the specs). Each part's
   inertia is that of a uniform solid of its mass. No screws, cables or plugs.
 - **Gripper:** the jaws slide; the crank and rods are held to them by constraints that carry the
   slider-crank relation (quartics, within 0.08 mm). The servo acts on the jaws, not on the crank.
@@ -96,7 +96,7 @@ Gains and inertias are the `mujoco` blocks of `lib/*_spec.json`; the limits are 
 `pick_place.py` finds joint values for each way point by inverse kinematics on the model (tool
 straight down, jaws closing along Y), moves between them with smooth joint blends, and adds
 (gravity torque) / kp to each position command so the servos do not droop
-(`--no-feedforward` runs without: the cube then lands 3.5 mm off the mark instead of 0.1 mm).
+(`--no-feedforward` runs without: the cube then lands 3.6 mm off the mark instead of 0.1 mm).
 
 With the tool pointing straight down, the inverse kinematics finds the tool centre point out to
 0.42 m from the J1 axis at cube height and out to 0.36 m at 110 mm (tried from 0.14 m outwards in
@@ -115,6 +115,6 @@ With the tool pointing straight down, the inverse kinematics finds the tool cent
 3. Tool straight down round a level 160 mm circle, twice (five joints; J4 is not needed for it).
 
 It checks itself as it runs (`showcase.txt`): every joint within 1 deg of both ends of its range,
-no contact with itself or the floor, worst torque 26 % of peak (J2), joints at most 0.5 deg behind
-their commands. J4 stops at +/-89.75: the gravity feed-forward is clipped at the end of the
+no contact with itself or the floor, worst torque 27 % of peak (J2), joints at most 0.5 deg behind
+their commands. J4 stops at +/-89.74: the gravity feed-forward is clipped at the end of the
 control range, so the servo droops a quarter of a degree there.

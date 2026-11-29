@@ -16,7 +16,7 @@ import numpy as np
 SIM = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, SIM)
 
-from conventions import DEG, FRAME, JAW_STROKE, MM, RANGE_DEG, GM, P, cad_angles, grip_fits, grip_state, mat, sim_angles  # noqa: E402
+from conventions import DEG, FRAME, JAW_STROKE, MM, RANGE_DEG, GM, P, cad_angles, grip_fits, grip_state, loads_masses, mat, sim_angles  # noqa: E402
 
 OUT, FAIL = [], []
 
@@ -136,11 +136,19 @@ def main():
     check(abs(jaw[0]) < 1e-9 and abs(jaw[1] - JAW_STROKE) < 1e-9, f"jaw travel 0..{jaw[1] * 1e3:g} mm each ({2 * jaw[1] * 1e3:g} mm opening)")
     say()
 
-    say("C4  mass")
+    say("C4  mass, against the sum over the CAD's parts with the masses of checks/loads.py (written by build_model.py)")
+    import json
+
+    info = json.load(open(os.path.join(SIM, "model_info.json")))
+    want_moving, want_base = info["cad_moving_g"], info["cad_base_g"]
     for name in ("le_pipe.xml", "le_pipe.urdf"):
         m = models[name]
         moving = sum(m.body_mass[b] for b in range(1, m.nbody) if m.body(b).name != "base")
-        check(abs(moving * 1000 - 2984) < 1.0, f"{name}: moving mass {moving * 1000:.1f} g (checks/loads.txt: 2984), base {m.body('base').mass[0] * 1000:.1f} g (437.5)")
+        base = m.body("base").mass[0] * 1000
+        check(abs(moving * 1000 - want_moving) < 0.1 and abs(base - want_base) < 0.1, f"{name}: moving mass {moving * 1000:.1f} g (CAD {want_moving:.1f}), base {base:.1f} g ({want_base:.1f})")
+    txt_moving, txt_base = loads_masses()
+    if abs(txt_moving - want_moving) > 1.0 or abs(txt_base - want_base) > 1.0:
+        say(f"      NOTE: checks/loads.txt as committed says moving {txt_moving:g} g, base {txt_base:g} g: it is older than the CAD (rerun checks/loads.py)")
     say()
 
     say("C5  contacts with the arm placed in each CAD pose (jaws closed and open). Arm against arm must be clear, as in the CAD.")

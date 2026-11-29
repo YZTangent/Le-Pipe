@@ -743,6 +743,20 @@ commit 60eb749.
     base, 9220f85. They show the new finger on the arm as it was before the cap-screw and 55 x 55 changes;
     of the ten only arm_home_gripper_open_iso.png was looked at. renders/ was already behind main in the same
     way before this merge.
+- 2026-11-29, simulation rebuilt on the new body (owner: "rebase on top of new main, and rerender all of these").
+  mujoco-sim rebased onto main d0fd7de (55 x 55 bodies, cap screws, solid-core finger); no conflicts. `sim/` rebuilt
+  with build_model.py: 56 parts (the two pivot stand-off rings are new), 342 collision pieces. All of sim/checks.txt,
+  pick_place.txt and showcase.txt pass again; stills, both videos and the viewer screenshot redone. No script
+  changed but for the mass check below.
+  - Moving mass 3083.0 g (2983.8 on the old body). Of that, 3030 is what loads.txt already has (upper arm and
+    screws); the parts that differ from loads.txt, in whole grams: forearm_body 104 (80), wrist_j5_bracket 69 (59),
+    forearm_roll_end_j4 37 (31), fingers 32 each (27), forearm_lid 12 (8).
+  - checks/loads.txt on main is OLDER THAN THE CAD: it says 3030 g moving; last written at fa137aa (2026-11-26),
+    before the 55 x 55 forearm and the finger. loads.main() run on this CAD (file not rewritten) gives 3083 g and
+    J2 in 'reach' 8.83 N.m unloaded -> 0.78 kg payload (file: 8.62, 0.81). Left for the owner: rerun checks/loads.py.
+    sim/verify.py now checks the model's mass against the sum over the CAD's parts (build_model.py writes it to
+    model_info.json) and prints a note when loads.txt disagrees; before, it compared with a number typed in from loads.txt.
+  - With the heavier forearm: holding 'work' takes 6.22 N.m at J2 (was 6.01), 15 % of peak; showcase worst 27 % (26).
 
 - 2026-11-30, arm bodies: inside redone (owner, from the inside renders: too many cable openings, lid short of
   the ends, ribs to be redone; branch explore/body-inside, docs/changes/2026-11-30-body-inside-requirement.md):

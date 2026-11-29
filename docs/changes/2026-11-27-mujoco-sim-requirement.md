@@ -49,7 +49,7 @@ and place using this arm."
 | C1 | MJCF and URDF both load in MuJoCo. |
 | C2 | For the eight poses of `params.POSES` and random joint values: the world pose of L1 .. L6 in MuJoCo equals `params.frames` (MJCF and URDF), to 1e-6 m. |
 | C3 | Joint ranges read back from the compiled models equal D1. |
-| C4 | Total moving mass equals `checks/loads.txt` (2984 g) to 1 g. |
+| C4 | Total moving mass equals `checks/loads.txt` to 1 g (2984 g when written). |
 | C5 | No contact between arm bodies in any pose of `params.POSES` (the CAD check finds them clear). |
 | C6 | Arm holds each pose of `params.POSES` under gravity without hitting a torque limit. |
 | C7 | Pick and place: cube ends within 15 mm of the target centre, resting, released; run repeated from the script with a fixed result. |
