@@ -13,7 +13,7 @@ Assembly order (Option A: U-bracket J4-J5 + U-bracket J5-J6 with 608 bearing):
 
 import math
 
-from build123d import Box, Circle, Cone, Cylinder, Polygon, Pos, Rot, extrude, loft, offset
+from build123d import Box, Circle, Cone, Cylinder, Plane, Polygon, Pos, Rot, extrude, fillet, loft, offset
 
 from parts import links as K
 import params as P
@@ -24,12 +24,16 @@ Y_POS = Y_NEG + P.RS00_BODY_L  # +26.05, J5 rear cap
 
 # --- J5 U-bracket (frame: z = 0 at the J4 rotor face, J5 axis along Y at z = J4_TO_J5)
 WALL_T = 8.0  # -Y wall on J5's front face; thick enough to sink M3 heads
-WALL_POS_T = 6.0  # +Y wall on J5's rear cap
+WALL_POS_T = 7.0  # +Y wall on J5's rear cap (owner, 2026-11-29: 6 -> 7, so its outer face is level with the leg under it, as on -Y)
 BR_LOBE = P.WRIST_BRACKET_HX  # 28.5, wall lobe radius (J5 stator bolts on r = 25: 0.5 mm rim outside their recesses)
 BR_BASE_HX = P.WRIST_BRACKET_HX  # floor half width: same 57 mm as the walls, straight sides
-BR_FOOT_R = BR_BASE_HX - K.J4_JOINT_X  # 11.5: the outline's two lower corners, rounded from the 57 mm sides in to the 34 mm legs
+# Owner, 2026-11-29: the floor's two lower edges along the body chamfer onto the 55 mm body (45 deg, from the 57 mm sides in to
+# the body's own faces). Before: rounded in to the legs' width, which left the body's end face showing beside the legs.
+BR_FOOT_CHAMFER = BR_BASE_HX - K.FA_BODY_T / 2  # 1.0
+BR_NECK_R = 3.0  # fillet between each leg's side faces and the blend under the walls
+BR_BLEND_H = 6.0  # height over which the floor's underside opens out from the body's section (the walls' outer faces are 5.55 out)
 BR_EDGE_BEVEL = 1.0  # 45 deg bevel round the outer outline of each wall
-BR_LEG_OUT = P.RS00_R  # 28.5: outer face of the two legs on the forearm body; the 45 deg cuts on the U's outside lower corners start there
+BR_LEG_OUT = K.FA_BODY_W / 2 + K.ROLL_LEG_T  # 33.05: outer face of the two legs on the 55 mm forearm body, level with both walls (28.5 on the 46 mm body)
 PLUG_SLOT_W = 2 * P.PLUG_HALF_W + 4.0  # 20: slot through the floor for J5's bent plug, across the forearm
 PLUG_SLOT_END = 2.0  # the slot runs this far past the plug's far edge, and as far the other way (owner: centred, as long as needed)
 PLUG_SLOT_R = 3.0  # its corner radius
@@ -41,7 +45,7 @@ CA_X = 22.0  # half width, and radius of the leg lobes
 CA_GAP = P.RUN_CLEAR
 J6_SEAT_R = 23.0  # EL05 body radius (46 mm OD)
 CA_Y_NEG = Y_NEG - WALL_T - CA_GAP  # -34.55, inner face of the drive leg
-CA_Y_POS = Y_POS + WALL_POS_T + CA_GAP  # +33.55, inner face of the bearing leg
+CA_Y_POS = Y_POS + WALL_POS_T + CA_GAP  # +34.55, inner face of the bearing leg
 SPACER_SHORT = 0.3  # the screws pull the drive leg in by this much
 HEAD_SINK = 3.2  # depth of the M3 cap-head recesses
 
@@ -84,18 +88,20 @@ def j5_bracket():
     y_in, y_out = Y_NEG, Y_NEG - WALL_T
     yp_in, yp_out = Y_POS, Y_POS + WALL_POS_T
     z0, z1, r = 0.0, a + BR_LOBE + 1, BR_IN_FILLET
-    cn, cp = -BR_LEG_OUT - y_out, yp_out - BR_LEG_OUT  # 4.55, 3.55: each cut ends on its leg's outer face
+    # The legs now stand outside the walls (0.45 mm on -Y, 1.45 mm on +Y), so the 45 deg cuts on the U's outside lower corners are gone.
+    cn, cp = max(0.0, -BR_LEG_OUT - y_out), max(0.0, yp_out - BR_LEG_OUT)
     # U profile in (y, z)
     pts = [(y_out + cn, z0), (yp_out - cp, z0), (yp_out, z0 + cp), (yp_out, z1), (yp_in, z1)]
     pts += [(yp_in - r + r * math.cos(math.radians(t)), top + r + r * math.sin(math.radians(t))) for t in range(0, -91, -10)]
     pts += [(y_in + r + r * math.cos(math.radians(t)), top + r + r * math.sin(math.radians(t))) for t in range(-90, -181, -10)]
     pts += [(y_in, z1), (y_out, z1), (y_out, z0 + cn)]
+    pts = [q for i, q in enumerate(pts) if q != pts[i - 1]]  # a cut of zero length leaves the same point twice
     u_shape = Rot(0, 0, 90) * K._prism(Polygon(*pts, align=None), -BR_LOBE - 1, BR_LOBE + 1)
     # Outline in (x, z)
-    # Lower corners rounded with BR_FOOT_R, like the J4 end piece's plate (owner, 2026-11-22: clean up the
+    # (historic) Lower corners were rounded with BR_FOOT_R, like the J4 end piece's plate (owner, 2026-11-22: clean up the
     # corner; this replaces a cone on the floor's four corners, which met the 45 deg end cuts in facets).
-    fx = BR_BASE_HX - BR_FOOT_R
-    hull = K._hull(_arc(0, a, BR_LOBE) + _arc(-fx, z0 + BR_FOOT_R, BR_FOOT_R) + _arc(fx, z0 + BR_FOOT_R, BR_FOOT_R))
+    fc = BR_FOOT_CHAMFER
+    hull = K._hull(_arc(0, a, BR_LOBE) + [(sx * (BR_BASE_HX - fc), z0) for sx in (-1, 1)] + [(sx * BR_BASE_HX, z0 + fc) for sx in (-1, 1)])
     outline = Polygon(*hull, align=None) + Pos(0, a) * Circle(BR_LOBE)
     # Limit by the outline, with a 45 deg bevel round the outer outline of each wall (sides and lobe).
     c = BR_EDGE_BEVEL
@@ -103,7 +109,37 @@ def j5_bracket():
     cap_neg = Pos(0, y_out + c, 0) * Rot(90, 0, 0) * loft([full, Pos(0, 0, c) * small])
     cap_pos = Pos(0, yp_out, 0) * Rot(90, 0, 0) * loft([small, Pos(0, 0, c) * full])
     part = u_shape & (K._prism(outline, y_out + c, yp_out - c) + cap_neg + cap_pos)
-    part = K.add_roll_legs(part, K.J4_JOINT_OV, under_r=BR_FOOT_R)
+    # Owner, 2026-11-29: the floor blends onto the 55 mm body all round. Its underside starts on the body's own section
+    # (55 x 55, R6 corners) and opens out at 45 deg, corners and all, up to the walls' outer faces. Only the two legs'
+    # width runs straight down past it.
+    h = BR_BLEND_H
+    body = K.RectangleRounded(K.FA_BODY_T, K.FA_BODY_W, K.BEVEL).faces()[0]
+    wide = Pos(0, 0, h) * K.RectangleRounded(K.FA_BODY_T + 2 * h, K.FA_BODY_W + 2 * h, K.BEVEL + h).faces()[0]
+    slab = Pos(0, 0, h / 2) * Box(200, 200, h)
+    column = part & (Pos(0, 0, h / 2) * Box(2 * K.J4_JOINT_X, 200, h))  # above each leg: kept as it was
+    part = part - (slab - loft([body, wide])) + column
+    part = K.add_roll_legs(part, K.J4_JOINT_OV, foot=False)
+    # The walls' 1 mm edge bevel also ran along their lower edge, which left a V groove across the top of each leg:
+    # filled over the legs' width, so wall and leg are one flat face (owner, 2026-11-29: level).
+    for wall in (y_out, yp_out):
+        sgn = 1 if wall > 0 else -1
+        part = part + Pos(0, wall - sgn * c / 2, z0 + c / 2) * Box(2 * K.J4_JOINT_X, c, c)
+    # Legs and walls are level now; this only acts if a leg is set to stand outside its wall again (45 deg chamfer above it).
+    for wall, leg in ((y_out, -BR_LEG_OUT), (yp_out, BR_LEG_OUT)):
+        if abs(leg) > abs(wall) + 1e-6:
+            wedge = Polygon((wall, z0), (leg, z0), (wall, z0 + abs(leg) - abs(wall)), align=None)
+            part = part + extrude(Plane.YZ * wedge, K.J4_JOINT_X, both=True)
+    # Owner, 2026-11-29: fillet in the inside corner each side of a leg, where its side face meets the 45 deg blend under
+    # the wall. Seen square on the wall it is an arc of BR_NECK_R from the leg's side to the blend's top edge; it is a plain
+    # prism along Y (an edge fillet between those two faces fails in the kernel), so it runs back into the blend.
+    w, r = K.J4_JOINT_X, BR_NECK_R
+    for wall in (y_out, yp_out):
+        zc = z0 + abs(wall) - K.FA_BODY_W / 2  # where the blend meets this wall's outer face
+        arc = [(w + r - r * math.cos(math.radians(t)), zc - r + r * math.sin(math.radians(t))) for t in range(0, 91, 10)]
+        for sx in (-1, 1):
+            pts_f = [(sx * x, z) for x, z in [(w, zc)] + arc]
+            fill = Polygon(*(pts_f if sx > 0 else pts_f[::-1]), align=None)  # same winding both sides: it decides which way the prism goes
+            part = part + K._prism(fill, math.copysign(K.FA_BODY_W / 2, wall), wall)
     part = part + K._cyl_y(6.0, yp_out - 0.5, CA_Y_POS, 0, a)  # 12 mm OD standoff boss for 608 inner race
     # Slot through the floor for the plug that points down. The plug sits y_a .. y_b along J5's axis;
     # the slot is centred on the floor and long enough to reach PLUG_SLOT_END past it.

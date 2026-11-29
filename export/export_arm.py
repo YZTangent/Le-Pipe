@@ -30,6 +30,8 @@ SAME = {
     "upper_arm_plate_j3_pivot": "upper_arm_plate_pivot",
     "upper_arm_sleeve_j2": "upper_arm_sleeve",
     "upper_arm_sleeve_j3": "upper_arm_sleeve",
+    "upper_arm_ring_j2": "upper_arm_ring",
+    "upper_arm_ring_j3": "upper_arm_ring",
 }
 for name in ("grip_rod", "grip_jaw_block", "grip_finger", "grip_pad", "grip_end_cover"):
     SAME[name + "_a"] = SAME[name + "_b"] = name

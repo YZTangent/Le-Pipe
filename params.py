@@ -41,13 +41,13 @@ BASE_FOOT_T = 6.0  # foot plate on the board
 BASE_REAR_AIR = 3.0  # board to J1's rear cap
 J1_STATOR_Z = BASE_REAR_AIR + RS00_BODY_L  # 54.1, underside of the sleeve's flange
 J1_ROTOR_Z = J1_STATOR_Z + RS00_ROTOR_H  # 55.1
-J1_SEAT_T = 3.5  # flange between J1's front face and the lower washer (countersunk M3x8: 4.3 mm in the stator)
-J1_SEAT_Z = J1_STATOR_Z + J1_SEAT_T  # 57.6, floor of the bearing pocket
+J1_SEAT_T = 5.0  # flange between J1's front face and the lower washer (owner, 2026-11-24: cap screws, no countersinks): 3.2 mm counterbores + 1.8 under the M3 heads, as J4_CAP_T; M3x6 goes 4.2 mm into the stator (was 3.5, countersunk)
+J1_SEAT_Z = J1_STATOR_Z + J1_SEAT_T  # 59.1, floor of the bearing pocket
 # On the J1 rotor: a spacer up through the flange and the bearing, then the turret fork's floor,
 # which rests on the upper washer.
-J1_SPACER_T = J1_SEAT_T + THRUST_STACK - RS00_ROTOR_H  # 6.5 (print 6.4 / 6.5 / 6.6 and pick the fit)
+J1_SPACER_T = J1_SEAT_T + THRUST_STACK - RS00_ROTOR_H  # 8.0 (print 7.9 / 8.0 / 8.1 and pick the fit)
 # 9 mm (was 6). Chosen when the trough for J2's plug still cut into this floor; the trough is gone
-# (below), so the 3 mm could come back out. Kept: M3x16 rotor screws sit sunk in it.
+# (below), so the 3 mm could come back out. Kept: M3x18 rotor screws sit sunk in it.
 TURRET_FLOOR_T = 9.0
 # The J2 motor rides on the upper arm (owner, 2026-11-21): its rotor is bolted to the fork.
 # J2's plug that faces away from the arm swings past the fork's floor. Owner, 2026-11-21: no trough
@@ -58,10 +58,10 @@ PLUG_HALF_W = 8.0  # half the plug's width across the barrel
 J2_PLUG_SWEEP_R = ((RS10P_R + L_PLUG_H) ** 2 + PLUG_HALF_W**2) ** 0.5 + RUN_CLEAR  # 45.7, far corners of the plug, plus air
 # Fork floor to the J2 axis: whichever swings lower, the plug or the round ends of the upper arm's plates (34.0).
 ARM_SWING_R = max(RS10P_R + WALL + RUN_CLEAR, J2_PLUG_SWEEP_R)  # 45.7
-J2_AXIS_Z = J1_ROTOR_Z + J1_SPACER_T + TURRET_FLOOR_T + ARM_SWING_R  # 116.3 (99.1 before the bearing and the plug clearance)
+J2_AXIS_Z = J1_ROTOR_Z + J1_SPACER_T + TURRET_FLOOR_T + ARM_SWING_R  # 117.8 (116.3 before the cap-screw flange, 99.1 before the bearing and the plug clearance)
 
-# --- J2 / J3: RS10P across the link, overall length centred on Y = 0, rotor on -Y
-RS10P_STATOR_Y = -((RS10P_BODY_L + RS10P_ROTOR_H) / 2.0 - RS10P_ROTOR_H)  # -28.8
+# --- J2 / J3: RS10P across the link, 59.1 mm body centred on Y = 0 (owner, 2026-11-26; was overall 60.6 centred, -28.8), rotor on -Y
+RS10P_STATOR_Y = -RS10P_BODY_L / 2.0  # -29.55
 
 # --- J4: RS00 forearm roll, at the ELBOW end of the forearm (owner, 2026-11-21, EXPERIMENT on
 # branch explore/j4-elbow-thrust-bearing; replaces "J4 at the wrist end", 2026-11-20).
@@ -130,8 +130,8 @@ PAD_INSERT_Z = (6.5, 16.5, 26.5)  # ... and these heights above the J6 output fa
 # out by GRIP_FACE_Z and turned by GRIP_RAIL_CLOCK about the tool axis.
 GRIP_RAIL_CLOCK = 90.0  # deg (owner): at q6 = 0 the rail lies along L6's Y, parallel to the J5 axis (was X)
 GRIP_DEFAULT_OPEN = 0.0  # mm between the gripping faces in the default views and in arm.py (owner: closed)
-GRIP_RAIL_SEAT = 12.6  # gripper motor's face to the rail's underside (Maker Arm value; crank and rods fit under / beside the rail)
-RAIL_PLANE_Z = GRIP_FACE_Z + GRIP_RAIL_SEAT  # 68.1 from the J6 output face
+GRIP_RAIL_SEAT = 14.1  # gripper motor's face to the rail's underside (Maker Arm: 12.6; +1.5 for the thicker cap-screw carrier ring, owner 2026-11-24)
+RAIL_PLANE_Z = GRIP_FACE_Z + GRIP_RAIL_SEAT  # 69.6 from the J6 output face
 JAW_L = 70.0  # owner: finger length, jaw block to tip (Maker Arm is 80)
 JAW_OPEN_MM = 105.0  # owner: at least 105 (Maker Arm opens 104.8)
 

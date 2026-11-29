@@ -38,43 +38,47 @@ ua_a, ua_b, ua_mid = ua_z0 + links.UA_OVERLAP, ua_z1 - links.UA_OVERLAP, (ua_z0 
 fa_z0, fa_end = P.J4_HUB_Z + links.J4_JOINT_T, P.WRIST_BASE_Z  # the turning body
 fa_a, fa_b = fa_z0 + links.J4_JOINT_OV, fa_end - links.J4_JOINT_OV  # between the seats of the J4 end piece and the J5 bracket
 W, N, T = 2 * links.UA_SEAT, links.UA_WAIST_W, links.TAPER
+FN = links.FA_BODY_W
 
-for name, body, W_ in (("upper_arm_body", ua, 2 * links.UA_SEAT), ("forearm_body", fa, links.UA_WAIST_W)):
+for name, body, T_, W_ in (("upper_arm_body", ua, links.UA_BODY_T, 2 * links.UA_SEAT), ("forearm_body", fa, links.FA_BODY_T, FN)):
     expect(body.is_valid and len(body.solids()) == 1, f"{name}: valid={body.is_valid} solids={len(body.solids())}")
     size = body.bounding_box().size
-    expect(abs(size.Y - W_) < 0.01 and abs(size.X - links.BODY_T) < 0.01, f"{name}: {size.X:.2f} x {size.Y:.2f} overall; nothing stands proud of the {links.BODY_T:.0f} x {W_:.1f} section")
+    expect(abs(size.Y - W_) < 0.01 and abs(size.X - T_) < 0.01, f"{name}: {size.X:.2f} x {size.Y:.2f} overall; nothing stands proud of the {T_:.0f} x {W_:.1f} section")
 
 # In the seats: full width (no recess). Along each S-curve: the curve. Between the curves: the waist.
 stations = [("upper_arm_body", ua, z, W) for z in (ua_z0 + 1, ua_a - 1, ua_b + 1, ua_z1 - 1)]
 stations += [("upper_arm_body", ua, z, s_curve(z, ua_a, ua_a + T, W, N)) for z in (ua_a + 5, ua_a + T / 2, ua_a + T - 5)]
 stations += [("upper_arm_body", ua, z, s_curve(z, ua_b, ua_b - T, W, N)) for z in (ua_b - 5, ua_b - T / 2, ua_b - T + 5)]
 stations += [("upper_arm_body", ua, z, N) for z in (ua_a + T + 1, ua_mid, ua_b - T - 1)]
-stations += [("forearm_body", fa, z, N) for z in (fa_z0 + 1, fa_a - 1, fa_a + 1, (fa_a + fa_b) / 2 + 6, fa_b - 1, fa_b + 1, fa_end - 1)]
+stations += [("forearm_body", fa, z, FN) for z in (fa_z0 + 1, fa_a - 1, fa_a + 1, (fa_a + fa_b) / 2 + 6, fa_b - 1, fa_b + 1, fa_end - 1)]
 for name, body, z, want in stations:
     got = width(body, z)
     expect(abs(got - want) < 0.3, f"{name}: width at z = {z:6.1f} is {got:.2f} mm (wanted {want:.2f})")
 
 # Corner of the section on the floor side (-X, +Y): arc centre is BEVEL in from both faces.
 r = links.BEVEL
-for name, body, z, half_w in (
-    ("upper_arm_body", ua, ua_mid, N / 2),
-    ("upper_arm_body", ua, ua_z0 + 20.0, W / 2),  # in a plate seat: the rounded edge runs to the body's end
-    ("forearm_body", fa, fa_b - 6, N / 2),
-    ("forearm_body", fa, fa_z0 + 20.0, N / 2),  # in an end piece's seat
+for name, body, z, half_t, half_w in (
+    ("upper_arm_body", ua, ua_mid, links.UA_BODY_T / 2, N / 2),
+    ("upper_arm_body", ua, ua_z0 + 20.0, links.UA_BODY_T / 2, W / 2),  # in a plate seat: the rounded edge runs to the body's end
+    ("forearm_body", fa, fa_b - 6, links.FA_BODY_T / 2, FN / 2),
+    ("forearm_body", fa, fa_z0 + 20.0, links.FA_BODY_T / 2, FN / 2),  # in an end piece's seat
 ):
     solid = body.solids()[0]
     for rad, want in ((r - 0.5, True), (r + 0.5, False)):
         d = rad / math.sqrt(2)
-        pt = Vector(-(links.HALF_T - r + d), half_w - r + d, z)
+        pt = Vector(-(half_t - r + d), half_w - r + d, z)
         got = solid.is_inside(pt)
         expect(got == want, f"{name}: point {rad:.1f} mm from the corner's arc centre at z = {z:.1f}: inside={got} (R{r:.0f} fillet: {want})")
 
 # Inside: one plain rectangle end to end (probe points beside the side wall, away from ribs and
 # lid-screw columns); in the forearm's turning body it steps in at the two seats.
-in_half = N / 2 - links.WALL_T
-j4_half = N / 2 - links.PLATE_WALL
-probes = [("upper_arm_body", ua, z, in_half) for z in (60.0, 70.0, 85.0, 105.0, 130.0, 150.0, 160.0)]
-probes += [("forearm_body", fa, z, in_half) for z in (fa_a + 6, fa_a + 12, fa_b - 12, fa_b - 6)]
+ua_in = N / 2 - links.WALL_T
+ua_seat_in = min(ua_in, W / 2 - links.PLATE_WALL)
+fa_in = FN / 2 - links.WALL_T
+j4_half = FN / 2 - links.PLATE_WALL
+probes = [("upper_arm_body", ua, z, ua_in) for z in (85.0, 105.0, 130.0)]
+probes += [("upper_arm_body", ua, z, ua_seat_in) for z in (40.0, 60.0, 160.0, 180.0)]
+probes += [("forearm_body", fa, z, fa_in) for z in (fa_a + 6, fa_a + 12, fa_b - 12, fa_b - 6)]
 probes += [("forearm_body", fa, z, j4_half) for z in (fa_z0 + 6, fa_z0 + 24, fa_end - 24, fa_end - 6)]
 for name, body, z, half in probes:
     solid = body.solids()[0]

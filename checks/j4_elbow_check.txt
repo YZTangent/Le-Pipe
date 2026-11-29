@@ -1,13 +1,13 @@
-forearm_j4_mount           solids=1 valid=True volume=  45.6 cm3  z   -6.0..  36.0  x  -31.6..  31.7  y  -36.3..  36.3
-forearm_plate_j3_drive     solids=1 valid=True volume=  32.4 cm3  z  -23.0..  41.0  x  -17.0..  89.5  y  -42.3.. -30.3
-forearm_plate_j3_bearing   solids=1 valid=True volume=  24.4 cm3  z  -19.0..  42.5  x  -17.0..  85.5  y   32.3..  44.3
+forearm_j4_mount           solids=1 valid=True volume=  47.6 cm3  z   -6.0..  36.0  x  -31.6..  31.7  y  -37.0..  37.0
+forearm_plate_j3_drive     solids=1 valid=True volume=  32.2 cm3  z  -23.0..  41.0  x  -17.0..  89.5  y  -43.0.. -31.0
+forearm_plate_j3_bearing   solids=1 valid=True volume=  24.2 cm3  z  -19.0..  42.5  x  -17.0..  85.5  y   33.0..  45.0
 forearm_j4_cap             solids=1 valid=True volume=   7.7 cm3  z   51.1..  58.6  x  -28.5..  28.5  y  -28.5..  28.5
 axk3552_j4                 solids=1 valid=True volume=   4.6 cm3  z   56.1..  60.1  x  -26.0..  26.0  y  -26.0..  26.0
 forearm_roll_spacer        solids=1 valid=True volume=   7.2 cm3  z   52.1..  60.1  x  -17.4..  17.4  y  -17.4..  17.4
-forearm_roll_end_j4        solids=1 valid=True volume=  35.1 cm3  z   60.1.. 102.1  x  -28.5..  28.5  y  -28.5..  28.5
+forearm_roll_end_j4        solids=1 valid=True volume=  34.6 cm3  z   60.1.. 102.1  x  -28.5..  28.5  y  -28.5..  28.5
 forearm_body               solids=1 valid=True volume=  90.2 cm3  z   66.1.. 180.5  x  -23.0..  23.0  y  -23.0..  23.0
 forearm_lid                solids=1 valid=True volume=   9.5 cm3  z   72.1.. 174.5  x   19.0..  23.0  y  -16.0..  16.0
-wrist_j5_bracket           solids=1 valid=True volume=  67.0 cm3  z  144.5.. 248.5  x  -28.5..  28.5  y  -33.1..  33.5
+wrist_j5_bracket           solids=1 valid=True volume=  66.5 cm3  z  144.5.. 248.5  x  -28.5..  28.5  y  -33.1..  33.5
 rs00_j4                    solids=1 valid=True volume= 128.5 cm3  z    0.0..  52.1  x  -28.5..  28.5  y  -28.5..  28.5
 rs00_j5                    solids=1 valid=True volume= 128.5 cm3  z  191.5.. 248.5  x  -28.5..  28.5  y  -26.1..  26.1
 overlapping pairs: 0

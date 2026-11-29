@@ -3,7 +3,7 @@ sits between J1's front face and the turret fork. Print-and-try: nothing here is
 
 base_sleeve : sleeve round the J1 motor, square outside with rounded vertical edges and a round bore,
               open underneath, with an inward flange on top. The motor
-              goes in from below and hangs from its front face on the flange (6 countersunk M3);
+              goes in from below and hangs from its front face on the flange (6 M3 cap screws);
               its rear cap touches nothing. The flange's top is a pocket for the bearing's lower
               washer and needle cage. Windows on +/-X for the plugs, open to the bottom edge. A
               small rectangular foot bolts to a board the owner supplies.
@@ -18,10 +18,11 @@ j2_spacer   : that loose disc.
 The J2 motor's body is on the upper arm (links.upper_arm_parts), its rotor on the fork.
 
 Assembly order:
-1. J1 motor up into the sleeve from below; 6 x M3x8 countersunk down through the pocket floor into its front face.
+1. J1 motor up into the sleeve from below; 6 x M3x6 cap screws down through the pocket floor into its front face,
+   heads in counterbores 0.2 mm below the floor.
 2. Sleeve onto the board; plugs in through the windows.
 3. Lower washer and needle cage into the pocket; j1_spacer on the rotor; upper washer over the spacer.
-4. Fork: 6 x M3x16 down through the fork floor and the spacer into the J1 rotor.
+4. Fork: 6 x M3x18 down through the fork floor and the spacer into the J1 rotor.
 5. Press a 608 into the fork's +Y wall from inside. Sit j2_spacer on the J2 rotor, inside the arm plate's hole.
 6. Lower the upper arm (J2 motor already between its plates) straight into the fork.
 7. 6 long M4 through the -Y wall and j2_spacer into the J2 rotor; sleeve, washer and M3 from outside on +Y.
@@ -29,7 +30,7 @@ Assembly order:
 
 import math
 
-from build123d import Box, Circle, Cone, Cylinder, Polygon, Pos, RectangleRounded, Rot, extrude
+from build123d import Box, Circle, Cylinder, Polygon, Pos, RectangleRounded, Rot, extrude
 
 from parts import links as K
 import params as P
@@ -51,8 +52,8 @@ POCKET_R = P.THRUST_POCKET_D / 2.0  # 26.05
 # 1.5 mm of the 2 mm cage.
 POCKET_DEPTH = P.THRUST_STACK - P.RUN_CLEAR  # 2.5
 STATOR_SCREW_CIRCLE = 25.0  # J1 front face: 6 x M3 on a 50 mm circle, under the lower washer
-CSK_R, CSK_BELOW = K.M3_CSK_R, 0.2  # countersunk M3: cone's top radius 3.2, so a 6 mm head sits 0.2 below the pocket floor
-CSK_ACCESS_R = 3.4  # the screws sit 1 mm inside the pocket's wall: a scallop in the rim above each head
+CAP_HEAD_R, CAP_HEAD_SINK = K.CAP_HEAD_R, K.CAP_HEAD_SINK  # M3 cap heads (5.5 x 3) in counterbores, 0.2 below the pocket floor (as at J4)
+CAP_ACCESS_R = 3.4  # the screws sit 1 mm inside the pocket's wall: a scallop in the rim above each head
 WINDOW_W = 20.0  # plug window
 WINDOW_TOP = P.J1_STATOR_Z - 33.1  # 21.0 above the table (plugs sit at 5.9 .. 13.6)
 # Foot (owner, 2026-11-21): a rectangle with rounded corners, as deep (X) as the sleeve's diameter,
@@ -67,7 +68,7 @@ FLANGE_HOLE_X, FLANGE_HOLE_Y = 20.0, 42.0
 RIB_W, RIB_TOP = 24.0, 40.0
 
 # --- Turret fork (J2 frame: J2 axis along Y through the origin, Z up, J1 axis = Z)
-FORK_IN = K.PIVOT_IN  # 36.3, inner faces of the walls
+FORK_IN = K.PIVOT_IN  # 37.0, inner faces of the walls
 FORK_WALL_T = 8.0  # as the J5 carrier's legs: sinks M4 heads, holds a 7 mm bearing behind a lip
 FORK_HX = P.RS00_R  # 28.5: the fork is 57 mm wide at the floor, the motors' diameter
 # Round end of both walls (owner, 2026-11-21: all four sloping wall edges at the same slope, so rest
@@ -80,7 +81,7 @@ Z_FLOOR0 = Z_ROTOR + P.J1_SPACER_T  # -54.7, underside of the fork = top of the 
 Z_FLOOR1 = Z_FLOOR0 + P.TURRET_FLOOR_T  # -45.7: J2's plug swings clear of it (no trough)
 M4_R, M4_HEAD_R, M4_HEAD_SINK = 2.2, 3.8, 4.2
 M3_HEAD_R = 3.0
-ROTOR_HEAD_SINK = 4.0  # J1 rotor screws: 5 mm of floor under the head + 6.5 mm spacer, M3x16 goes 4.5 mm into the rotor (limit 5)
+ROTOR_HEAD_SINK = 3.5  # J1 rotor screws: 5.5 mm of floor under the head + 8 mm spacer, M3x18 goes 4.5 mm into the rotor (limit 5)
 SPACER_SHORT = W.SPACER_SHORT  # 0.3: the screws pull the drive wall in by this much
 SPACER_R = 17.0  # as the other rotor spacers
 SPACER_GUIDE_R = 17.45  # 34.9 mm: centres the cage and the upper washer (35 mm bores)
@@ -108,11 +109,10 @@ def base_sleeve():
     part = part - K._cyl_z(POCKET_R, z_seat, z_rim + 1)  # bearing pocket
     for s in (-1, 1):  # plug windows, open to the bottom edge
         part = part - Pos(s * (CUP_R_IN + CUP_WALL / 2), 0, WINDOW_TOP / 2 - 0.5) * Box(CUP_WALL + 4, WINDOW_W, WINDOW_TOP + 1)
-    h = CSK_R - K.SCREW_R
-    for x, y in _ring(6, STATOR_SCREW_CIRCLE, 0):  # J1 front face: 6 x M3 countersunk, heads under the lower washer
+    for x, y in _ring(6, STATOR_SCREW_CIRCLE, 0):  # J1 front face: 6 x M3 cap screws, heads in counterbores under the lower washer
         part = part - Pos(x, y, (z_face + z_seat) / 2) * Cylinder(K.SCREW_R, P.J1_SEAT_T + 2)
-        part = part - Pos(x, y, z_seat - h / 2) * Cone(K.SCREW_R, CSK_R, h)
-        part = part - Pos(x, y, (z_seat + z_rim) / 2 + 0.5) * Cylinder(CSK_ACCESS_R, POCKET_DEPTH + 1)
+        part = part - Pos(x, y, 0) * K._cyl_z(CAP_HEAD_R, z_seat - CAP_HEAD_SINK, z_seat + 0.5)
+        part = part - Pos(x, y, (z_seat + z_rim) / 2 + 0.5) * Cylinder(CAP_ACCESS_R, POCKET_DEPTH + 1)
     for x in (-FLANGE_HOLE_X, FLANGE_HOLE_X):
         for y in (-FLANGE_HOLE_Y, FLANGE_HOLE_Y):
             part = part - Pos(x, y, foot / 2) * Cylinder(FLANGE_HOLE_R, foot + 2)

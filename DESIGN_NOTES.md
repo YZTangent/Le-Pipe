@@ -245,7 +245,7 @@ commit 60eb749.
     both ends of the forearm) less 0.15. The body has the matching undercut socket cut into its side face, 0.15 mm clear on
     every face (untested in print), open at the body's end and blind at the other. The body's
     two overhanging edges are the tails; nothing stands proud of the body.
-  - Plate screws: still 4 per plate (owner), at x = +/-13.5 (were 11) beside the socket, 7.5 mm
+  - Plate screws: still 4 per plate (owner), at x = +/-13.5 (were 11; 12.6 since 2026-11-24) beside the socket, 7.5 mm
     from the seat's ends (were 6); rows 30 mm apart on the upper arm, 21 mm on the elbow, 17 mm on
     the J4 legs. Owner: no heat-set inserts; each M3 goes through the body's side wall into a hex
     nut pushed into a pocket from inside the body. Pocket: 5.7 mm across flats, 3 mm deep; wall
@@ -606,10 +606,79 @@ commit 60eb749.
     3 MPa at 5.5 N.m); the TPU covers and the gussets both act at 105 mm nominal, which touches first is
     not known; it is a hard stop, and nothing limits the speed or torque the motor meets it with.
 
+- 2026-11-24, cap screws only (owner: "i notice we have several counter sunk screwheads. i want hex head only";
+  branch explore/hex-head-screws, docs/changes/2026-11-24-hex-head-screws-requirement.md):
+  - Owner: ISO 4762 socket head cap screws in round counterbores (as forearm_j4_cap); heads stay flush, the parts
+    get thicker and their neighbours follow; the motors' own factory countersinks stay. No countersunk cutter is
+    left in parts/.
+  - base_sleeve flange 3.5 -> 5.0 mm (J1_SEAT_T, as J4_CAP_T): 6 x M3x6 (was M3x8 countersunk), 3.2 mm
+    counterbores, 1.8 mm under the heads, 4.2 mm into the stator; rim scallops kept. j1_spacer 6.5 -> 8.0; fork
+    floor head sink 4.0 -> 3.5 and J1 rotor screws M3x16 -> M3x18 (still 4.5 mm into the rotor). J2 axis
+    116.3 -> 117.8 mm.
+  - Upper-arm side plates 6 -> 8 mm (links.UA_PLATE_T; every other PLATE_T stays 6). Motor plates: 6 x M4 cap
+    screws, 4.2 mm counterbores, 3.8 mm under the heads (countersunk had 4.0 under the cone). Pivot plates: 4 x M3,
+    3.2 mm counterbores, 3.3 mm under the heads behind the 1.5 mm rear-cap pocket; plate at the clamp screw's
+    insert 5 -> 7 mm. PIVOT_IN 36.3 -> 38.3: turret fork 88.6 -> 92.6 mm across, j2_spacer 5.7 -> 7.7, elbow
+    plates and the J4 cup's seats 2 mm further out each side, elbow hub 2 mm longer. The long M4s through the
+    fork into J2 and the M4s through the elbow drive plate into J3 are 2 mm longer (lengths not listed before).
+  - grip_carrier ring 4.6 -> 6.1 mm (gripper_mech.GRIP_LIFT = 1.5): 8 x M3x8 cap screws, 3.2 mm counterbores,
+    2.9 mm under the heads (same as the countersink's straight part). Everything above the ring is 1.5 mm higher
+    (GRIP_RAIL_SEAT 12.6 -> 14.1): crank, rods, rail, carriages, blocks, fingers, end covers. The ring is 25 mm
+    radius (was 23, flush with the motor) and its bore 16.5 (was 17.5) so each counterbore keeps about 1.3 mm of
+    wall both sides. J5 axis -> fingertips 236.1 -> 237.6 mm.
+  - Checked: arm.py all 8 poses clear (0 clashes); body, dovetail, d405, j4_elbow, j5_fit, joint, roll,
+    rest_contact, assembly, j6_sweep checks rerun, no failures (j6 sweep: 0 clashes); a 5.5 x 3 head at each of the four sites cuts nothing
+    (scratch check). views/gripper_mech_view.py: overlap list and open stop numbers as before (grip_crank /
+    el05_grip 12 .. 113 mm3, pre-existing). loads.txt: moving mass 2984 -> 3029 g, payload at J2 0.82 -> 0.81 kg.
+  - Second round (owner: "for all the dovetails, the screw caps on the plates should be flushed in also"): the
+    four M3 lock screws of every dovetailed part now sit in 5.8 x 3.2 mm counterbores flush with its outer face:
+    upper-arm side plates (4.8 mm under the heads), elbow plates (2.8), roll legs of forearm_roll_end_j4 and
+    wrist_j5_bracket (2.3; owner: no thickening). The screws move in to x = +/-12.6 (were 13.5; owner chose 12.5, 12.6 so dovetail_check's 1.5 mm hole-to-socket minimum holds) so each
+    counterbore keeps 1.5 mm of wall at the 34 mm foot's edge; body holes, nut pockets and the J4 cup's holes
+    follow, 1.54 mm of body between hole and socket. Each screw is 3.2 mm shorter than before.
+    Checked: arm.py 0 clashes; body, dovetail, j4_elbow, j5_fit, assembly checks no failures; a 5.5 x 3 head
+    at the plate screws of each part type cuts nothing (scratch check).
+  - Third round (owner, 2026-11-26): upper-arm motor plates get a 2 mm x 45 deg chamfer (1 -> 3 -> 2 mm on render), and an R15 fillet where the tongue meets the taper to the motor lobe (links.PLATE_NECK_R, both motor and pivot plates) round the outside
+    face's outline (links.MOTOR_PLATE_CHAMFER; holes not chamfered). Upper-arm pivot plates: the 1.5 mm boss
+    to the 608's inner ring is off the plate, so its outside face is flat and prints face down. The stand-off is
+    a separate 12 mm ring at the bottom of the sleeve (links.pivot_ring, upper_arm_ring_j2 / _j3, one print
+    twice), 2.1 mm long, pressed into a 0.6 mm recess (0.05 mm larger radius) in the plate before the arm drops
+    into the fork; the clamp screw passes through it. On the sleeve itself it could not pass the 608's 8 mm bore.
+    Checked: arm.py 0 clashes; dovetail and rest_contact checks no failures; loads payload 0.81 kg.
+  - Fourth round (owner, 2026-11-26): upper-arm body is now a straight 55 x 55 mm box (UA_BODY_T = UA_BODY_W = 55,
+    no waist; was 46 x 57.6 at the seats narrowing to 46 x 46 in the middle). Each RS10P's 59.1 mm barrel is
+    centred on Y = 0 (RS10P_STATOR_Y = -29.55, was -28.8) and cups 2.05 mm into each 8 mm side plate (58 mm bore:
+    1.75 mm left under the M4 heads on the motor plate, 2.75 mm under the M3 heads on the pivot plate, 3.5 mm radial
+    rim round the 57 mm barrel). Upper-arm plate tongues widen from 34 to 43 mm (UA_HW = 21.5) to stay edge-to-edge
+    with the R6 body corners; lid widens from 32 to 41 mm. PIVOT_IN moves in from 38.3 to 37.0 (turret fork 90.0 mm
+    wide, forearm_j4_mount 74.0 mm, j2_spacer back to 5.7 mm). Forearm stays 46 x 46.
+    Checked: arm.py 0 clashes; body, dovetail, j4_elbow, rest_contact, j6_sweep checks 0 failures/clashes;
+    moving mass 3030 g, payload 0.81 kg.
+  - Not done at the merge into main (2026-11-29, owner): renders/ and exports/ still show the arm before this
+    whole entry and the next one; README numbers other than wrist-to-fingertips not revisited.
+
+- 2026-11-29, forearm turning body 55 x 55 (owner; branch explore/forearm-55 on top of explore/hex-head-screws;
+  PROTOTYPE, judged on renders):
+  - forearm_body: 55 x 55, straight, the upper arm's section (was 46 x 46). FA_BODY_T / FA_BODY_W.
+  - End pieces' legs stand outside the body now (were inside the 57 mm circle): 5.55 mm thick (5.5 before; owner:
+    not to be compromised; 6.0 drawn first), 43 mm wide (34), 2.35 mm under the M3 heads. forearm_roll_end_j4's
+    plate is 55 x 66.1.
+  - wrist_j5_bracket: the floor's underside starts on the body's own section (R6 corners included) and opens out
+    at 45 deg all round to the walls (BR_BLEND_H); before, it rounded in to the legs' width. Legs level with both
+    walls (owner): +Y wall 6 -> 7 mm (WALL_POS_T), so the J6 carrier's bearing leg is 1 mm further out and J5's
+    four rear-cap screws 1 mm longer; the walls' edge bevel is filled across the top of each leg. R3 fillet each
+    side of a leg where it meets the blend, built as a prism along Y (a kernel edge fillet fails there). No R3
+    foot fillets on this part's legs any more (the J4 end piece keeps them).
+  - Checked: arm.py 0 clashes, j6 sweep 0 clashes, j5_fit, assembly, dovetail, body checks no failures, all before
+    the bevel fill and the R3 fillets went in. loads, rest_contact, j4_elbow, d405, joint, roll checks not rerun
+    on this branch: their .txt files are from before the forearm change.
+  - Open: the J4 end piece still has a ledge beside its legs (plate wider than the body); the inside of both
+    bodies (ribs, three cable openings per end, lid short of the ends) is as before, owner wants it redone.
+
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
   rectangular one): J2's and J3's body-facing plugs point at the body's end wall, outside its cable opening;
-  the pivot plate is 5 mm thick at the clamp screw's insert; rest contact (J5 bracket on the
+  the pivot plate is 7 mm thick at the clamp screw's insert (5 before the 8 mm cap-screw plates); rest contact (J5 bracket on the
   shoulder) is missing: 5.5 mm gap when folded, see rest_contact.txt (6.95 mm before this change;
   elbow offset 66.5 - 32.5 plate end - 28.5 bracket end). Owner: fix on a later branch; no mated plugs in the clash list; nothing sized or load-checked.
 - Forearm: elbow bracket (66.5 mm offset) -> body -> J4 motor mount. Wrist bracket on J4's

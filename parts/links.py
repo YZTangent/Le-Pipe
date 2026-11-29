@@ -9,27 +9,39 @@ Link frame: long direction +Z, joint (pitch) axis along Y, thickness along X.
 Each body is a hollow box, ribbed inside. Its +X face (the one tucked between the two
 links when the arm is folded) has a flat lid set inside the rounded edges, screwed into inserts.
 Cable openings: both end walls, plus two slots in the lid and two in the opposite face.
-Screws: M3 through the body's wall into hex nuts in pockets inside it, for the plate screws; countersunk M4 into each RS10P's stator
-(motor plates), countersunk M3 into its rear cap (pivot plates), M4 into the J3 rotor (elbow).
+Screws: M3 through the body's wall into hex nuts in pockets inside it, for the plate screws; M4 cap screws into each RS10P's stator
+(motor plates), M3 cap screws into its rear cap (pivot plates), M4 into the J3 rotor (elbow). Every head sits in a round
+counterbore; no countersunk screws (owner, 2026-11-24).
 """
 
 import math
 
-from build123d import Axis, Box, Circle, Cone, Cylinder, Polygon, Pos, Rectangle, RectangleRounded, RegularPolygon, Rot, Solid, chamfer, extrude, fillet
+from build123d import Axis, Box, Circle, Cylinder, Polygon, Pos, Rectangle, RectangleRounded, RegularPolygon, Rot, Solid, chamfer, extrude, fillet
 
 import params as P
 
 # --- Section
-BODY_T = 46.0  # body thickness (X), both links; leaves room for the J4 bearing when folded
-# Both bodies are 2 x UA_SEAT = 57.6 mm wide at their plate seats (owner, 2026-11-21: no recess,
-# the plates lie on the body's own side faces), so that width is set by the RS10P's length.
-FA_BODY_W = 55.0  # forearm body width (Y)
+BODY_T = 46.0  # (historic) 46 mm section: still sets HW, the 34 mm feet of the elbow plates on the J4 cup
+# Owner, 2026-11-26: the upper-arm body is a straight 55 x 55 mm box (no waist). Each RS10P's 59.1 mm barrel is
+# centred on Y = 0 and cups 2.05 mm into each side plate (a 58 mm x 2.05 mm pocket round the 57 mm barrel).
+UA_BODY_T = 55.0
+UA_BODY_W = 55.0
+# Owner, 2026-11-29 (prototype): the forearm's turning body is the same 55 x 55 section as the upper arm (was 46 x 46).
+FA_BODY_T = 55.0  # forearm turning body thickness (X)
+FA_BODY_W = 55.0  # forearm turning body width (Y)
+# Its end pieces' legs keep their thickness (owner: not to be compromised; 5.5 before, inside the 57 mm circle) and now
+# stand outside the body: the J4 end plate is 55 (X) x 66.1 (Y).
+ROLL_LEG_T = 5.55  # owner, 2026-11-29: level with the J5 bracket's walls (both 33.05 from the axis); 2.35 mm under the M3 heads (2.3 on the old 5.5 mm legs)
 BEVEL = 6.0  # radius of the body's four long edges (owner, 2026-11-21: fillets; was a 45 deg bevel this size)
 HALF_T = BODY_T / 2.0
-HW = HALF_T - BEVEL  # 17, half width of the flat side face the plates sit on
+HW = HALF_T - BEVEL  # 17, half width of a 46 mm body's flat side face
+UA_HW = UA_BODY_T / 2.0 - BEVEL  # 21.5, half width of the 55 mm upper-arm body's flat side face
 
 # --- Plates
 PLATE_T = 6.0
+# Upper-arm side plates (owner, 2026-11-24: cap screws, no countersinks): 8 mm so the counterbored heads keep
+# 3.8 mm (M4, motor plate) and 3.3 mm (M3, pivot plate, behind the rear-cap pocket) of plate under them (was 6, countersunk).
+UA_PLATE_T = 8.0
 R_LOBE = P.RS10P_R + P.WALL  # 32.5, round end of every plate (sets the fold clearance)
 MOTOR_GAP = P.RS10P_R + P.RUN_CLEAR  # 30, body end stays this far from a housed motor axis
 UA_OVERLAP = 45.0
@@ -42,12 +54,15 @@ DT_FIT = 0.15  # air between the pin and the socket, on every face
 # Plate screws (owner, 2026-11-21): M3 through the body's side wall into a hex nut pushed into a
 # pocket from inside the body. No heat-set inserts.
 NUT_AF, NUT_H = 5.7, 3.0  # pocket for an M3 hex nut (5.5 across flats, 2.4 thick): across flats, depth
-M4_R, M4_CSK_R = 2.2, 4.2  # countersunk (flat head) M4: through hole, head
-M3_CSK_R = 3.2  # countersunk M3 head
+M4_R = 2.2  # M4 through hole
 M4_HEAD_R, M4_HEAD_SINK = 3.8, 4.2  # M4 cap head sunk flush
-# x = 13.5: beside the dovetail's socket (was 11). 7.5 from the seat's ends (was 6): the nut then clears the body's end wall.
-SCREW_R, SCREW_X, SCREW_END = 1.7, 13.5, 7.5
-REAR_RELIEF = P.RS10P_STATOR_Y + P.RS10P_BODY_L + P.RS10P_STATOR_Y  # 1.5: pocket in the pivot plate; the motor's rear cap seats on its floor (was 2.5, 1 mm of air)
+# x = 12.6: beside the dovetail's socket, 1.54 mm of body between them (dovetail_check wants 1.5) (was 13.5, and 11 before that; owner,
+# 2026-11-24: moved in so the flush cap heads keep 1.5 mm of wall at the 34 mm foot's edge). 7.5 from the seat's
+# ends (was 6): the nut then clears the body's end wall.
+SCREW_R, SCREW_X, SCREW_END = 1.7, 12.6, 7.5
+# Plate screws' M3 cap heads (5.5 x 3) sit flush in counterbores in every dovetailed plate, foot and leg (owner, 2026-11-24).
+PLATE_HEAD_R, PLATE_HEAD_SINK = 2.9, 3.2  # 5.8 mm: 1.5 mm of wall left at the foot's edge
+MOTOR_CUP_R = P.RS10P_R + 0.5  # 29: 58 mm cup in each upper-arm plate round the 57 mm motor barrel
 
 # --- Hollow body
 WALL_T = 4.0  # floor, lid top, end walls, side walls away from the plates
@@ -57,7 +72,7 @@ LID_LIP = 2.0  # ledge the lid panel rests on, all round
 LID_END = 6.0  # lid stops this far from each end of the body
 LID_SCREW_END = 14.0  # end lid screws, from the lid's end: their bosses sit between the two rows of plate-screw nuts
 SLOT_W, SLOT_L, SLOT_FROM_END = 14.0, 24.0, 16.0  # cable slots: start at the end wall (4..28 mm from the end)
-UA_WAIST_W = 46.0  # upper arm body width in the middle (ends stay UA_BODY_W)
+UA_WAIST_W = UA_BODY_W  # 55.0: straight end to end, no waist (owner, 2026-11-26)
 FA_WAIST_W = 41.0  # forearm body width in the middle (ends stay FA_BODY_W)
 # Between a wide stretch and the waist the width follows an S-curve, tangent to both, as long as
 # over TAPER (owner, 2026-11-21: 25 mm; 16 was too short, full length left no straight waist).
@@ -71,8 +86,9 @@ RIB_T, RIB_H, RIB_PITCH = 2.0, 4.0, 28.0
 CABLE_W, CABLE_H = 30.0, 26.0  # opening in each end wall (Y x X)
 
 # --- Upper arm, Y stations
-UA_SEAT = -P.RS10P_STATOR_Y  # 28.8, plate seat on the body = J3 stator face
-PIVOT_IN = UA_SEAT + PLATE_T + P.RUN_CLEAR  # 36.3, inner face of whatever straddles the upper arm (fork walls, elbow plates)
+UA_SEAT = UA_BODY_W / 2.0  # 27.5, plate seat on the 55 mm upper-arm body
+MOTOR_CUP_DEPTH = -P.RS10P_STATOR_Y - UA_SEAT  # 2.05: each plate cups the 59.1 mm motor barrel by this much
+PIVOT_IN = UA_SEAT + UA_PLATE_T + P.RUN_CLEAR  # 37.0, inner face of whatever straddles the upper arm (fork walls, elbow plates)
 
 # --- Off-side pivot at J2 and J3 (owner, 2026-11-21: same as the J5 coupling). A 608 bearing
 # (8 x 22 x 7) sits in the straddling part, pressed in from inside against a lip. The upper
@@ -81,7 +97,13 @@ PIVOT_IN = UA_SEAT + PLATE_T + P.RUN_CLEAR  # 36.3, inner face of whatever strad
 B608_BORE_R = 11.1  # pocket for the 22 mm outer ring
 B608_LIP_R = 9.0  # opening left by the 0.9 mm lip
 B608_W = 7.1
-PIVOT_BOSS_R = 6.0  # 12 mm boss against the inner ring
+PIVOT_BOSS_R = 6.0  # 12 mm stand-off ring against the inner ring
+# Owner, 2026-11-26: the pivot plate's outside face stays flat so it prints face down. The 1.5 mm stand-off to
+# the 608's inner ring is a separate 12 mm ring at the bottom of the sleeve, pressed into a shallow recess in the
+# plate (it goes on before the arm drops into the fork: a ring on the sleeve itself could not pass the 8 mm bore).
+PIVOT_RING_RECESS = 0.6  # recess in the plate's outside face that holds the ring
+PIVOT_RING_FIT = 0.05  # the recess is this much larger in radius: light press
+MOTOR_PLATE_CHAMFER = 2.0  # owner, 2026-11-26: 2 mm x 45 deg round the motor plates' outside face
 PIVOT_SLEEVE_R = 3.95  # 8 mm sleeve in the inner ring
 PIVOT_INSERT_R = 2.3  # M3 heat-set insert for the clamp screw
 
@@ -143,11 +165,9 @@ def _dt_pin(s, seat, za, zb, grow=0.0):
     return pin if s > 0 else Rot(0, 0, 180) * pin  # the section is symmetric about x = 0
 
 
-def _csk_y(shank_r, head_r, y_face, s, x, z):
-    """Cutter for a countersunk screw along Y: through hole 12 mm deep and a 90 deg cone, head flush with a face at y_face that points to s (+1/-1)."""
-    h = head_r - shank_r
-    cone = Pos(x, y_face - s * h / 2, z) * Rot(90, 0, 0) * (Cone(head_r, shank_r, h) if s > 0 else Cone(shank_r, head_r, h))
-    return cone + _cyl_y(shank_r, y_face - s * 12, y_face + s, x, z) + _cyl_y(head_r, y_face, y_face + s, x, z)
+def _cbore_y(shank_r, head_r, sink, y_face, s, x, z):
+    """Cutter for a cap screw along Y: through hole 14 mm deep and a round counterbore sink deep, into a face at y_face that points to s (+1/-1)."""
+    return _cyl_y(shank_r, y_face - s * 14, y_face + s, x, z) + _cyl_y(head_r, y_face - s * sink, y_face + s, x, z)
 
 
 def _ring(n, radius, start):
@@ -164,6 +184,7 @@ def _cyl_x(radius, xa, xb, y, z):
 
 
 PLATE_CORNER_R = 6.0  # every square corner of a plate's outline is rounded to this
+PLATE_NECK_R = 15.0  # owner, 2026-11-26: fillet where a plate's tongue meets the taper to the motor lobe
 
 
 def _round_corners(part, corners, r=PLATE_CORNER_R):
@@ -175,27 +196,30 @@ def _round_corners(part, corners, r=PLATE_CORNER_R):
     return part
 
 
-def _plate_sketch(a, ov):
+def _plate_sketch(a, ov, hw=HW):
     """Round lobe at the joint axis (origin), tangent taper, tongue from z = a to a + ov."""
-    d = math.hypot(HW, a)
-    ang = math.atan2(a, HW) - math.acos(R_LOBE / d)
+    d = math.hypot(hw, a)
+    ang = math.atan2(a, hw) - math.acos(R_LOBE / d)
     tx, tz = R_LOBE * math.cos(ang), R_LOBE * math.sin(ang)
-    taper = Polygon((tx, tz), (HW, a), (-HW, a), (-tx, tz), align=None)
-    return Circle(R_LOBE) + taper + Pos(0, a + ov / 2) * Rectangle(2 * HW, ov)
+    taper = Polygon((tx, tz), (hw, a), (-hw, a), (-tx, tz), align=None)
+    return Circle(R_LOBE) + taper + Pos(0, a + ov / 2) * Rectangle(2 * hw, ov)
 
 
-def _side_plate(s, a, ov, seat, inner):
-    """Plate on side s (+1/-1). Sits on the body at |y| = seat; flat part starts at |y| = inner."""
-    y_in, y_out = s * inner, s * (inner + PLATE_T)
-    plate = _prism(_plate_sketch(a, ov), y_in, y_out)
-    tongue = Pos(0, a + ov / 2) * Rectangle(2 * HW, ov)
+def _side_plate(s, a, ov, seat, inner, t=PLATE_T, hw=HW):
+    """Plate on side s (+1/-1), t thick. Sits on the body at |y| = seat; flat part starts at |y| = inner."""
+    y_in, y_out = s * inner, s * (inner + t)
+    plate = _prism(_plate_sketch(a, ov, hw), y_in, y_out)
+    tongue = Pos(0, a + ov / 2) * Rectangle(2 * hw, ov)
     if inner > seat + 1e-6:  # stepped plate: pad between the body and the flat part
         plate = plate + _prism(tongue, s * seat, y_in)
     plate = plate + _dt_pin(s, seat, a, a + ov - DT_FIT)  # stops just short of the socket's blind end
     for x in (-SCREW_X, SCREW_X):
         for z in (a + SCREW_END, a + ov - SCREW_END):
-            plate = plate - _cyl_y(SCREW_R, s * seat, s * (inner + PLATE_T + 1), x, z)
-    return _round_corners(plate, [(-HW, a + ov, -1, 1), (HW, a + ov, 1, 1)])
+            plate = plate - _cyl_y(SCREW_R, s * seat, s * (inner + t + 1), x, z)
+            plate = plate - _cyl_y(PLATE_HEAD_R, s * (inner + t - PLATE_HEAD_SINK), s * (inner + t + 1), x, z)
+    plate = _round_corners(plate, [(-hw, a + ov, -1, 1), (hw, a + ov, 1, 1)])
+    neck = [e for e in plate.edges().filter_by(Axis.Y) if abs(abs(e.center().X) - hw) < 0.05 and abs(e.center().Z - a) < 0.05]
+    return fillet(neck, PLATE_NECK_R) if neck else plate
 
 
 def _blend(za, zb, wa, wb, n=None):
@@ -214,7 +238,7 @@ def _slot_x(x_mid, x_size, z, width, length, r):
     return cut
 
 
-def _body(half_w, waist_half, z0, z1, zones, wide=(), end_open=(True, True)):
+def _body(half_w, waist_half, z0, z1, zones, wide=(), end_open=(True, True), half_t=HALF_T):
     """Hollow bevelled box z0..z1 with a lid inset in its +X face. Returns (body, lid).
 
     zones: plate seats, each (a, b) at the full width, or (a, b, half_width) for a seat on a
@@ -258,9 +282,9 @@ def _body(half_w, waist_half, z0, z1, zones, wide=(), end_open=(True, True)):
     for i in range(len(layout)):
         for za, zb, wa, wb in pieces(i):
             if wa == wb:
-                outer = add(outer, _round_solid(za, zb, HALF_T, wa, BEVEL))
+                outer = add(outer, _round_solid(za, zb, half_t, wa, BEVEL))
             else:
-                outer = add(outer, Solid.make_loft([_round_wire(z, HALF_T, w, BEVEL) for z, w in _blend(za, zb, wa, wb)]))
+                outer = add(outer, Solid.make_loft([_round_wire(z, half_t, w, BEVEL) for z, w in _blend(za, zb, wa, wb)]))
     for a, b, kind, hw, st in layout:  # dovetail socket on both sides of each seat
         if kind != "zone":
             continue
@@ -272,7 +296,7 @@ def _body(half_w, waist_half, z0, z1, zones, wide=(), end_open=(True, True)):
     # inside is a rectangle; all the extra width at the plate seats is solid wall for the
     # dovetail). It only narrows where a seat's wall would otherwise be thinner than PLATE_WALL
     # (the forearm's J4 end, which sits on the waist's own width).
-    in_t, hw_waist = HALF_T - WALL_T, waist_half - WALL_T
+    in_t, hw_waist = half_t - WALL_T, waist_half - WALL_T
     corner = BEVEL - 2 * WALL_T + WALL_T * math.sqrt(2)  # inside corners: 45 deg, 4 mm from the waist's rounded edge
     start, end = z0 + WALL_T, z1 - WALL_T
     runs = []  # (za, zb, half width), neighbours of equal width merged
@@ -293,7 +317,7 @@ def _body(half_w, waist_half, z0, z1, zones, wide=(), end_open=(True, True)):
     # Lid: plain rectangular panel in the +X face, as wide as fits inside the waist's rounded edges, on a ledge.
     lz0, lz1 = z0 + LID_END, z1 - LID_END
     half_wall = WALL_T / 2
-    x_mid = HALF_T - half_wall  # panel above, plug below
+    x_mid = half_t - half_wall  # panel above, plug below
     lid_half = waist_half - BEVEL - LID_MARGIN
 
     def lid_shape(x_centre, x_size, inset):
@@ -330,7 +354,7 @@ def _body(half_w, waist_half, z0, z1, zones, wide=(), end_open=(True, True)):
             boss = Pos(0, 0, z - 4) * extrude(Polygon(*side, align=None), 8)
             body = body + (boss & cavity)
             body = body - _cyl_x(2.0, in_t - 8, in_t, s * y, z)
-            lid = lid - _cyl_x(SCREW_R, in_t - 1, HALF_T + 1, s * y, z)
+            lid = lid - _cyl_x(SCREW_R, in_t - 1, half_t + 1, s * y, z)
 
     # Lid screws: one pair at each end, one pair at the middle of each waist, all on one line each side.
     lid_screw_y = lid_half - 4.0
@@ -352,14 +376,20 @@ def _body(half_w, waist_half, z0, z1, zones, wide=(), end_open=(True, True)):
                     body = body - _prism(Pos(x, z) * nut, s * (y_in - 3), s * (y_in + NUT_H))
     # Cable slots near each end, in the lid and in the floor opposite it.
     for z in (z0 + SLOT_FROM_END, z1 - SLOT_FROM_END):
-        lid = lid - _slot_x(HALF_T - WALL_T / 2, WALL_T + 2, z, SLOT_W, SLOT_L, SLOT_CORNER_R)
-        body = body - _slot_x(-HALF_T + WALL_T / 2, WALL_T + 2, z, SLOT_W, SLOT_L, SLOT_CORNER_R)
+        lid = lid - _slot_x(half_t - WALL_T / 2, WALL_T + 2, z, SLOT_W, SLOT_L, SLOT_CORNER_R)
+        body = body - _slot_x(-half_t + WALL_T / 2, WALL_T + 2, z, SLOT_W, SLOT_L, SLOT_CORNER_R)
     return body, lid
 
 
 def _far_end(length):
     """Places an end-local part (tongue toward +Z) at the far joint, tongue toward -Z."""
     return Pos(0, 0, length) * Rot(0, 180, 0)
+
+
+def pivot_ring(x=0.0, z=0.0):
+    """12 mm stand-off ring between the pivot plate and the 608's inner ring, at the bottom of the sleeve; the clamp screw passes through it."""
+    y0 = UA_SEAT + UA_PLATE_T - PIVOT_RING_RECESS
+    return _cyl_y(PIVOT_BOSS_R, y0, PIVOT_IN, x, z) - _cyl_y(SCREW_R, y0 - 1, PIVOT_IN + 1, x, z)
 
 
 def pivot_sleeve(x=0.0, z=0.0):
@@ -383,19 +413,24 @@ def upper_arm_parts(explode: float = 0.0) -> list:
     """
     L = P.UPPER_ARM_L
     z0, z1 = MOTOR_GAP, L - MOTOR_GAP
-    body, lid = _body(UA_SEAT, UA_WAIST_W / 2, z0, z1, [(z0, z0 + UA_OVERLAP), (z1 - UA_OVERLAP, z1)])
+    body, lid = _body(UA_SEAT, UA_WAIST_W / 2, z0, z1, [(z0, z0 + UA_OVERLAP), (z1 - UA_OVERLAP, z1)], half_t=UA_BODY_T / 2)
 
-    motor = _side_plate(-1, MOTOR_GAP, UA_OVERLAP, UA_SEAT, UA_SEAT)
-    motor = motor - _cyl_y(20.0, -UA_SEAT + 1, -UA_SEAT - PLATE_T - 1)  # rotor (and the loose disc on it) passes through
-    for x, z in _ring(6, 25.5, 30):  # RS10P stator: 6 x M4 on a 51 mm circle, countersunk flush (1.5 mm to the part that straddles)
-        motor = motor - _csk_y(M4_R, M4_CSK_R, -UA_SEAT - PLATE_T, -1, x, z)
-    pivot = _side_plate(1, MOTOR_GAP, UA_OVERLAP, UA_SEAT, UA_SEAT)
-    pivot = pivot - _cyl_y(P.RS10P_R + 0.5, UA_SEAT - 1, UA_SEAT + REAR_RELIEF)  # room for the motor's rear cap
-    pivot = pivot + _cyl_y(PIVOT_BOSS_R, UA_SEAT + PLATE_T - 0.5, PIVOT_IN)  # boss up to the 608's inner ring
-    pivot = pivot - _cyl_y(PIVOT_INSERT_R, UA_SEAT + REAR_RELIEF - 1, PIVOT_IN + 1)  # insert for the clamp screw
-    for x, z in _ring(4, 19.0, 45):  # RS10P rear cap: 4 x M3 on a 38 mm circle, countersunk flush
-        pivot = pivot - _csk_y(SCREW_R, M3_CSK_R, UA_SEAT + PLATE_T, 1, x, z)
+    motor = _side_plate(-1, MOTOR_GAP, UA_OVERLAP, UA_SEAT, UA_SEAT, UA_PLATE_T, hw=UA_HW)
+    y_face = -UA_SEAT - UA_PLATE_T  # outside face, away from the motor
+    face = max((f for f in motor.faces() if abs(f.center().Y - y_face) < 1e-6 and abs(abs(f.normal_at().Y) - 1) < 1e-6), key=lambda f: f.area)
+    motor = chamfer(face.outer_wire().edges(), MOTOR_PLATE_CHAMFER)
+    motor = motor - _cyl_y(MOTOR_CUP_R, -UA_SEAT + 1, P.RS10P_STATOR_Y)  # 2.05 mm cup round the motor's front end
+    motor = motor - _cyl_y(20.0, -UA_SEAT + 1, -UA_SEAT - UA_PLATE_T - 1)  # rotor (and the loose disc on it) passes through
+    for x, z in _ring(6, 25.5, 30):  # RS10P stator: 6 x M4 cap screws on a 51 mm circle, heads sunk flush (1.5 mm to the part that straddles)
+        motor = motor - _cbore_y(M4_R, M4_HEAD_R, M4_HEAD_SINK, -UA_SEAT - UA_PLATE_T, -1, x, z)
+    pivot = _side_plate(1, MOTOR_GAP, UA_OVERLAP, UA_SEAT, UA_SEAT, UA_PLATE_T, hw=UA_HW)
+    pivot = pivot - _cyl_y(MOTOR_CUP_R, UA_SEAT - 1, UA_SEAT + MOTOR_CUP_DEPTH)  # 2.05 mm cup: the motor's rear cap seats on its floor
+    pivot = pivot - _cyl_y(PIVOT_BOSS_R + PIVOT_RING_FIT, UA_SEAT + UA_PLATE_T - PIVOT_RING_RECESS, UA_SEAT + UA_PLATE_T + 1)  # recess for the stand-off ring
+    pivot = pivot - _cyl_y(PIVOT_INSERT_R, UA_SEAT + MOTOR_CUP_DEPTH - 1, PIVOT_IN + 1)  # insert for the clamp screw
+    for x, z in _ring(4, 19.0, 45):  # RS10P rear cap: 4 x M3 cap screws on a 38 mm circle, heads sunk flush
+        pivot = pivot - _cbore_y(SCREW_R, CAP_HEAD_R, CAP_HEAD_SINK, UA_SEAT + UA_PLATE_T, 1, x, z)
     sleeve = pivot_sleeve()
+    ring = pivot_ring()
 
     # Exploded: the plates slide off their dovetails along the link; the sleeves also move out along Y.
     off2, off3 = Pos(0, 0, -explode), Pos(0, 0, explode)
@@ -410,15 +445,17 @@ def upper_arm_parts(explode: float = 0.0) -> list:
         ("upper_arm_plate_j3_pivot", off3 * far * pivot, "Goldenrod"),
         ("upper_arm_sleeve_j2", off2 * side * sleeve, "Peru"),
         ("upper_arm_sleeve_j3", off3 * side * far * sleeve, "Peru"),
+        ("upper_arm_ring_j2", off2 * side * ring, "Peru"),
+        ("upper_arm_ring_j3", off3 * side * far * ring, "Peru"),
     ]
 
 
 # --- Forearm (fixed to the J3 output). Frame: forearm axis = Z, J3 axis at x = +ELBOW_OFFSET.
-ELBOW_IN = PIVOT_IN  # 36.3, inner face of the elbow plates
+ELBOW_IN = PIVOT_IN  # 37.0, inner face of the elbow plates
 ELBOW_OV = 36.0  # as long as the J4 joint's legs (owner: 45 looked far too big next to them)
 J4_JOINT_T = 6.0  # plate of the turning body's end pieces
 J4_JOINT_OV = 36.0  # how far their two legs run along the body
-J4_JOINT_X = HW  # 17, half width of the two panels: the flat part of the body's side face
+J4_JOINT_X = UA_HW  # 21.5, half width of the two legs: the flat part of the 55 mm body's side face
 ELBOW_LOBE_DRIVE = 23.0  # elbow drive plate: round end, 46 mm (the six M4 heads on the J3 rotor need 35; owner: a little bigger than 42)
 ELBOW_LOBE_BEARING = 19.0  # elbow bearing plate: round end, 38 mm, round the 608 bearing (22 mm); was 34
 ELBOW_BEARING_T = 8.0  # thickness round the 608 (7 mm bearing + lip); the rest of the plate stays PLATE_T
@@ -468,6 +505,7 @@ def _elbow_plate(s, lobe_r, seat=None):
     for x in (-SCREW_X, SCREW_X):
         for z in (SCREW_END, ov - SCREW_END):
             plate = plate - _cyl_y(SCREW_R, s * seat, s * (ELBOW_IN + PLATE_T + 1), x, z)
+            plate = plate - _cyl_y(PLATE_HEAD_R, s * (ELBOW_IN + PLATE_T - PLATE_HEAD_SINK), s * (ELBOW_IN + PLATE_T + 1), x, z)
     return plate
 
 
@@ -478,7 +516,7 @@ CAP_HEAD_R, CAP_HEAD_SINK = 3.0, 3.2  # M3 cap heads, 0.2 below the bearing seat
 ROLL_SPACER_R = 17.4  # spacer on the J4 rotor; the bearing's 35 mm bore runs on it
 
 
-CUP_SEAT = ELBOW_IN  # 36.3: the elbow plates lie flat on the cup's two seats, no pad under them
+CUP_SEAT = ELBOW_IN  # 37.0: the elbow plates lie flat on the cup's two seats, no pad under them
 CUP_BASE_CHAMFER = 2.0  # 45 deg, all round the cup's underside
 CUP_SEAT_FILLET = 3.0  # radius where each seat's side face runs into the round wall
 CUP_WINDOW_W = 20.0  # width of the slot in the cup wall for each of J4's two plugs (+/-X), from the floor to the rim
@@ -550,20 +588,21 @@ def _foot_fill(w, r, under_r):
     return [(w, zc), (w, 0.0)] + under + arc
 
 
-def add_roll_legs(part, ov, clip=None, under_r=0.0):
+def add_roll_legs(part, ov, clip=None, under_r=0.0, foot=True):
     """Add the two legs that hold a part on an end of the forearm's turning body. Drawn with the
     body's end face at z = 0 and the body below: a leg on each of the body's Y faces, 34 x 5.5 mm
     in section right up to the part (owner: no neck), ov long, with one dovetail pin and four M3
-    holes; an R3 fillet at the foot of each leg's two side faces, tangent to the part's underside
+    holes, heads in counterbores flush with the leg's outer face; an R3 fillet at the foot of each leg's two side faces, tangent to the part's underside
     (flat, or rounded with radius under_r where it meets the leg) and kept inside clip if given (a
     solid with the outline of the part's underside); the inside corner against the body stays
     square, so the body's plain end face sits flush in it. Printed on its side (owner: the screws'
     axes lie in the bed plane), every layer is a U of the part and its two legs."""
-    R, half, w, r = P.RS00_R, UA_WAIST_W / 2, J4_JOINT_X, ROLL_NECK_R
+    half, w, r = FA_BODY_W / 2, J4_JOINT_X, ROLL_NECK_R
+    R = half + ROLL_LEG_T  # 33.05: the legs' outer faces
     leg = Pos(0, 0, -ov) * extrude(Pos(0, (half + R) / 2) * Rectangle(2 * w, R - half), ov)
     leg = _round_corners(leg, [(-w, -ov, -1, -1), (w, -ov, 1, -1)])
     pts = _foot_fill(w, r, under_r)
-    for side in (pts, [(-x, z) for x, z in reversed(pts)]):
+    for side in (pts, [(-x, z) for x, z in reversed(pts)]) if foot else ():  # foot=False: plain legs, no fillet at their feet
         # Extruded both ways from the leg's mid-plane: a polygon's winding decides which way a one-sided extrude goes.
         fill = Pos(0, (half + R) / 2, 0) * Rot(90, 0, 0) * extrude(Polygon(*side, align=None), (R - half) / 2, both=True)
         leg = leg + (fill if clip is None else fill & clip)
@@ -573,6 +612,7 @@ def add_roll_legs(part, ov, clip=None, under_r=0.0):
         for x in (-SCREW_X, SCREW_X):
             for z in (-ov + SCREW_END, -SCREW_END - J4_JOINT_FILLET):
                 part = part - _cyl_y(SCREW_R, s * (half - 1), s * (R + 1), x, z)
+                part = part - _cyl_y(PLATE_HEAD_R, s * (R - PLATE_HEAD_SINK), s * (R + 1), x, z)
     return part
 
 
@@ -584,8 +624,8 @@ def _roll_end(ov):
     face and the 57 mm circle over the bearing, and the legs' outer faces are flush with it.
     Six M3 cap screws into the rotor's 27 mm circle, heads in round counterbores on the body side
     (owner, 2026-11-22: round, now that the wrist end is a different part and needs no nuts here)."""
-    t, R, half = J4_JOINT_T, P.RS00_R, UA_WAIST_W / 2
-    outline = RectangleRounded(2 * R, 2 * R, R - half + BEVEL)
+    t = J4_JOINT_T
+    outline = RectangleRounded(FA_BODY_T, FA_BODY_W + 2 * ROLL_LEG_T, BEVEL)  # 55 x 66.1: the body's section, plus the two legs on +/-Y
     part = add_roll_legs(extrude(outline, t), ov, clip=Pos(0, 0, -ROLL_NECK_R) * extrude(outline, ROLL_NECK_R))
     for x, y in _ring(6, 13.5, 30):
         part = part - Pos(x, y, t / 2) * Cylinder(SCREW_R, t + 2)
@@ -629,14 +669,15 @@ def forearm_roll_parts() -> list:
     Returns [(label, solid, colour)]."""
     z0 = P.J4_HUB_Z + J4_JOINT_T  # 66.1, body's lower end
     z1 = P.WRIST_BASE_Z  # 175.5, body's upper end: the J5 bracket's floor sits on it
-    half, ov = UA_WAIST_W / 2, J4_JOINT_OV
+    half, ov = FA_BODY_W / 2, J4_JOINT_OV
     near, far = SCREW_END + J4_JOINT_FILLET, ov - SCREW_END
     body, lid = _body(
-        UA_SEAT,
+        half,
         half,
         z0,
         z1,
         [(z0, z0 + ov, half, (z0 + near, z0 + far)), (z1 - ov, z1, half, (z1 - far, z1 - near))],
+        half_t=FA_BODY_T / 2,
         end_open=(False, True),  # J4 end: covered by the end piece; wrist end: the J5 plug's cable comes down through it
     )
     end = _roll_end(ov)

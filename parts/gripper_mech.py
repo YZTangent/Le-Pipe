@@ -21,7 +21,8 @@ P.GRIP_MOTOR_CLOCK in L6, so in this frame it sits at MOTOR_ANGLE and the carrie
 holes are turned by that angle.
 
 Assembly order:
-1. grip_carrier -> motor front face: 8 x M3x8 countersunk (flush: the crank sweeps over them).
+1. grip_carrier -> motor front face: 8 x M3x8 cap screws, heads in counterbores 0.2 mm under the ring's top (the crank
+   sweeps over them).
    The gusset on the side of each rail arm is the crank's stop at full open.
 2. grip_crank -> rotor: 3 x M4x8, heads sunk; the rotor's three pins in their holes.
 3. Rail -> carrier arms: 4 x M2 per arm. Carriages on the rail.
@@ -37,7 +38,7 @@ Assembly order:
 
 import math
 
-from build123d import Axis, Box, Circle, Cone, Cylinder, Plane, Polygon, Pos, RectangleRounded, Rot, extrude, fillet
+from build123d import Axis, Box, Circle, Cylinder, Plane, Polygon, Pos, RectangleRounded, Rot, extrude, fillet
 
 import lib.mgn7c_linear_guide as G
 import params as P
@@ -56,20 +57,27 @@ PHI_CLOSED = 180.0 - PHI_OPEN
 ROD_L = math.hypot(CAR_X0 + STROKE / 2, PIN_Y - CRANK_R * math.sin(math.radians(PHI_OPEN)))
 
 # --- Heights above the motor face (Maker Arm values unless noted)
-Z_RING = 4.6  # top of the carrier ring and of the low part of the arms
-Z_CRANK0, Z_CRANK1 = 5.6, 10.6  # crank bar (worked out: between the ring and the rods)
-Z_ROD0, Z_ROD1 = 11.6, 17.6  # rods, beside the rail
+# Owner, 2026-11-24: cap screws, no countersinks. The ring is 1.5 mm thicker than the Maker Arm's 4.6 so
+# the eight counterbored M3 heads keep 2.9 mm of ring under them, and everything above it is 1.5 mm higher.
+GRIP_LIFT = 1.5
+Z_RING = 4.6 + GRIP_LIFT  # 6.1: top of the carrier ring and of the low part of the arms
+Z_CRANK0, Z_CRANK1 = 5.6 + GRIP_LIFT, 10.6 + GRIP_LIFT  # crank bar (worked out: between the ring and the rods)
+Z_ROD0, Z_ROD1 = 11.6 + GRIP_LIFT, 17.6 + GRIP_LIFT  # rods, beside the rail
 Z_SEAT = P.GRIP_RAIL_SEAT  # rail seat
 Z_STOP = Z_SEAT + 5.0  # end stops, a little above the rail's top
-Z_CAR_TOP = Z_SEAT + G.CAR_TOP  # 20.6
-Z_BLOCK0, Z_BLOCK1 = 18.1, 28.6  # jaw mount block
-Z_BLOCK_THIN = 22.0  # underside of the block on the side away from its rod: the other jaw's
+Z_CAR_TOP = Z_SEAT + G.CAR_TOP  # 22.1
+Z_BLOCK0, Z_BLOCK1 = 18.1 + GRIP_LIFT, 28.6 + GRIP_LIFT  # jaw mount block
+Z_BLOCK_THIN = 22.0 + GRIP_LIFT  # underside of the block on the side away from its rod: the other jaw's
 #                      crank pin head passes under it when the jaws are closed
 FINGER_L = P.JAW_L  # owner (Maker Arm: 80), from the block's top face to the tip
 
 # --- Plan sizes
 R_MOTOR = E.STATOR_HOUSING_RADIUS  # 23
-R_BORE = 17.5  # carrier ring bore, round the rotor (15) and its hub
+# The ring stands 2 mm proud of the motor (was flush) and its bore is 1 mm smaller (was 17.5), so each
+# counterbore (17.8 .. 23.7 mm from the axis) keeps about 1.3 mm of wall on both sides.
+R_RING = R_MOTOR + 2.0  # 25
+R_BORE = 16.5  # carrier ring bore: 1.5 mm round the crank's hub (15) on the rotor
+CARRIER_HEAD_R, CARRIER_HEAD_SINK = 2.95, 3.2  # counterbores for the eight M3 cap heads (5.5 x 3)
 ARM_HALF_W = 6.0
 X_ARM_UP = 24.0  # the arms step up to the rail seat from here out; the crank bar reaches 21.6
 X_STOP = RAIL_L / 2
@@ -99,7 +107,7 @@ COVER_END = 4.0  # TPU beyond the end stop: the bumper
 COVER_TOP = 3.4  # TPU over the end stop
 COVER_X0 = 64.0  # inner end of the sleeve part
 COVER_TALL_X0 = X_STOP  # the tall part's inner face: the jaw block lands flat on it when fully open (owner: snug)
-COVER_SLEEVE_Z1 = 11.0  # the sleeve's side walls stop below the rods (11.6) and the carriages (14.1)
+COVER_SLEEVE_Z1 = 11.0 + GRIP_LIFT  # 12.5: the sleeve's side walls stop below the rods (13.1) and the carriages (15.6)
 COVER_FIT = 0.1  # air between the cover and the arm
 COVER_R = 3.0  # fillet on the outside edges (owner: aggressive). The two faces that look at the
 #                mechanism (the sleeve's top and the tall part's inner face) keep square edges (owner)
@@ -175,8 +183,8 @@ def _rounded_box(x0, x1, y0, y1, z0, z1, r):
 def carrier():
     """Ring on the motor's front face + two arms carrying the rail."""
     x_fair = 45.0  # the ring fairs into the arms out to here
-    plan = Circle(R_MOTOR) + Polygon(
-        (0, R_MOTOR), (x_fair, ARM_HALF_W), (x_fair, -ARM_HALF_W), (0, -R_MOTOR),
+    plan = Circle(R_RING) + Polygon(
+        (0, R_RING), (x_fair, ARM_HALF_W), (x_fair, -ARM_HALF_W), (0, -R_RING),
         (-x_fair, -ARM_HALF_W), (-x_fair, ARM_HALF_W), align=None,
     )
     part = extrude(plan, Z_RING, dir=(0, 0, 1))
@@ -189,10 +197,10 @@ def carrier():
         part = part + Rot(0, 0, turn) * _open_stop()
     part = part - _cyl(R_BORE, -1, Z_RING + 1)
     c, sn = math.cos(math.radians(MOTOR_ANGLE)), math.sin(math.radians(MOTOR_ANGLE))
-    for mx, my in E.STATOR_FRONT_MOUNT_HOLES_XY:  # 8 x M3 countersunk, flush; the motor is clocked
+    for mx, my in E.STATOR_FRONT_MOUNT_HOLES_XY:  # 8 x M3 cap screws, heads sunk flush; the motor is clocked
         x, y = c * mx - sn * my, sn * mx + c * my
         part = part - _cyl(M3_R, -1, Z_RING + 1, x, y)
-        part = part - Pos(x, y, Z_RING - 0.85) * Cone(M3_R, 3.1, 1.7)
+        part = part - _cyl(CARRIER_HEAD_R, Z_RING - CARRIER_HEAD_SINK, Z_RING + 1, x, y)
     for x in G.rail_hole_xs(RAIL_L):  # rail screws
         if abs(x) > X_ARM_UP + 2:
             part = part - _cyl(M2_R - 0.2, -1, Z_SEAT + 1, x, 0)
