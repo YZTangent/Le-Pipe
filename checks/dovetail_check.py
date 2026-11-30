@@ -50,16 +50,16 @@ fa = {label: solid for label, solid, _ in links.forearm_parts()}  # fixed half: 
 fr = {label: solid for label, solid, _ in links.forearm_roll_parts()}  # turning half: body, its J4 end piece
 fr_z0, fr_z1 = P.J4_HUB_Z + links.J4_JOINT_T, P.WRIST_BASE_Z
 w4 = {label: Pos(0, 0, fr_z1) * solid for label, solid, _ in wrist.j5_bracket_parts()}  # J5 bracket, on the body's upper end
-X = (-links.SCREW_X, links.SCREW_X)
-rows = lambda z_a, z_b: [(x, z) for x in X for z in (z_a, z_b)]  # noqa: E731
+# Screws on the two 55 mm bodies sit further out than those on the J4 cup's 34 mm feet (owner, 2026-11-30).
+rows = lambda z_a, z_b, sx=links.BODY_SCREW_X: [(x, z) for x in (-sx, sx) for z in (z_a, z_b)]  # noqa: E731
 ua_rows_j2 = rows(links.MOTOR_GAP + links.SCREW_END, links.MOTOR_GAP + links.UA_OVERLAP - links.SCREW_END)
 ua_rows_j3 = [(x, L - z) for x, z in ua_rows_j2]
-elbow_rows = rows(links.SCREW_END, links.ELBOW_OV - links.SCREW_END)
-end_near, end_far = links.SCREW_END + links.J4_JOINT_FILLET, links.J4_JOINT_OV - links.SCREW_END
+elbow_rows = rows(links.SCREW_END, links.ELBOW_OV - links.SCREW_END, links.SCREW_X)
+end_near, end_far = links.SCREW_END, links.J4_JOINT_OV - links.SCREW_END
 end_rows_j4 = rows(fr_z0 + end_near, fr_z0 + end_far)
 end_rows_wrist = rows(fr_z1 - end_far, fr_z1 - end_near)
 # Inside face of the wall each screw goes through (its nut pocket is cut into that face).
-UA_WALL_IN = links.UA_WAIST_W / 2 - links.WALL_T  # upper-arm cavity wall
+UA_WALL_IN = links.UA_BODY_W / 2 - links.WALL_T  # upper-arm cavity wall
 FA_WALL_IN = links.FA_BODY_W / 2 - links.WALL_T  # forearm cavity wall
 BODY_IN = min(UA_WALL_IN, SEAT - links.PLATE_WALL)  # upper-arm wall behind a plate seat
 WAIST_IN = min(FA_WALL_IN, links.FA_BODY_W / 2 - links.PLATE_WALL)  # forearm wall behind a seat
@@ -76,16 +76,22 @@ JOINTS = [
     ("wrist_j5_bracket", w4, "forearm_body", fr, 1, links.J4_JOINT_OV, (-1, 1), links.FA_BODY_W / 2, end_rows_wrist, WAIST_IN),
 ]
 
-tip = links.DT_ROOT + 2 * links.DT_H
-socket_half = tip / 2 + links.DT_FIT * (1 + 2**0.5)
-wall = links.SCREW_X - links.SCREW_R - socket_half
-nut_to_socket = links.PLATE_WALL - links.NUT_H - (links.DT_H + links.DT_FIT)
-out.append(
-    f"pin (plate): {links.DT_H:.1f} mm tall, {links.DT_ROOT:.1f} mm wide where it leaves the plate, {tip:.1f} mm at its tip, 45 deg flanks; "
-    f"socket (body): {links.DT_FIT:.2f} mm clear on every face, {2 * socket_half:.2f} mm at its widest, {links.DT_H + links.DT_FIT:.2f} mm deep"
-)
-expect(wall >= 1.5, f"body left between the socket and each screw hole beside it: {wall:.2f} mm (at least 1.5)")
-expect(nut_to_socket >= 2.0, f"thinnest wall: nut pocket floor to socket floor, measured through the wall, {nut_to_socket:.2f} mm (at least 2.0)")
+for where, dt_h, dt_root, screw_x in (
+    ("55 mm bodies", links.BODY_DT_H, links.BODY_DT_ROOT, links.BODY_SCREW_X),
+    ("J4 cup", links.DT_H, links.DT_ROOT, links.SCREW_X),
+):
+    tip = dt_root + 2 * dt_h
+    socket_half = tip / 2 + links.DT_FIT * (1 + 2**0.5)
+    wall = screw_x - links.SCREW_R - socket_half
+    out.append(
+        f"{where}: pin (plate): {dt_h:.1f} mm tall, {dt_root:.1f} mm wide where it leaves the plate, {tip:.1f} mm at its tip, 45 deg flanks; "
+        f"socket: {links.DT_FIT:.2f} mm clear on every face, {2 * socket_half:.2f} mm at its widest, {dt_h + links.DT_FIT:.2f} mm deep; screws at x = +/-{screw_x:.1f}"
+    )
+    expect(wall >= 1.5, f"{where}: body left between the socket and each screw hole beside it: {wall:.2f} mm (at least 1.5)")
+nut_to_socket = links.PLATE_WALL - links.NUT_H - (links.BODY_DT_H + links.DT_FIT)
+expect(nut_to_socket >= 2.0, f"55 mm bodies: nut pocket floor to socket floor, measured through the wall (they are side by side, not in line), {nut_to_socket:.2f} mm (at least 2.0)")
+head_edge = links.UA_HW - links.BODY_SCREW_X - links.PLATE_HEAD_R
+expect(head_edge >= 1.5, f"55 mm bodies: plate left between a screw head's counterbore and the edge of the {2 * links.UA_HW:.0f} mm tongue or leg: {head_edge:.2f} mm (at least 1.5)")
 
 for plate_name, group, body_name, body_group, sign, length, sides, seat, screw_xz, y_in in JOINTS:
     plate, body = group[plate_name], body_group[body_name]

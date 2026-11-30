@@ -705,6 +705,38 @@ commit 60eb749.
     of the ten only arm_home_gripper_open_iso.png was looked at. renders/ was already behind main in the same
     way before this merge.
 
+- 2026-11-30, arm bodies: inside redone (owner, from the inside renders: too many cable openings, lid short of
+  the ends, ribs to be redone; branch explore/body-inside, docs/changes/2026-11-30-body-inside-requirement.md):
+  - Owner: both bodies; "the upper and forearm should be the same thing, but just with a different lenght
+    variable"; no special case for the J4 end ("the J4 joint part already handles that"); seats 40 mm on both;
+    lid full length; all three openings kept at every end, "all the same shape and size"; three lengthwise
+    ribs, 15 mm asked for, then "lets try 7mm for all 3 first" (15 mm stood in front of the lower nuts); then
+    "ever so slightly enlarge the dovetail and move the screws to the sides". On the renders: "lgtm".
+  - links._body(z0, z1) builds both: upper arm 160 mm, forearm 114.4 mm. Waist, S-curves, end_open and the
+    per-seat screw rows are gone. Seats 40 mm (upper arm 45, forearm 36 before), screw rows 7.5 and 32.5 mm
+    from the end on both (the forearm's near row was at 11.5). The four upper-arm plates' tongues are 40 mm;
+    the J4 end piece's and J5 bracket's legs are 40 mm.
+  - Openings: 20 x 24 mm, R3, in end wall, floor and lid at all four ends (end wall 30 x 26 and slots 14 x 24
+    before; the forearm's J4 end wall was closed). 20 x 24 is not the owner's figure: the lid's end screw
+    bosses limit the lid opening to about 20 wide. No plug or cable is modelled.
+  - Lid: end face to end face, its panel on the end walls. The ledge it lies on was cut 1 mm too deep on main
+    (the lid sat on its screw bosses only); now level with the panel's underside. Lid screws 20 mm from each
+    end and at mid length.
+  - Ribs: three lengthwise on the floor, 2 x 7 mm, at y = 0 and +/-12; the centre one stops at the floor
+    openings (they lie on the centreline), the side ones run end wall to end wall. Cross ribs 2 x 4 mm on
+    floor and side walls at 13.3, 26.7 and 40 mm from each end, evenly spaced between the seats.
+  - Dovetail on the two bodies: 4.3 deep, 12 at the root, 20.6 at the tip (4 / 10 / 18 before); plate screws
+    at x = +/-16 (12.6 before). Figures not the owner's. The renders the owner saw had 4.5 deep; that left
+    1.85 mm between socket floor and nut pocket floor (dovetail_check wants 2.0), 4.3 leaves 2.05. The J4 cup
+    and the elbow plates keep 4 / 10 / 18 and 12.6: on their 34 mm feet the heads already keep only 1.5 mm
+    of wall. So the arm has two dovetail sizes.
+  - Known: with the screws at +/-16 the lower nut pockets are 4.2 to 10.8 mm above the floor (7.6 to 14.2
+    before), their lower half level with the 7 mm side ribs 5 mm in front of that wall. Shown to the owner
+    with three ways out; not taken up.
+  - Checked: checks/body_check.py (rewritten) 82 ok, 0 failures; checks/dovetail_check.py (updated) 79 ok,
+    0 failures. Not run: arm.py's clash list and every other check; their .txt files are for the old bodies.
+    renders/ and exports/ not redone (they were already behind main).
+
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
   rectangular one): J2's and J3's body-facing plugs point at the body's end wall, outside its cable opening;
