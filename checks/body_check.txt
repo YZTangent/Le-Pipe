@@ -1,48 +1,83 @@
-ok   upper_arm_body: valid=True solids=1
-ok   upper_arm_body: 55.00 x 55.00 overall; nothing stands proud of the 55 x 55.0 section
-ok   forearm_body: valid=True solids=1
-ok   forearm_body: 55.00 x 55.00 overall; nothing stands proud of the 55 x 55.0 section
+ok   upper_arm_body: valid=True solids=1, 160.0 mm long
+ok   upper_arm_body: 55.00 x 55.00 overall; nothing stands proud of the 55 x 55 section
 ok   upper_arm_body: width at z =   31.0 is 55.00 mm (wanted 55.00)
-ok   upper_arm_body: width at z =   74.0 is 55.00 mm (wanted 55.00)
-ok   upper_arm_body: width at z =  146.0 is 55.00 mm (wanted 55.00)
+ok   upper_arm_body: width at z =   69.0 is 55.00 mm (wanted 55.00)
+ok   upper_arm_body: width at z =   71.0 is 55.00 mm (wanted 55.00)
+ok   upper_arm_body: width at z =  116.0 is 55.00 mm (wanted 55.00)
+ok   upper_arm_body: width at z =  149.0 is 55.00 mm (wanted 55.00)
+ok   upper_arm_body: width at z =  151.0 is 55.00 mm (wanted 55.00)
 ok   upper_arm_body: width at z =  189.0 is 55.00 mm (wanted 55.00)
-ok   upper_arm_body: width at z =   80.0 is 55.00 mm (wanted 55.00)
-ok   upper_arm_body: width at z =   87.5 is 55.00 mm (wanted 55.00)
-ok   upper_arm_body: width at z =   95.0 is 55.00 mm (wanted 55.00)
-ok   upper_arm_body: width at z =  140.0 is 55.00 mm (wanted 55.00)
-ok   upper_arm_body: width at z =  132.5 is 55.00 mm (wanted 55.00)
-ok   upper_arm_body: width at z =  125.0 is 55.00 mm (wanted 55.00)
-ok   upper_arm_body: width at z =  101.0 is 55.00 mm (wanted 55.00)
-ok   upper_arm_body: width at z =  110.0 is 55.00 mm (wanted 55.00)
-ok   upper_arm_body: width at z =  119.0 is 55.00 mm (wanted 55.00)
-ok   forearm_body: width at z =   67.1 is 55.00 mm (wanted 55.00)
-ok   forearm_body: width at z =  101.1 is 55.00 mm (wanted 55.00)
-ok   forearm_body: width at z =  103.1 is 55.00 mm (wanted 55.00)
-ok   forearm_body: width at z =  129.3 is 55.00 mm (wanted 55.00)
-ok   forearm_body: width at z =  143.5 is 55.00 mm (wanted 55.00)
-ok   forearm_body: width at z =  145.5 is 55.00 mm (wanted 55.00)
-ok   forearm_body: width at z =  179.5 is 55.00 mm (wanted 55.00)
-ok   upper_arm_body: point 5.5 mm from the corner's arc centre at z = 110.0: inside=True (R6 fillet: True)
-ok   upper_arm_body: point 6.5 mm from the corner's arc centre at z = 110.0: inside=False (R6 fillet: False)
+ok   upper_arm_body: point 5.5 mm from the corner's arc centre at z = 116.0: inside=True (R6 fillet: True)
+ok   upper_arm_body: point 6.5 mm from the corner's arc centre at z = 116.0: inside=False (R6 fillet: False)
 ok   upper_arm_body: point 5.5 mm from the corner's arc centre at z = 50.0: inside=True (R6 fillet: True)
 ok   upper_arm_body: point 6.5 mm from the corner's arc centre at z = 50.0: inside=False (R6 fillet: False)
-ok   forearm_body: point 5.5 mm from the corner's arc centre at z = 138.5: inside=True (R6 fillet: True)
-ok   forearm_body: point 6.5 mm from the corner's arc centre at z = 138.5: inside=False (R6 fillet: False)
+ok   upper_arm_body: inside wall at z =  36.0 is at y = 18.0 (hollow just inside: True, solid just outside: True)
+ok   upper_arm_body: inside wall at z =  50.0 is at y = 18.0 (hollow just inside: True, solid just outside: True)
+ok   upper_arm_body: inside wall at z =  63.0 is at y = 18.0 (hollow just inside: True, solid just outside: True)
+ok   upper_arm_body: inside wall at z =  76.7 is at y = 23.5 (hollow just inside: True, solid just outside: True)
+ok   upper_arm_body: inside wall at z =  90.0 is at y = 23.5 (hollow just inside: True, solid just outside: True)
+ok   upper_arm_body: inside wall at z = 103.3 is at y = 23.5 (hollow just inside: True, solid just outside: True)
+ok   upper_arm_body: inside wall at z = 116.7 is at y = 23.5 (hollow just inside: True, solid just outside: True)
+ok   upper_arm_body: inside wall at z = 130.0 is at y = 23.5 (hollow just inside: True, solid just outside: True)
+ok   upper_arm_body: inside wall at z = 143.3 is at y = 23.5 (hollow just inside: True, solid just outside: True)
+ok   upper_arm_body: inside wall at z = 157.0 is at y = 18.0 (hollow just inside: True, solid just outside: True)
+ok   upper_arm_body: inside wall at z = 170.0 is at y = 18.0 (hollow just inside: True, solid just outside: True)
+ok   upper_arm_body: inside wall at z = 184.0 is at y = 18.0 (hollow just inside: True, solid just outside: True)
+ok   upper_arm_body: lid runs z = 30.0 .. 190.0 (body 30.0 .. 190.0)
+ok   upper_arm_body: lid on the body: overlap 0.000 mm3, gap 0.000 mm
+ok   upper_arm_body: lid panel rests on the ledge beside the plug, mid length at z = 116.0: body just under it True, lid just above True
+ok   upper_arm_body: lid panel rests on the end wall at z = 32.0: body just under it True, lid just above True
+ok   upper_arm_body: lid panel rests on the end wall at z = 188.0: body just under it True, lid just above True
+ok   upper_arm_body: lower end wall opening 20 (Y) x 24 (X): open inside it True, wall just outside it True
+ok   upper_arm_body: lower floor opening 20 (Y) x 24 (Z): open inside it True, floor just outside it True
+ok   upper_arm_body: lower lid opening 20 (Y) x 24 (Z): open inside it True, lid just outside it True
+ok   upper_arm_body: upper end wall opening 20 (Y) x 24 (X): open inside it True, wall just outside it True
+ok   upper_arm_body: upper floor opening 20 (Y) x 24 (Z): open inside it True, floor just outside it True
+ok   upper_arm_body: upper lid opening 20 (Y) x 24 (Z): open inside it True, lid just outside it True
+ok   upper_arm_body: lengthwise rib at y = -12.0, z = 76.7: 7 mm tall (True, nothing above True), 2 mm thick (True)
+ok   upper_arm_body: lengthwise rib at y =   0.0, z = 76.7: 7 mm tall (True, nothing above True), 2 mm thick (True)
+ok   upper_arm_body: lengthwise rib at y =  12.0, z = 76.7: 7 mm tall (True, nothing above True), 2 mm thick (True)
+ok   upper_arm_body: rib at y = 12.0 present 1 mm from the end wall at z = 35.0: True (wanted True: side ribs run wall to wall, the centre one stops at the floor opening)
+ok   upper_arm_body: rib at y = 12.0 present 1 mm from the end wall at z = 185.0: True (wanted True: side ribs run wall to wall, the centre one stops at the floor opening)
+ok   upper_arm_body: rib at y =  0.0 present 1 mm from the end wall at z = 35.0: False (wanted False: side ribs run wall to wall, the centre one stops at the floor opening)
+ok   upper_arm_body: rib at y =  0.0 present 1 mm from the end wall at z = 185.0: False (wanted False: side ribs run wall to wall, the centre one stops at the floor opening)
+ok   forearm_body: valid=True solids=1, 114.4 mm long
+ok   forearm_body: 55.00 x 55.00 overall; nothing stands proud of the 55 x 55 section
+ok   forearm_body: width at z =   67.1 is 55.00 mm (wanted 55.00)
+ok   forearm_body: width at z =  105.1 is 55.00 mm (wanted 55.00)
+ok   forearm_body: width at z =  107.1 is 55.00 mm (wanted 55.00)
+ok   forearm_body: width at z =  129.3 is 55.00 mm (wanted 55.00)
+ok   forearm_body: width at z =  139.5 is 55.00 mm (wanted 55.00)
+ok   forearm_body: width at z =  141.5 is 55.00 mm (wanted 55.00)
+ok   forearm_body: width at z =  179.5 is 55.00 mm (wanted 55.00)
+ok   forearm_body: point 5.5 mm from the corner's arc centre at z = 129.3: inside=True (R6 fillet: True)
+ok   forearm_body: point 6.5 mm from the corner's arc centre at z = 129.3: inside=False (R6 fillet: False)
 ok   forearm_body: point 5.5 mm from the corner's arc centre at z = 86.1: inside=True (R6 fillet: True)
 ok   forearm_body: point 6.5 mm from the corner's arc centre at z = 86.1: inside=False (R6 fillet: False)
-ok   upper_arm_body: inside wall at z =  85.0 is at y = 23.5 (hollow just inside: True, solid just outside: True)
-ok   upper_arm_body: inside wall at z = 105.0 is at y = 23.5 (hollow just inside: True, solid just outside: True)
-ok   upper_arm_body: inside wall at z = 130.0 is at y = 23.5 (hollow just inside: True, solid just outside: True)
-ok   upper_arm_body: inside wall at z =  40.0 is at y = 18.0 (hollow just inside: True, solid just outside: True)
-ok   upper_arm_body: inside wall at z =  60.0 is at y = 18.0 (hollow just inside: True, solid just outside: True)
-ok   upper_arm_body: inside wall at z = 160.0 is at y = 18.0 (hollow just inside: True, solid just outside: True)
-ok   upper_arm_body: inside wall at z = 180.0 is at y = 18.0 (hollow just inside: True, solid just outside: True)
-ok   forearm_body: inside wall at z = 108.1 is at y = 23.5 (hollow just inside: True, solid just outside: True)
-ok   forearm_body: inside wall at z = 114.1 is at y = 23.5 (hollow just inside: True, solid just outside: True)
-ok   forearm_body: inside wall at z = 132.5 is at y = 23.5 (hollow just inside: True, solid just outside: True)
-ok   forearm_body: inside wall at z = 138.5 is at y = 23.5 (hollow just inside: True, solid just outside: True)
 ok   forearm_body: inside wall at z =  72.1 is at y = 18.0 (hollow just inside: True, solid just outside: True)
-ok   forearm_body: inside wall at z =  90.1 is at y = 18.0 (hollow just inside: True, solid just outside: True)
-ok   forearm_body: inside wall at z = 156.5 is at y = 18.0 (hollow just inside: True, solid just outside: True)
+ok   forearm_body: inside wall at z =  86.1 is at y = 18.0 (hollow just inside: True, solid just outside: True)
+ok   forearm_body: inside wall at z =  99.1 is at y = 18.0 (hollow just inside: True, solid just outside: True)
+ok   forearm_body: inside wall at z = 111.8 is at y = 23.5 (hollow just inside: True, solid just outside: True)
+ok   forearm_body: inside wall at z = 134.8 is at y = 23.5 (hollow just inside: True, solid just outside: True)
+ok   forearm_body: inside wall at z = 147.5 is at y = 18.0 (hollow just inside: True, solid just outside: True)
+ok   forearm_body: inside wall at z = 160.5 is at y = 18.0 (hollow just inside: True, solid just outside: True)
 ok   forearm_body: inside wall at z = 174.5 is at y = 18.0 (hollow just inside: True, solid just outside: True)
+ok   forearm_body: lid runs z = 66.1 .. 180.5 (body 66.1 .. 180.5)
+ok   forearm_body: lid on the body: overlap 0.000 mm3, gap 0.000 mm
+ok   forearm_body: lid panel rests on the ledge beside the plug, mid length at z = 129.3: body just under it True, lid just above True
+ok   forearm_body: lid panel rests on the end wall at z = 68.1: body just under it True, lid just above True
+ok   forearm_body: lid panel rests on the end wall at z = 178.5: body just under it True, lid just above True
+ok   forearm_body: lower end wall opening 20 (Y) x 24 (X): open inside it True, wall just outside it True
+ok   forearm_body: lower floor opening 20 (Y) x 24 (Z): open inside it True, floor just outside it True
+ok   forearm_body: lower lid opening 20 (Y) x 24 (Z): open inside it True, lid just outside it True
+ok   forearm_body: upper end wall opening 20 (Y) x 24 (X): open inside it True, wall just outside it True
+ok   forearm_body: upper floor opening 20 (Y) x 24 (Z): open inside it True, floor just outside it True
+ok   forearm_body: upper lid opening 20 (Y) x 24 (Z): open inside it True, lid just outside it True
+ok   forearm_body: lengthwise rib at y = -12.0, z = 111.8: 7 mm tall (True, nothing above True), 2 mm thick (True)
+ok   forearm_body: lengthwise rib at y =   0.0, z = 111.8: 7 mm tall (True, nothing above True), 2 mm thick (True)
+ok   forearm_body: lengthwise rib at y =  12.0, z = 111.8: 7 mm tall (True, nothing above True), 2 mm thick (True)
+ok   forearm_body: rib at y = 12.0 present 1 mm from the end wall at z = 71.1: True (wanted True: side ribs run wall to wall, the centre one stops at the floor opening)
+ok   forearm_body: rib at y = 12.0 present 1 mm from the end wall at z = 175.5: True (wanted True: side ribs run wall to wall, the centre one stops at the floor opening)
+ok   forearm_body: rib at y =  0.0 present 1 mm from the end wall at z = 71.1: False (wanted False: side ribs run wall to wall, the centre one stops at the floor opening)
+ok   forearm_body: rib at y =  0.0 present 1 mm from the end wall at z = 175.5: False (wanted False: side ribs run wall to wall, the centre one stops at the floor opening)
 FAILURES: 0

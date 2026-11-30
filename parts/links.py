@@ -7,8 +7,9 @@ that slides along the link into a socket cut in the body, so the screws only loc
 
 Link frame: long direction +Z, joint (pitch) axis along Y, thickness along X.
 Each body is a hollow box, ribbed inside. Its +X face (the one tucked between the two
-links when the arm is folded) has a flat lid set inside the rounded edges, screwed into inserts.
-Cable openings: both end walls, plus two slots in the lid and two in the opposite face.
+links when the arm is folded) has a flat lid set inside the rounded edges, end to end, screwed into inserts.
+Cable openings, the same at every end: one in the end wall, one in the lid, one in the floor, all one size.
+The two bodies are the same thing at two lengths (owner, 2026-11-30).
 Screws: M3 through the body's wall into hex nuts in pockets inside it, for the plate screws; M4 cap screws into each RS10P's stator
 (motor plates), M3 cap screws into its rear cap (pivot plates), M4 into the J3 rotor (elbow). Every head sits in a round
 counterbore; no countersunk screws (owner, 2026-11-24).
@@ -44,13 +45,18 @@ PLATE_T = 6.0
 UA_PLATE_T = 8.0
 R_LOBE = P.RS10P_R + P.WALL  # 32.5, round end of every plate (sets the fold clearance)
 MOTOR_GAP = P.RS10P_R + P.RUN_CLEAR  # 30, body end stays this far from a housed motor axis
-UA_OVERLAP = 45.0
-FA_OVERLAP = 40.0
+SEAT_L = 40.0  # owner, 2026-11-30: every seat on a body is 40 mm long (upper arm was 45, forearm 36)
+UA_OVERLAP = SEAT_L
 # Sliding dovetail (owner, 2026-11-21), along the link. The plate carries one dovetail pin; the
 # body has the matching undercut socket cut into its side face, so the body's two overhanging
 # edges are the tails and nothing stands proud of the body.
 DT_H, DT_ROOT = 4.0, 10.0  # pin height and width where it leaves the plate; 45 deg flanks, so 18 mm at its tip (owner: bigger; was 3 / 8 / 14)
 DT_FIT = 0.15  # air between the pin and the socket, on every face
+# Owner, 2026-11-30 (try): on the two 55 mm bodies the dovetail is slightly larger and the plate screws sit further out
+# to the sides. The J4 cup and the elbow plates keep DT_H, DT_ROOT and SCREW_X: their 34 mm feet have no room (the
+# heads there already keep only 1.5 mm of wall at the foot's edge). The three figures below are not the owner's.
+BODY_DT_H, BODY_DT_ROOT = 4.3, 12.0  # 20.6 mm at its tip (was 4 / 10 / 18). 4.5 deep, as first shown to the owner, left 1.85 mm between socket floor and nut pocket floor; dovetail_check wants 2.0, 4.3 leaves 2.05
+BODY_SCREW_X = 16.0  # was 12.6; head 2.6 mm from the edge of the 43 mm flat face
 # Plate screws (owner, 2026-11-21): M3 through the body's side wall into a hex nut pushed into a
 # pocket from inside the body. No heat-set inserts.
 NUT_AF, NUT_H = 5.7, 3.0  # pocket for an M3 hex nut (5.5 across flats, 2.4 thick): across flats, depth
@@ -66,24 +72,19 @@ MOTOR_CUP_R = P.RS10P_R + 0.5  # 29: 58 mm cup in each upper-arm plate round the
 
 # --- Hollow body
 WALL_T = 4.0  # floor, lid top, end walls, side walls away from the plates
-PLATE_WALL = 9.5  # least side wall behind a plate seat (4.15 mm dovetail socket outside, 3 mm nut pockets inside)
+PLATE_WALL = 9.5  # least side wall behind a plate seat (4.45 mm dovetail socket outside on the two bodies, 3 mm nut pockets inside)
 LID_MARGIN = 1.0  # lid edge to the start of the waist's rounded edge
 LID_LIP = 2.0  # ledge the lid panel rests on, all round
-LID_END = 6.0  # lid stops this far from each end of the body
-LID_SCREW_END = 14.0  # end lid screws, from the lid's end: their bosses sit between the two rows of plate-screw nuts
-SLOT_W, SLOT_L, SLOT_FROM_END = 14.0, 24.0, 16.0  # cable slots: start at the end wall (4..28 mm from the end)
-UA_WAIST_W = UA_BODY_W  # 55.0: straight end to end, no waist (owner, 2026-11-26)
-FA_WAIST_W = 41.0  # forearm body width in the middle (ends stay FA_BODY_W)
-# Between a wide stretch and the waist the width follows an S-curve, tangent to both, as long as
-# over TAPER (owner, 2026-11-21: 25 mm; 16 was too short, full length left no straight waist).
-TAPER = 25.0
-BLEND_N = 16  # sections used to build each S-curve
-SLOT_CORNER_R = 3.0  # corner radius of the cable slots in the lids and floors
-CABLE_CORNER_R = 5.0  # corner radius of the cable opening in each end wall
-FA_BASE_L = 20.0  # full-width length at the J4 end of the forearm
-SPINE_Y = 13.0  # lengthwise ribs on the floor
-RIB_T, RIB_H, RIB_PITCH = 2.0, 4.0, 28.0
-CABLE_W, CABLE_H = 30.0, 26.0  # opening in each end wall (Y x X)
+LID_SCREW_END = 20.0  # end lid screws, from the body's end: their bosses sit between the two rows of plate-screw nuts
+# Cable openings (owner, 2026-11-30): end wall, floor and lid at each end, all the same shape and size.
+OPEN_W, OPEN_L, OPEN_R = 20.0, 24.0, 3.0  # width (Y), length (Z in floor and lid, X in the end wall), corner radius. 20 x 24 is not an owner figure.
+OPEN_FROM_END = 16.0  # centre of the floor and lid openings: they start at the end wall (4..28 mm from the end)
+# Ribs (owner, 2026-11-30): three lengthwise on the floor, 7 mm tall ("lets try 7mm for all 3 first"; 15 mm stood in
+# front of the lower plate-screw nuts), and low cross ribs.
+RIB_T, RIB_H = 2.0, 7.0  # lengthwise ribs
+RIB_Y = 12.0  # the two side ribs; the third is on the centreline
+CROSS_H = 4.0  # cross ribs, on the floor and up the side walls
+CROSS_PITCH = SEAT_L / 3  # 13.3: stations between the nut rows and the lid-screw bosses
 
 # --- Upper arm, Y stations
 UA_SEAT = UA_BODY_W / 2.0  # 27.5, plate seat on the 55 mm upper-arm body
@@ -153,12 +154,12 @@ def _round_solid(z0, z1, half_t, half_w, r):
     return Pos(0, 0, z0) * extrude(RectangleRounded(2 * half_t, 2 * half_w, r), z1 - z0)
 
 
-def _dt_pin(s, seat, za, zb, grow=0.0):
+def _dt_pin(s, seat, za, zb, grow=0.0, h=DT_H, root_w=DT_ROOT):
     """Dovetail pin on the plate on side s (+1/-1) of a body face at |y| = seat, along Z from za
-    to zb: it leaves the plate DT_ROOT wide and widens into the body. grow > 0 gives the socket
+    to zb: it leaves the plate root_w wide and widens into the body, h deep. grow > 0 gives the socket
     to cut from the body: every face moved out by grow."""
     q = grow * math.sqrt(2)
-    root, tip, y_tip = DT_ROOT / 2 + q, DT_ROOT / 2 + DT_H + grow + q, seat - DT_H - grow
+    root, tip, y_tip = root_w / 2 + q, root_w / 2 + h + grow + q, seat - h - grow
     # 0.5 past the face: into the plate, or clear of the body
     pts = [(-tip, y_tip), (tip, y_tip), (root, seat), (root, seat + 0.5), (-root, seat + 0.5), (-root, seat)]
     pin = Pos(0, 0, za) * extrude(Polygon(*pts, align=None), zb - za)
@@ -212,8 +213,8 @@ def _side_plate(s, a, ov, seat, inner, t=PLATE_T, hw=HW):
     tongue = Pos(0, a + ov / 2) * Rectangle(2 * hw, ov)
     if inner > seat + 1e-6:  # stepped plate: pad between the body and the flat part
         plate = plate + _prism(tongue, s * seat, y_in)
-    plate = plate + _dt_pin(s, seat, a, a + ov - DT_FIT)  # stops just short of the socket's blind end
-    for x in (-SCREW_X, SCREW_X):
+    plate = plate + _dt_pin(s, seat, a, a + ov - DT_FIT, h=BODY_DT_H, root_w=BODY_DT_ROOT)  # stops just short of the socket's blind end
+    for x in (-BODY_SCREW_X, BODY_SCREW_X):
         for z in (a + SCREW_END, a + ov - SCREW_END):
             plate = plate - _cyl_y(SCREW_R, s * seat, s * (inner + t + 1), x, z)
             plate = plate - _cyl_y(PLATE_HEAD_R, s * (inner + t - PLATE_HEAD_SINK), s * (inner + t + 1), x, z)
@@ -222,130 +223,64 @@ def _side_plate(s, a, ov, seat, inner, t=PLATE_T, hw=HW):
     return fillet(neck, PLATE_NECK_R) if neck else plate
 
 
-def _blend(za, zb, wa, wb, n=None):
-    """(z, half width) sections of an S-curve between two widths: tangent to the wide part at
-    one end and to the narrow part at the other, steepest in the middle (half a cosine wave)."""
-    n = n or BLEND_N
-    return [(za + (zb - za) * i / n, wa + (wb - wa) * (1 - math.cos(math.pi * i / n)) / 2) for i in range(n + 1)]
+def _slot_x(xa, xb, z, width, length, r):
+    """Cutter for an opening through a wall facing +/-X, from x = xa to xb: width along Y, length along Z, rounded corners."""
+    return Pos(xa, 0, z) * Rot(0, 90, 0) * extrude(RectangleRounded(length, width, r), xb - xa)
 
 
-def _slot_x(x_mid, x_size, z, width, length, r):
-    """Cutter for a slot through a wall facing +/-X: width along Y, length along Z, rounded corners."""
-    cut = Pos(x_mid, 0, z) * Box(x_size, width - 2 * r, length) + Pos(x_mid, 0, z) * Box(x_size, width, length - 2 * r)
-    for sy in (-1, 1):
-        for sz in (-1, 1):
-            cut = cut + _cyl_x(r, x_mid - x_size / 2, x_mid + x_size / 2, sy * (width / 2 - r), z + sz * (length / 2 - r))
-    return cut
+def _body(z0, z1):
+    """Hollow 55 x 55 box z0..z1 with rounded long edges and a lid inset in its +X face. Returns (body, lid).
+    Both link bodies are this, at two lengths (owner, 2026-11-30); the two ends are alike.
 
-
-def _body(half_w, waist_half, z0, z1, zones, wide=(), end_open=(True, True), half_t=HALF_T):
-    """Hollow bevelled box z0..z1 with a lid inset in its +X face. Returns (body, lid).
-
-    zones: plate seats, each (a, b) at the full width, or (a, b, half_width) for a seat on a
-    different width, or (a, b, half_width, (z, z)) to also move its two rows of plate screws. wide: full-width stretches with no seat. Everything else is
-    the waist: a TAPER long S-curve from each wider neighbour, straight between. Only the
-    outside follows that outline: the cavity and the lid are plain rectangles. The plates lie on the body's own side faces (no recess); each seat has
-    the dovetail's socket, open at the body's end, and four screw holes with nut pockets, on both sides.
+    Each end: a SEAT_L long plate seat on both Y faces (the body's own side faces, no recess) with the dovetail's
+    socket, open at the body's end, and four screw holes with nut pockets; an opening in the end wall, one in the
+    floor and one in the lid, all OPEN_W x OPEN_L. Lid: one panel from end face to end face, resting on a ledge and
+    on the end walls. Ribs: three lengthwise on the floor, cross ribs on the floor and side walls.
     """
-    add = lambda acc, s: s if acc is None else acc + s
-    marks = [(zn[0], zn[1], "zone") + 2 * ((zn[2] if len(zn) > 2 else half_w),) for zn in zones]  # seat = the body's face
-    screw_z = {zn[0]: (zn[3] if len(zn) > 3 else (zn[0] + SCREW_END, zn[1] - SCREW_END)) for zn in zones}
-    marks += [(a, b, "wide", half_w, None) for a, b in wide]
-    layout, cur = [], z0
-    for m in sorted(marks):
-        if m[0] > cur + 1e-6:
-            layout.append((cur, m[0], "waist", waist_half, None))
-        layout.append(m)
-        cur = m[1]
-    if cur < z1 - 1e-6:
-        layout.append((cur, z1, "waist", waist_half, None))
-
-    def pieces(i):
-        """(za, zb, half width at za, half width at zb) pieces of layout entry i."""
-        a, b, kind, hw, _ = layout[i]
-        if kind != "waist":
-            return [(a, b, hw, hw)]
-        prev_hw = layout[i - 1][3] if i > 0 else hw
-        next_hw = layout[i + 1][3] if i < len(layout) - 1 else hw
-        out, s, e = [], a, b
-        if prev_hw != hw:
-            out.append((a, a + TAPER, prev_hw, hw))
-            s = a + TAPER
-        if next_hw != hw:
-            e = b - TAPER
-        out.append((s, e, hw, hw))
-        if next_hw != hw:
-            out.append((e, b, hw, next_hw))
-        return out
-
-    outer = None
-    for i in range(len(layout)):
-        for za, zb, wa, wb in pieces(i):
-            if wa == wb:
-                outer = add(outer, _round_solid(za, zb, half_t, wa, BEVEL))
-            else:
-                outer = add(outer, Solid.make_loft([_round_wire(z, half_t, w, BEVEL) for z, w in _blend(za, zb, wa, wb)]))
-    for a, b, kind, hw, st in layout:  # dovetail socket on both sides of each seat
-        if kind != "zone":
-            continue
-        za, zb = (a - 1 if a == z0 else a), (b + 1 if b == z1 else b)  # open at the body's end, blind at the other
-        for s in (-1, 1):
-            outer = outer - _dt_pin(s, st, za, zb, DT_FIT)
-
-    # Cavity: one plain prism end to end, as wide as the waist allows (owner, 2026-11-21: the
-    # inside is a rectangle; all the extra width at the plate seats is solid wall for the
-    # dovetail). It only narrows where a seat's wall would otherwise be thinner than PLATE_WALL
-    # (the forearm's J4 end, which sits on the waist's own width).
-    in_t, hw_waist = half_t - WALL_T, waist_half - WALL_T
-    corner = BEVEL - 2 * WALL_T + WALL_T * math.sqrt(2)  # inside corners: 45 deg, 4 mm from the waist's rounded edge
+    half = UA_BODY_T / 2.0
+    in_t = half - WALL_T
+    hw_mid, hw_seat = half - WALL_T, half - PLATE_WALL  # cavity half width: between the seats, behind a seat
+    corner = BEVEL - 2 * WALL_T + WALL_T * math.sqrt(2)  # inside corners: 45 deg, 4 mm from the rounded edge
     start, end = z0 + WALL_T, z1 - WALL_T
-    runs = []  # (za, zb, half width), neighbours of equal width merged
-    for a, b, kind, hw, st in layout:
-        hw_c = min(hw_waist, st - PLATE_WALL) if kind == "zone" else hw_waist
-        if runs and runs[-1][2] == hw_c:
-            runs[-1] = (runs[-1][0], b, hw_c)
-        else:
-            runs.append((a, b, hw_c))
-    cavity = None
-    for a, b, hw_c in runs:
-        cavity = add(cavity, _oct_solid(max(a, start), min(b, end), in_t, hw_c, corner))
-    body = outer - cavity
-    for z, is_open in ((z0, end_open[0]), (z1, end_open[1])):  # cable openings through the end walls
-        if is_open:
-            body = body - Pos(0, 0, z - WALL_T - 1) * extrude(RectangleRounded(CABLE_H, CABLE_W, CABLE_CORNER_R), 2 * WALL_T + 2)
+    a, b, mid, length = z0 + SEAT_L, z1 - SEAT_L, (z0 + z1) / 2, z1 - z0
 
-    # Lid: plain rectangular panel in the +X face, as wide as fits inside the waist's rounded edges, on a ledge.
-    lz0, lz1 = z0 + LID_END, z1 - LID_END
-    half_wall = WALL_T / 2
-    x_mid = half_t - half_wall  # panel above, plug below
-    lid_half = waist_half - BEVEL - LID_MARGIN
+    body = _round_solid(z0, z1, half, half, BEVEL)
+    for s in (-1, 1):  # dovetail sockets: open at the body's end, blind at the other
+        for za, zb in ((z0 - 1, a), (b, z1 + 1)):
+            body = body - _dt_pin(s, half, za, zb, DT_FIT, BODY_DT_H, BODY_DT_ROOT)
+    # Cavity: a plain prism, narrower behind the seats (solid wall for the dovetail and the nuts).
+    cavity = _oct_solid(start, a, in_t, hw_seat, corner) + _oct_solid(a, b, in_t, hw_mid, corner) + _oct_solid(b, end, in_t, hw_seat, corner)
+    body = body - cavity
+    for z in (z0, z1):  # opening through each end wall
+        body = body - Pos(0, 0, z - WALL_T - 1) * extrude(RectangleRounded(OPEN_L, OPEN_W, OPEN_R), 2 * WALL_T + 2)
 
-    def lid_shape(x_centre, x_size, inset):
-        return Pos(x_centre, 0, (lz0 + lz1) / 2) * Box(x_size, 2 * (lid_half - inset), lz1 - lz0 - 2 * inset)
+    # Lid: a 2 mm panel in the +X face, end to end, as wide as fits inside the rounded edges; under it a 2 mm plug,
+    # LID_LIP narrower each side, between the end walls. The panel rests on the ledge beside the plug and on the end walls.
+    lid_half, t = half - BEVEL - LID_MARGIN, WALL_T / 2
+    panel = Pos(half - t / 2, 0, mid) * Box(t, 2 * lid_half, length)
+    plug = Pos(in_t + t / 2, 0, mid) * Box(t, 2 * (lid_half - LID_LIP), end - start)
+    lid = panel + plug
+    body = body - Pos(half - t / 2 + 1, 0, mid) * Box(t + 2, 2 * lid_half, length + 2)
+    body = body - Pos(in_t + t / 2 + 0.5, 0, mid) * Box(t + 1, 2 * (lid_half - LID_LIP), end - start)
 
-    body = body - lid_shape(x_mid + half_wall, 2 * half_wall + 2, 0)
-    body = body - lid_shape(in_t + half_wall - 0.5, half_wall + 1, LID_LIP)
-    lid = lid_shape(x_mid + half_wall / 2, half_wall, 0) + lid_shape(in_t + half_wall / 2, half_wall, LID_LIP)
-
-    # Ribs across the floor and side walls of the waist (open toward the lid).
-    for a, b, kind, hw, st in layout:
-        if kind != "waist":
-            continue
-        za, zb = a, b
-        n = max(1, int((zb - za) // RIB_PITCH))
-        for j in range(n):
-            z = za + (j + 1) * (zb - za) / (n + 1)
-            slab = _oct_solid(z - RIB_T / 2, z + RIB_T / 2, in_t, hw_waist, corner)
-            x_lo = -in_t + RIB_H
-            rib = slab - Pos((x_lo + 60) / 2, 0, z) * Box(60 - x_lo, 2 * (hw_waist - RIB_H), RIB_T + 1)
-            body = body + rib
-    # Lengthwise spines on the floor, end wall to end wall.
-    for s in (-1, 1):
-        body = body + Pos(-in_t + RIB_H / 2, s * SPINE_Y, (start + end) / 2) * Box(RIB_H, RIB_T, end - start)
+    # Cross ribs on the floor and side walls (open toward the lid): CROSS_PITCH apart over each seat, measured from
+    # the body's end; evenly spaced between the seats at the nearest pitch to that.
+    n = max(1, round((b - a) / CROSS_PITCH))
+    stations = [z0 + k * CROSS_PITCH for k in (1, 2, 3)] + [a + j * (b - a) / n for j in range(1, n)] + [z1 - k * CROSS_PITCH for k in (3, 2, 1)]
+    for z in stations:
+        slab = (Pos(0, 0, z) * Box(2 * half, 2 * half, RIB_T)) & cavity
+        hw = hw_mid if a + RIB_T < z < b - RIB_T else hw_seat
+        x_lo = -in_t + CROSS_H
+        body = body + (slab - Pos((x_lo + 60) / 2, 0, z) * Box(60 - x_lo, 2 * (hw - CROSS_H), RIB_T + 1))
+    # Lengthwise ribs on the floor. The two side ribs run end wall to end wall; the centre one stops at the floor
+    # openings, which lie on the centreline.
+    slot_in = OPEN_FROM_END + OPEN_L / 2  # inner end of a floor opening, from the body's end
+    for y, za, zb in ((-RIB_Y, start, end), (0.0, z0 + slot_in, z1 - slot_in), (RIB_Y, start, end)):
+        body = body + Pos(-in_t + RIB_H / 2, y, (za + zb) / 2) * Box(RIB_H, RIB_T, zb - za)
 
     def lid_screw(y, z, wall_y):
         """Boss under the lid for one screw each side: 9 mm deep at the screw, its underside
-        sloping 45 deg down to the side wall, so it covers only the lid-side corners of the end walls' cable openings."""
+        sloping 45 deg down to the side wall."""
         nonlocal body, lid
         y0, y1, deep = y - 4, wall_y + 0.5, 9.0
         pts = [(in_t, y0), (in_t, y1), (in_t - deep - (y1 - y0), y1), (in_t - deep, y0)]
@@ -354,30 +289,25 @@ def _body(half_w, waist_half, z0, z1, zones, wide=(), end_open=(True, True), hal
             boss = Pos(0, 0, z - 4) * extrude(Polygon(*side, align=None), 8)
             body = body + (boss & cavity)
             body = body - _cyl_x(2.0, in_t - 8, in_t, s * y, z)
-            lid = lid - _cyl_x(SCREW_R, in_t - 1, half_t + 1, s * y, z)
+            lid = lid - _cyl_x(SCREW_R, in_t - 1, half + 1, s * y, z)
 
-    # Lid screws: one pair at each end, one pair at the middle of each waist, all on one line each side.
-    lid_screw_y = lid_half - 4.0
-    for z in [lz0 + LID_SCREW_END, lz1 - LID_SCREW_END] + [(a + b) / 2 for a, b, kind, hw, st in layout if kind == "waist"]:
-        lid_screw(lid_screw_y, z, hw_waist)
+    # Lid screws: a pair at each end, between the two rows of plate-screw nuts, and a pair at mid length.
+    for z in (z0 + LID_SCREW_END, mid, z1 - LID_SCREW_END):
+        lid_screw(lid_half - 4.0, z, hw_mid)
 
     # Plate screws: through hole in the side wall and a hex pocket for the nut in the wall's inside face.
     # Cut last, after the ribs and bosses, so none of them is put back in a nut's way.
     nut = RegularPolygon(NUT_AF / math.sqrt(3), 6)
-    for a, b, kind, hw, st in layout:
-        if kind != "zone":
-            continue
-        y_in = min(hw_waist, st - PLATE_WALL)  # inside face of the wall behind this seat
-        for s in (-1, 1):
-            for x in (-SCREW_X, SCREW_X):
-                for z in screw_z[a]:
-                    body = body - _cyl_y(SCREW_R, s * (y_in - 1), s * (st + 1), x, z)
-                    # Cut from 3 mm in front of the wall, so nothing inside (a floor spine at the J4 seat) stands in the nut's way.
-                    body = body - _prism(Pos(x, z) * nut, s * (y_in - 3), s * (y_in + NUT_H))
-    # Cable slots near each end, in the lid and in the floor opposite it.
-    for z in (z0 + SLOT_FROM_END, z1 - SLOT_FROM_END):
-        lid = lid - _slot_x(half_t - WALL_T / 2, WALL_T + 2, z, SLOT_W, SLOT_L, SLOT_CORNER_R)
-        body = body - _slot_x(-half_t + WALL_T / 2, WALL_T + 2, z, SLOT_W, SLOT_L, SLOT_CORNER_R)
+    for s in (-1, 1):
+        for x in (-BODY_SCREW_X, BODY_SCREW_X):
+            for z in (z0 + SCREW_END, a - SCREW_END, b + SCREW_END, z1 - SCREW_END):
+                body = body - _cyl_y(SCREW_R, s * (hw_seat - 1), s * (half + 1), x, z)
+                # Cut from 3 mm in front of the wall, so nothing inside stands in the nut's way.
+                body = body - _prism(Pos(x, z) * nut, s * (hw_seat - 3), s * (hw_seat + NUT_H))
+    # Openings near each end, in the lid and in the floor opposite it (through the cross ribs that cross them).
+    for z in (z0 + OPEN_FROM_END, z1 - OPEN_FROM_END):
+        lid = lid - _slot_x(in_t - 1, half + 1, z, OPEN_W, OPEN_L, OPEN_R)
+        body = body - _slot_x(-half - 1, -in_t + RIB_H + 1, z, OPEN_W, OPEN_L, OPEN_R)
     return body, lid
 
 
@@ -413,7 +343,7 @@ def upper_arm_parts(explode: float = 0.0) -> list:
     """
     L = P.UPPER_ARM_L
     z0, z1 = MOTOR_GAP, L - MOTOR_GAP
-    body, lid = _body(UA_SEAT, UA_WAIST_W / 2, z0, z1, [(z0, z0 + UA_OVERLAP), (z1 - UA_OVERLAP, z1)], half_t=UA_BODY_T / 2)
+    body, lid = _body(z0, z1)
 
     motor = _side_plate(-1, MOTOR_GAP, UA_OVERLAP, UA_SEAT, UA_SEAT, UA_PLATE_T, hw=UA_HW)
     y_face = -UA_SEAT - UA_PLATE_T  # outside face, away from the motor
@@ -454,12 +384,11 @@ def upper_arm_parts(explode: float = 0.0) -> list:
 ELBOW_IN = PIVOT_IN  # 37.0, inner face of the elbow plates
 ELBOW_OV = 36.0  # as long as the J4 joint's legs (owner: 45 looked far too big next to them)
 J4_JOINT_T = 6.0  # plate of the turning body's end pieces
-J4_JOINT_OV = 36.0  # how far their two legs run along the body
+J4_JOINT_OV = SEAT_L  # 40: how far their two legs run along the body
 J4_JOINT_X = UA_HW  # 21.5, half width of the two legs: the flat part of the 55 mm body's side face
 ELBOW_LOBE_DRIVE = 23.0  # elbow drive plate: round end, 46 mm (the six M4 heads on the J3 rotor need 35; owner: a little bigger than 42)
 ELBOW_LOBE_BEARING = 19.0  # elbow bearing plate: round end, 38 mm, round the 608 bearing (22 mm); was 34
 ELBOW_BEARING_T = 8.0  # thickness round the 608 (7 mm bearing + lip); the rest of the plate stays PLATE_T
-J4_JOINT_FILLET = 4.0  # (historic) the upper panel screws sit this much further from the disc
 
 
 def _hull(points):
@@ -608,9 +537,9 @@ def add_roll_legs(part, ov, clip=None, under_r=0.0, foot=True):
         leg = leg + (fill if clip is None else fill & clip)
     part = part + leg + Rot(0, 0, 180) * leg
     for s in (-1, 1):
-        part = part + _dt_pin(s, half, -ov + DT_FIT, 0.0)  # stops just short of the socket's blind end
-        for x in (-SCREW_X, SCREW_X):
-            for z in (-ov + SCREW_END, -SCREW_END - J4_JOINT_FILLET):
+        part = part + _dt_pin(s, half, -ov + DT_FIT, 0.0, h=BODY_DT_H, root_w=BODY_DT_ROOT)  # stops just short of the socket's blind end
+        for x in (-BODY_SCREW_X, BODY_SCREW_X):
+            for z in (-ov + SCREW_END, -SCREW_END):
                 part = part - _cyl_y(SCREW_R, s * (half - 1), s * (R + 1), x, z)
                 part = part - _cyl_y(PLATE_HEAD_R, s * (R - PLATE_HEAD_SINK), s * (R + 1), x, z)
     return part
@@ -664,23 +593,13 @@ def forearm_parts(explode: float = 0.0) -> list:
 def forearm_roll_parts() -> list:
     """Turning half of the forearm (on the J4 rotor), drawn in the same frame as forearm_parts at
     q4 = 0. A spacer on the rotor; an end piece (plate + two legs, dovetail + 4 screws each side)
-    bolted through the spacer to the rotor, riding on the thrust bearing; a plain 46 x 46 body
-    with lid. The body's upper end takes the J5 bracket's own two legs (parts/wrist.py).
+    bolted through the spacer to the rotor, riding on the thrust bearing; the same 55 x 55 body
+    with lid as the upper arm's, shorter. The body's upper end takes the J5 bracket's own two legs (parts/wrist.py).
     Returns [(label, solid, colour)]."""
     z0 = P.J4_HUB_Z + J4_JOINT_T  # 66.1, body's lower end
-    z1 = P.WRIST_BASE_Z  # 175.5, body's upper end: the J5 bracket's floor sits on it
-    half, ov = FA_BODY_W / 2, J4_JOINT_OV
-    near, far = SCREW_END + J4_JOINT_FILLET, ov - SCREW_END
-    body, lid = _body(
-        half,
-        half,
-        z0,
-        z1,
-        [(z0, z0 + ov, half, (z0 + near, z0 + far)), (z1 - ov, z1, half, (z1 - far, z1 - near))],
-        half_t=FA_BODY_T / 2,
-        end_open=(False, True),  # J4 end: covered by the end piece; wrist end: the J5 plug's cable comes down through it
-    )
-    end = _roll_end(ov)
+    z1 = P.WRIST_BASE_Z  # 180.5, body's upper end: the J5 bracket's floor sits on it
+    body, lid = _body(z0, z1)
+    end = _roll_end(J4_JOINT_OV)
     spacer = _cyl_z(ROLL_SPACER_R, P.J4_ROTOR_Z, P.J4_HUB_Z)
     for x, y in _ring(6, 13.5, 30):
         spacer = spacer - Pos(x, y, (P.J4_ROTOR_Z + P.J4_HUB_Z) / 2) * Cylinder(SCREW_R, P.J4_HUB_Z - P.J4_ROTOR_Z + 2)
