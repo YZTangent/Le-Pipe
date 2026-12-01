@@ -102,6 +102,11 @@
     <mesh name="upper_arm_body_c8" file="collision/upper_arm_body_c8.stl"/>
     <mesh name="upper_arm_body_c9" file="collision/upper_arm_body_c9.stl"/>
     <mesh name="upper_arm_lid_c0" file="collision/upper_arm_lid_c0.stl"/>
+    <mesh name="upper_arm_lid_c1" file="collision/upper_arm_lid_c1.stl"/>
+    <mesh name="upper_arm_lid_c2" file="collision/upper_arm_lid_c2.stl"/>
+    <mesh name="upper_arm_lid_c3" file="collision/upper_arm_lid_c3.stl"/>
+    <mesh name="upper_arm_lid_c4" file="collision/upper_arm_lid_c4.stl"/>
+    <mesh name="upper_arm_lid_c5" file="collision/upper_arm_lid_c5.stl"/>
     <mesh name="upper_arm_plate_j2_motor_c0" file="collision/upper_arm_plate_j2_motor_c0.stl"/>
     <mesh name="upper_arm_plate_j2_motor_c1" file="collision/upper_arm_plate_j2_motor_c1.stl"/>
     <mesh name="upper_arm_plate_j2_motor_c2" file="collision/upper_arm_plate_j2_motor_c2.stl"/>
@@ -164,52 +169,21 @@
     <mesh name="upper_arm_ring_j3_c0" file="collision/upper_arm_ring_j3_c0.stl"/>
     <mesh name="rs10p_j2_c0" file="collision/rs10p_j2_c0.stl"/>
     <mesh name="rs10p_j3_c0" file="collision/rs10p_j3_c0.stl"/>
-    <mesh name="forearm_j4_mount" file="visual/forearm_j4_mount.stl"/>
-    <mesh name="forearm_plate_j3_drive" file="visual/forearm_plate_j3_drive.stl"/>
-    <mesh name="forearm_plate_j3_bearing" file="visual/forearm_plate_j3_bearing.stl"/>
-    <mesh name="forearm_j4_cap" file="visual/forearm_j4_cap.stl"/>
+    <mesh name="forearm_elbow_housing" file="visual/forearm_elbow_housing.stl"/>
+    <mesh name="forearm_j3_spacer" file="visual/forearm_j3_spacer.stl"/>
     <mesh name="axk3552_j4" file="visual/axk3552_j4.stl"/>
     <mesh name="rs00_j4" file="visual/rs00_j4.stl"/>
-    <mesh name="forearm_j4_mount_c0" file="collision/forearm_j4_mount_c0.stl"/>
-    <mesh name="forearm_j4_mount_c1" file="collision/forearm_j4_mount_c1.stl"/>
-    <mesh name="forearm_j4_mount_c2" file="collision/forearm_j4_mount_c2.stl"/>
-    <mesh name="forearm_j4_mount_c3" file="collision/forearm_j4_mount_c3.stl"/>
-    <mesh name="forearm_j4_mount_c4" file="collision/forearm_j4_mount_c4.stl"/>
-    <mesh name="forearm_j4_mount_c5" file="collision/forearm_j4_mount_c5.stl"/>
-    <mesh name="forearm_j4_mount_c6" file="collision/forearm_j4_mount_c6.stl"/>
-    <mesh name="forearm_j4_mount_c7" file="collision/forearm_j4_mount_c7.stl"/>
-    <mesh name="forearm_j4_mount_c8" file="collision/forearm_j4_mount_c8.stl"/>
-    <mesh name="forearm_j4_mount_c9" file="collision/forearm_j4_mount_c9.stl"/>
-    <mesh name="forearm_plate_j3_drive_c0" file="collision/forearm_plate_j3_drive_c0.stl"/>
-    <mesh name="forearm_plate_j3_drive_c1" file="collision/forearm_plate_j3_drive_c1.stl"/>
-    <mesh name="forearm_plate_j3_drive_c2" file="collision/forearm_plate_j3_drive_c2.stl"/>
-    <mesh name="forearm_plate_j3_drive_c3" file="collision/forearm_plate_j3_drive_c3.stl"/>
-    <mesh name="forearm_plate_j3_drive_c4" file="collision/forearm_plate_j3_drive_c4.stl"/>
-    <mesh name="forearm_plate_j3_drive_c5" file="collision/forearm_plate_j3_drive_c5.stl"/>
-    <mesh name="forearm_plate_j3_drive_c6" file="collision/forearm_plate_j3_drive_c6.stl"/>
-    <mesh name="forearm_plate_j3_drive_c7" file="collision/forearm_plate_j3_drive_c7.stl"/>
-    <mesh name="forearm_plate_j3_drive_c8" file="collision/forearm_plate_j3_drive_c8.stl"/>
-    <mesh name="forearm_plate_j3_drive_c9" file="collision/forearm_plate_j3_drive_c9.stl"/>
-    <mesh name="forearm_plate_j3_bearing_c0" file="collision/forearm_plate_j3_bearing_c0.stl"/>
-    <mesh name="forearm_plate_j3_bearing_c1" file="collision/forearm_plate_j3_bearing_c1.stl"/>
-    <mesh name="forearm_plate_j3_bearing_c2" file="collision/forearm_plate_j3_bearing_c2.stl"/>
-    <mesh name="forearm_plate_j3_bearing_c3" file="collision/forearm_plate_j3_bearing_c3.stl"/>
-    <mesh name="forearm_plate_j3_bearing_c4" file="collision/forearm_plate_j3_bearing_c4.stl"/>
-    <mesh name="forearm_plate_j3_bearing_c5" file="collision/forearm_plate_j3_bearing_c5.stl"/>
-    <mesh name="forearm_plate_j3_bearing_c6" file="collision/forearm_plate_j3_bearing_c6.stl"/>
-    <mesh name="forearm_plate_j3_bearing_c7" file="collision/forearm_plate_j3_bearing_c7.stl"/>
-    <mesh name="forearm_plate_j3_bearing_c8" file="collision/forearm_plate_j3_bearing_c8.stl"/>
-    <mesh name="forearm_plate_j3_bearing_c9" file="collision/forearm_plate_j3_bearing_c9.stl"/>
-    <mesh name="forearm_j4_cap_c0" file="collision/forearm_j4_cap_c0.stl"/>
-    <mesh name="forearm_j4_cap_c1" file="collision/forearm_j4_cap_c1.stl"/>
-    <mesh name="forearm_j4_cap_c2" file="collision/forearm_j4_cap_c2.stl"/>
-    <mesh name="forearm_j4_cap_c3" file="collision/forearm_j4_cap_c3.stl"/>
-    <mesh name="forearm_j4_cap_c4" file="collision/forearm_j4_cap_c4.stl"/>
-    <mesh name="forearm_j4_cap_c5" file="collision/forearm_j4_cap_c5.stl"/>
-    <mesh name="forearm_j4_cap_c6" file="collision/forearm_j4_cap_c6.stl"/>
-    <mesh name="forearm_j4_cap_c7" file="collision/forearm_j4_cap_c7.stl"/>
-    <mesh name="forearm_j4_cap_c8" file="collision/forearm_j4_cap_c8.stl"/>
-    <mesh name="forearm_j4_cap_c9" file="collision/forearm_j4_cap_c9.stl"/>
+    <mesh name="forearm_elbow_housing_c0" file="collision/forearm_elbow_housing_c0.stl"/>
+    <mesh name="forearm_elbow_housing_c1" file="collision/forearm_elbow_housing_c1.stl"/>
+    <mesh name="forearm_elbow_housing_c2" file="collision/forearm_elbow_housing_c2.stl"/>
+    <mesh name="forearm_elbow_housing_c3" file="collision/forearm_elbow_housing_c3.stl"/>
+    <mesh name="forearm_elbow_housing_c4" file="collision/forearm_elbow_housing_c4.stl"/>
+    <mesh name="forearm_elbow_housing_c5" file="collision/forearm_elbow_housing_c5.stl"/>
+    <mesh name="forearm_elbow_housing_c6" file="collision/forearm_elbow_housing_c6.stl"/>
+    <mesh name="forearm_elbow_housing_c7" file="collision/forearm_elbow_housing_c7.stl"/>
+    <mesh name="forearm_elbow_housing_c8" file="collision/forearm_elbow_housing_c8.stl"/>
+    <mesh name="forearm_elbow_housing_c9" file="collision/forearm_elbow_housing_c9.stl"/>
+    <mesh name="forearm_j3_spacer_c0" file="collision/forearm_j3_spacer_c0.stl"/>
     <mesh name="axk3552_j4_c0" file="collision/axk3552_j4_c0.stl"/>
     <mesh name="axk3552_j4_c1" file="collision/axk3552_j4_c1.stl"/>
     <mesh name="axk3552_j4_c2" file="collision/axk3552_j4_c2.stl"/>
@@ -251,6 +225,8 @@
     <mesh name="forearm_lid_c0" file="collision/forearm_lid_c0.stl"/>
     <mesh name="forearm_lid_c1" file="collision/forearm_lid_c1.stl"/>
     <mesh name="forearm_lid_c2" file="collision/forearm_lid_c2.stl"/>
+    <mesh name="forearm_lid_c3" file="collision/forearm_lid_c3.stl"/>
+    <mesh name="forearm_lid_c4" file="collision/forearm_lid_c4.stl"/>
     <mesh name="wrist_j5_bracket_c0" file="collision/wrist_j5_bracket_c0.stl"/>
     <mesh name="wrist_j5_bracket_c1" file="collision/wrist_j5_bracket_c1.stl"/>
     <mesh name="wrist_j5_bracket_c2" file="collision/wrist_j5_bracket_c2.stl"/>
@@ -486,7 +462,7 @@
         <geom class="collision" mesh="j2_spacer_c0"/>
         <body name="link2" pos="0 0 0.117829515" quat="0.707106781 0 -0.707106781 0">
           <joint name="joint2" class="rs10p" axis="0 1 0" range="0 3.14159265"/>
-          <inertial pos="-1.7122535e-05 0.000504879716 0.110001" mass="1.19452" fullinertia="0.0130898289 0.0129151591 0.000718115678 -1.03405813e-08 6.58570966e-11 -3.07339258e-08"/>
+          <inertial pos="-7.80087985e-05 0.000503837196 0.110001" mass="1.19453" fullinertia="0.0130913708 0.0129214031 0.000712332508 -4.69636275e-08 -6.88215476e-12 -3.0735106e-08"/>
           <geom class="visual" mesh="upper_arm_body" rgba="0.69 0.769 0.871 1"/>
           <geom class="visual" mesh="upper_arm_lid" rgba="0.275 0.51 0.706 1"/>
           <geom class="visual" mesh="upper_arm_plate_j2_motor" rgba="1 0.549 0 1"/>
@@ -510,6 +486,11 @@
           <geom class="collision" mesh="upper_arm_body_c8"/>
           <geom class="collision" mesh="upper_arm_body_c9"/>
           <geom class="collision" mesh="upper_arm_lid_c0"/>
+          <geom class="collision" mesh="upper_arm_lid_c1"/>
+          <geom class="collision" mesh="upper_arm_lid_c2"/>
+          <geom class="collision" mesh="upper_arm_lid_c3"/>
+          <geom class="collision" mesh="upper_arm_lid_c4"/>
+          <geom class="collision" mesh="upper_arm_lid_c5"/>
           <geom class="collision" mesh="upper_arm_plate_j2_motor_c0"/>
           <geom class="collision" mesh="upper_arm_plate_j2_motor_c1"/>
           <geom class="collision" mesh="upper_arm_plate_j2_motor_c2"/>
@@ -574,53 +555,22 @@
           <geom class="collision" mesh="rs10p_j3_c0"/>
           <body name="link3" pos="0 0 0.22" quat="0 0 1 0">
             <joint name="joint3" class="rs10p" axis="0 -1 0" range="0 4.71238898"/>
-            <inertial pos="-0.062718448 -0.000582266974 0.0246215551" mass="0.435234" fullinertia="0.000315354485 0.000312489455 0.000345605774 1.57800152e-05 3.5747489e-05 -6.44776195e-06"/>
-            <geom class="visual" mesh="forearm_j4_mount" rgba="0.69 0.769 0.871 1"/>
-            <geom class="visual" mesh="forearm_plate_j3_drive" rgba="1 0.549 0 1"/>
-            <geom class="visual" mesh="forearm_plate_j3_bearing" rgba="0.855 0.647 0.125 1"/>
-            <geom class="visual" mesh="forearm_j4_cap" rgba="1 0.549 0 1"/>
+            <inertial pos="-0.0586757101 -0.000416582686 0.00669151203" mass="0.482617" fullinertia="0.000363753206 0.000461464679 0.000553349727 1.18925695e-05 2.18163111e-05 -1.33256676e-06"/>
+            <geom class="visual" mesh="forearm_elbow_housing" rgba="1 0.549 0 1"/>
+            <geom class="visual" mesh="forearm_j3_spacer" rgba="0.804 0.522 0.247 1"/>
             <geom class="visual" mesh="axk3552_j4" rgba="0.753 0.753 0.753 1"/>
             <geom class="visual" mesh="rs00_j4" rgba="0.412 0.412 0.412 1"/>
-            <geom class="collision" mesh="forearm_j4_mount_c0"/>
-            <geom class="collision" mesh="forearm_j4_mount_c1"/>
-            <geom class="collision" mesh="forearm_j4_mount_c2"/>
-            <geom class="collision" mesh="forearm_j4_mount_c3"/>
-            <geom class="collision" mesh="forearm_j4_mount_c4"/>
-            <geom class="collision" mesh="forearm_j4_mount_c5"/>
-            <geom class="collision" mesh="forearm_j4_mount_c6"/>
-            <geom class="collision" mesh="forearm_j4_mount_c7"/>
-            <geom class="collision" mesh="forearm_j4_mount_c8"/>
-            <geom class="collision" mesh="forearm_j4_mount_c9"/>
-            <geom class="collision" mesh="forearm_plate_j3_drive_c0"/>
-            <geom class="collision" mesh="forearm_plate_j3_drive_c1"/>
-            <geom class="collision" mesh="forearm_plate_j3_drive_c2"/>
-            <geom class="collision" mesh="forearm_plate_j3_drive_c3"/>
-            <geom class="collision" mesh="forearm_plate_j3_drive_c4"/>
-            <geom class="collision" mesh="forearm_plate_j3_drive_c5"/>
-            <geom class="collision" mesh="forearm_plate_j3_drive_c6"/>
-            <geom class="collision" mesh="forearm_plate_j3_drive_c7"/>
-            <geom class="collision" mesh="forearm_plate_j3_drive_c8"/>
-            <geom class="collision" mesh="forearm_plate_j3_drive_c9"/>
-            <geom class="collision" mesh="forearm_plate_j3_bearing_c0"/>
-            <geom class="collision" mesh="forearm_plate_j3_bearing_c1"/>
-            <geom class="collision" mesh="forearm_plate_j3_bearing_c2"/>
-            <geom class="collision" mesh="forearm_plate_j3_bearing_c3"/>
-            <geom class="collision" mesh="forearm_plate_j3_bearing_c4"/>
-            <geom class="collision" mesh="forearm_plate_j3_bearing_c5"/>
-            <geom class="collision" mesh="forearm_plate_j3_bearing_c6"/>
-            <geom class="collision" mesh="forearm_plate_j3_bearing_c7"/>
-            <geom class="collision" mesh="forearm_plate_j3_bearing_c8"/>
-            <geom class="collision" mesh="forearm_plate_j3_bearing_c9"/>
-            <geom class="collision" mesh="forearm_j4_cap_c0"/>
-            <geom class="collision" mesh="forearm_j4_cap_c1"/>
-            <geom class="collision" mesh="forearm_j4_cap_c2"/>
-            <geom class="collision" mesh="forearm_j4_cap_c3"/>
-            <geom class="collision" mesh="forearm_j4_cap_c4"/>
-            <geom class="collision" mesh="forearm_j4_cap_c5"/>
-            <geom class="collision" mesh="forearm_j4_cap_c6"/>
-            <geom class="collision" mesh="forearm_j4_cap_c7"/>
-            <geom class="collision" mesh="forearm_j4_cap_c8"/>
-            <geom class="collision" mesh="forearm_j4_cap_c9"/>
+            <geom class="collision" mesh="forearm_elbow_housing_c0"/>
+            <geom class="collision" mesh="forearm_elbow_housing_c1"/>
+            <geom class="collision" mesh="forearm_elbow_housing_c2"/>
+            <geom class="collision" mesh="forearm_elbow_housing_c3"/>
+            <geom class="collision" mesh="forearm_elbow_housing_c4"/>
+            <geom class="collision" mesh="forearm_elbow_housing_c5"/>
+            <geom class="collision" mesh="forearm_elbow_housing_c6"/>
+            <geom class="collision" mesh="forearm_elbow_housing_c7"/>
+            <geom class="collision" mesh="forearm_elbow_housing_c8"/>
+            <geom class="collision" mesh="forearm_elbow_housing_c9"/>
+            <geom class="collision" mesh="forearm_j3_spacer_c0"/>
             <geom class="collision" mesh="axk3552_j4_c0"/>
             <geom class="collision" mesh="axk3552_j4_c1"/>
             <geom class="collision" mesh="axk3552_j4_c2"/>
@@ -634,7 +584,7 @@
             <geom class="collision" mesh="rs00_j4_c0"/>
             <body name="link4" pos="-0.0665 0 0.1805" quat="1 0 0 0">
               <joint name="joint4" class="rs00" axis="0 0 1" range="-1.57079633 1.57079633"/>
-              <inertial pos="-1.81759502e-06 0.000503062435 0.00300657055" mass="0.53717" fullinertia="0.00185152483 0.00179557517 0.000315910198 1.5035357e-08 -2.21542084e-08 -1.01321418e-05"/>
+              <inertial pos="-0.00011745349 0.000476241826 -0.00455137441" mass="0.567414" fullinertia="0.00248905277 0.00242820211 0.000338812206 -1.62132146e-08 -4.21620327e-06 -1.21743692e-05"/>
               <geom class="visual" mesh="forearm_roll_spacer" rgba="0.804 0.522 0.247 1"/>
               <geom class="visual" mesh="forearm_roll_end_j4" rgba="1 0.549 0 1"/>
               <geom class="visual" mesh="forearm_body" rgba="0.69 0.769 0.871 1"/>
@@ -665,6 +615,8 @@
               <geom class="collision" mesh="forearm_lid_c0"/>
               <geom class="collision" mesh="forearm_lid_c1"/>
               <geom class="collision" mesh="forearm_lid_c2"/>
+              <geom class="collision" mesh="forearm_lid_c3"/>
+              <geom class="collision" mesh="forearm_lid_c4"/>
               <geom class="collision" mesh="wrist_j5_bracket_c0"/>
               <geom class="collision" mesh="wrist_j5_bracket_c1"/>
               <geom class="collision" mesh="wrist_j5_bracket_c2"/>

@@ -789,6 +789,11 @@ commit 60eb749.
   - Checked: checks/body_check.py (rewritten) 82 ok, 0 failures; checks/dovetail_check.py (updated) 79 ok,
     0 failures. Not run: arm.py's clash list and every other check; their .txt files are for the old bodies.
     renders/ and exports/ not redone (they were already behind main).
+- 2026-12-01, simulation rebuilt on the elbow housing (owner: "rebase onto main and rerender the animations").
+  mujoco-sim rebased onto main 2a8b9b3 (body insides redone, one-piece elbow housing, J4 22.6 mm further back); no
+  conflicts, no script changed. `sim/` rebuilt: 54 parts, 320 collision pieces, moving mass 3160.6 g (loads.txt
+  3161: it is current again). sim/checks.txt, pick_place.txt and showcase.txt all pass; holding 'work' takes
+  6.26 N.m at J2 (15 % of peak), showcase worst 27 %. Both videos, the stills and the viewer screenshot redone.
 
 - 2026-12-02, arm bodies: 48 mm section, plug room at J2 / J3, lid tabs, sunk lid screws (owner, with the printed
   bodies in hand; branch body-48 on main 754de74, docs/changes/2026-12-02-body-48-requirement.md):
