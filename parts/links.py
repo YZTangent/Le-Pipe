@@ -17,7 +17,7 @@ counterbore; no countersunk screws (owner, 2026-11-24).
 
 import math
 
-from build123d import Axis, Box, Circle, Cylinder, Polygon, Pos, Rectangle, RectangleRounded, RegularPolygon, Rot, Solid, chamfer, extrude, fillet
+from build123d import Axis, Box, Circle, Cylinder, Kind, Polygon, Pos, Rectangle, RectangleRounded, RegularPolygon, Rot, Solid, chamfer, extrude, fillet, offset
 
 import params as P
 
@@ -440,7 +440,7 @@ def _elbow_plate(s, lobe_r, seat=None):
 
 ROLL_POCKET = 3.2  # counterbores for the six M3 cap heads in the J4 end piece
 CAP_BORE_R = 18.5  # hole in the bearing cap round the J4 rotor (35 mm)
-CAP_RIM_R, CAP_RIM_H = P.THRUST_POCKET_D / 2, 2.5  # rim round the bearing's lower washer and half the needles; bore as J1's pocket (owner: 52.1)
+CAP_RIM_R, CAP_RIM_H = P.THRUST_POCKET_D / 2, P.J4_RIM_H  # rim round the bearing's lower washer and half the needles; bore as J1's pocket (owner: 52.1)
 CAP_HEAD_R, CAP_HEAD_SINK = 3.0, 3.2  # M3 cap heads, 0.2 below the bearing seat
 ROLL_SPACER_R = 17.4  # spacer on the J4 rotor; the bearing's 35 mm bore runs on it
 
@@ -481,6 +481,128 @@ def _j4_mount():
     for x, y in _ring(4, 19.0, 45):  # RS00 rear cap: 4 x M3 on a 38 mm circle
         part = part - Pos(x, y, -floor / 2) * Cylinder(SCREW_R, floor + 2)
         part = part - Pos(x, y, -floor + 1.6 - 1) * Cylinder(3.0, 3.2 + 2)
+    return part
+
+
+# --- PROTOTYPE (owner, 2026-11-30: "does not inspire strength", after the YAM elbow): the two elbow plates and
+# the J4 cup as one printed housing. Figures are the agent's unless marked "owner"; nothing is sized for load.
+# Round 1: 12 mm cheeks, 65 mm lobes, main's 36 mm cup, a skin under the floor. Rounds 2 to 5 (slimmer; J4 moved
+# back for a stadium outline; sides trimmed round J4; top climbing to the rim): all rejected by the owner.
+# Round 6, superseded by round 7 (owner: "round 1 + bevel ... the joint gets thinner as it goes from J3 to J4"; asked which dimension:
+# the overall width seen from above): round 1 with its two outside faces angling in from HOUSING_TAPER_X0 to
+# the J4 motor's wall at the far end.
+# Round 7 (owner, on round 6's fork-end taper: "is it just me or is the side plates very thick"; "drop to 8 ...
+# the area around J4 to maybe 75 tapering to 65 ... a sharp chamfer (not too sharp so theres not thin bits) between
+# the 90 and the 75"): 8 mm cheeks, 90 mm across the fork; a 45 deg step down to 75 mm; 75 tapering to 65 at the far end.
+ELBOW_HOUSING = True  # False: the cup and the two dovetailed plates, as on main
+HOUSING_CHEEK_T = 8.0  # owner: each cheek, outside the upper arm (plates were 6): the 608 and its lip, or 3.8 mm under the M4 heads
+HOUSING_LOBE_R = R_LOBE  # 32.5: round end on the J3 axis, both sides alike (plates were 23 and 19)
+HOUSING_HX = P.ELBOW_OFFSET - R_LOBE - P.RUN_CLEAR  # 32.5: the block between the cheeks ends here, 1.5 mm clear of the upper arm's plate lobes
+HOUSING_CORNER_R = 6.0  # the block's four corners in the side view
+HOUSING_SKIN = 4.0  # wall under the cup floor, between the cheeks, along the outline's lower edge; walls round the pockets
+HOUSING_CHAMFER = 2.0  # 45 deg round each cheek's outside face, as the upper arm's motor plates
+HOUSING_POCKET_WALL = 5.0  # wall left round the bore beside the corner pockets
+HOUSING_J4_HY = 37.5  # owner: 75 mm across round J4, where the step ends
+HOUSING_END_HY = 32.5  # owner: 65 mm across at the far end (3.85 mm wall on the J4 motor there)
+# The 45 deg step from the cheeks' outside faces down to HOUSING_J4_HY starts this far toward J4 from the end of
+# the fork, so the cheek's root (fork's inside corner to the step) is 8.1 mm, no thinner than the cheek.
+HOUSING_STEP_BACK = 3.5
+HOUSING_STEP_X0 = HOUSING_HX - HOUSING_STEP_BACK  # 29.0
+HOUSING_STEP_X1 = HOUSING_STEP_X0 - (ELBOW_IN + HOUSING_CHEEK_T - HOUSING_J4_HY)  # 21.5
+
+
+def _housing_half_width(x):
+    """Half width (y) of the plan outline at x."""
+    y_out, x0, x1, xe = ELBOW_IN + HOUSING_CHEEK_T, HOUSING_STEP_X0, HOUSING_STEP_X1, -HOUSING_HX
+    if x >= x0:
+        return y_out
+    if x >= x1:
+        return y_out - (x0 - x)
+    return HOUSING_END_HY + (HOUSING_J4_HY - HOUSING_END_HY) * (x - xe) / (x1 - xe)
+
+
+def _housing_plan(inset=0.0):
+    """(x, y) outline seen along the forearm axis: full width along the fork, a 45 deg step down, then straight sides
+    tapering to the far end. inset > 0 moves every side in by that much."""
+    xs = (-HOUSING_HX, HOUSING_STEP_X1, HOUSING_STEP_X0, P.ELBOW_OFFSET + 100)
+    upper = [(x, _housing_half_width(x)) for x in xs]
+    plan = Polygon(*([(x, -y) for x, y in upper] + list(reversed(upper))), align=None)  # counter-clockwise: the face looks along +Z
+    return offset(plan, amount=-inset, kind=Kind.INTERSECTION) if inset else plan
+
+
+def _housing_outline(inset=0.0):
+    """(x, z) side outline: hull of the lobe on the J3 axis and the block round J4 (floor underside to the cup's rim), moved in by inset."""
+    e, hx, r = P.ELBOW_OFFSET, HOUSING_HX, HOUSING_CORNER_R
+    z_lo, z_hi = -P.J4_CUP_FLOOR, P.J4_CUP_H
+    arc = lambda cx, cz, rad: [
+        (cx + rad * math.cos(math.radians(a)), cz + rad * math.sin(math.radians(a))) for a in range(0, 360, 3)
+    ]
+    pts = arc(e, 0, HOUSING_LOBE_R - inset)
+    for cx in (-hx + r, hx - r):
+        for cz in (z_lo + r, z_hi - r):
+            pts += arc(cx, cz, r - inset)
+    return Polygon(*_hull(pts), align=None)
+
+
+def _elbow_housing():
+    """One part from the J3 axis to J4: two cheeks straddling the upper arm (drive side -Y: 6 x M4 into the
+    J3 rotor through a loose spacer; +Y: the 608), and between them, clear of the upper arm's sweep, a block
+    round the J4 motor. Outside it is round 7's housing, unchanged (owner, 2026-12-01: only the motor moves).
+    J4 hangs from its front face: the block's top is the plate on J4's stator face (6 x M3 on the 50 mm circle,
+    heads below the seat) and the thrust bearing's seat, with the rim round the lower washer. The bore under it
+    runs out through the old floor and the skin below; the motor goes in from there and its rear end, with both
+    plugs, stands out underneath. No separate bearing cap."""
+    e, t, hx = P.ELBOW_OFFSET, HOUSING_CHEEK_T, HOUSING_HX
+    h, floor = P.J4_CUP_H, P.J4_CUP_FLOOR
+    z_face, z_seat = P.J4_STATOR_Z, P.J4_STATOR_Z + P.J4_CAP_T
+    r_in = P.RS00_R + P.J4_CUP_FIT
+    y_in, y_out = ELBOW_IN, ELBOW_IN + t
+    outline = _housing_outline()
+    part = None
+    for s in (-1, 1):
+        cheek = _prism(outline, s * y_in, s * y_out)
+        face = max((f for f in cheek.faces() if abs(f.center().Y - s * y_out) < 1e-6), key=lambda f: f.area)
+        cheek = chamfer(face.outer_wire().edges(), HOUSING_CHAMFER)
+        part = cheek if part is None else part + cheek
+    core = _prism(outline, -y_in, y_in) & (Pos(hx - 100, 0, 0) * Box(200, 2 * y_in, 300))
+    # Under the old floor: hollow, open toward J3, as round 7.
+    plan_in = _housing_plan(HOUSING_SKIN)
+    hollow = _prism(_housing_outline(HOUSING_SKIN), -y_in, y_in) & (Pos(0, 0, -floor - 50) * Box(300, 2 * y_in, 100))
+    core = core - (hollow & (Pos(0, 0, -100) * extrude(plan_in, 200)))  # a wall's thickness inside the angled faces
+    part = part + core
+    part = part & (Pos(0, 0, -100) * extrude(_housing_plan(), 200))  # the two outside faces angle in toward J4
+    part = part - _cyl_z(r_in, -100.0, z_face)  # the motor, from underneath up to its front face
+    part = part - _cyl_z(CAP_BORE_R, z_face - 1, h + 1)  # rotor and spacer pass through the plate
+    part = part - _cyl_z(CAP_RIM_R, z_seat, h + 1)  # bearing seat inside the rim
+    for x, y in _ring(6, 25.0, 0):  # J4 stator face: 6 x M3 cap screws down through the plate, heads below the seat
+        part = part - Pos(x, y, 0) * _cyl_z(SCREW_R, z_face - 1, z_seat + 1)
+        part = part - Pos(x, y, 0) * _cyl_z(CAP_HEAD_R, z_seat - CAP_HEAD_SINK, h + 1)
+    # Two pockets between the bore's wall and the outside walls, on the J3 side only, from the hollow under the old
+    # floor up to the plate. Owner, 2026-12-01: none on the far side (they came out as two small holes in the underside).
+    for sy in (-1, 1):
+        x0, x1 = 12.0, hx - HOUSING_SKIN
+        pocket = Pos((x0 + x1) / 2, sy * y_in / 2) * Rectangle(x1 - x0, y_in) - Circle(r_in + HOUSING_POCKET_WALL)
+        pocket = pocket & plan_in
+        part = part - Pos(0, 0, -floor - 1) * extrude(pocket, z_face + floor + 1)
+    # The plug on the J3 side comes down past the skin under the old floor: a slot through the skin for it.
+    part = part - Pos((r_in + hx) / 2, 0, -floor - 50) * Box(hx - r_in + 4, CUP_WINDOW_W, 100)
+    # J3 rotor: 6 x M4, cap heads sunk M4_HEAD_SINK below the outside face where it is nearest the cheek's inside
+    y_face = min(_housing_half_width(e + x) for x, _ in _ring(6, 13.5 + M4_HEAD_R, 0))
+    for x, z in _ring(6, 13.5, 30):
+        part = part - _cyl_y(M4_R, -y_out - 1, -y_in + 1, e + x, z)
+        part = part - _cyl_y(M4_HEAD_R, -y_face + M4_HEAD_SINK, -y_out - 1, e + x, z)
+    part = b608_seat(part, e, 0.0, y_out)
+    return part
+
+
+def _j3_spacer():
+    """Loose disc between the drive cheek and the J3 rotor (was a hub on the drive plate): it goes on the rotor
+    before the upper arm slides into the housing, as j2_spacer in the turret fork."""
+    e = P.ELBOW_OFFSET
+    rotor_y = P.RS10P_STATOR_Y - P.RS10P_ROTOR_H
+    part = _cyl_y(17.0, -ELBOW_IN, rotor_y, e, 0.0)
+    for x, z in _ring(6, 13.5, 30):
+        part = part - _cyl_y(M4_R, -ELBOW_IN - 1, rotor_y + 1, e + x, z)
     return part
 
 
@@ -580,6 +702,12 @@ def forearm_parts(explode: float = 0.0) -> list:
     seat_z = P.J4_STATOR_Z + P.J4_CAP_T
     axk = _cyl_z(P.AXK_OUT_R, seat_z, seat_z + P.AXK_STACK) - _cyl_z(P.AXK_BORE_R, seat_z - 1, seat_z + P.AXK_STACK + 1)
 
+    if ELBOW_HOUSING:  # PROTOTYPE: one housing in place of the cup and the two plates
+        return [
+            ("forearm_elbow_housing", _elbow_housing(), "DarkOrange"),
+            ("forearm_j3_spacer", Pos(0, -explode, 0) * _j3_spacer(), "Peru"),
+            ("axk3552_j4", axk, "Silver"),  # sits on the housing itself
+        ]
     off = Pos(0, 0, -explode)  # exploded: the elbow plates slide off their dovetails along the link
     return [
         ("forearm_j4_mount", _j4_mount(), "LightSteelBlue"),

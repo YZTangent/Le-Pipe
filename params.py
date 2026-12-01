@@ -84,9 +84,14 @@ WRIST_BASE_Z = FOREARM_L - J4_TO_J5  # 180.5 along the forearm from J3: origin o
 J4_CUP_H = 36.0  # cup wall up the motor, as long as the elbow plates' feet (the motor's last 15 mm stand clear)
 J4_CUP_FLOOR = 6.0  # cup floor under J4's rear cap, below z = 0
 J4_CUP_WALL, J4_CUP_FIT = 3.0, 0.15  # wall round the barrel, air round it
-J4_STATOR_Z = RS00_BODY_L  # 51.1: J4's rear cap is level with the J3 axis (was 181.5)
+J4_CAP_T = 5.0  # plate on the stator face (was a separate printed cap): 3.2 mm counterbores for the M3 cap heads + 1.8 mm under them
+J4_RIM_H = 2.5  # rim round the thrust bearing's lower washer, above the plate
+# PROTOTYPE (owner, 2026-12-01, branch explore/elbow-housing): J4 hangs from its FRONT face. The elbow housing's top is
+# the plate on the stator face and the bearing's seat; the motor goes in from underneath and its rear end, with both
+# plugs, sticks out below the housing. J4 is therefore 22.6 mm further back than on main (rear cap was level with the
+# J3 axis, J4_STATOR_Z = RS00_BODY_L = 51.1); the turning forearm body is that much longer, J3 to J5 unchanged.
+J4_STATOR_Z = J4_CUP_H - J4_RIM_H - J4_CAP_T  # 28.5
 J4_ROTOR_Z = J4_STATOR_Z + RS00_ROTOR_H  # 52.1 (was 182.5)
-J4_CAP_T = 5.0  # printed cap on the stator face: 3.2 mm counterbores for the M3 cap heads + 1.8 mm under them
 AXK_BORE_R, AXK_OUT_R, AXK_STACK = AXK3552_ID / 2, AXK3552_OD / 2, THRUST_STACK  # the same bearing as at J1
 AXK_TRACK_R = 22.5  # middle of the needle track (39 .. 51 mm)
 J4_HUB_Z = J4_STATOR_Z + J4_CAP_T + AXK_STACK  # 60.1: underside of the part that rides on the bearing
