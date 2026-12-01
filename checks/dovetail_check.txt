@@ -36,22 +36,6 @@ ok   upper_arm_plate_j3_pivot: pushed 1 mm along -X, overlap 135.0 mm3 (must be 
 ok   upper_arm_plate_j3_pivot: pushed 1 mm along +Y, overlap 207.2 mm3 (must be > 0)
 ok   upper_arm_plate_j3_pivot: pushed 1 mm along -Y, overlap 1801.2 mm3 (must be > 0)
 ok   upper_arm_plate_j3_pivot: 4 plate screws on the +Y side, pin vs plate 0.000, vs body 0.000, nut vs body 0.000 mm3
-ok   forearm_plate_j3_drive: valid=True solids=1
-ok   forearm_plate_j3_drive: seated, overlap 0.000 mm3
-ok   forearm_plate_j3_drive: drawn off along -Z by 5 .. 45 mm, largest overlap 0.000 mm3
-ok   forearm_plate_j3_drive: pushed 1 mm along +X, overlap 113.0 mm3 (must be > 0)
-ok   forearm_plate_j3_drive: pushed 1 mm along -X, overlap 113.0 mm3 (must be > 0)
-ok   forearm_plate_j3_drive: pushed 1 mm along +Y, overlap 1344.4 mm3 (must be > 0)
-ok   forearm_plate_j3_drive: pushed 1 mm along -Y, overlap 169.5 mm3 (must be > 0)
-ok   forearm_plate_j3_drive: 4 plate screws on the -Y side, pin vs plate 0.000, vs body 0.000, nut vs body 0.000 mm3
-ok   forearm_plate_j3_bearing: valid=True solids=1
-ok   forearm_plate_j3_bearing: seated, overlap 0.000 mm3
-ok   forearm_plate_j3_bearing: drawn off along -Z by 5 .. 45 mm, largest overlap 0.000 mm3
-ok   forearm_plate_j3_bearing: pushed 1 mm along +X, overlap 113.0 mm3 (must be > 0)
-ok   forearm_plate_j3_bearing: pushed 1 mm along -X, overlap 113.0 mm3 (must be > 0)
-ok   forearm_plate_j3_bearing: pushed 1 mm along +Y, overlap 169.5 mm3 (must be > 0)
-ok   forearm_plate_j3_bearing: pushed 1 mm along -Y, overlap 1342.4 mm3 (must be > 0)
-ok   forearm_plate_j3_bearing: 4 plate screws on the +Y side, pin vs plate 0.000, vs body 0.000, nut vs body 0.000 mm3
 ok   forearm_roll_end_j4: valid=True solids=1
 ok   forearm_roll_end_j4: seated, overlap 0.000 mm3
 ok   forearm_roll_end_j4: drawn off along -Z by 5 .. 50 mm, largest overlap 0.000 mm3
@@ -78,5 +62,6 @@ ok   j3 motor plate: 6 x M4 into the stator, pin vs plate 0.000, vs motor 0.000 
 ok   j3 pivot plate: 4 x M3 at the rear cap holes listed in the motor model (not cut in it), pin vs plate 0.000 mm3
 ok   j3: motor vs motor plate 0.000 (gap 0.000), vs pivot plate 0.000 mm3
 ok   j3: pivot plate to the motor's rear cap 0.000 mm (seated: 0)
-ok   elbow drive plate: 6 x M4 into the J3 rotor, pin vs plate 0.000, vs motor 0.000 mm3
+ok   elbow drive cheek of the housing: 6 x M4 into the J3 rotor, pin vs plate 0.000, vs motor 0.000 mm3
+ok   J3 spacer: pins vs spacer 0.000, spacer vs motor 0.000, vs housing 0.000 mm3; gap to the rotor 0.000, to the cheek 0.000 mm
 FAILURES: 0
