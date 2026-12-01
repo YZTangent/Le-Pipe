@@ -70,11 +70,15 @@ JOINTS = [
     ("upper_arm_plate_j2_pivot", ua, "upper_arm_body", ua, -1, links.UA_OVERLAP, (1,), SEAT, ua_rows_j2, BODY_IN),
     ("upper_arm_plate_j3_motor", ua, "upper_arm_body", ua, 1, links.UA_OVERLAP, (-1,), SEAT, ua_rows_j3, BODY_IN),
     ("upper_arm_plate_j3_pivot", ua, "upper_arm_body", ua, 1, links.UA_OVERLAP, (1,), SEAT, ua_rows_j3, BODY_IN),
-    ("forearm_plate_j3_drive", fa, "forearm_j4_mount", fa, -1, links.ELBOW_OV, (-1,), links.CUP_SEAT, elbow_rows, CUP_IN),
-    ("forearm_plate_j3_bearing", fa, "forearm_j4_mount", fa, -1, links.ELBOW_OV, (1,), links.CUP_SEAT, elbow_rows, CUP_IN),
     ("forearm_roll_end_j4", fr, "forearm_body", fr, -1, links.J4_JOINT_OV, (-1, 1), links.FA_BODY_W / 2, end_rows_j4, WAIST_IN),
     ("wrist_j5_bracket", w4, "forearm_body", fr, 1, links.J4_JOINT_OV, (-1, 1), links.FA_BODY_W / 2, end_rows_wrist, WAIST_IN),
 ]
+
+if not links.ELBOW_HOUSING:  # the one-piece elbow housing has no dovetails: these two joints are gone
+    JOINTS += [
+        ("forearm_plate_j3_drive", fa, "forearm_j4_mount", fa, -1, links.ELBOW_OV, (-1,), links.CUP_SEAT, elbow_rows, CUP_IN),
+        ("forearm_plate_j3_bearing", fa, "forearm_j4_mount", fa, -1, links.ELBOW_OV, (1,), links.CUP_SEAT, elbow_rows, CUP_IN),
+    ]
 
 for where, dt_h, dt_root, screw_x in (
     ("55 mm bodies", links.BODY_DT_H, links.BODY_DT_ROOT, links.BODY_SCREW_X),
@@ -128,10 +132,14 @@ for joint, z in (("j2", 0.0), ("j3", L)):
     expect(pp.distance_to(m) < 0.01, f"{joint}: pivot plate to the motor's rear cap {pp.distance_to(m):.3f} mm (seated: 0)")
 # Forearm frame at q3 = 0: J3 axis at x = E.
 m3 = Pos(E, 0, 0) * motor
-drive = fa["forearm_plate_j3_drive"]
+drive = fa["forearm_elbow_housing"] if links.ELBOW_HOUSING else fa["forearm_plate_j3_drive"]
 y_rotor = P.RS10P_STATOR_Y - P.RS10P_ROTOR_H
 rotor = pins(1.5, -links.ELBOW_IN - T - 1, y_rotor + 4, [(E + x, z) for x, z in links._ring(6, 13.5, 30)])
-expect(ov(rotor, drive) < TOL and ov(rotor, m3) < TOL, f"elbow drive plate: 6 x M4 into the J3 rotor, pin vs plate {ov(rotor, drive):.3f}, vs motor {ov(rotor, m3):.3f} mm3")
+expect(ov(rotor, drive) < TOL and ov(rotor, m3) < TOL, f"elbow drive {'cheek of the housing' if links.ELBOW_HOUSING else 'plate'}: 6 x M4 into the J3 rotor, pin vs plate {ov(rotor, drive):.3f}, vs motor {ov(rotor, m3):.3f} mm3")
+
+if links.ELBOW_HOUSING:
+    sp = fa["forearm_j3_spacer"]
+    expect(ov(rotor, sp) < TOL and ov(sp, m3) < TOL and ov(sp, drive) < TOL, f"J3 spacer: pins vs spacer {ov(rotor, sp):.3f}, spacer vs motor {ov(sp, m3):.3f}, vs housing {ov(sp, drive):.3f} mm3; gap to the rotor {sp.distance_to(m3):.3f}, to the cheek {sp.distance_to(drive):.3f} mm")
 
 out.append(f"FAILURES: {fails}")
 open("checks/dovetail_check.txt", "w").write("\n".join(out) + "\n")

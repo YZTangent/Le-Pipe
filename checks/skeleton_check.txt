@@ -1,5 +1,5 @@
 J2 axis height            : 117.8 mm
-J4 rotor face (from J3)   : 52.1 mm
+J4 rotor face (from J3)   : 29.5 mm
 Wrist frame -> J5 axis    : 39.5 mm
 J5 axis -> rail seat      : 151.6 mm
 J5 axis -> fingertips     : 237.6 mm
@@ -12,25 +12,23 @@ j1_spacer                    solids=1 valid=True size=34.9 x 34.9 x 8.0
 as3552_j1_upper              solids=1 valid=True size=52.0 x 52.0 x 1.0
 j2_spacer                    solids=1 valid=True size=34.0 x 5.7 x 34.0
 upper_arm_body               solids=1 valid=True size=55.0 x 55.0 x 160.0
-upper_arm_lid                solids=1 valid=True size=4.0 x 41.0 x 148.0
-upper_arm_plate_j2_motor     solids=1 valid=True size=65.0 x 12.0 x 107.5
-upper_arm_plate_j2_pivot     solids=1 valid=True size=65.0 x 12.0 x 107.5
-upper_arm_plate_j3_motor     solids=1 valid=True size=65.0 x 12.0 x 107.5
-upper_arm_plate_j3_pivot     solids=1 valid=True size=65.0 x 12.0 x 107.5
+upper_arm_lid                solids=1 valid=True size=4.0 x 41.0 x 160.0
+upper_arm_plate_j2_motor     solids=1 valid=True size=65.0 x 12.3 x 102.5
+upper_arm_plate_j2_pivot     solids=1 valid=True size=65.0 x 12.3 x 102.5
+upper_arm_plate_j3_motor     solids=1 valid=True size=65.0 x 12.3 x 102.5
+upper_arm_plate_j3_pivot     solids=1 valid=True size=65.0 x 12.3 x 102.5
 upper_arm_sleeve_j2          solids=1 valid=True size=7.9 x 6.5 x 7.9
 upper_arm_sleeve_j3          solids=1 valid=True size=7.9 x 6.5 x 7.9
 upper_arm_ring_j2            solids=1 valid=True size=12.0 x 2.1 x 12.0
 upper_arm_ring_j3            solids=1 valid=True size=12.0 x 2.1 x 12.0
-forearm_j4_mount             solids=1 valid=True size=63.3 x 74.0 x 42.0
-forearm_plate_j3_drive       solids=1 valid=True size=106.5 x 12.0 x 64.0
-forearm_plate_j3_bearing     solids=1 valid=True size=102.5 x 12.0 x 61.5
-forearm_j4_cap               solids=1 valid=True size=57.0 x 57.0 x 7.5
+forearm_elbow_housing        solids=1 valid=True size=131.5 x 90.0 x 68.5
+forearm_j3_spacer            solids=1 valid=True size=34.0 x 6.0 x 34.0
 axk3552_j4                   solids=1 valid=True size=52.0 x 52.0 x 4.0
 forearm_roll_spacer          solids=1 valid=True size=34.8 x 34.8 x 8.0
-forearm_roll_end_j4          solids=1 valid=True size=55.0 x 66.1 x 42.0
-forearm_body                 solids=1 valid=True size=55.0 x 55.0 x 114.4
-forearm_lid                  solids=1 valid=True size=4.0 x 41.0 x 102.4
-wrist_j5_bracket             solids=1 valid=True size=57.0 x 67.6 x 104.0
+forearm_roll_end_j4          solids=1 valid=True size=55.0 x 66.1 x 46.0
+forearm_body                 solids=1 valid=True size=55.0 x 55.0 x 137.0
+forearm_lid                  solids=1 valid=True size=4.0 x 41.0 x 137.0
+wrist_j5_bracket             solids=1 valid=True size=57.0 x 67.6 x 108.0
 wrist_j6_carrier             solids=1 valid=True size=46.0 x 85.1 x 60.0
 wrist_j5_spacer              solids=1 valid=True size=34.0 x 10.2 x 34.0
 wrist_j5_pivot_sleeve        solids=1 valid=True size=8.2 x 6.7 x 8.2

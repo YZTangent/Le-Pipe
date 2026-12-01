@@ -13,4 +13,4 @@ pads: 1.8 mm straight under every insert bore: largest volume missing 0.002 mm3
 pads: thinnest plastic between an insert bore and the space round the gripper motor's barrel: 1.59 mm (want 1.5)
 pads: side screw's head bore (0 deg, through the +X pad) to the nearest insert bore: 6.47 mm
 pads: ring against the gripper motor: overlap 0.000 mm3
-bracket: valid=True solids=1 faces=285 size 57.0 x 66.6 x 104.0
+bracket: valid=True solids=1 faces=183 size 57.0 x 67.6 x 108.0
