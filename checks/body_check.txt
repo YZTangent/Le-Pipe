@@ -66,42 +66,42 @@ ok   upper_arm_body: lid screw at y =  14.5, z = 110.0: counterbore 3.2 deep ope
 ok   upper_arm_body: lid screw at y = -14.5, z = 159.0: counterbore 3.2 deep open True, lid under the head 1.8 mm True, boss under the lid True, counterbore's wall whole True
 ok   upper_arm_body: lid screw at y =  14.5, z = 159.0: counterbore 3.2 deep open True, lid under the head 1.8 mm True, boss under the lid True, counterbore's wall whole True
 ok   upper_arm_body: mid lid-screw boss ends above the side rib: True
-ok   forearm_body: valid=True solids=1, 140.5 mm long
+ok   forearm_body: valid=True solids=1, 138.5 mm long
 ok   forearm_body: 48.00 (X) x 55.00 (Y) overall; nothing stands proud of the 48 x 55 section
-ok   forearm_body: width at z =   41.0 is 55.00 mm (wanted 55.00)
-ok   forearm_body: width at z =   79.0 is 55.00 mm (wanted 55.00)
+ok   forearm_body: width at z =   43.0 is 55.00 mm (wanted 55.00)
 ok   forearm_body: width at z =   81.0 is 55.00 mm (wanted 55.00)
-ok   forearm_body: width at z =  116.2 is 55.00 mm (wanted 55.00)
+ok   forearm_body: width at z =   83.0 is 55.00 mm (wanted 55.00)
+ok   forearm_body: width at z =  117.2 is 55.00 mm (wanted 55.00)
 ok   forearm_body: width at z =  139.5 is 55.00 mm (wanted 55.00)
 ok   forearm_body: width at z =  141.5 is 55.00 mm (wanted 55.00)
 ok   forearm_body: width at z =  179.5 is 55.00 mm (wanted 55.00)
-ok   forearm_body: between the seats, z = 116.2: point 5.70 mm from the arc centre of an R6.00 corner: inside=True (wanted True)
-ok   forearm_body: between the seats, z = 116.2: point 6.30 mm from the arc centre of an R6.00 corner: inside=False (wanted False)
-ok   forearm_body: in the lower seat, z = 60.0: point 0.2 mm inside the square corner: inside=True
+ok   forearm_body: between the seats, z = 117.2: point 5.70 mm from the arc centre of an R6.00 corner: inside=True (wanted True)
+ok   forearm_body: between the seats, z = 117.2: point 6.30 mm from the arc centre of an R6.00 corner: inside=False (wanted False)
+ok   forearm_body: in the lower seat, z = 62.0: point 0.2 mm inside the square corner: inside=True
 ok   forearm_body: in the upper seat, z = 160.5: point 0.2 mm inside the square corner: inside=True
-ok   forearm_body: fade at the lower seat's end, 3 mm in, z = 77.0: point 0.50 mm from the arc centre of an R0.80 corner: inside=True (wanted True)
-ok   forearm_body: fade at the lower seat's end, 3 mm in, z = 77.0: point 1.10 mm from the arc centre of an R0.80 corner: inside=False (wanted False)
+ok   forearm_body: fade at the lower seat's end, 3 mm in, z = 79.0: point 0.50 mm from the arc centre of an R0.80 corner: inside=True (wanted True)
+ok   forearm_body: fade at the lower seat's end, 3 mm in, z = 79.0: point 1.10 mm from the arc centre of an R0.80 corner: inside=False (wanted False)
 ok   forearm_body: fade at the upper seat's end, 3 mm in, z = 143.5: point 0.50 mm from the arc centre of an R0.80 corner: inside=True (wanted True)
 ok   forearm_body: fade at the upper seat's end, 3 mm in, z = 143.5: point 1.10 mm from the arc centre of an R0.80 corner: inside=False (wanted False)
-ok   forearm_body: fade at the lower seat's end, 5 mm in, z = 79.0: point 2.38 mm from the arc centre of an R2.68 corner: inside=True (wanted True)
-ok   forearm_body: fade at the lower seat's end, 5 mm in, z = 79.0: point 2.98 mm from the arc centre of an R2.68 corner: inside=False (wanted False)
+ok   forearm_body: fade at the lower seat's end, 5 mm in, z = 81.0: point 2.38 mm from the arc centre of an R2.68 corner: inside=True (wanted True)
+ok   forearm_body: fade at the lower seat's end, 5 mm in, z = 81.0: point 2.98 mm from the arc centre of an R2.68 corner: inside=False (wanted False)
 ok   forearm_body: fade at the upper seat's end, 5 mm in, z = 141.5: point 2.38 mm from the arc centre of an R2.68 corner: inside=True (wanted True)
 ok   forearm_body: fade at the upper seat's end, 5 mm in, z = 141.5: point 2.98 mm from the arc centre of an R2.68 corner: inside=False (wanted False)
-ok   forearm_body: inside wall at z =  46.0 is at y = 18.0 (hollow just inside: True, solid just outside: True)
-ok   forearm_body: inside wall at z =  60.0 is at y = 18.0 (hollow just inside: True, solid just outside: True)
-ok   forearm_body: inside wall at z =  73.0 is at y = 18.0 (hollow just inside: True, solid just outside: True)
-ok   forearm_body: inside wall at z =  86.0 is at y = 23.5 (hollow just inside: True, solid just outside: True)
-ok   forearm_body: inside wall at z =  98.2 is at y = 23.5 (hollow just inside: True, solid just outside: True)
-ok   forearm_body: inside wall at z = 122.3 is at y = 23.5 (hollow just inside: True, solid just outside: True)
-ok   forearm_body: inside wall at z = 134.4 is at y = 23.5 (hollow just inside: True, solid just outside: True)
+ok   forearm_body: inside wall at z =  48.0 is at y = 18.0 (hollow just inside: True, solid just outside: True)
+ok   forearm_body: inside wall at z =  62.0 is at y = 18.0 (hollow just inside: True, solid just outside: True)
+ok   forearm_body: inside wall at z =  75.0 is at y = 18.0 (hollow just inside: True, solid just outside: True)
+ok   forearm_body: inside wall at z =  89.3 is at y = 23.5 (hollow just inside: True, solid just outside: True)
+ok   forearm_body: inside wall at z = 103.9 is at y = 23.5 (hollow just inside: True, solid just outside: True)
+ok   forearm_body: inside wall at z = 118.6 is at y = 23.5 (hollow just inside: True, solid just outside: True)
+ok   forearm_body: inside wall at z = 133.2 is at y = 23.5 (hollow just inside: True, solid just outside: True)
 ok   forearm_body: inside wall at z = 147.5 is at y = 18.0 (hollow just inside: True, solid just outside: True)
 ok   forearm_body: inside wall at z = 160.5 is at y = 18.0 (hollow just inside: True, solid just outside: True)
 ok   forearm_body: inside wall at z = 174.5 is at y = 18.0 (hollow just inside: True, solid just outside: True)
-ok   forearm_body: lid runs z = 40.0 .. 180.5 (body 40.0 .. 180.5)
+ok   forearm_body: lid runs z = 42.0 .. 180.5 (body 42.0 .. 180.5)
 ok   forearm_body: lid on the body: overlap 0.000 mm3, gap 0.000 mm
 ok   forearm_body: lid's face at x = 24.00 (body's 24.00): nothing proud
-ok   forearm_body: lid panel rests on the ledge beside the plug, mid length at z = 116.2: body just under it True, lid just above True
-ok   forearm_body: lid panel rests on the end wall at z = 42.0: body just under it True, lid just above True
+ok   forearm_body: lid panel rests on the ledge beside the plug, mid length at z = 117.2: body just under it True, lid just above True
+ok   forearm_body: lid panel rests on the end wall at z = 44.0: body just under it True, lid just above True
 ok   forearm_body: lid panel rests on the end wall at z = 178.5: body just under it True, lid just above True
 ok   forearm_body: lower end wall opening 20 (Y) x 24 (X): open inside it True, wall under and beside it True, no wall above it (a U) True
 ok   forearm_body: lower lid tab fills the U from the lid down to x = 12: tab there True, opening below it clear True
@@ -115,22 +115,22 @@ ok   forearm_body: upper floor opening 20 (Y) x 24 (Z): open inside it True, flo
 ok   forearm_body: upper floor opening: its two corners nearer the body's end square True, the other two rounded True
 ok   forearm_body: upper lid opening 20 (Y) x 24 (Z): open inside it True, lid just outside it True
 ok   forearm_body: upper lid opening: its two corners nearer the body's end square True, the other two rounded True
-ok   forearm_body: lengthwise rib at y = -12.0, z = 86.0: 7 mm tall (True, nothing above True), 2 mm thick (True)
-ok   forearm_body: lengthwise rib at y =   0.0, z = 86.0: 7 mm tall (True, nothing above True), 2 mm thick (True)
-ok   forearm_body: lengthwise rib at y =  12.0, z = 86.0: 7 mm tall (True, nothing above True), 2 mm thick (True)
-ok   forearm_body: rib at y = 12.0 present 12.5 mm from the body's end at z = 52.5: True (wanted True: side ribs start past the end nuts' gap)
+ok   forearm_body: lengthwise rib at y = -12.0, z = 89.3: 7 mm tall (True, nothing above True), 2 mm thick (True)
+ok   forearm_body: lengthwise rib at y =   0.0, z = 89.3: 7 mm tall (True, nothing above True), 2 mm thick (True)
+ok   forearm_body: lengthwise rib at y =  12.0, z = 89.3: 7 mm tall (True, nothing above True), 2 mm thick (True)
+ok   forearm_body: rib at y = 12.0 present 12.5 mm from the body's end at z = 54.5: True (wanted True: side ribs start past the end nuts' gap)
 ok   forearm_body: rib at y = 12.0 present 12.5 mm from the body's end at z = 168.0: True (wanted True: side ribs start past the end nuts' gap)
-ok   forearm_body: rib at y =  0.0 present 5.0 mm from the body's end at z = 45.0: False (wanted False: the centre one stops at the floor opening)
+ok   forearm_body: rib at y =  0.0 present 5.0 mm from the body's end at z = 47.0: False (wanted False: the centre one stops at the floor opening)
 ok   forearm_body: rib at y =  0.0 present 5.0 mm from the body's end at z = 175.5: False (wanted False: the centre one stops at the floor opening)
-ok   forearm_body: side ribs cut away beside the lower nuts at z = 47.5: True
-ok   forearm_body: side ribs cut away beside the lower nuts at z = 72.5: True
+ok   forearm_body: side ribs cut away beside the lower nuts at z = 49.5: True
+ok   forearm_body: side ribs cut away beside the lower nuts at z = 74.5: True
 ok   forearm_body: side ribs cut away beside the lower nuts at z = 148.0: True
 ok   forearm_body: side ribs cut away beside the lower nuts at z = 173.0: True
 ok   forearm_body: nut pocket's corner to the floor / the lid's plug: 0.71 mm (at least 0.5)
-ok   forearm_body: lid screw at y = -14.5, z = 60.0: counterbore 3.2 deep open True, lid under the head 1.8 mm True, boss under the lid True, counterbore's wall whole True
-ok   forearm_body: lid screw at y =  14.5, z = 60.0: counterbore 3.2 deep open True, lid under the head 1.8 mm True, boss under the lid True, counterbore's wall whole True
-ok   forearm_body: lid screw at y = -14.5, z = 110.2: counterbore 3.2 deep open True, lid under the head 1.8 mm True, boss under the lid True, counterbore's wall whole True
-ok   forearm_body: lid screw at y =  14.5, z = 110.2: counterbore 3.2 deep open True, lid under the head 1.8 mm True, boss under the lid True, counterbore's wall whole True
+ok   forearm_body: lid screw at y = -14.5, z = 62.0: counterbore 3.2 deep open True, lid under the head 1.8 mm True, boss under the lid True, counterbore's wall whole True
+ok   forearm_body: lid screw at y =  14.5, z = 62.0: counterbore 3.2 deep open True, lid under the head 1.8 mm True, boss under the lid True, counterbore's wall whole True
+ok   forearm_body: lid screw at y = -14.5, z = 111.2: counterbore 3.2 deep open True, lid under the head 1.8 mm True, boss under the lid True, counterbore's wall whole True
+ok   forearm_body: lid screw at y =  14.5, z = 111.2: counterbore 3.2 deep open True, lid under the head 1.8 mm True, boss under the lid True, counterbore's wall whole True
 ok   forearm_body: lid screw at y = -14.5, z = 160.5: counterbore 3.2 deep open True, lid under the head 1.8 mm True, boss under the lid True, counterbore's wall whole True
 ok   forearm_body: lid screw at y =  14.5, z = 160.5: counterbore 3.2 deep open True, lid under the head 1.8 mm True, boss under the lid True, counterbore's wall whole True
 ok   forearm_body: mid lid-screw boss ends above the side rib: True

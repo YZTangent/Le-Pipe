@@ -16,4 +16,4 @@ width at the forearm axis: 71.0 mm
 width at the far end: 65.0 mm
 J4 stator face 25.0, rear cap -26.1, housing underside -6.0, lobes' underside -32.5 (z from the J3 axis)
 plug shroud z -22.9 .. -16.6: 10.6 mm below the housing's underside
-forearm body 140.5 mm long
+forearm body 138.5 mm long

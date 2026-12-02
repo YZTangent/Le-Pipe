@@ -450,7 +450,7 @@ def upper_arm_parts(explode: float = 0.0) -> list:
 # --- Forearm (fixed to the J3 output). Frame: forearm axis = Z, J3 axis at x = +ELBOW_OFFSET.
 ELBOW_IN = PIVOT_IN  # 37.0, inner face of the elbow plates
 ELBOW_OV = 36.0  # as long as the J4 joint's legs (owner: 45 looked far too big next to them)
-J4_JOINT_T = 6.0  # plate of the turning body's end pieces
+J4_JOINT_T = 8.0  # plate of the turning body's J4 end piece (owner, 2026-12-02: 8, was 6: 4.8 mm under the six rotor screws' heads, was 2.8; the body is 2 mm shorter)
 J4_JOINT_OV = SEAT_L  # 40: how far their two legs run along the body
 J4_JOINT_X = UA_HW  # 21.5, half width of the two legs: the flat part of the 55 mm body's side face
 ELBOW_LOBE_DRIVE = 23.0  # elbow drive plate: round end, 46 mm (the six M4 heads on the J3 rotor need 35; owner: a little bigger than 42)

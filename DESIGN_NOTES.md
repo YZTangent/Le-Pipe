@@ -773,6 +773,12 @@ commit 60eb749.
   - Later the same day (owner, on the renders: the end-wall U has only two rounded corners, "looks neater"; the lid
     and floor openings to match): their two corners nearer the body's end are square, the other two keep R3.
     body_check 146 ok, 0 failures; nothing else rerun (material only removed).
+  - Later again (owner: more plate under the J4 end piece's six rotor screws, without a second body shape): the end
+    piece's plate is 8 mm (links.J4_JOINT_T, was 6): 4.8 mm under the heads' counterbores (was 2.8). Forearm body
+    138.5 mm (was 140.5), J3 to J5 unchanged. The six M3 rotor screws need to be 2 mm longer. Four of the six heads
+    are still covered by the body's end wall: the end piece goes on the rotor before the body. Rerun: body_check
+    146 ok, dovetail_check 0 failures, j4_elbow_check 0 overlapping pairs, roll_check, elbow_housing_mass. Not
+    rerun: arm.py's clash list, loads (loads.txt is for the 6 mm plate), the others.
   - Not done: j5_fit, j6_sweep, d405 checks; renders/, README, exports/.
 
 ## Open
