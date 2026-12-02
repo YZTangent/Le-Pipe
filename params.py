@@ -81,7 +81,10 @@ J5_PLUG_H = 10.0  # owner, 2026-11-22: the bent plug under J5 stands 10 mm off t
 WRIST_FLOOR_T = J5_PLUG_H - SADDLE + 1.0  # 8.0
 J4_TO_J5 = WRIST_FLOOR_T + SADDLE + RS00_R  # 39.5, wrist frame L4 (the body's end) -> J5 axis
 WRIST_BASE_Z = FOREARM_L - J4_TO_J5  # 180.5 along the forearm from J3: origin of L4, and the turning body's upper end
-J4_CUP_H = 36.0  # cup wall up the motor, as long as the elbow plates' feet (the motor's last 15 mm stand clear)
+# Owner, 2026-12-02: the housing's top (the rim round the bearing) is level with the cheeks' round ends about the J3 axis
+# (links.R_LOBE = RS10P_R + WALL), so the face that looks along the forearm is flat from the rim to the round ends,
+# square to the forearm. Was 36.0, the face leaning 5 deg; J4 is 3.5 mm further back and the turning body that much longer.
+J4_CUP_H = RS10P_R + WALL  # 32.5: top of the housing above the J3 axis
 J4_CUP_FLOOR = 6.0  # cup floor under J4's rear cap, below z = 0
 J4_CUP_WALL, J4_CUP_FIT = 3.0, 0.15  # wall round the barrel, air round it
 J4_CAP_T = 5.0  # plate on the stator face (was a separate printed cap): 3.2 mm counterbores for the M3 cap heads + 1.8 mm under them
@@ -90,11 +93,11 @@ J4_RIM_H = 2.5  # rim round the thrust bearing's lower washer, above the plate
 # the plate on the stator face and the bearing's seat; the motor goes in from underneath and its rear end, with both
 # plugs, sticks out below the housing. J4 is therefore 22.6 mm further back than on main (rear cap was level with the
 # J3 axis, J4_STATOR_Z = RS00_BODY_L = 51.1); the turning forearm body is that much longer, J3 to J5 unchanged.
-J4_STATOR_Z = J4_CUP_H - J4_RIM_H - J4_CAP_T  # 28.5
-J4_ROTOR_Z = J4_STATOR_Z + RS00_ROTOR_H  # 52.1 (was 182.5)
+J4_STATOR_Z = J4_CUP_H - J4_RIM_H - J4_CAP_T  # 25.0
+J4_ROTOR_Z = J4_STATOR_Z + RS00_ROTOR_H  # 26.0
 AXK_BORE_R, AXK_OUT_R, AXK_STACK = AXK3552_ID / 2, AXK3552_OD / 2, THRUST_STACK  # the same bearing as at J1
 AXK_TRACK_R = 22.5  # middle of the needle track (39 .. 51 mm)
-J4_HUB_Z = J4_STATOR_Z + J4_CAP_T + AXK_STACK  # 60.1: underside of the part that rides on the bearing
+J4_HUB_Z = J4_STATOR_Z + J4_CAP_T + AXK_STACK  # 34.0: underside of the part that rides on the bearing
 
 # --- Elbow offset (owner decision: in-plane, PiPER-style, so the arm can fold).
 # The forearm axis is shifted perpendicular to itself, in the plane of motion, so that at
