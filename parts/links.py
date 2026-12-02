@@ -499,9 +499,7 @@ HOUSING_CHEEK_T = 8.0  # owner: each cheek, outside the upper arm (plates were 6
 HOUSING_LOBE_R = R_LOBE  # 32.5: round end on the J3 axis, both sides alike (plates were 23 and 19)
 HOUSING_HX = P.ELBOW_OFFSET - R_LOBE - P.RUN_CLEAR  # 32.5: the block between the cheeks ends here, 1.5 mm clear of the upper arm's plate lobes
 HOUSING_CORNER_R = 6.0  # the block's four corners in the side view
-HOUSING_SKIN = 4.0  # wall under the cup floor, between the cheeks, along the outline's lower edge; walls round the pockets
 HOUSING_CHAMFER = 2.0  # 45 deg round each cheek's outside face, as the upper arm's motor plates
-HOUSING_POCKET_WALL = 5.0  # wall left round the bore beside the corner pockets
 HOUSING_J4_HY = 37.5  # owner: 75 mm across round J4, where the step ends
 HOUSING_END_HY = 32.5  # owner: 65 mm across at the far end (3.85 mm wall on the J4 motor there)
 # The 45 deg step from the cheeks' outside faces down to HOUSING_J4_HY starts this far toward J4 from the end of
@@ -550,7 +548,7 @@ def _elbow_housing():
     round the J4 motor. Outside it is round 7's housing, unchanged (owner, 2026-12-01: only the motor moves).
     J4 hangs from its front face: the block's top is the plate on J4's stator face (6 x M3 on the 50 mm circle,
     heads below the seat) and the thrust bearing's seat, with the rim round the lower washer. The bore under it
-    runs out through the old floor and the skin below; the motor goes in from there and its rear end, with both
+    runs out through the underside, solid all round it; the motor goes in from there and its rear end, with both
     plugs, stands out underneath. No separate bearing cap."""
     e, t, hx = P.ELBOW_OFFSET, HOUSING_CHEEK_T, HOUSING_HX
     h, floor = P.J4_CUP_H, P.J4_CUP_FLOOR
@@ -564,11 +562,9 @@ def _elbow_housing():
         face = max((f for f in cheek.faces() if abs(f.center().Y - s * y_out) < 1e-6), key=lambda f: f.area)
         cheek = chamfer(face.outer_wire().edges(), HOUSING_CHAMFER)
         part = cheek if part is None else part + cheek
+    # Owner, 2026-12-02: solid under the old floor too. Before, a 4 mm skin round a hollow open toward J3, left from
+    # the cup of rounds 1 to 7, and two pockets beside the bore: the motor's lower end sat in an open shell.
     core = _prism(outline, -y_in, y_in) & (Pos(hx - 100, 0, 0) * Box(200, 2 * y_in, 300))
-    # Under the old floor: hollow, open toward J3, as round 7.
-    plan_in = _housing_plan(HOUSING_SKIN)
-    hollow = _prism(_housing_outline(HOUSING_SKIN), -y_in, y_in) & (Pos(0, 0, -floor - 50) * Box(300, 2 * y_in, 100))
-    core = core - (hollow & (Pos(0, 0, -100) * extrude(plan_in, 200)))  # a wall's thickness inside the angled faces
     part = part + core
     part = part & (Pos(0, 0, -100) * extrude(_housing_plan(), 200))  # the two outside faces angle in toward J4
     part = part - _cyl_z(r_in, -100.0, z_face)  # the motor, from underneath up to its front face
@@ -577,14 +573,7 @@ def _elbow_housing():
     for x, y in _ring(6, 25.0, 0):  # J4 stator face: 6 x M3 cap screws down through the plate, heads below the seat
         part = part - Pos(x, y, 0) * _cyl_z(SCREW_R, z_face - 1, z_seat + 1)
         part = part - Pos(x, y, 0) * _cyl_z(CAP_HEAD_R, z_seat - CAP_HEAD_SINK, h + 1)
-    # Two pockets between the bore's wall and the outside walls, on the J3 side only, from the hollow under the old
-    # floor up to the plate. Owner, 2026-12-01: none on the far side (they came out as two small holes in the underside).
-    for sy in (-1, 1):
-        x0, x1 = 12.0, hx - HOUSING_SKIN
-        pocket = Pos((x0 + x1) / 2, sy * y_in / 2) * Rectangle(x1 - x0, y_in) - Circle(r_in + HOUSING_POCKET_WALL)
-        pocket = pocket & plan_in
-        part = part - Pos(0, 0, -floor - 1) * extrude(pocket, z_face + floor + 1)
-    # The plug on the J3 side comes down past the skin under the old floor: a slot through the skin for it.
+    # The plug on the J3 side sits below the old floor: a channel for it through the solid there, open underneath and toward J3.
     part = part - Pos((r_in + hx) / 2, 0, -floor - 50) * Box(hx - r_in + 4, CUP_WINDOW_W, 100)
     # J3 rotor: 6 x M4, cap heads sunk M4_HEAD_SINK below the outside face where it is nearest the cheek's inside
     y_face = min(_housing_half_width(e + x) for x, _ in _ring(6, 13.5 + M4_HEAD_R, 0))
