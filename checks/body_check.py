@@ -5,7 +5,8 @@ Both bodies are one builder at two lengths (owner, 2026-11-30); 48 x 55 since 20
   of a seat the radius is 6 - sqrt(36 - t^2), t mm into that stretch (the tongue's end corner);
 - the cavity wall is at 18.0 behind the two 40 mm seats and at 23.5 between them;
 - the lid runs from end face to end face and lies on the body (no gap, no overlap);
-- each end has an opening in the end wall (a U, closed by a tab on the lid), the floor and the lid;
+- each end has an opening in the end wall (a U, closed by a tab on the lid), the floor and the lid; the floor and lid
+  openings' two corners nearer the body's end are square, the other two rounded;
 - three lengthwise ribs, 7 mm tall; the centre one stops at the floor openings; the side ones have a gap at each lower nut
   and so start 11.5 mm from each end, not at the end wall;
 - lid screws: head counterbore whole, 1.8 mm of lid under it, boss under it;
@@ -110,6 +111,10 @@ for name, body, lid, z0, z1 in BODIES:
             inside = [part.is_inside(Vector(x, sy * (w / 2 - 1), z_slot + sz * (length / 2 - 1))) for sy in (-1, 1) for sz in (-1, 1)]
             outside = [part.is_inside(Vector(x, sy * (w / 2 + 1), z_slot)) for sy in (-1, 1)]
             expect(not any(inside) and all(outside), f"{name}: {end} {part_name} opening {w:.0f} (Y) x {length:.0f} (Z): open inside it {not any(inside)}, {part_name} just outside it {all(outside)}")
+            toward = -1 if end == "lower" else 1  # the body's end, where the motor is
+            near = [part.is_inside(Vector(x, sy * (w / 2 - 0.3), z_slot + toward * (length / 2 - 0.3))) for sy in (-1, 1)]
+            far = [part.is_inside(Vector(x, sy * (w / 2 - 0.3), z_slot - toward * (length / 2 - 0.3))) for sy in (-1, 1)]
+            expect(not any(near) and all(far), f"{name}: {end} {part_name} opening: its two corners nearer the body's end square {not any(near)}, the other two rounded {all(far)}")
 
     # Lengthwise ribs, probed between two cross ribs.
     z_rib = a + 0.5 * (b - a) / n

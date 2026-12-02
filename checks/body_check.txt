@@ -38,11 +38,15 @@ ok   upper_arm_body: lid panel rests on the end wall at z = 177.0: body just und
 ok   upper_arm_body: lower end wall opening 20 (Y) x 24 (X): open inside it True, wall under and beside it True, no wall above it (a U) True
 ok   upper_arm_body: lower lid tab fills the U from the lid down to x = 12: tab there True, opening below it clear True
 ok   upper_arm_body: lower floor opening 20 (Y) x 24 (Z): open inside it True, floor just outside it True
+ok   upper_arm_body: lower floor opening: its two corners nearer the body's end square True, the other two rounded True
 ok   upper_arm_body: lower lid opening 20 (Y) x 24 (Z): open inside it True, lid just outside it True
+ok   upper_arm_body: lower lid opening: its two corners nearer the body's end square True, the other two rounded True
 ok   upper_arm_body: upper end wall opening 20 (Y) x 24 (X): open inside it True, wall under and beside it True, no wall above it (a U) True
 ok   upper_arm_body: upper lid tab fills the U from the lid down to x = 12: tab there True, opening below it clear True
 ok   upper_arm_body: upper floor opening 20 (Y) x 24 (Z): open inside it True, floor just outside it True
+ok   upper_arm_body: upper floor opening: its two corners nearer the body's end square True, the other two rounded True
 ok   upper_arm_body: upper lid opening 20 (Y) x 24 (Z): open inside it True, lid just outside it True
+ok   upper_arm_body: upper lid opening: its two corners nearer the body's end square True, the other two rounded True
 ok   upper_arm_body: lengthwise rib at y = -12.0, z = 88.2: 7 mm tall (True, nothing above True), 2 mm thick (True)
 ok   upper_arm_body: lengthwise rib at y =   0.0, z = 88.2: 7 mm tall (True, nothing above True), 2 mm thick (True)
 ok   upper_arm_body: lengthwise rib at y =  12.0, z = 88.2: 7 mm tall (True, nothing above True), 2 mm thick (True)
@@ -102,11 +106,15 @@ ok   forearm_body: lid panel rests on the end wall at z = 178.5: body just under
 ok   forearm_body: lower end wall opening 20 (Y) x 24 (X): open inside it True, wall under and beside it True, no wall above it (a U) True
 ok   forearm_body: lower lid tab fills the U from the lid down to x = 12: tab there True, opening below it clear True
 ok   forearm_body: lower floor opening 20 (Y) x 24 (Z): open inside it True, floor just outside it True
+ok   forearm_body: lower floor opening: its two corners nearer the body's end square True, the other two rounded True
 ok   forearm_body: lower lid opening 20 (Y) x 24 (Z): open inside it True, lid just outside it True
+ok   forearm_body: lower lid opening: its two corners nearer the body's end square True, the other two rounded True
 ok   forearm_body: upper end wall opening 20 (Y) x 24 (X): open inside it True, wall under and beside it True, no wall above it (a U) True
 ok   forearm_body: upper lid tab fills the U from the lid down to x = 12: tab there True, opening below it clear True
 ok   forearm_body: upper floor opening 20 (Y) x 24 (Z): open inside it True, floor just outside it True
+ok   forearm_body: upper floor opening: its two corners nearer the body's end square True, the other two rounded True
 ok   forearm_body: upper lid opening 20 (Y) x 24 (Z): open inside it True, lid just outside it True
+ok   forearm_body: upper lid opening: its two corners nearer the body's end square True, the other two rounded True
 ok   forearm_body: lengthwise rib at y = -12.0, z = 86.0: 7 mm tall (True, nothing above True), 2 mm thick (True)
 ok   forearm_body: lengthwise rib at y =   0.0, z = 86.0: 7 mm tall (True, nothing above True), 2 mm thick (True)
 ok   forearm_body: lengthwise rib at y =  12.0, z = 86.0: 7 mm tall (True, nothing above True), 2 mm thick (True)

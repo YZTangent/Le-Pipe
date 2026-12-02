@@ -237,9 +237,13 @@ def _side_plate(s, a, ov, seat, inner, t=PLATE_T, hw=HW):
     return fillet(neck, PLATE_NECK_R) if neck else plate
 
 
-def _slot_x(xa, xb, z, width, length, r):
-    """Cutter for an opening through a wall facing +/-X, from x = xa to xb: width along Y, length along Z, rounded corners."""
-    return Pos(xa, 0, z) * Rot(0, 90, 0) * extrude(RectangleRounded(length, width, r), xb - xa)
+def _slot_x(xa, xb, z, width, length, r, square=0):
+    """Cutter for an opening through a wall facing +/-X, from x = xa to xb: width along Y, length along Z, rounded corners.
+    square = +1 / -1: the two corners at its +Z / -Z end are left square."""
+    cut = Pos(xa, 0, z) * Rot(0, 90, 0) * extrude(RectangleRounded(length, width, r), xb - xa)
+    if square:
+        cut = cut + Pos((xa + xb) / 2, 0, z + square * length / 4) * Box(abs(xb - xa), width, length / 2)
+    return cut
 
 
 def _edge_cut_wire(sx, sy, hx, hy, rho, z):
@@ -366,9 +370,11 @@ def _body(z0, z1):
         for z in (z0 + SCREW_END, a - SCREW_END, b + SCREW_END, z1 - SCREW_END):
             body = body - Pos(-in_t + RIB_H / 2 + 0.5, y, z) * Box(RIB_H + 1, RIB_T + 1, RIB_NOTCH)
     # Openings near each end, in the lid and in the floor opposite it (through the cross ribs that cross them).
-    for z in (z0 + OPEN_FROM_END, z1 - OPEN_FROM_END):
-        lid = lid - _slot_x(in_t - 1, hx + 1, z, OPEN_W, OPEN_L, OPEN_R)
-        body = body - _slot_x(-hx - 1, -in_t + RIB_H + 1, z, OPEN_W, OPEN_L, OPEN_R)
+    # Owner, 2026-12-02: their two corners nearer the body's end (the motor) are square, as the end-wall U's two
+    # corners on the lid side now are; the other two keep OPEN_R.
+    for z, toward_end in ((z0 + OPEN_FROM_END, -1), (z1 - OPEN_FROM_END, 1)):
+        lid = lid - _slot_x(in_t - 1, hx + 1, z, OPEN_W, OPEN_L, OPEN_R, toward_end)
+        body = body - _slot_x(-hx - 1, -in_t + RIB_H + 1, z, OPEN_W, OPEN_L, OPEN_R, toward_end)
     return body, lid
 
 

@@ -770,6 +770,9 @@ commit 60eb749.
     j4_elbow_check 0 overlapping pairs. roll_check, rest_contact, assembly_check, joint_check run (exit 0; their
     .txt unchanged). loads: moving mass 3157 g (3173), payload at reach 0.77 kg. Plug footprint (16.5 x 6.5) is
     the spec's, unverified; the cable's path from the plug to the centred U (about 13 mm sideways) is not modelled.
+  - Later the same day (owner, on the renders: the end-wall U has only two rounded corners, "looks neater"; the lid
+    and floor openings to match): their two corners nearer the body's end are square, the other two keep R3.
+    body_check 146 ok, 0 failures; nothing else rerun (material only removed).
   - Not done: j5_fit, j6_sweep, d405 checks; renders/, README, exports/.
 
 ## Open
