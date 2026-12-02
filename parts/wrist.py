@@ -29,7 +29,7 @@ BR_LOBE = P.WRIST_BRACKET_HX  # 28.5, wall lobe radius (J5 stator bolts on r = 2
 BR_BASE_HX = P.WRIST_BRACKET_HX  # floor half width: same 57 mm as the walls, straight sides
 # Owner, 2026-11-29: the floor's two lower edges along the body chamfer onto the 55 mm body (45 deg, from the 57 mm sides in to
 # the body's own faces). Before: rounded in to the legs' width, which left the body's end face showing beside the legs.
-BR_FOOT_CHAMFER = BR_BASE_HX - K.FA_BODY_T / 2  # 1.0
+BR_FOOT_CHAMFER = BR_BASE_HX - K.FA_BODY_T / 2  # 4.5 on the 48 mm body (1.0 on the 55 mm one)
 BR_NECK_R = 3.0  # fillet between each leg's side faces and the blend under the walls
 BR_BLEND_H = 6.0  # height over which the floor's underside opens out from the body's section (the walls' outer faces are 5.55 out)
 BR_EDGE_BEVEL = 1.0  # 45 deg bevel round the outer outline of each wall
@@ -113,8 +113,9 @@ def j5_bracket():
     # (55 x 55, R6 corners) and opens out at 45 deg, corners and all, up to the walls' outer faces. Only the two legs'
     # width runs straight down past it.
     h = BR_BLEND_H
-    body = K.RectangleRounded(K.FA_BODY_T, K.FA_BODY_W, K.BEVEL).faces()[0]
-    wide = Pos(0, 0, h) * K.RectangleRounded(K.FA_BODY_T + 2 * h, K.FA_BODY_W + 2 * h, K.BEVEL + h).faces()[0]
+    # Owner, 2026-12-02: the body's end is 48 x 55 with square corners (its seat), so the blend is a plain mitred one.
+    body = K.Rectangle(K.FA_BODY_T, K.FA_BODY_W).faces()[0]
+    wide = Pos(0, 0, h) * K.Rectangle(K.FA_BODY_T + 2 * h, K.FA_BODY_W + 2 * h).faces()[0]
     slab = Pos(0, 0, h / 2) * Box(200, 200, h)
     column = part & (Pos(0, 0, h / 2) * Box(2 * K.J4_JOINT_X, 200, h))  # above each leg: kept as it was
     part = part - (slab - loft([body, wide])) + column
