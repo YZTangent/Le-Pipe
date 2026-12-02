@@ -737,9 +737,53 @@ commit 60eb749.
     0 failures. Not run: arm.py's clash list and every other check; their .txt files are for the old bodies.
     renders/ and exports/ not redone (they were already behind main).
 
+- 2026-12-02, arm bodies: 48 mm section, plug room at J2 / J3, lid tabs, sunk lid screws (owner, with the printed
+  bodies in hand; branch body-48 on main 754de74, docs/changes/2026-12-02-body-48-requirement.md):
+  - Owner's question: does a 10 mm bent XT30 (2+2) fit between J2 / J3 and the body. No: the body's end was 1.5 mm
+    from the barrel and the socket that faces the body points at the solid seat wall beside the end opening
+    (measured on main: the lib's plug keep-out overlaps upper_arm_body by 339 mm3 at each end).
+  - Owner: body as thick as the tongue (43 asked; the plate-screw nuts at x = +/-16 do not fit inside a 43 mm body;
+    "meet in the middle"; 48 chosen of 47 / 48 / 49). Corners square under the tongue, R6 only between the seats,
+    fading out at the tongue's end and "blend into the tongue's corner fillet". Both bodies; J4 end piece's plate
+    and the J5 bracket's legs 48 too. Plug: body ends move back, links stay 220, end opening stays centred. Lid
+    reaches down each end wall to the opening ("not a hole but a u shape" with the lid off). Lid screws moved in,
+    heads sunk flush, gentler slopes under the bosses.
+  - Section 48 (X) x 55 (Y), cavity 40 deep. Tongues and legs 48 wide (were 43). Screws and dovetail unchanged;
+    nut pocket 0.71 mm from the floor and from the lid's plug; head counterbore 5.1 mm from the tongue's edge.
+  - Fade: over the last 6 mm of each seat the edge radius is 6 - sqrt(36 - t^2), so the fillet's edge on the side
+    face is the arc of the tongue's R6 end corner. Built as lofted cutters (links._edge_cutters); it starts at
+    R0.015, 0.42 mm into that stretch. A crease runs across each fillet at the tongue's end.
+  - Upper-arm body ends 41 mm from the J2 / J3 axes (28.5 + 10 plug + 1.5 + 1; the last 1 is not the owner's):
+    body 138 mm (was 160), plates 11 mm longer in the neck. Forearm body 140.5 mm, unchanged in length.
+  - End walls: opening is a U, 20 wide; the lid has a 19.7 x 4 mm tab 10 mm down each end wall. The tab hangs from
+    the 4 mm strip of lid panel between the body's end and the lid's own opening.
+  - Lid screws at y = +/-14.5 (were 16.5), counterbore 5.8 x 3.2, a 1 mm pad under the lid at each (1.8 mm under the
+    head), bosses 1 mm lower, undersides 30 deg off the side wall (were 45; 30 is not the owner's figure).
+  - Side ribs: an 8 mm gap beside each lower nut. The end gaps start inside the end wall, so the side ribs now
+    start 11.5 mm from each end.
+  - J4 end piece: plate 48 x 66.1 with square corners, no fillets at the legs' feet (legs as wide as the plate).
+    It covers 1108 mm2 of the thrust bearing's upper washer (1162 before): the 52 mm washer stands 2 mm past the
+    plate on the floor and lid sides. J5 bracket: lower edges chamfer 4.5 mm in to the body (1.0 before); the blend
+    under its floor is mitred, not rounded, at the corners.
+  - Checked: body_check (rewritten) 138 ok, 0 failures, including a plug box on J2's and J3's body-facing sockets:
+    2.50 mm to the body, 1.05 mm to the pivot plate. dovetail_check 64 ok, 0 failures. arm.py 0 clashes.
+    j4_elbow_check 0 overlapping pairs. roll_check, rest_contact, assembly_check, joint_check run (exit 0; their
+    .txt unchanged). loads: moving mass 3157 g (3173), payload at reach 0.77 kg. Plug footprint (16.5 x 6.5) is
+    the spec's, unverified; the cable's path from the plug to the centred U (about 13 mm sideways) is not modelled.
+  - Later the same day (owner, on the renders: the end-wall U has only two rounded corners, "looks neater"; the lid
+    and floor openings to match): their two corners nearer the body's end are square, the other two keep R3.
+    body_check 146 ok, 0 failures; nothing else rerun (material only removed).
+  - Later again (owner: more plate under the J4 end piece's six rotor screws, without a second body shape): the end
+    piece's plate is 8 mm (links.J4_JOINT_T, was 6): 4.8 mm under the heads' counterbores (was 2.8). Forearm body
+    138.5 mm (was 140.5), J3 to J5 unchanged. The six M3 rotor screws need to be 2 mm longer. Four of the six heads
+    are still covered by the body's end wall: the end piece goes on the rotor before the body. Rerun: body_check
+    146 ok, dovetail_check 0 failures, j4_elbow_check 0 overlapping pairs, roll_check, elbow_housing_mass. Not
+    rerun: arm.py's clash list, loads (loads.txt is for the 6 mm plate), the others.
+  - Not done: j5_fit, j6_sweep, d405 checks; renders/, README, exports/.
+
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
-  rectangular one): J2's and J3's body-facing plugs point at the body's end wall, outside its cable opening;
+  rectangular one): J2's and J3's body-facing plugs point at the body's end wall, outside its cable opening (2026-12-02: the body's ends now stand 12.5 mm off the barrels, the plug sits in that gap);
   the pivot plate is 7 mm thick at the clamp screw's insert (5 before the 8 mm cap-screw plates); rest contact (J5 bracket on the
   shoulder) is missing: 5.5 mm gap when folded, see rest_contact.txt (6.95 mm before this change;
   elbow offset 66.5 - 32.5 plate end - 28.5 bracket end). Owner: fix on a later branch; no mated plugs in the clash list; nothing sized or load-checked.

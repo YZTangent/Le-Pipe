@@ -81,7 +81,7 @@ if not links.ELBOW_HOUSING:  # the one-piece elbow housing has no dovetails: the
     ]
 
 for where, dt_h, dt_root, screw_x in (
-    ("55 mm bodies", links.BODY_DT_H, links.BODY_DT_ROOT, links.BODY_SCREW_X),
+    ("the two bodies", links.BODY_DT_H, links.BODY_DT_ROOT, links.BODY_SCREW_X),
     ("J4 cup", links.DT_H, links.DT_ROOT, links.SCREW_X),
 ):
     tip = dt_root + 2 * dt_h
@@ -95,7 +95,7 @@ for where, dt_h, dt_root, screw_x in (
 nut_to_socket = links.PLATE_WALL - links.NUT_H - (links.BODY_DT_H + links.DT_FIT)
 expect(nut_to_socket >= 2.0, f"55 mm bodies: nut pocket floor to socket floor, measured through the wall (they are side by side, not in line), {nut_to_socket:.2f} mm (at least 2.0)")
 head_edge = links.UA_HW - links.BODY_SCREW_X - links.PLATE_HEAD_R
-expect(head_edge >= 1.5, f"55 mm bodies: plate left between a screw head's counterbore and the edge of the {2 * links.UA_HW:.0f} mm tongue or leg: {head_edge:.2f} mm (at least 1.5)")
+expect(head_edge >= 1.5, f"the two bodies: plate left between a screw head's counterbore and the edge of the {2 * links.UA_HW:.0f} mm tongue or leg: {head_edge:.2f} mm (at least 1.5)")
 
 for plate_name, group, body_name, body_group, sign, length, sides, seat, screw_xz, y_in in JOINTS:
     plate, body = group[plate_name], body_group[body_name]
