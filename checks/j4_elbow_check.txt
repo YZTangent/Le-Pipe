@@ -3,7 +3,7 @@ forearm_j3_spacer          solids=1 valid=True volume=   4.9 cm3  z  -17.0..  17
 axk3552_j4                 solids=1 valid=True volume=   4.6 cm3  z   30.0..  34.0  x  -26.0..  26.0  y  -26.0..  26.0
 forearm_roll_spacer        solids=1 valid=True volume=   7.2 cm3  z   26.0..  34.0  x  -17.4..  17.4  y  -17.4..  17.4
 forearm_roll_end_j4        solids=1 valid=True volume=  50.5 cm3  z   34.0..  82.0  x  -24.0..  24.0  y  -33.1..  33.1
-forearm_body               solids=1 valid=True volume= 126.8 cm3  z   42.0.. 180.5  x  -24.0..  24.0  y  -27.5..  27.5
+forearm_body               solids=1 valid=True volume= 128.3 cm3  z   42.0.. 180.5  x  -24.0..  24.0  y  -27.5..  27.5
 forearm_lid                solids=1 valid=True volume=  18.6 cm3  z   42.0.. 180.5  x   12.0..  24.0  y  -20.5..  20.5
 wrist_j5_bracket           solids=1 valid=True volume=  82.3 cm3  z  140.5.. 248.5  x  -28.5..  28.5  y  -33.1..  34.5
 rs00_j4                    solids=1 valid=True volume= 128.5 cm3  z  -26.1..  26.0  x  -28.5..  28.5  y  -28.5..  28.5

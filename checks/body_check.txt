@@ -50,15 +50,14 @@ ok   upper_arm_body: upper lid opening: its two corners nearer the body's end sq
 ok   upper_arm_body: lengthwise rib at y = -12.0, z = 88.2: 7 mm tall (True, nothing above True), 2 mm thick (True)
 ok   upper_arm_body: lengthwise rib at y =   0.0, z = 88.2: 7 mm tall (True, nothing above True), 2 mm thick (True)
 ok   upper_arm_body: lengthwise rib at y =  12.0, z = 88.2: 7 mm tall (True, nothing above True), 2 mm thick (True)
-ok   upper_arm_body: rib at y = 12.0 present 12.5 mm from the body's end at z = 53.5: True (wanted True: side ribs start past the end nuts' gap)
-ok   upper_arm_body: rib at y = 12.0 present 12.5 mm from the body's end at z = 166.5: True (wanted True: side ribs start past the end nuts' gap)
+ok   upper_arm_body: rib at y = 12.0 present 5.0 mm from the body's end at z = 46.0: True (wanted True: side ribs run wall to wall)
+ok   upper_arm_body: rib at y = 12.0 present 5.0 mm from the body's end at z = 174.0: True (wanted True: side ribs run wall to wall)
 ok   upper_arm_body: rib at y =  0.0 present 5.0 mm from the body's end at z = 46.0: False (wanted False: the centre one stops at the floor opening)
 ok   upper_arm_body: rib at y =  0.0 present 5.0 mm from the body's end at z = 174.0: False (wanted False: the centre one stops at the floor opening)
-ok   upper_arm_body: side ribs cut away beside the lower nuts at z = 48.5: True
-ok   upper_arm_body: side ribs cut away beside the lower nuts at z = 73.5: True
-ok   upper_arm_body: side ribs cut away beside the lower nuts at z = 146.5: True
-ok   upper_arm_body: side ribs cut away beside the lower nuts at z = 171.5: True
-ok   upper_arm_body: nut pocket's corner to the floor / the lid's plug: 0.71 mm (at least 0.5)
+ok   upper_arm_body: side ribs whole beside the plate screws at z = 48.5 (no nuts, no gaps): True
+ok   upper_arm_body: side ribs whole beside the plate screws at z = 73.5 (no nuts, no gaps): True
+ok   upper_arm_body: side ribs whole beside the plate screws at z = 146.5 (no nuts, no gaps): True
+ok   upper_arm_body: side ribs whole beside the plate screws at z = 171.5 (no nuts, no gaps): True
 ok   upper_arm_body: lid screw at y = -14.5, z = 61.0: counterbore 3.2 deep open True, lid under the head 1.8 mm True, boss under the lid True, counterbore's wall whole True
 ok   upper_arm_body: lid screw at y =  14.5, z = 61.0: counterbore 3.2 deep open True, lid under the head 1.8 mm True, boss under the lid True, counterbore's wall whole True
 ok   upper_arm_body: lid screw at y = -14.5, z = 110.0: counterbore 3.2 deep open True, lid under the head 1.8 mm True, boss under the lid True, counterbore's wall whole True
@@ -118,15 +117,14 @@ ok   forearm_body: upper lid opening: its two corners nearer the body's end squa
 ok   forearm_body: lengthwise rib at y = -12.0, z = 89.3: 7 mm tall (True, nothing above True), 2 mm thick (True)
 ok   forearm_body: lengthwise rib at y =   0.0, z = 89.3: 7 mm tall (True, nothing above True), 2 mm thick (True)
 ok   forearm_body: lengthwise rib at y =  12.0, z = 89.3: 7 mm tall (True, nothing above True), 2 mm thick (True)
-ok   forearm_body: rib at y = 12.0 present 12.5 mm from the body's end at z = 54.5: True (wanted True: side ribs start past the end nuts' gap)
-ok   forearm_body: rib at y = 12.0 present 12.5 mm from the body's end at z = 168.0: True (wanted True: side ribs start past the end nuts' gap)
+ok   forearm_body: rib at y = 12.0 present 5.0 mm from the body's end at z = 47.0: True (wanted True: side ribs run wall to wall)
+ok   forearm_body: rib at y = 12.0 present 5.0 mm from the body's end at z = 175.5: True (wanted True: side ribs run wall to wall)
 ok   forearm_body: rib at y =  0.0 present 5.0 mm from the body's end at z = 47.0: False (wanted False: the centre one stops at the floor opening)
 ok   forearm_body: rib at y =  0.0 present 5.0 mm from the body's end at z = 175.5: False (wanted False: the centre one stops at the floor opening)
-ok   forearm_body: side ribs cut away beside the lower nuts at z = 49.5: True
-ok   forearm_body: side ribs cut away beside the lower nuts at z = 74.5: True
-ok   forearm_body: side ribs cut away beside the lower nuts at z = 148.0: True
-ok   forearm_body: side ribs cut away beside the lower nuts at z = 173.0: True
-ok   forearm_body: nut pocket's corner to the floor / the lid's plug: 0.71 mm (at least 0.5)
+ok   forearm_body: side ribs whole beside the plate screws at z = 49.5 (no nuts, no gaps): True
+ok   forearm_body: side ribs whole beside the plate screws at z = 74.5 (no nuts, no gaps): True
+ok   forearm_body: side ribs whole beside the plate screws at z = 148.0 (no nuts, no gaps): True
+ok   forearm_body: side ribs whole beside the plate screws at z = 173.0 (no nuts, no gaps): True
 ok   forearm_body: lid screw at y = -14.5, z = 62.0: counterbore 3.2 deep open True, lid under the head 1.8 mm True, boss under the lid True, counterbore's wall whole True
 ok   forearm_body: lid screw at y =  14.5, z = 62.0: counterbore 3.2 deep open True, lid under the head 1.8 mm True, boss under the lid True, counterbore's wall whole True
 ok   forearm_body: lid screw at y = -14.5, z = 111.2: counterbore 3.2 deep open True, lid under the head 1.8 mm True, boss under the lid True, counterbore's wall whole True

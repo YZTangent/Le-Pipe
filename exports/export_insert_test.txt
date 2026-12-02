@@ -1,0 +1,2 @@
+stl/test_insert_body_end.stl         ok=True valid=True solids=1    48.0 x   55.0 x   48.0  lid face up  bytes=1175084
+stl/test_insert_plate.stl            ok=True valid=True solids=1    52.6 x   50.0 x   12.3  outside face down  bytes=219084

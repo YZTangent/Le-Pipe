@@ -781,6 +781,35 @@ commit 60eb749.
     rerun: arm.py's clash list, loads (loads.txt is for the 6 mm plate), the others.
   - Not done: j5_fit, j6_sweep, d405 checks; renders/, README, exports/.
 
+- 2026-12-02, PROTOTYPE, plate screws into heat-set inserts (owner: "if we used heat sets life would be a lot
+  simpler"; "lets create a new worktree and prototype this"; branch explore/plate-inserts on main c70de15,
+  docs/changes/2026-12-02-plate-inserts-requirement.md). Reverses, to try it, the owner's 2026-11-21 rule (nuts, no
+  inserts) for the plate screws on the two bodies. Not merged.
+  - Switch links.PLATE_INSERTS (on here). Off: main's nuts; all 15 link and bracket parts then have main's volumes
+    exactly.
+  - Each of the 32 plate screws on the two bodies goes into an M3 heat-set insert pressed into the seat face: bore
+    4.05 x 6.2 mm with a 0.5 mm lead-in, the accessory pads' (insert 5.7 mm long; which insert the owner has is not
+    known). Behind each bore a 3.4 mm hole through the remaining 3.3 mm of wall, out through the cavity's corner,
+    so a long screw passes instead of bottoming. No nut pockets; the side ribs' gaps are gone, they run wall to wall.
+  - Screws at x = +/-17.5 (16 with nuts; owner: away from the dovetail if there is room; the figure is not the
+    owner's). Bore to socket 4.81 mm (screw hole to socket was 3.64), bore to the floor / lid face 4.47, head
+    counterbore to the tongue's edge 3.6. First built at 18 with a 14 mm hole behind the bore: the hole drilled
+    through the side ribs (body_check failed) and left a 0.3 mm web against the recess for the lid's plug; now it
+    stops 0.8 mm short of the rib and the web is 0.8 mm.
+  - Screw lengths (worked out, not tried): 4.8 mm of plate under the head on the upper-arm plates, 2.35 on the legs
+    of the J4 end piece and J5 bracket; M3x10 and M3x8 reach 5.2 and 5.65 mm into the insert.
+  - Strength: nothing calculated. The inserts are pulled out the way they went in. Test piece for that:
+    exports/stl/test_insert_body_end.stl (48 mm of the upper-arm body's end, lid face up as the body prints) and
+    test_insert_plate.stl (a pivot plate's tongue and 10 mm of neck), from export/export_insert_test.py.
+  - Checked: body_check 144 ok, dovetail_check 66 ok (both adapted to the switch), 0 failures; arm.py 0 clashes;
+    j4_elbow_check 0 overlapping pairs; roll, rest_contact, assembly, joint run (exit 0); loads: moving mass 3162 g,
+    payload at reach 0.76 kg. These are also the first arm.py and loads runs since the 8 mm J4 end plate.
+  - Exports redone on the branch (export_arm 26 STLs and the STEP, export_wrist 4 STLs). They are the first
+    exports of the 48 mm bodies; exports/ on main is older than its CAD. Not done: j5_fit, j6_sweep, d405;
+    renders/, README.
+  - Seen while exporting: export_arm writes the lids lid face up; since the end tabs (body-48) that leaves the
+    panel 8 mm above the bed. Not changed.
+
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
   rectangular one): J2's and J3's body-facing plugs point at the body's end wall, outside its cable opening (2026-12-02: the body's ends now stand 12.5 mm off the barrels, the plug sits in that gap);

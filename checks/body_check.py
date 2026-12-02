@@ -7,8 +7,8 @@ Both bodies are one builder at two lengths (owner, 2026-11-30); 48 x 55 since 20
 - the lid runs from end face to end face and lies on the body (no gap, no overlap);
 - each end has an opening in the end wall (a U, closed by a tab on the lid), the floor and the lid; the floor and lid
   openings' two corners nearer the body's end are square, the other two rounded;
-- three lengthwise ribs, 7 mm tall; the centre one stops at the floor openings; the side ones have a gap at each lower nut
-  and so start 11.5 mm from each end, not at the end wall;
+- three lengthwise ribs, 7 mm tall; the centre one stops at the floor openings; with nuts the side ones have a gap at
+  each lower nut and so start 11.5 mm from each end; with heat-set inserts (links.PLATE_INSERTS) they run wall to wall;
 - lid screws: head counterbore whole, 1.8 mm of lid under it, boss under it;
 - a bent XT30 plug, 10 mm off the barrel, on the body-facing socket of J2 and of J3 clears the body, lid and plates.
 """
@@ -123,18 +123,25 @@ for name, body, lid, z0, z1 in BODIES:
         top, above = solid.is_inside(Vector(-IN_T + h - 0.2, y, z_rib)), solid.is_inside(Vector(-IN_T + h + 0.2, y, z_rib))
         beside = solid.is_inside(Vector(-IN_T + h - 0.2, y + links.RIB_T / 2 + 0.3, z_rib))
         expect(top and not above and not beside, f"{name}: lengthwise rib at y = {y:5.1f}, z = {z_rib:.1f}: {h:.0f} mm tall ({top}, nothing above {not above}), {links.RIB_T:.0f} mm thick ({not beside})")
-    # The side ribs' first gap (beside the end row of nuts) starts 3.5 mm from the body's end, inside the end wall, so
-    # they no longer reach the end walls: they start where that gap ends.
-    first = links.SCREW_END + links.RIB_NOTCH / 2
-    for y, d, want, why in ((links.RIB_Y, first + 1.0, True, "side ribs start past the end nuts' gap"), (0.0, links.WALL_T + 1.0, False, "the centre one stops at the floor opening")):
+    # With nuts (links.PLATE_INSERTS off) the side ribs have a gap beside each lower nut; the first starts 3.5 mm from
+    # the body's end, inside the end wall, so the ribs start where it ends. With inserts there are no gaps and the
+    # side ribs run end wall to end wall.
+    nuts = not links.PLATE_INSERTS
+    first = links.SCREW_END + links.RIB_NOTCH / 2 if nuts else links.WALL_T
+    side_why = "side ribs start past the end nuts' gap" if nuts else "side ribs run wall to wall"
+    for y, d, want, why in ((links.RIB_Y, first + 1.0, True, side_why), (0.0, links.WALL_T + 1.0, False, "the centre one stops at the floor opening")):
         for z in (z0 + d, z1 - d):
             got = solid.is_inside(Vector(-IN_T + h - 0.2, y, z))
             expect(got == want, f"{name}: rib at y = {y:4.1f} present {d:.1f} mm from the body's end at z = {z:.1f}: {got} (wanted {want}: {why})")
     for z in (z0 + links.SCREW_END, a - links.SCREW_END, b + links.SCREW_END, z1 - links.SCREW_END):
-        gone = [solid.is_inside(Vector(-IN_T + 1.0, sy * links.RIB_Y, z)) for sy in (-1, 1)]
-        expect(not any(gone), f"{name}: side ribs cut away beside the lower nuts at z = {z:.1f}: {not any(gone)}")
-    nut_low = IN_T - links.BODY_SCREW_X - links.NUT_AF / math.sqrt(3)
-    expect(nut_low >= 0.5, f"{name}: nut pocket's corner to the floor / the lid's plug: {nut_low:.2f} mm (at least 0.5)")
+        there = [solid.is_inside(Vector(-IN_T + 1.0, sy * links.RIB_Y, z)) for sy in (-1, 1)]
+        if nuts:
+            expect(not any(there), f"{name}: side ribs cut away beside the lower nuts at z = {z:.1f}: {not any(there)}")
+        else:
+            expect(all(there), f"{name}: side ribs whole beside the plate screws at z = {z:.1f} (no nuts, no gaps): {all(there)}")
+    if nuts:
+        nut_low = IN_T - links.BODY_SCREW_X - links.NUT_AF / math.sqrt(3)
+        expect(nut_low >= 0.5, f"{name}: nut pocket's corner to the floor / the lid's plug: {nut_low:.2f} mm (at least 0.5)")
 
     # Lid screws: probes on a 2.3 mm circle round the screw (between the 3.4 mm hole and the 5.8 mm counterbore).
     y_s, sink = HY - R - links.LID_MARGIN - links.LID_SCREW_IN, links.PLATE_HEAD_SINK

@@ -8,7 +8,8 @@ socket is cut into the body's face, nothing proud of the body):
 - overlap with the seated plate pushed 1 mm along +/-X and +/-Y: must be > 0 (the socket holds it).
 Screws: a pin down the axis of every screw must pass through its hole in the plate and into the
 hole it screws into (through the body's wall to its nut pocket, motor's tapped hole) without
-touching either part; a nut-sized disc must sit in each pocket.
+touching either part; a nut-sized disc must sit in each pocket, or (links.PLATE_INSERTS) each insert bore must be
+open with whole plastic round it.
 """
 import math
 import sys
@@ -86,14 +87,25 @@ for where, dt_h, dt_root, screw_x in (
 ):
     tip = dt_root + 2 * dt_h
     socket_half = tip / 2 + links.DT_FIT * (1 + 2**0.5)
-    wall = screw_x - links.SCREW_R - socket_half
+    inserts = links.PLATE_INSERTS and where == "the two bodies"
+    hole_r = links.PLATE_INSERT_R if inserts else links.SCREW_R
+    wall = screw_x - hole_r - socket_half
     out.append(
         f"{where}: pin (plate): {dt_h:.1f} mm tall, {dt_root:.1f} mm wide where it leaves the plate, {tip:.1f} mm at its tip, 45 deg flanks; "
         f"socket: {links.DT_FIT:.2f} mm clear on every face, {2 * socket_half:.2f} mm at its widest, {dt_h + links.DT_FIT:.2f} mm deep; screws at x = +/-{screw_x:.1f}"
     )
-    expect(wall >= 1.5, f"{where}: body left between the socket and each screw hole beside it: {wall:.2f} mm (at least 1.5)")
-nut_to_socket = links.PLATE_WALL - links.NUT_H - (links.BODY_DT_H + links.DT_FIT)
-expect(nut_to_socket >= 2.0, f"55 mm bodies: nut pocket floor to socket floor, measured through the wall (they are side by side, not in line), {nut_to_socket:.2f} mm (at least 2.0)")
+    expect(wall >= 1.5, f"{where}: body left between the socket and each {'insert bore' if inserts else 'screw hole'} beside it: {wall:.2f} mm (at least 1.5)")
+if links.PLATE_INSERTS:
+    r, depth, lead = links.PLATE_INSERT_R, links.PLATE_INSERT_DEPTH, links.PLATE_INSERT_LEAD
+    to_face = links.UA_BODY_T / 2 - links.BODY_SCREW_X - r
+    expect(to_face >= 3.0, f"the two bodies: heat-set inserts, bore {2 * r:.2f} x {depth:.1f} mm with a {lead:.1f} mm lead-in, in the seat face; body left between a bore and the floor / lid face: {to_face:.2f} mm (at least 3.0), {to_face - lead:.2f} at the lead-in")
+    behind = links.PLATE_WALL - depth
+    expect(behind >= 2.0, f"the two bodies: seat wall left behind an insert bore: {behind:.2f} mm (at least 2.0), with a {2 * links.SCREW_R:.1f} mm hole through it")
+    web = links.UA_BODY_T / 2 - links.WALL_T - links.BODY_SCREW_X - links.SCREW_R
+    expect(web >= 0.8 - 1e-9, f"the two bodies: body left between that hole and the recess for the lid's plug: {web:.2f} mm (at least 0.8: two 0.4 mm lines)")
+else:
+    nut_to_socket = links.PLATE_WALL - links.NUT_H - (links.BODY_DT_H + links.DT_FIT)
+    expect(nut_to_socket >= 2.0, f"the two bodies: nut pocket floor to socket floor, measured through the wall (they are side by side, not in line), {nut_to_socket:.2f} mm (at least 2.0)")
 head_edge = links.UA_HW - links.BODY_SCREW_X - links.PLATE_HEAD_R
 expect(head_edge >= 1.5, f"the two bodies: plate left between a screw head's counterbore and the edge of the {2 * links.UA_HW:.0f} mm tongue or leg: {head_edge:.2f} mm (at least 1.5)")
 
@@ -108,12 +120,26 @@ for plate_name, group, body_name, body_group, sign, length, sides, seat, screw_x
     for axis, move in (("+X", (1, 0, 0)), ("-X", (-1, 0, 0)), ("+Y", (0, 1, 0)), ("-Y", (0, -1, 0))):
         v = ov(Pos(*move) * plate, body)
         expect(v > 1.0, f"{plate_name}: pushed 1 mm along {axis}, overlap {v:.1f} mm3 (must be > 0)")
-    for s in sides:  # plate screws: M3 through the plate into the body's insert holes
+    for s in sides:  # plate screws: M3 through the plate into the body (insert bores, or holes to nut pockets)
         pin = pins(1.5, s * (y_in - 2), s * (seat + 4), screw_xz)  # the screw: plate, wall, out into the cavity
+        side = '+' if s > 0 else '-'
+        if links.PLATE_INSERTS and body_name in ("upper_arm_body", "forearm_body"):
+            # The bore: a 4.0 mm pin fills it without touching the body; a 1 mm thick sleeve of body 0.6 mm outside
+            # the bore, below the lead-in, is all there (nothing else cuts into the plastic round an insert).
+            r, depth = links.PLATE_INSERT_R, links.PLATE_INSERT_DEPTH
+            bore = pins(2.0, s * (seat - depth + 0.1), s * (seat + 1), screw_xz)
+            y_a, y_b = s * (seat - depth + 0.2), s * (seat - 0.8)
+            sleeve = pins(r + 1.6, y_a, y_b, screw_xz) - pins(r + 0.6, y_a - s, y_b + s, screw_xz)
+            held = ov(sleeve, body) / sleeve.volume
+            expect(
+                ov(pin, plate) < TOL and ov(pin, body) < TOL and ov(bore, body) < TOL and held > 0.999,
+                f"{plate_name}: 4 plate screws on the {side}Y side, pin vs plate {ov(pin, plate):.3f}, vs body {ov(pin, body):.3f}, 4.0 mm pin in the insert bores vs body {ov(bore, body):.3f} mm3; body round the bores {100 * held:.1f} % whole",
+            )
+            continue
         nuts = pins(2.75, s * (y_in - 2), s * (y_in + 2.4), screw_xz)  # an M3 nut (5.5 across flats) seated in its pocket
         expect(
             ov(pin, plate) < TOL and ov(pin, body) < TOL and ov(nuts, body) < TOL,
-            f"{plate_name}: 4 plate screws on the {'+' if s > 0 else '-'}Y side, pin vs plate {ov(pin, plate):.3f}, vs body {ov(pin, body):.3f}, nut vs body {ov(nuts, body):.3f} mm3",
+            f"{plate_name}: 4 plate screws on the {side}Y side, pin vs plate {ov(pin, plate):.3f}, vs body {ov(pin, body):.3f}, nut vs body {ov(nuts, body):.3f} mm3",
         )
 
 # Motors. Upper arm frame: RS10P across the link at J2 (z = 0) and J3 (z = L), rotor on -Y.

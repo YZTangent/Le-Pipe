@@ -17,7 +17,7 @@ counterbore; no countersunk screws (owner, 2026-11-24).
 
 import math
 
-from build123d import Axis, Box, Circle, Cylinder, Edge, Kind, Polygon, Pos, Rectangle, RectangleRounded, RegularPolygon, Rot, Solid, Wire, chamfer, extrude, fillet, offset
+from build123d import Axis, Box, Circle, Cone, Cylinder, Edge, Kind, Polygon, Pos, Rectangle, RectangleRounded, RegularPolygon, Rot, Solid, Wire, chamfer, extrude, fillet, offset
 
 import params as P
 
@@ -64,7 +64,16 @@ DT_FIT = 0.15  # air between the pin and the socket, on every face
 # to the sides. The J4 cup and the elbow plates keep DT_H, DT_ROOT and SCREW_X: their 34 mm feet have no room (the
 # heads there already keep only 1.5 mm of wall at the foot's edge). The three figures below are not the owner's.
 BODY_DT_H, BODY_DT_ROOT = 4.3, 12.0  # 20.6 mm at its tip (was 4 / 10 / 18). 4.5 deep, as first shown to the owner, left 1.85 mm between socket floor and nut pocket floor; dovetail_check wants 2.0, 4.3 leaves 2.05
-BODY_SCREW_X = 16.0  # was 12.6; head 2.6 mm from the edge of the 43 mm flat face
+# PROTOTYPE (owner, 2026-12-02, branch explore/plate-inserts): the plate screws on the two bodies go into M3 heat-set
+# inserts pressed into the seat face, not into nuts inside (reverses the owner's 2026-11-21 rule below, to try it).
+# Insert and bore as on the accessory pads (parts/gripper.py): 5.7 mm long, bore 4.05 x 6.2 with a 0.5 mm lead-in.
+PLATE_INSERTS = True  # False: hex nuts in pockets inside the body, as on main
+PLATE_INSERT_R, PLATE_INSERT_DEPTH, PLATE_INSERT_LEAD = 2.025, 6.2, 0.5
+# Nuts: 16 (was 12.6), the nut pocket 0.7 mm from the floor of the 48 mm body. Inserts (owner: away from the dovetail if
+# there is room; 17.5 is not the owner's figure): bore 4.8 mm from the socket (the screw hole was 3.6), 4.5 mm from the
+# body's floor / lid face, head counterbore 3.6 mm from the tongue's edge. At 18 the hole behind the bore left a
+# 0.3 mm web against the recess for the lid's plug; here 0.8 mm.
+BODY_SCREW_X = 17.5 if PLATE_INSERTS else 16.0
 # Plate screws (owner, 2026-11-21): M3 through the body's side wall into a hex nut pushed into a
 # pocket from inside the body. No heat-set inserts.
 NUT_AF, NUT_H = 5.7, 3.0  # pocket for an M3 hex nut (5.5 across flats, 2.4 thick): across flats, depth
@@ -237,6 +246,17 @@ def _side_plate(s, a, ov, seat, inner, t=PLATE_T, hw=HW):
     return fillet(neck, PLATE_NECK_R) if neck else plate
 
 
+def _insert_bore_y(s, y_face, x, z, through):
+    """Cutter for one M3 heat-set insert pressed into a face at y = y_face that looks toward s (+1/-1): the bore with
+    its lead-in, and behind it a screw-sized hole on to `through` below the face (through a body's seat wall into the
+    cavity), so a screw that is too long passes through instead of bottoming and pushing the insert out."""
+    r, depth, lead = PLATE_INSERT_R, PLATE_INSERT_DEPTH, PLATE_INSERT_LEAD
+    tool = Pos(0, 0, -depth / 2) * Cylinder(r, depth)
+    tool = tool + Pos(0, 0, -lead / 2) * Cone(r, r + lead, lead) + Pos(0, 0, 0.5) * Cylinder(r + lead, 1.0)
+    tool = tool + Pos(0, 0, -(depth + through) / 2) * Cylinder(SCREW_R, through - depth + 0.2)
+    return Pos(x, y_face, z) * Rot(-90 * s, 0, 0) * tool  # the tool's +Z, out of the face, turned onto s * Y
+
+
 def _slot_x(xa, xb, z, width, length, r, square=0):
     """Cutter for an opening through a wall facing +/-X, from x = xa to xb: width along Y, length along Z, rounded corners.
     square = +1 / -1: the two corners at its +Z / -Z end are left square."""
@@ -282,7 +302,8 @@ def _body(z0, z1):
     Outside: square corners over each SEAT_L long seat, where the plate's tongue covers the side face edge to edge;
     BEVEL on the four long edges between the seats, fading out along the tongue's end corner (_edge_cutters).
     Each end: a plate seat on both Y faces (the body's own side faces, no recess) with the dovetail's socket, open at
-    the body's end, and four screw holes with nut pockets; an opening in the end wall, one in the floor and one in
+    the body's end, and four plate screws (heat-set inserts in the seat face, or holes with nut pockets inside:
+    PLATE_INSERTS); an opening in the end wall, one in the floor and one in
     the lid, all OPEN_W x OPEN_L. The end wall's opening is a U, open to the lid face; a tab on the lid closes it
     (owner, 2026-12-02). Lid: one panel from end face to end face, resting on a ledge and on the end walls; screws
     with their heads sunk flush. Ribs: three lengthwise on the floor, cross ribs on the floor and side walls.
@@ -356,18 +377,24 @@ def _body(z0, z1):
     for z in (z0 + LID_SCREW_END, mid, z1 - LID_SCREW_END):
         lid_screw(lid_half - LID_SCREW_IN, z, hw_mid)
 
-    # Plate screws: through hole in the side wall and a hex pocket for the nut in the wall's inside face.
-    # Cut last, after the ribs and bosses, so none of them is put back in a nut's way.
+    # Plate screws. Cut last, after the ribs and bosses, so none of them is put back in the way.
+    rows = (z0 + SCREW_END, a - SCREW_END, b + SCREW_END, z1 - SCREW_END)
+    # The hole behind an insert comes out through the cavity's 45 deg corner and stops 0.5 mm past it, 0.8 mm short of the side rib.
+    insert_through = PLATE_WALL + corner + 0.5
     nut = RegularPolygon(NUT_AF / math.sqrt(3), 6)
     for s in (-1, 1):
         for x in (-BODY_SCREW_X, BODY_SCREW_X):
-            for z in (z0 + SCREW_END, a - SCREW_END, b + SCREW_END, z1 - SCREW_END):
+            for z in rows:
+                if PLATE_INSERTS:  # a heat-set insert in the seat face
+                    body = body - _insert_bore_y(s, s * hy, x, z, insert_through)
+                    continue
+                # Through hole in the side wall and a hex pocket for the nut in the wall's inside face,
+                # cut from 3 mm in front of the wall, so nothing inside stands in the nut's way.
                 body = body - _cyl_y(SCREW_R, s * (hw_seat - 1), s * (hy + 1), x, z)
-                # Cut from 3 mm in front of the wall, so nothing inside stands in the nut's way.
                 body = body - _prism(Pos(x, z) * nut, s * (hw_seat - 3), s * (hw_seat + NUT_H))
-    # The lower nuts lie below the side ribs' tops (5 mm in front of the wall): a gap in each side rib beside every one.
-    for y in (-RIB_Y, RIB_Y):
-        for z in (z0 + SCREW_END, a - SCREW_END, b + SCREW_END, z1 - SCREW_END):
+    # Nuts only: the lower ones lie below the side ribs' tops (5 mm in front of the wall): a gap in each side rib beside every one.
+    for y in () if PLATE_INSERTS else (-RIB_Y, RIB_Y):
+        for z in rows:
             body = body - Pos(-in_t + RIB_H / 2 + 0.5, y, z) * Box(RIB_H + 1, RIB_T + 1, RIB_NOTCH)
     # Openings near each end, in the lid and in the floor opposite it (through the cross ribs that cross them).
     # Owner, 2026-12-02: their two corners nearer the body's end (the motor) are square, as the end-wall U's two
