@@ -1,19 +1,19 @@
 housing (prototype)
-  forearm_elbow_housing: 160.1 cm3, 142 g
+  forearm_elbow_housing: 169.6 cm3, 151 g
   forearm_j3_spacer: 4.9 cm3, 4 g
-  total: 164.9 cm3, 147 g
+  total: 174.4 cm3, 155 g
 cup + plates (main)
-  forearm_j4_mount: 47.6 cm3, 42 g
+  forearm_j4_mount: 44.8 cm3, 40 g
   forearm_plate_j3_drive: 32.2 cm3, 29 g
   forearm_plate_j3_bearing: 24.2 cm3, 22 g
   forearm_j4_cap: 7.7 cm3, 7 g
-  total: 111.6 cm3, 99 g
-housing bounding box: 131.5 x 90.0 x 68.5 mm
+  total: 108.8 cm3, 97 g
+housing bounding box: 131.5 x 90.0 x 65.0 mm
 width at the J3 axis: 90.0 mm
 width at the end of the fork: 90.0 mm
 width at the end of the step: 75.0 mm
 width at the forearm axis: 71.0 mm
 width at the far end: 65.0 mm
-J4 stator face 28.5, rear cap -22.6, housing underside -6.0, lobes' underside -32.5 (z from the J3 axis)
-plug shroud z -19.4 .. -13.1: 7.1 mm below the housing's underside
-forearm body 137.0 mm long
+J4 stator face 25.0, rear cap -26.1, housing underside -6.0, lobes' underside -32.5 (z from the J3 axis)
+plug shroud z -22.9 .. -16.6: 10.6 mm below the housing's underside
+forearm body 140.5 mm long
