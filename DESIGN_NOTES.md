@@ -833,7 +833,25 @@ commit 60eb749.
     - Tightened: the J2 and J5 spacers are drawn 0.3 mm short (SPACER_SHORT) and the screws close that gap. Those two
       joints declare it (pull_in); the check measures the air in every stack between head and hole and fails on any
       air that is not a declared pull-in. Found: 0.30 at j2_rotor and j5_rotor, 0.00 everywhere else.
-    - A rotor's screws must all sit on their own holes at one turn of the rotor (0.5 deg); axes within 0.05 mm.
+    - Every screw within 0.05 mm of its own hole; a rotor's screws all at one turn of the rotor, the 0.05 mm then
+      counted along the arc at the hole's radius. A seat inside the motor fails.
+    - The rear-cap holes (RS00, RS10P, EL05) are not drawn in the motor models: the check finds that by probing the
+      model on each hole's axis and says so on the line. For ua_rear_j2 / _j3, j5_rear, j6_rear and ring_rear the
+      hole's place and depth rest on the lib's figures alone. 14 of 21 hole groups are drawn.
+  - Rule for the stack under every tested screw (thread, insert, nut), added after the second review: the air along
+    the screw between its seat and the thread, insert mouth or nut must equal what the joint declares, as pull_in
+    (the screw closes it), gap (a fit that stays) or undrawn (bought parts not drawn); any other air fails. Lower
+    limits are tested on the joint as drawn, tips and what lies behind with pull_in closed. Declared: 0.3 at
+    j2_rotor and j5_rotor (SPACER_SHORT); 0.2 at the upper-arm pivot screws (the sleeve is drawn 0.2 off the
+    stand-off ring, links.PIVOT_SLEEVE_GAP); 0.15 fit at ring_side (params.GRIP_FIT); at each crank pin 6.0 of
+    bearings not drawn and 0.2 the nut closes (gripper_mech.PIN_LIP_GAP); at each rod pin 6.0 of bearings and the
+    0.5 mm drawn between the jaw block's underside and the rod eye, with nothing in it, which the nut must close.
+  - Washers: a Joint declares what sits under its head (washer); the head then stands that much above the seat and
+    the shank below it is shorter by as much. Screws the part files' comments give a washer: the two upper-arm
+    pivot screws (links.py: "one M3 screw with a washer clamps it"; shoulder.py step 7) and the base's four M5
+    board screws (shoulder.py: "a 10 mm washer under each screw head"). Thicknesses 0.5 (M3) and 1.0 (M5) are
+    from memory, not the owner's figures and not measured (F.WASHER_M3_T, F.WASHER_M5_T); the washers are not
+    drawn and are tested as wide as the head. The J5 pivot screw has none ("head flush in the sleeve, no washer").
   - Results that changed with the corrected rule (lengths are in the part files; old -> new):
     - J6 rear cap (4 x M3, grip 2.8): M3x6 failing -> M3x8: tip 5.2 past the face, 3.2 in thread, passes.
     - gripper motor's rear cap (4 x M3 through the ring, grip 6.8): M3x8 failing -> M3x12: 5.2 / 3.2, passes.
@@ -844,28 +862,40 @@ commit 60eb749.
       engagement, not a comfortable fit: 2.5 mm of M4 thread where 4 is normally asked.
     - J5 rotor (6 x M3, grip 13.3 with the 0.3 gap): M3x18 passes at the limit: 4.7 in thread as drawn, tip 5.0
       tightened, limit 5.0.
-  - Sites where none of the five lengths fits (the check fails on each):
+    - Upper-arm pivot screws (1 x M3 at J2 and at J3), with their washer counted: M3x12 passing -> M3x12 FAILS.
+  - Sites where none of the five lengths fits (the check fails on each and prints what every allowed length would do):
     - J2 rotor (6 x M4 through the fork wall and spacer; grip 9.75, 9.45 tightened) and J3 rotor (6 x M4 through the
       housing's cheek and spacer; grip 9.75): limit 4.8, 4 wanted: needs 13.75 to 14.25 (J3: to 14.55) long. Declared
-      M4x12: 2.25 engaged. M4x18 would go 8.25.
+      M4x12: 2.25 engaged. M4x18 would go 8.55 at J2 (tightened) and 8.25 at J3, past the hole's floor.
     - J4 rotor (6 x M3 through the 8 mm end plate and spacer; grip 12.8): limit 5.0 (floor 5.8): needs 15.8 to 17.8.
       Declared M3x18: tip 5.2, 0.2 past the maker's limit, 0.6 short of the floor.
     - J5 rear cap (4 x M3; grip 3.8): limit 3.9: needs 6.8 to 7.7. Declared M3x6: 2.2 engaged, 3.0 wanted. M3x8,
       nearer in length, would go 4.2 into a hole 3.9 deep and bottom before its head seats, so M3x6 is declared.
+    - Upper-arm pivot screws (1 x M3 at J2, 1 at J3; through the washer, the sleeve, the 0.2 gap and the stand-off
+      ring into the 5 mm insert in the pivot plate; grip 8.8 from the sleeve's end to the insert's mouth, washer 0.5):
+      needs at least 12.3 long and short enough to miss the motor behind the through bore (5.35 mm of plate).
+      Declared M3x12: 2.7 mm in the insert as drawn (2.9 tightened), 3.0 wanted. M3x18 would go 8.7 and into the
+      motor. Without the washer M3x12 gave 3.2.
   - Lengths against the comments: J1 stator M3x6, J1 rotor M3x18, D405 plate M3x10, EL05 rotors M4x8: the rule gives
     the same. Gripper carrier: the comment said M3x8 (5.1 past the face, limit 4.7), the
-    rule gives M3x6 (3.1), which passes; comment corrected. Pivot screws: upper arm M3x12 (3.2 mm in the 5 mm
-    insert, tip 2.15 mm from the motor's rear cap; M3x18 would reach the motor), J5 M3x8 (4.3 mm in the 8 mm insert;
+    rule gives M3x6 (3.1), which passes; comment corrected. J5 pivot screw: M3x8 (4.3 mm in the 8 mm insert;
     M3x18 would reach the motor).
-  - Not declared with a length ('free:', listed in the BOM as not checked): base to board (4 x M5), camera (2 x M3),
-    rail (8 x M2), carriages (4 x M2 each), fingers (4 x M3 each: the jaw block has plain 3.1 mm holes, the code has
-    no nut pocket, insert or thread for them). Not drawn: the washer under each upper-arm pivot screw (M3x12 into
-    the 5 mm insert engages 3.2 mm without it, 3.0 wanted), the 683ZZ bearings the crank-pin heads and the rod-pin
-    nuts bear on.
+  - Not declared with a length ('free:': only the head is tested; the check and the BOM show them as not tested, never
+    as ok): base to board (4 x M5), camera (2 x M3), rail (8 x M2), carriages (4 x M2 each), fingers (4 x M3 each).
+    Not drawn: the washers, the 683ZZ bearings the crank-pin heads and the rod-pin nuts bear on.
+  - Open design gap, older than this branch (the same on c70de15): the fingers' screws have nothing to thread into.
+    Each jaw block has four plain 3.1 mm holes right through it and nothing drawn to take a thread; under the block
+    the two rod-side screws have 0.5 mm before the rod (no room for a nut), the two thin-side screws 4.4 mm. Not
+    fixed here.
+  - What the check does not prove: that a 'free:' screw fits or holds; anything about the rear-cap threads beyond
+    the lib's figures; a washer's width; the strength of any joint; that no size hides in a part file under a name
+    or a call its grep does not know (the count of holes cut against screws declared is the net under that); that
+    the motors' real threads are where the STEP and the manuals say.
   - Not taken from the table, still in their part files: shoulder.CAP_ACCESS_R 3.4, d405_mount.CUP_HOLE_R 1.6
     (reference mesh), d405_mount.DRIVER_R 3.0, gripper_mech.FINGER_HEAD_R 3.0, gripper.NUT_R 1.8 (a position); depths
     kept by name: shoulder.ROTOR_HEAD_SINK 3.5, wrist.J5_STATOR_SINK 3.5, wrist.SLEEVE_HEAD_H 3.0,
-    gripper_mech.CARRIAGE_HEAD_SINK 2.5, gripper_mech.NUT_H 2.6, both M4_UNDER_HEAD 5.5, gripper.NUT_T, NUT_HALF_H.
+    gripper_mech.CARRIAGE_HEAD_SINK 2.5, gripper_mech.NUT_H 2.6, both M4_UNDER_HEAD 5.5, gripper.NUT_W / NUT_T /
+    NUT_HALF_H (the slot; NUT_W reads the table).
     Now read from the table: shoulder.FLANGE_HOLE_R (M5 hole 5.5), the rail screws' 2.0 mm pilot holes
     (F.M2_PILOT_D), the nut's 6.4 across corners in gripper_mech.OPEN_STOP_Y (11.5, unchanged).
   - Found on the way: checks/skeleton_check.txt and checks/loads.txt as committed on c70de15 did not match what its
@@ -879,9 +909,16 @@ commit 60eb749.
     must pass, run every time; the BOM cross-checked against holes and bores actually cut (every screw-sized hole
     and 3.8 mm bore in the printed parts lies on a declared axis; every declared screw has a hole of its size);
     ELBOW_HOUSING = False raises instead of declaring nothing.
-  - Checked, on the final code: checks/fastener_check.py: 400 ok, FAILURES: 4 (J2 rotor, J3 rotor, J4 rotor, J5
-    rear cap; under each the check lists what every allowed length would do). No head, shank, stack, nut, insert,
-    gate or cross-check line fails. (With the short-thread limit first written as "all of the usable thread" the
+  - Second review, 2026-12-05: washers and the stack rule above; rotor holes on one tolerance along the arc; rear-cap
+    holes reported as not drawn; thread shanks tested against the other motors; free joints shown as not tested; a
+    Joint rejects fields that do not belong to its kind; the grep also covers Circle and RegularPolygon and names
+    ending _AF, _W, _H, _T, _BORE, _DIA (30 sample lines), and fasteners.py says what it misses.
+  - Checked, on the final code: checks/fastener_check.py: 400 ok, FAILURES: 6 (J2 rotor, J3 rotor, J4 rotor, J5
+    rear cap, the two upper-arm pivot screws; under each the check lists what every allowed length would do). No
+    head, shank, stack, nut, gate or cross-check line fails. After the second review only fastener_check and
+    joint_check were run again (no geometry changed: all 47 part volumes identical); wrong declarations tried
+    then: the sixth J4 rotor screw 0.3 deg off the pattern (fails: 0.07 mm of arc), ring_side without its fit gap
+    declared (fails: 0.15 mm of air against 0.00 declared). (With the short-thread limit first written as "all of the usable thread" the
     two EL05 rotors failed too, 7 lines; that wording left no length that could pass and was replaced by the
     plan's.) Wrong declarations tried and removed: J1 stator as M3x12
     (fails: tip 10.2, limit 5.0), J5 stator as M3x6 (fails: 1.5 in thread), J1 rotor counterbore cut 5.0 mm (fails:

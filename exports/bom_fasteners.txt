@@ -8,7 +8,7 @@ screws
   M4 x 8   cap head   qty 6    j6_disc_rotor (3), crank_rotor (3)
   M4 x 12  cap head   qty 12   j2_rotor (6), elbow_j3_rotor (6)
 inserts
-  M3 x 5   qty 14   ua_pivot_j2 (1), ua_pivot_j3 (1), accessory pads: 4 of them take d405_to_pad (12)
+  M3 x 5   qty 14   ua_pivot_j2 (1), ua_pivot_j3 (1), accessory pads (12): d405_to_pad uses 4, 8 unused
   M3 x 8   qty 13   ua_lid (6), fa_lid (6), j5_pivot (1)
 nuts
   M3 hex     qty 39   ua_plate_j2_motor (4), ua_plate_j2_pivot (4), ua_plate_j3_motor (4), ua_plate_j3_pivot (4), roll_end_legs (8), j5_bracket_legs (8), ring_side (3), crank_rod_a (1), rod_pin_a (1), crank_rod_b (1), rod_pin_b (1)
@@ -17,7 +17,7 @@ not checked
   M3, length not declared   qty 2    d405_camera: camera's two rear threads (depth not measured; the code says length to suit)
   M2, length not declared   qty 8    rail: thread the screw cuts in the carrier arm's 2.0 mm hole; length not in the code
   M2, length not declared   qty 4    carriage_a: MGN7C carriage's threads (2.5 deep in lib, from memory); length not in the code
-  M3, length not declared   qty 4    finger_a: plain 3.1 mm holes through the jaw block; the code has no nut pocket, insert or thread for them
+  M3, length not declared   qty 4    finger_a: plain 3.1 mm holes through the jaw block, nothing drawn to thread into; under the block the two rod-side screws have 0.5 mm before the rod (no room for a nut), the two thin-side screws 4.4 mm
   M2, length not declared   qty 4    carriage_b: MGN7C carriage's threads (2.5 deep in lib, from memory); length not in the code
-  M3, length not declared   qty 4    finger_b: plain 3.1 mm holes through the jaw block; the code has no nut pocket, insert or thread for them
-checks/fastener_check.txt: FAILURES: 4 (this list is of screws as declared, fitting or not)
+  M3, length not declared   qty 4    finger_b: plain 3.1 mm holes through the jaw block, nothing drawn to thread into; under the block the two rod-side screws have 0.5 mm before the rod (no room for a nut), the two thin-side screws 4.4 mm
+checks/fastener_check.txt: FAILURES: 6 (this list is of screws as declared, fitting or not)
