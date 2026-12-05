@@ -129,7 +129,7 @@ GRIP_FACE_Z = GRIP_GAP_TO_J6 + EL05_BODY_L  # 55.5 from the J6 output face
 # Accessory pads on the gripper motor's ring (owner, 2026-11-22): one tongue on +X and one on -X of
 # grip_ring, running forward along the gripper motor's barrel, each with six M3 heat-set inserts.
 PAD_HALF_W = 17.0  # 34 mm wide, as the arm's plate tongues
-PAD_FACE_X = 29.0  # mounting face, from the tool axis: 6 mm outside the motors' barrel (leaves 1.7 mm under the insert bores)
+PAD_FACE_X = 29.0  # mounting face, from the tool axis: 6 mm outside the motors' barrel (leaves 2.5 mm under the 5.5 mm insert bores, at their edge nearest the barrel; 1.7 under the 6.2 mm bores before 2026-12-04)
 PAD_LEN = 30.0  # along the tool axis, from the ring's lower edge
 PAD_BARREL_AIR = 0.3  # between a tongue and the gripper motor's barrel
 PAD_INSERT_Y = 12.0  # inserts at y = +/-12 ...
