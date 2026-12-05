@@ -66,15 +66,40 @@ def _radial(r, r0, r1, angle, z):
     return Rot(0, 0, angle) * (Pos((r0 + r1) / 2, 0, z) * Rot(0, 90, 0) * Cylinder(r, r1 - r0))
 
 
+def _disc_rotor_seats():
+    """J6 rotor: 3 x M4 into 3 of its 6 holes, heads sunk in the disc's top with M4_UNDER_HEAD of disc under them."""
+    return [F.seat((*E.ROTOR_MOUNT_HOLES_XY[k], M4_UNDER_HEAD), (0, 0, 1)) for k in M4_USED]
+
+
+def _ring_rear_seats():
+    """Gripper motor's rear cap: 4 x M3 up through the ring's wall, heads sunk F.M3.sink into its underside."""
+    return [F.seat((x, y, Z_RING_LOW + F.M3.sink), (0, 0, -1)) for x, y in REAR_XY]
+
+
+def _ring_side_seats():
+    """Side screws: 3 x M3 in through the ring's wall at mid height, heads sunk F.M3.sink below its outside."""
+    r = R_OUT - F.M3.sink
+    dirs = [(math.cos(math.radians(a)), math.sin(math.radians(a))) for a in SIDE_ANGLES]
+    return [F.seat((r * c, r * s, Z_SIDE), (c, s, 0)) for c, s in dirs]
+
+
+def _pad_mouth(sign, y, z):
+    """Mouth of one pad insert, on the mounting face of the pad on side `sign`: pressed in along X."""
+    return F.seat((sign * P.PAD_FACE_X, y, z), (sign, 0, 0))
+
+
+def pad_insert_mouths():
+    """Mouths of the twelve pad inserts, in the order of PAD_INSERTS."""
+    return [_pad_mouth(sign, y, z) for sign, y, z in PAD_INSERTS]
+
+
 def j6_disc():
     """On the J6 rotor. A boss the size of the rotor keeps the disc clear of J6's fixed front face."""
     part = K._cyl_z(E.ROTOR_FLANGE_RADIUS, 0.0, Z_BOSS) + K._cyl_z(R_DISC, Z_BOSS, Z_DISC)
-    for x, y in REAR_XY:  # scallops in the rim, full height, so the ring's four screw heads clear the disc
-        part = part - _hole(F.M3.cbore_d / 2 + HEAD_STEP, Z_BOSS, Z_DISC + 1, x, y)
-    for k in M4_USED:  # 3 x M4 into the rotor (threads only 2.7 mm deep), heads sunk
-        x, y = E.ROTOR_MOUNT_HOLES_XY[k]
-        part = part - _hole(F.M4.clear_d / 2, -1, Z_DISC + 1, x, y)
-        part = part - _hole(F.M4.cbore_d / 2, M4_UNDER_HEAD, Z_DISC + 1, x, y)
+    for st in _ring_rear_seats():  # scallops in the rim, full height, so the ring's four screw heads clear the disc
+        part = part - _hole(F.M3.cbore_d / 2 + HEAD_STEP, Z_BOSS, Z_DISC + 1, st.position.X, st.position.Y)
+    for st in _disc_rotor_seats():  # 3 x M4 into the rotor (threads only 2.7 mm deep): hole to 1 mm below the disc, head recess to 1 mm above it
+        part = part - st * F.clearance(F.M4, M4_UNDER_HEAD + 1) - st * F.counterbore(F.M4, sink=Z_DISC - M4_UNDER_HEAD)
     for x, y in E.ROTOR_DOWEL_PINS_XY:  # the rotor's three fixed 4 mm pins
         part = part - _hole(PIN_R, -1, PIN_DEPTH, x, y)
     for a in SIDE_ANGLES:  # side screws: a clearance hole in from the rim to a hex nut in a slot near the centre
@@ -96,24 +121,33 @@ def _pad(sign):
 
 def insert_bore(sign, y, z):
     """Bore for one heat-set insert, in from the mounting face along X, with its lead-in."""
-    return Pos(sign * P.PAD_FACE_X, y, z) * Rot(0, sign * 90, 0) * F.insert_bore(PAD_INSERT_L)
+    return _pad_mouth(sign, y, z) * F.insert_bore(PAD_INSERT_L)
 
 
 def ring():
     """On the gripper motor's rear cap: a donut that slips over the disc, with the two accessory pads."""
     part = K._cyl_z(R_OUT, Z_RING_LOW, Z_TOP) + _pad(1) + _pad(-1)
     part = part - K._cyl_z(R_RING_IN, Z_RING_LOW - 1, Z_TOP + 1)
-    for x, y in REAR_XY:  # 4 x M3 up through the wall into the gripper motor's rear cap, heads sunk underneath
-        part = part - _hole(F.M3.clear_d / 2, Z_RING_LOW - 1, Z_TOP + 1, x, y)
-        part = part - _hole(F.M3.cbore_d / 2, Z_RING_LOW - 1, Z_RING_LOW + F.M3.sink, x, y)
-    for a in SIDE_ANGLES:  # side screws through the wall, heads sunk; at 0 deg the head bore runs out through the +X pad
-        part = part - _radial(F.M3.clear_d / 2, R_RING_IN - 1, R_OUT + 1, a, Z_SIDE)
-        part = part - _radial(F.M3.cbore_d / 2, R_OUT - F.M3.sink, P.PAD_FACE_X + 1, a, Z_SIDE)
-    for sign, y, z in PAD_INSERTS:
-        part = part - insert_bore(sign, y, z)
+    for st in _ring_rear_seats():  # 4 x M3 up through the wall into the gripper motor's rear cap, heads sunk underneath
+        part = part - st * F.clearance(F.M3, Z_TOP + 1 - Z_RING_LOW - F.M3.sink) - st * F.counterbore(F.M3)
+    for st in _ring_side_seats():  # side screws through the wall, heads sunk; at 0 deg the head bore runs out through the +X pad
+        part = part - st * F.clearance(F.M3, R_OUT - F.M3.sink - R_RING_IN + 1) - st * F.counterbore(F.M3, above=P.PAD_FACE_X + 1 - R_OUT)
+    for mouth in pad_insert_mouths():
+        part = part - mouth * F.insert_bore(PAD_INSERT_L)
     return part
 
 
 def j6_parts() -> list:
     """In the J6 output frame (z = 0 at the J6 rotor face, +Z along the tool axis)."""
     return [("grip_j6_disc", j6_disc(), "Tomato"), ("grip_ring", ring(), "Goldenrod")]
+
+
+def j6_joints() -> list:
+    """Every screw of j6_parts(), in its frame. The pads' twelve inserts take other parts' screws (parts/d405_mount.py uses four)."""
+    side = _ring_side_seats()
+    nut_grip = math.hypot(side[0].position.X, side[0].position.Y) - (NUT_R + NUT_T)  # head's seat to the nut, held against the outer face of its slot
+    return [
+        F.Joint("j6_disc_rotor", F.M4, 8, tuple(_disc_rotor_seats()), "thread:el05 rotor", "grip_j6_disc"),
+        F.Joint("ring_rear", F.M3, 8, tuple(_ring_rear_seats()), "thread:el05 stator_rear", "grip_ring"),
+        F.Joint("ring_side", F.M3, 18, tuple(side), "nut", "grip_ring", nut_grip),
+    ]
