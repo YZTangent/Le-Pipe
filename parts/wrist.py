@@ -48,7 +48,8 @@ J6_SEAT_R = 23.0  # EL05 body radius (46 mm OD)
 CA_Y_NEG = Y_NEG - WALL_T - CA_GAP  # -34.55, inner face of the drive leg
 CA_Y_POS = Y_POS + WALL_POS_T + CA_GAP  # +34.55, inner face of the bearing leg
 SPACER_SHORT = 0.3  # the screws pull the drive leg in by this much
-HEAD_SINK = 3.2  # depth of the M3 cap-head recesses
+# Screw holes, cap-head recesses and the insert bore take their sizes from fasteners.py (owner, 2026-12-04: M3 holes 3.1, heads 5.8, insert bore 3.8).
+J5_STATOR_SINK = 3.5  # the six J5 stator screws' heads are sunk this deep, not F.M3.sink (3.2): 4.5 mm of wall under them; it sets how far the screws reach
 
 # --- J5 spacer lugs, in the RS00 rotor's three relief pockets (outline and depth: lib/robstride_rs00.py)
 LUG_CLEAR = 0.2  # all round, against the pocket's outline
@@ -58,8 +59,7 @@ LUG_H = 2.0  # pocket is 3.3 deep: the disc's face seats on the rotor, not the l
 SLEEVE_R = 4.1  # 8.2 mm OD (owner): press fit in the inner race
 SLEEVE_L = 6.7  # from the boss to 0.3 short of the bearing's outer face
 SLEEVE_LEAD_IN = 0.4  # 45 deg, at the boss end
-SLEEVE_SCREW_R = 1.55  # 3.1 mm hole, close on the M3 screw
-SLEEVE_HEAD_R, SLEEVE_HEAD_H = 2.9, 3.0  # recess for the M3 cap head (5.5 dia x 3): head flush
+SLEEVE_HEAD_H = 3.0  # recess for the M3 cap head (5.5 dia x 3): head flush, not F.M3.sink (3.2); it sets how far the screw reaches
 
 
 def _arc(cx, cy, r):
@@ -153,13 +153,13 @@ def j5_bracket():
         ang = math.radians(60 * k + P.J5_CLOCK)
         x, z = 25 * math.cos(ang), a + 25 * math.sin(ang)
         part = part - K._cyl_y(F.M3.clear_d / 2, y_in + 1, y_out - 1, x, z)
-        part = part - K._cyl_y(3.0, y_out + 3.5, y_out - 1, x, z)
+        part = part - K._cyl_y(F.M3.cbore_d / 2, y_out + J5_STATOR_SINK, y_out - 1, x, z)
     for k in range(4):  # J5 rear cap: 4 x M3 on a 38 mm circle (turned with the motor), heads sunk 3.2 mm
         ang = math.radians(45 + 90 * k + P.J5_CLOCK)
         x, z = 19 * math.cos(ang), a + 19 * math.sin(ang)
         part = part - K._cyl_y(F.M3.clear_d / 2, yp_in - 1, yp_out + 1, x, z)
-        part = part - K._cyl_y(3.0, yp_out - 3.2, yp_out + 1, x, z)
-    part = part - K._cyl_y(2.3, yp_in - 1, CA_Y_POS + 1, 0, a)  # M3 heat-set insert for 608 inner-race clamp screw
+        part = part - K._cyl_y(F.M3.cbore_d / 2, yp_out - F.M3.sink, yp_out + 1, x, z)
+    part = part - K._cyl_y(F.INSERT_M3_BORE_D / 2, yp_in - 1, CA_Y_POS + 1, 0, a)  # M3 heat-set insert for 608 inner-race clamp screw
     return part
 
 
@@ -181,7 +181,7 @@ def j6_carrier():
         ang = math.radians(30 + 60 * k)
         x, z = 13.5 * math.cos(ang), 13.5 * math.sin(ang)
         part = part - K._cyl_y(F.M3.clear_d / 2, CA_Y_NEG + 1, y_lo - 1, x, z)
-        part = part - K._cyl_y(3.0, y_lo + HEAD_SINK, y_lo - 1, x, z)
+        part = part - K._cyl_y(F.M3.cbore_d / 2, y_lo + F.M3.sink, y_lo - 1, x, z)
     # 608 bearing bore (22 mm OD x 7 mm W) from inside, leaving 0.9 mm outer retention lip (18 mm opening)
     part = part - K._cyl_y(11.1, CA_Y_POS - 1, CA_Y_POS + 7.1, 0, 0)
     part = part - K._cyl_y(9.0, CA_Y_POS + 6.5, y_hi + 1, 0, 0)
@@ -189,7 +189,7 @@ def j6_carrier():
         ang = math.radians(37 + 90 * k)
         x, y = 19.25 * math.cos(ang), 19.25 * math.sin(ang)
         part = part - Pos(x, y, (zb0 + zb1) / 2) * Cylinder(F.M3.clear_d / 2, P.J6_BRIDGE_T + 2)
-        part = part - Pos(x, y, zb0 + 1.6) * Cylinder(3.0, 3.2)
+        part = part - Pos(x, y, zb0 + F.M3.sink / 2) * Cylinder(F.M3.cbore_d / 2, F.M3.sink)
     return part
 
 
@@ -225,8 +225,8 @@ def j5_pivot_sleeve():
     c = SLEEVE_LEAD_IN
     part = K._cyl_y(SLEEVE_R, y0 + c, y1, 0, 0)
     part = part + Pos(0, y0 + c / 2, 0) * Rot(90, 0, 0) * Cone(SLEEVE_R, SLEEVE_R - c, c)  # lead-in at the boss end
-    part = part - K._cyl_y(SLEEVE_SCREW_R, y0 - 1, y1 + 1, 0, 0)
-    part = part - K._cyl_y(SLEEVE_HEAD_R, y1 - SLEEVE_HEAD_H, y1 + 1, 0, 0)
+    part = part - K._cyl_y(F.M3.clear_d / 2, y0 - 1, y1 + 1, 0, 0)
+    part = part - K._cyl_y(F.M3.cbore_d / 2, y1 - SLEEVE_HEAD_H, y1 + 1, 0, 0)
     return part
 
 
