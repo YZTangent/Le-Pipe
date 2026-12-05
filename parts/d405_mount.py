@@ -97,8 +97,18 @@ def cup_cavity():
     return fillet(body.edges().group_by(Axis.Z)[0], CUP_EDGE_IN)
 
 
+def _camera_seats():
+    """The two camera screws, from behind: heads on the underside of the cup's floor (the cup's frame)."""
+    return [F.seat((sx * CUP_HOLE_X, 0, CUP_Z0), (0, 0, -1)) for sx in (-1, 1)]
+
+
+def _plate_seats():
+    """The plate's four M3 screws into the pad's inserts: heads on the plate's outer face."""
+    return [F.seat((SIDE * X_PLATE1, y, z), (SIDE, 0, 0)) for y, z in SCREWS]
+
+
 def cup_holes():
-    return [Pos(sx * CUP_HOLE_X, 0, CUP_Z0 + CUP_FLOOR / 2) * Cylinder(CUP_HOLE_R, CUP_FLOOR + 2) for sx in (-1, 1)]
+    return [Pos(st.position.X, st.position.Y, CUP_Z0 + CUP_FLOOR / 2) * Cylinder(CUP_HOLE_R, CUP_FLOOR + 2) for st in _camera_seats()]
 
 
 def cup():
@@ -129,8 +139,8 @@ def mount():
     part = part - AT_CUP * cup_cavity()
     for h in cup_holes():
         part = part - AT_CUP * h
-    for y, z in SCREWS:  # 4 x M3 into the pad's inserts
-        part = part - Pos(SIDE * (X_PLATE0 + X_PLATE1) / 2, y, z) * Rot(0, 90, 0) * Cylinder(F.M3.clear_d / 2, PLATE_T + 2)
+    for st in _plate_seats():  # 4 x M3 into the pad's inserts: through the plate, 1 mm past each face
+        part = part - st * F.clearance(F.M3, PLATE_T + 1)
     return part
 
 
@@ -143,3 +153,11 @@ def camera_stand_in():
 def parts() -> list:
     """In the J6 output frame."""
     return [("d405_mount", mount(), "MediumSeaGreen"), ("d405_camera_stand_in", camera_stand_in(), "Gainsboro")]
+
+
+def joints() -> list:
+    """Every screw of parts(), in its frame."""
+    return [
+        F.Joint("d405_to_pad", F.M3, 10, tuple(_plate_seats()), f"insert:{G.PAD_INSERT_L}", "d405_mount", PLATE_T),
+        F.Joint("d405_camera", F.M3, F.LENGTH_UNKNOWN, tuple(AT_CUP * st for st in _camera_seats()), "free:camera's two rear threads (depth not measured; the code says length to suit)", "d405_mount"),
+    ]
