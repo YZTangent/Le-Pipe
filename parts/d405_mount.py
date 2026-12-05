@@ -32,6 +32,7 @@ import math
 
 from build123d import Axis, Cylinder, Plane, Polygon, Pos, RectangleRounded, Rot, extrude, fillet
 
+import fasteners as F
 import params as P
 from parts import gripper as G
 
@@ -52,7 +53,6 @@ ELEV = 4.0  # (agent's reading of "slightly elevated"): the cup's lowest corner 
 PLATE_T = 6.0  # owner (third round): thicker than the first 4 mm
 PLATE_EDGE_R = 3.0  # plan corners at the plate's rear
 SIDE_FILLET_R = 3.0  # owner (third round): the plate's front lower corner, and the corner where the wedge rises from the plate
-SCREW_CLEAR_R = 1.7
 DRIVER_R, DRIVER_AIR = 3.0, 1.0  # room for a driver over a cap head, and air between it and the cup
 SCREW_ROWS = P.PAD_INSERT_Z[:2]  # the pad's two rear rows; the forward row is not used
 SCREWS = [(y, z) for s, y, z in G.PAD_INSERTS if s == SIDE and z in SCREW_ROWS]
@@ -130,7 +130,7 @@ def mount():
     for h in cup_holes():
         part = part - AT_CUP * h
     for y, z in SCREWS:  # 4 x M3 into the pad's inserts
-        part = part - Pos(SIDE * (X_PLATE0 + X_PLATE1) / 2, y, z) * Rot(0, 90, 0) * Cylinder(SCREW_CLEAR_R, PLATE_T + 2)
+        part = part - Pos(SIDE * (X_PLATE0 + X_PLATE1) / 2, y, z) * Rot(0, 90, 0) * Cylinder(F.M3.clear_d / 2, PLATE_T + 2)
     return part
 
 
