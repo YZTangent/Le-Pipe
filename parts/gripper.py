@@ -22,6 +22,7 @@ import math
 
 from build123d import Axis, Box, Cone, Cylinder, Pos, Rot, fillet
 
+import fasteners as F
 from parts import links as K
 import params as P
 import lib.robstride_el05 as E
@@ -79,7 +80,7 @@ def j6_disc():
     for x, y in E.ROTOR_DOWEL_PINS_XY:  # the rotor's three fixed 4 mm pins
         part = part - _hole(PIN_R, -1, PIN_DEPTH, x, y)
     for a in SIDE_ANGLES:  # side screws: a clearance hole in from the rim to a hex nut in a slot near the centre
-        part = part - _radial(K.SCREW_R, NUT_R - 0.5, R_DISC + 1, a, Z_SIDE)
+        part = part - _radial(F.M3.clear_d / 2, NUT_R - 0.5, R_DISC + 1, a, Z_SIDE)
         z0 = Z_SIDE - NUT_HALF_H  # the nut rests on its lower corner at the screw's height
         slot = Pos(NUT_R + NUT_T / 2, 0, (z0 + Z_DISC + 1) / 2) * Box(NUT_T, NUT_W, Z_DISC + 1 - z0)
         part = part - Rot(0, 0, a) * slot
@@ -108,10 +109,10 @@ def ring():
     part = K._cyl_z(R_OUT, Z_RING_LOW, Z_TOP) + _pad(1) + _pad(-1)
     part = part - K._cyl_z(R_RING_IN, Z_RING_LOW - 1, Z_TOP + 1)
     for x, y in REAR_XY:  # 4 x M3 up through the wall into the gripper motor's rear cap, heads sunk underneath
-        part = part - _hole(K.SCREW_R, Z_RING_LOW - 1, Z_TOP + 1, x, y)
+        part = part - _hole(F.M3.clear_d / 2, Z_RING_LOW - 1, Z_TOP + 1, x, y)
         part = part - _hole(M3_HEAD_R, Z_RING_LOW - 1, Z_RING_LOW + M3_HEAD_SINK, x, y)
     for a in SIDE_ANGLES:  # side screws through the wall, heads sunk; at 0 deg the head bore runs out through the +X pad
-        part = part - _radial(K.SCREW_R, R_RING_IN - 1, R_OUT + 1, a, Z_SIDE)
+        part = part - _radial(F.M3.clear_d / 2, R_RING_IN - 1, R_OUT + 1, a, Z_SIDE)
         part = part - _radial(M3_HEAD_R, R_OUT - M3_HEAD_SINK, P.PAD_FACE_X + 1, a, Z_SIDE)
     for sign, y, z in PAD_INSERTS:
         part = part - insert_bore(sign, y, z)

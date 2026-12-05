@@ -17,6 +17,7 @@ import sys
 
 from build123d import Box, Pos, Vector
 
+import fasteners as F
 from parts import links
 import params as P
 
@@ -133,11 +134,11 @@ for name, body, lid, z0, z1 in BODIES:
     for z in (z0 + links.SCREW_END, a - links.SCREW_END, b + links.SCREW_END, z1 - links.SCREW_END):
         gone = [solid.is_inside(Vector(-IN_T + 1.0, sy * links.RIB_Y, z)) for sy in (-1, 1)]
         expect(not any(gone), f"{name}: side ribs cut away beside the lower nuts at z = {z:.1f}: {not any(gone)}")
-    nut_low = IN_T - links.BODY_SCREW_X - links.NUT_AF / math.sqrt(3)
+    nut_low = IN_T - links.BODY_SCREW_X - F.M3.nut_af / math.sqrt(3)
     expect(nut_low >= 0.5, f"{name}: nut pocket's corner to the floor / the lid's plug: {nut_low:.2f} mm (at least 0.5)")
 
     # Lid screws: probes on a 2.3 mm circle round the screw (between the 3.4 mm hole and the 5.8 mm counterbore).
-    y_s, sink = HY - R - links.LID_MARGIN - links.LID_SCREW_IN, links.PLATE_HEAD_SINK
+    y_s, sink = HY - R - links.LID_MARGIN - links.LID_SCREW_IN, F.M3.sink
     x_top = IN_T - links.LID_PAD  # underside of the lid's pad = top of the boss
     for z in (z0 + links.LID_SCREW_END, mid, z1 - links.LID_SCREW_END):
         for sy in (-1, 1):

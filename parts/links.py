@@ -19,6 +19,7 @@ import math
 
 from build123d import Axis, Box, Circle, Cylinder, Edge, Kind, Polygon, Pos, Rectangle, RectangleRounded, RegularPolygon, Rot, Solid, Wire, chamfer, extrude, fillet, offset
 
+import fasteners as F
 import params as P
 
 # --- Section
@@ -67,15 +68,14 @@ BODY_DT_H, BODY_DT_ROOT = 4.3, 12.0  # 20.6 mm at its tip (was 4 / 10 / 18). 4.5
 BODY_SCREW_X = 16.0  # was 12.6; head 2.6 mm from the edge of the 43 mm flat face
 # Plate screws (owner, 2026-11-21): M3 through the body's side wall into a hex nut pushed into a
 # pocket from inside the body. No heat-set inserts.
-NUT_AF, NUT_H = 5.7, 3.0  # pocket for an M3 hex nut (5.5 across flats, 2.4 thick): across flats, depth
-M4_R = 2.2  # M4 through hole
-M4_HEAD_R, M4_HEAD_SINK = 3.8, 4.2  # M4 cap head sunk flush
+# Every screw hole, head counterbore, nut pocket and insert bore takes its size from fasteners.py (owner, 2026-12-04:
+# M3 holes 3.1, heads 5.8; M4 holes 4.1, heads 7.2; insert bores 3.8). Nut pocket: F.M3.nut_af across flats, F.M3.nut_h deep.
 # x = 12.6: beside the dovetail's socket, 1.54 mm of body between them (dovetail_check wants 1.5) (was 13.5, and 11 before that; owner,
 # 2026-11-24: moved in so the flush cap heads keep 1.5 mm of wall at the 34 mm foot's edge). 7.5 from the seat's
 # ends (was 6): the nut then clears the body's end wall.
-SCREW_R, SCREW_X, SCREW_END = 1.7, 12.6, 7.5
-# Plate screws' M3 cap heads (5.5 x 3) sit flush in counterbores in every dovetailed plate, foot and leg (owner, 2026-11-24).
-PLATE_HEAD_R, PLATE_HEAD_SINK = 2.9, 3.2  # 5.8 mm: 1.5 mm of wall left at the foot's edge
+SCREW_X, SCREW_END = 12.6, 7.5
+# Plate screws' M3 cap heads (5.5 x 3) sit flush in counterbores in every dovetailed plate, foot and leg (owner, 2026-11-24):
+# F.M3.cbore_d (5.8 mm) wide, F.M3.sink (3.2) deep; 1.5 mm of wall left at the 34 mm foot's edge.
 MOTOR_CUP_R = P.RS10P_R + 0.5  # 29: 58 mm cup in each upper-arm plate round the 57 mm motor barrel
 
 # --- Hollow body
@@ -120,7 +120,6 @@ PIVOT_RING_RECESS = 0.6  # recess in the plate's outside face that holds the rin
 PIVOT_RING_FIT = 0.05  # the recess is this much larger in radius: light press
 MOTOR_PLATE_CHAMFER = 2.0  # owner, 2026-11-26: 2 mm x 45 deg round the motor plates' outside face
 PIVOT_SLEEVE_R = 3.95  # 8 mm sleeve in the inner ring
-PIVOT_INSERT_R = 2.3  # M3 heat-set insert for the clamp screw
 
 # --- Forearm, Y stations
 FA_SEAT = -P.J5_STATOR_Y  # 25.05, plate seat on the body = J5 stator face
@@ -230,8 +229,8 @@ def _side_plate(s, a, ov, seat, inner, t=PLATE_T, hw=HW):
     plate = plate + _dt_pin(s, seat, a, a + ov - DT_FIT, h=BODY_DT_H, root_w=BODY_DT_ROOT)  # stops just short of the socket's blind end
     for x in (-BODY_SCREW_X, BODY_SCREW_X):
         for z in (a + SCREW_END, a + ov - SCREW_END):
-            plate = plate - _cyl_y(SCREW_R, s * seat, s * (inner + t + 1), x, z)
-            plate = plate - _cyl_y(PLATE_HEAD_R, s * (inner + t - PLATE_HEAD_SINK), s * (inner + t + 1), x, z)
+            plate = plate - _cyl_y(F.M3.clear_d / 2, s * seat, s * (inner + t + 1), x, z)
+            plate = plate - _cyl_y(F.M3.cbore_d / 2, s * (inner + t - F.M3.sink), s * (inner + t + 1), x, z)
     plate = _round_corners(plate, [(-hw, a + ov, -1, 1), (hw, a + ov, 1, 1)])
     neck = [e for e in plate.edges().filter_by(Axis.Y) if abs(abs(e.center().X) - hw) < 0.05 and abs(e.center().Z - a) < 0.05]
     return fillet(neck, PLATE_NECK_R) if neck else plate
@@ -347,10 +346,10 @@ def _body(z0, z1):
             boss = Pos(0, 0, z - 4) * extrude(Polygon(*side, align=None), 8)
             pad = Pos((top + in_t) / 2, s * (y0 + plug_half) / 2, z) * Box(LID_PAD, plug_half - y0, 8)
             body = body + (boss & cavity) - pad
-            body = body - _cyl_x(2.0, top - 8, in_t, s * y, z)
+            body = body - _cyl_x(F.INSERT_M3_BORE_D / 2, top - 8, in_t, s * y, z)  # M3 heat-set insert
             lid = lid + pad
-            lid = lid - _cyl_x(SCREW_R, top - 1, hx + 1, s * y, z)
-            lid = lid - _cyl_x(PLATE_HEAD_R, hx - PLATE_HEAD_SINK, hx + 1, s * y, z)
+            lid = lid - _cyl_x(F.M3.clear_d / 2, top - 1, hx + 1, s * y, z)
+            lid = lid - _cyl_x(F.M3.cbore_d / 2, hx - F.M3.sink, hx + 1, s * y, z)
 
     # Lid screws: a pair at each end, between the two rows of plate-screw nuts, and a pair at mid length.
     for z in (z0 + LID_SCREW_END, mid, z1 - LID_SCREW_END):
@@ -358,13 +357,13 @@ def _body(z0, z1):
 
     # Plate screws: through hole in the side wall and a hex pocket for the nut in the wall's inside face.
     # Cut last, after the ribs and bosses, so none of them is put back in a nut's way.
-    nut = RegularPolygon(NUT_AF / math.sqrt(3), 6)
+    nut = RegularPolygon(F.M3.nut_af / math.sqrt(3), 6)
     for s in (-1, 1):
         for x in (-BODY_SCREW_X, BODY_SCREW_X):
             for z in (z0 + SCREW_END, a - SCREW_END, b + SCREW_END, z1 - SCREW_END):
-                body = body - _cyl_y(SCREW_R, s * (hw_seat - 1), s * (hy + 1), x, z)
+                body = body - _cyl_y(F.M3.clear_d / 2, s * (hw_seat - 1), s * (hy + 1), x, z)
                 # Cut from 3 mm in front of the wall, so nothing inside stands in the nut's way.
-                body = body - _prism(Pos(x, z) * nut, s * (hw_seat - 3), s * (hw_seat + NUT_H))
+                body = body - _prism(Pos(x, z) * nut, s * (hw_seat - 3), s * (hw_seat + F.M3.nut_h))
     # The lower nuts lie below the side ribs' tops (5 mm in front of the wall): a gap in each side rib beside every one.
     for y in (-RIB_Y, RIB_Y):
         for z in (z0 + SCREW_END, a - SCREW_END, b + SCREW_END, z1 - SCREW_END):
@@ -386,13 +385,13 @@ def _far_end(length):
 def pivot_ring(x=0.0, z=0.0):
     """12 mm stand-off ring between the pivot plate and the 608's inner ring, at the bottom of the sleeve; the clamp screw passes through it."""
     y0 = UA_SEAT + UA_PLATE_T - PIVOT_RING_RECESS
-    return _cyl_y(PIVOT_BOSS_R, y0, PIVOT_IN, x, z) - _cyl_y(SCREW_R, y0 - 1, PIVOT_IN + 1, x, z)
+    return _cyl_y(PIVOT_BOSS_R, y0, PIVOT_IN, x, z) - _cyl_y(F.M3.clear_d / 2, y0 - 1, PIVOT_IN + 1, x, z)
 
 
 def pivot_sleeve(x=0.0, z=0.0):
     """8 mm sleeve slipped into a 608's inner ring from outside (+Y), clamped by an M3 screw and washer."""
     part = _cyl_y(PIVOT_SLEEVE_R, PIVOT_IN + 0.2, PIVOT_IN + 6.7, x, z)
-    return part - _cyl_y(SCREW_R, PIVOT_IN - 1, PIVOT_IN + 8, x, z)
+    return part - _cyl_y(F.M3.clear_d / 2, PIVOT_IN - 1, PIVOT_IN + 8, x, z)
 
 
 def b608_seat(part, x=0.0, z=0.0, y_out=None):
@@ -419,13 +418,13 @@ def upper_arm_parts(explode: float = 0.0) -> list:
     motor = motor - _cyl_y(MOTOR_CUP_R, -UA_SEAT + 1, P.RS10P_STATOR_Y)  # 2.05 mm cup round the motor's front end
     motor = motor - _cyl_y(20.0, -UA_SEAT + 1, -UA_SEAT - UA_PLATE_T - 1)  # rotor (and the loose disc on it) passes through
     for x, z in _ring(6, 25.5, 30):  # RS10P stator: 6 x M4 cap screws on a 51 mm circle, heads sunk flush (1.5 mm to the part that straddles)
-        motor = motor - _cbore_y(M4_R, M4_HEAD_R, M4_HEAD_SINK, -UA_SEAT - UA_PLATE_T, -1, x, z)
+        motor = motor - _cbore_y(F.M4.clear_d / 2, F.M4.cbore_d / 2, F.M4.sink, -UA_SEAT - UA_PLATE_T, -1, x, z)
     pivot = _side_plate(1, MOTOR_GAP, UA_OVERLAP, UA_SEAT, UA_SEAT, UA_PLATE_T, hw=UA_HW)
     pivot = pivot - _cyl_y(MOTOR_CUP_R, UA_SEAT - 1, UA_SEAT + MOTOR_CUP_DEPTH)  # 2.05 mm cup: the motor's rear cap seats on its floor
     pivot = pivot - _cyl_y(PIVOT_BOSS_R + PIVOT_RING_FIT, UA_SEAT + UA_PLATE_T - PIVOT_RING_RECESS, UA_SEAT + UA_PLATE_T + 1)  # recess for the stand-off ring
-    pivot = pivot - _cyl_y(PIVOT_INSERT_R, UA_SEAT + MOTOR_CUP_DEPTH - 1, PIVOT_IN + 1)  # insert for the clamp screw
+    pivot = pivot - _cyl_y(F.INSERT_M3_BORE_D / 2, UA_SEAT + MOTOR_CUP_DEPTH - 1, PIVOT_IN + 1)  # insert for the clamp screw
     for x, z in _ring(4, 19.0, 45):  # RS10P rear cap: 4 x M3 cap screws on a 38 mm circle, heads sunk flush
-        pivot = pivot - _cbore_y(SCREW_R, CAP_HEAD_R, CAP_HEAD_SINK, UA_SEAT + UA_PLATE_T, 1, x, z)
+        pivot = pivot - _cbore_y(F.M3.clear_d / 2, F.M3.cbore_d / 2, F.M3.sink, UA_SEAT + UA_PLATE_T, 1, x, z)
     sleeve = pivot_sleeve()
     ring = pivot_ring()
 
@@ -500,15 +499,13 @@ def _elbow_plate(s, lobe_r, seat=None):
     plate = plate + _dt_pin(s, seat, 0, ov - DT_FIT)  # stops just short of the socket's blind end
     for x in (-SCREW_X, SCREW_X):
         for z in (SCREW_END, ov - SCREW_END):
-            plate = plate - _cyl_y(SCREW_R, s * seat, s * (ELBOW_IN + PLATE_T + 1), x, z)
-            plate = plate - _cyl_y(PLATE_HEAD_R, s * (ELBOW_IN + PLATE_T - PLATE_HEAD_SINK), s * (ELBOW_IN + PLATE_T + 1), x, z)
+            plate = plate - _cyl_y(F.M3.clear_d / 2, s * seat, s * (ELBOW_IN + PLATE_T + 1), x, z)
+            plate = plate - _cyl_y(F.M3.cbore_d / 2, s * (ELBOW_IN + PLATE_T - F.M3.sink), s * (ELBOW_IN + PLATE_T + 1), x, z)
     return plate
 
 
-ROLL_POCKET = 3.2  # counterbores for the six M3 cap heads in the J4 end piece
 CAP_BORE_R = 18.5  # hole in the bearing cap round the J4 rotor (35 mm)
 CAP_RIM_R, CAP_RIM_H = P.THRUST_POCKET_D / 2, P.J4_RIM_H  # rim round the bearing's lower washer and half the needles; bore as J1's pocket (owner: 52.1)
-CAP_HEAD_R, CAP_HEAD_SINK = 3.0, 3.2  # M3 cap heads, 0.2 below the bearing seat
 ROLL_SPACER_R = 17.4  # spacer on the J4 rotor; the bearing's 35 mm bore runs on it
 
 
@@ -535,19 +532,19 @@ def _j4_mount():
     # Owner, 2026-11-22: chamfer round the face that looks at the floor (the cup's underside).
     part = chamfer(part.edges().filter_by_position(Axis.Z, -floor - 0.01, -floor + 0.01), CUP_BASE_CHAMFER)
     part = part - _cyl_z(r_in, 0.0, h + 1)
-    nut = RegularPolygon(NUT_AF / math.sqrt(3), 6)
+    nut = RegularPolygon(F.M3.nut_af / math.sqrt(3), 6)
     for s in (-1, 1):
         part = part - _dt_pin(s, CUP_SEAT, -floor - 1, h, DT_FIT)
         for x in (-SCREW_X, SCREW_X):
             y_bore = math.sqrt(r_in**2 - x**2)  # bore wall at this screw
             for z in (SCREW_END, h - SCREW_END):
-                part = part - _cyl_y(SCREW_R, s * (y_bore - 2), s * (CUP_SEAT + 1), x, z)
-                part = part - _prism(Pos(x, z) * nut, s * (y_bore - 2), s * (y_bore + NUT_H))
+                part = part - _cyl_y(F.M3.clear_d / 2, s * (y_bore - 2), s * (CUP_SEAT + 1), x, z)
+                part = part - _prism(Pos(x, z) * nut, s * (y_bore - 2), s * (y_bore + F.M3.nut_h))
         # Slot for each plug, open all the way up to the cup's rim (owner, 2026-11-22: nothing above the plug, so the XT30 cable can run straight up).
         part = part - Pos(s * (r_in + r_out) / 2, 0, (h + 1) / 2) * Box(P.J4_CUP_WALL + 4, CUP_WINDOW_W, h + 1)
     for x, y in _ring(4, 19.0, 45):  # RS00 rear cap: 4 x M3 on a 38 mm circle
-        part = part - Pos(x, y, -floor / 2) * Cylinder(SCREW_R, floor + 2)
-        part = part - Pos(x, y, -floor + 1.6 - 1) * Cylinder(3.0, 3.2 + 2)
+        part = part - Pos(x, y, -floor / 2) * Cylinder(F.M3.clear_d / 2, floor + 2)
+        part = part - Pos(x, y, -floor + F.M3.sink / 2 - 1) * Cylinder(F.M3.cbore_d / 2, F.M3.sink + 2)
     return part
 
 
@@ -638,15 +635,15 @@ def _elbow_housing():
     part = part - _cyl_z(CAP_BORE_R, z_face - 1, h + 1)  # rotor and spacer pass through the plate
     part = part - _cyl_z(CAP_RIM_R, z_seat, h + 1)  # bearing seat inside the rim
     for x, y in _ring(6, 25.0, 0):  # J4 stator face: 6 x M3 cap screws down through the plate, heads below the seat
-        part = part - Pos(x, y, 0) * _cyl_z(SCREW_R, z_face - 1, z_seat + 1)
-        part = part - Pos(x, y, 0) * _cyl_z(CAP_HEAD_R, z_seat - CAP_HEAD_SINK, h + 1)
+        part = part - Pos(x, y, 0) * _cyl_z(F.M3.clear_d / 2, z_face - 1, z_seat + 1)
+        part = part - Pos(x, y, 0) * _cyl_z(F.M3.cbore_d / 2, z_seat - F.M3.sink, h + 1)
     # The plug on the J3 side sits below the old floor: a channel for it through the solid there, open underneath and toward J3.
     part = part - Pos((r_in + hx) / 2, 0, -floor - 50) * Box(hx - r_in + 4, CUP_WINDOW_W, 100)
-    # J3 rotor: 6 x M4, cap heads sunk M4_HEAD_SINK below the outside face where it is nearest the cheek's inside
-    y_face = min(_housing_half_width(e + x) for x, _ in _ring(6, 13.5 + M4_HEAD_R, 0))
+    # J3 rotor: 6 x M4, cap heads sunk F.M4.sink below the outside face where it is nearest the cheek's inside
+    y_face = min(_housing_half_width(e + x) for x, _ in _ring(6, 13.5 + F.M4.cbore_d / 2, 0))
     for x, z in _ring(6, 13.5, 30):
-        part = part - _cyl_y(M4_R, -y_out - 1, -y_in + 1, e + x, z)
-        part = part - _cyl_y(M4_HEAD_R, -y_face + M4_HEAD_SINK, -y_out - 1, e + x, z)
+        part = part - _cyl_y(F.M4.clear_d / 2, -y_out - 1, -y_in + 1, e + x, z)
+        part = part - _cyl_y(F.M4.cbore_d / 2, -y_face + F.M4.sink, -y_out - 1, e + x, z)
     part = b608_seat(part, e, 0.0, y_out)
     return part
 
@@ -658,7 +655,7 @@ def _j3_spacer():
     rotor_y = P.RS10P_STATOR_Y - P.RS10P_ROTOR_H
     part = _cyl_y(17.0, -ELBOW_IN, rotor_y, e, 0.0)
     for x, z in _ring(6, 13.5, 30):
-        part = part - _cyl_y(M4_R, -ELBOW_IN - 1, rotor_y + 1, e + x, z)
+        part = part - _cyl_y(F.M4.clear_d / 2, -ELBOW_IN - 1, rotor_y + 1, e + x, z)
     return part
 
 
@@ -669,8 +666,8 @@ def _j4_cap():
     part = _cyl_z(P.RS00_R, z, z + t + CAP_RIM_H) - _cyl_z(CAP_BORE_R, z - 1, z + t + CAP_RIM_H + 1)
     part = part - _cyl_z(CAP_RIM_R, z + t, z + t + CAP_RIM_H + 1)
     for x, y in _ring(6, 25.0, 0):
-        part = part - Pos(x, y, z + t / 2) * Cylinder(SCREW_R, t + 2)
-        part = part - Pos(x, y, z + t - CAP_HEAD_SINK + 5) * Cylinder(CAP_HEAD_R, 10)
+        part = part - Pos(x, y, z + t / 2) * Cylinder(F.M3.clear_d / 2, t + 2)
+        part = part - Pos(x, y, z + t - F.M3.sink + 5) * Cylinder(F.M3.cbore_d / 2, 10)
     return part
 
 
@@ -718,8 +715,8 @@ def add_roll_legs(part, ov, clip=None, under_r=0.0, foot=True):
         part = part + _dt_pin(s, half, -ov + DT_FIT, 0.0, h=BODY_DT_H, root_w=BODY_DT_ROOT)  # stops just short of the socket's blind end
         for x in (-BODY_SCREW_X, BODY_SCREW_X):
             for z in (-ov + SCREW_END, -SCREW_END):
-                part = part - _cyl_y(SCREW_R, s * (half - 1), s * (R + 1), x, z)
-                part = part - _cyl_y(PLATE_HEAD_R, s * (R - PLATE_HEAD_SINK), s * (R + 1), x, z)
+                part = part - _cyl_y(F.M3.clear_d / 2, s * (half - 1), s * (R + 1), x, z)
+                part = part - _cyl_y(F.M3.cbore_d / 2, s * (R - F.M3.sink), s * (R + 1), x, z)
     return part
 
 
@@ -737,8 +734,8 @@ def _roll_end(ov):
     outline = Rectangle(FA_BODY_T, FA_BODY_W + 2 * ROLL_LEG_T)
     part = add_roll_legs(extrude(outline, t), ov, foot=False)
     for x, y in _ring(6, 13.5, 30):
-        part = part - Pos(x, y, t / 2) * Cylinder(SCREW_R, t + 2)
-        part = part - Pos(x, y, (ROLL_POCKET - 1) / 2) * Cylinder(CAP_HEAD_R, ROLL_POCKET + 1)
+        part = part - Pos(x, y, t / 2) * Cylinder(F.M3.clear_d / 2, t + 2)
+        part = part - Pos(x, y, (F.M3.sink - 1) / 2) * Cylinder(F.M3.cbore_d / 2, F.M3.sink + 1)
     return part
 
 
@@ -752,8 +749,8 @@ def forearm_parts(explode: float = 0.0) -> list:
     drive = drive + _cyl_y(17.0, -ELBOW_IN, rotor_y, e, 0.0)  # hub reaching the J3 rotor
     y_out = -ELBOW_IN - PLATE_T
     for x, z in _ring(6, 13.5, 30):  # J3 rotor: 6 x M4 on a 27 mm circle through plate and hub, cap heads sunk flush outside
-        drive = drive - _cyl_y(M4_R, y_out - 1, rotor_y + 1, e + x, z)
-        drive = drive - _cyl_y(M4_HEAD_R, y_out + M4_HEAD_SINK, y_out - 1, e + x, z)
+        drive = drive - _cyl_y(F.M4.clear_d / 2, y_out - 1, rotor_y + 1, e + x, z)
+        drive = drive - _cyl_y(F.M4.cbore_d / 2, y_out + F.M4.sink, y_out - 1, e + x, z)
     bearing = _elbow_plate(1, ELBOW_LOBE_BEARING, CUP_SEAT)
     bearing = bearing + _cyl_y(ELBOW_LOBE_BEARING - 3.0, ELBOW_IN + PLATE_T - 0.5, ELBOW_IN + ELBOW_BEARING_T, e, 0.0)
     bearing = b608_seat(bearing, e, 0.0, ELBOW_IN + ELBOW_BEARING_T)  # 608 seat, as at J5
@@ -788,7 +785,7 @@ def forearm_roll_parts() -> list:
     end = _roll_end(J4_JOINT_OV)
     spacer = _cyl_z(ROLL_SPACER_R, P.J4_ROTOR_Z, P.J4_HUB_Z)
     for x, y in _ring(6, 13.5, 30):
-        spacer = spacer - Pos(x, y, (P.J4_ROTOR_Z + P.J4_HUB_Z) / 2) * Cylinder(SCREW_R, P.J4_HUB_Z - P.J4_ROTOR_Z + 2)
+        spacer = spacer - Pos(x, y, (P.J4_ROTOR_Z + P.J4_HUB_Z) / 2) * Cylinder(F.M3.clear_d / 2, P.J4_HUB_Z - P.J4_ROTOR_Z + 2)
     return [
         ("forearm_roll_spacer", spacer, "Peru"),
         ("forearm_roll_end_j4", Pos(0, 0, z0) * Rot(180, 0, 0) * end, "DarkOrange"),

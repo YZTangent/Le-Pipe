@@ -15,6 +15,7 @@ import math
 
 from build123d import Box, Circle, Cone, Cylinder, Plane, Polygon, Pos, Rot, extrude, fillet, loft, offset
 
+import fasteners as F
 from parts import links as K
 import params as P
 import lib.robstride_rs00 as RS00
@@ -151,12 +152,12 @@ def j5_bracket():
     for k in range(6):  # J5 stator front: 6 x M3 on a 50 mm circle (turned with the motor by J5_CLOCK), heads sunk 3.5 mm
         ang = math.radians(60 * k + P.J5_CLOCK)
         x, z = 25 * math.cos(ang), a + 25 * math.sin(ang)
-        part = part - K._cyl_y(K.SCREW_R, y_in + 1, y_out - 1, x, z)
+        part = part - K._cyl_y(F.M3.clear_d / 2, y_in + 1, y_out - 1, x, z)
         part = part - K._cyl_y(3.0, y_out + 3.5, y_out - 1, x, z)
     for k in range(4):  # J5 rear cap: 4 x M3 on a 38 mm circle (turned with the motor), heads sunk 3.2 mm
         ang = math.radians(45 + 90 * k + P.J5_CLOCK)
         x, z = 19 * math.cos(ang), a + 19 * math.sin(ang)
-        part = part - K._cyl_y(K.SCREW_R, yp_in - 1, yp_out + 1, x, z)
+        part = part - K._cyl_y(F.M3.clear_d / 2, yp_in - 1, yp_out + 1, x, z)
         part = part - K._cyl_y(3.0, yp_out - 3.2, yp_out + 1, x, z)
     part = part - K._cyl_y(2.3, yp_in - 1, CA_Y_POS + 1, 0, a)  # M3 heat-set insert for 608 inner-race clamp screw
     return part
@@ -179,7 +180,7 @@ def j6_carrier():
     for k in range(6):  # 6 long M3 through the leg and the loose spacer into the J5 rotor; heads sunk outside
         ang = math.radians(30 + 60 * k)
         x, z = 13.5 * math.cos(ang), 13.5 * math.sin(ang)
-        part = part - K._cyl_y(K.SCREW_R, CA_Y_NEG + 1, y_lo - 1, x, z)
+        part = part - K._cyl_y(F.M3.clear_d / 2, CA_Y_NEG + 1, y_lo - 1, x, z)
         part = part - K._cyl_y(3.0, y_lo + HEAD_SINK, y_lo - 1, x, z)
     # 608 bearing bore (22 mm OD x 7 mm W) from inside, leaving 0.9 mm outer retention lip (18 mm opening)
     part = part - K._cyl_y(11.1, CA_Y_POS - 1, CA_Y_POS + 7.1, 0, 0)
@@ -187,7 +188,7 @@ def j6_carrier():
     for k in range(4):  # J6 rear cap: 4 x M3 on a 38.5 mm circle at 37 deg; heads flush underneath
         ang = math.radians(37 + 90 * k)
         x, y = 19.25 * math.cos(ang), 19.25 * math.sin(ang)
-        part = part - Pos(x, y, (zb0 + zb1) / 2) * Cylinder(K.SCREW_R, P.J6_BRIDGE_T + 2)
+        part = part - Pos(x, y, (zb0 + zb1) / 2) * Cylinder(F.M3.clear_d / 2, P.J6_BRIDGE_T + 2)
         part = part - Pos(x, y, zb0 + 1.6) * Cylinder(3.0, 3.2)
     return part
 
@@ -209,7 +210,7 @@ def j5_spacer():
     for k in range(6):
         ang = math.radians(30 + 60 * k)
         x, z = 13.5 * math.cos(ang), 13.5 * math.sin(ang)
-        part = part - K._cyl_y(K.SCREW_R, y_rotor + LUG_H + 1, y_end - 1, x, z)
+        part = part - K._cyl_y(F.M3.clear_d / 2, y_rotor + LUG_H + 1, y_end - 1, x, z)
     return part
 
 
