@@ -47,9 +47,12 @@ def missing_shell(sign, y, z, wall, floor):
 
 worst = max(missing_shell(s, y, z, 1.9, 0.0) for s, y, z in G.PAD_INSERTS)
 out.append(f"pads: shell of 1.9 mm all round every insert bore: largest volume missing from the ring {worst:.3f} mm3 (0 = the wall is there)")
-for floor in (1.6, 1.7, 1.8):
+# The bores are G.PAD_INSERT_L + F.INSERT_EXTRA deep; under the eight over the gripper motor's barrel the pad is 2.5 mm thick at
+# the bore's edge nearest the barrel (probed 2026-12-04). The three floors bracket that figure: 2.4 and 2.5 must be there, 2.6 not.
+PAD_FLOOR = 2.5
+for floor in (PAD_FLOOR - 0.1, PAD_FLOOR, PAD_FLOOR + 0.1):
     worst = max(missing_shell(s, y, z, 0.0, floor) for s, y, z in G.PAD_INSERTS)
-    out.append(f"pads: {floor} mm straight under every insert bore: largest volume missing {worst:.3f} mm3")
+    out.append(f"pads: {floor:.1f} mm straight under every insert bore ({G.PAD_INSERT_L + F.INSERT_EXTRA} deep): largest volume missing {worst:.3f} mm3 (floor expected: {PAD_FLOOR} mm, so 0 up to {PAD_FLOOR} and more than 0 beyond)")
 barrel_air = G.K._cyl_z(G.R_OUT + P.PAD_BARREL_AIR, G.Z_TOP, G.PAD_Z1 + 1)  # the space cut out of the tongues for the gripper motor
 thin = min(barrel_air.distance_to(G.insert_bore(s, y, z)) for s, y, z in G.PAD_INSERTS if z > G.Z_TOP)
 out.append(f"pads: thinnest plastic between an insert bore and the space round the gripper motor's barrel: {thin:.2f} mm (want 1.5)")
