@@ -3,7 +3,7 @@ Assumed: PETG 1.27 g/cm3 x 0.7 solid; no screws, nuts, bearings or cables.
 Masses (g)
   link 0:   441.4   base_sleeve 114, as3552_j1_lower 9, axk3552_j1 8, rs00_j1 310
   link 1:    97.6   turret_fork 78, j1_spacer 6, as3552_j1_upper 9, j2_spacer 4
-  link 2:  1189.7   upper_arm_body 113, upper_arm_lid 16, upper_arm_plate_j2_motor 31, upper_arm_plate_j2_pivot 39, upper_arm_plate_j3_motor 31, upper_arm_plate_j3_pivot 39, upper_arm_sleeve_j2 0, upper_arm_sleeve_j3 0, upper_arm_ring_j2 0, upper_arm_ring_j3 0, rs10p_j2 460, rs10p_j3 460
+  link 2:  1189.6   upper_arm_body 113, upper_arm_lid 16, upper_arm_plate_j2_motor 31, upper_arm_plate_j2_pivot 39, upper_arm_plate_j3_motor 31, upper_arm_plate_j3_pivot 39, upper_arm_sleeve_j2 0, upper_arm_sleeve_j3 0, upper_arm_ring_j2 0, upper_arm_ring_j3 0, rs10p_j2 460, rs10p_j3 460
   link 3:   491.3   forearm_elbow_housing 151, forearm_j3_spacer 4, axk3552_j4 26, rs00_j4 310
   link 4:   564.2   forearm_roll_spacer 6, forearm_roll_end_j4 45, forearm_body 113, forearm_lid 17, wrist_j5_bracket 73, rs00_j5 310
   link 5:   294.0   wrist_j6_carrier 45, wrist_j5_spacer 7, wrist_j5_pivot_sleeve 0, el05_j6 242
@@ -97,7 +97,7 @@ Worst pose per joint, no payload, against the motor's rated / peak torque
   J4:   0.72 N.m in 'rolled'   rated 5, peak 14    14.5 % of rated
   J5:   0.83 N.m in 'home'   rated 5, peak 14    16.7 % of rated
   J6:   0.00 N.m in 'rolled'   rated 1.8, peak 6     0.0 % of rated
-  J4 face bending, no payload: 3.22 N.m in 'reach'
+  J4 face bending, no payload: 3.22 N.m in 'home'
 
 Payload at the fingertips that brings a joint to its rated torque
   J2 in 'reach': 8.93 N.m unloaded + 6.65 N.m per kg -> 0.76 kg

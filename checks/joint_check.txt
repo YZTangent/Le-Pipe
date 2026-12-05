@@ -7,9 +7,9 @@ disc, cylinders reaching its underside (radius mm): [2.05, 2.05, 2.05, 2.12, 2.1
 ring: valid=True solids=1 size 58.0 x 46.0 x 30.0 volume 22.6 cm3
 pads: insert bores (cylinders of radius 1.9) in the ring: 12 (want 12)
 pads: shell of 1.9 mm all round every insert bore: largest volume missing from the ring 0.000 mm3 (0 = the wall is there)
-pads: 1.6 mm straight under every insert bore: largest volume missing 0.000 mm3
-pads: 1.7 mm straight under every insert bore: largest volume missing 0.000 mm3
-pads: 1.8 mm straight under every insert bore: largest volume missing 0.000 mm3
+pads: 2.4 mm straight under every insert bore (5.5 deep): largest volume missing 0.000 mm3 (floor expected: 2.5 mm, so 0 up to 2.5 and more than 0 beyond)
+pads: 2.5 mm straight under every insert bore (5.5 deep): largest volume missing 0.000 mm3 (floor expected: 2.5 mm, so 0 up to 2.5 and more than 0 beyond)
+pads: 2.6 mm straight under every insert bore (5.5 deep): largest volume missing 0.009 mm3 (floor expected: 2.5 mm, so 0 up to 2.5 and more than 0 beyond)
 pads: thinnest plastic between an insert bore and the space round the gripper motor's barrel: 2.28 mm (want 1.5)
 pads: side screw's head bore (0 deg, through the +X pad) to the nearest insert bore: 6.70 mm
 pads: ring against the gripper motor: overlap 0.000 mm3
