@@ -123,9 +123,9 @@ PIVOT_RING_FIT = 0.05  # the recess is this much larger in radius: light press
 MOTOR_PLATE_CHAMFER = 2.0  # owner, 2026-11-26: 2 mm x 45 deg round the motor plates' outside face
 PIVOT_SLEEVE_R = 3.95  # 8 mm sleeve in the inner ring
 PIVOT_SLEEVE_OUT = 6.7  # the sleeve's outer end, from PIVOT_IN: the clamp screw's head (and washer) bears on it
-# M3 heat-set insert for the clamp screw, pressed in from the floor of the ring's recess. 5.35 mm of plate from there to the
-# motor cup's floor: a 5 mm insert's bore (5.5) would break through, so 3 mm (bore 3.5, 1.85 mm left). Before 2026-12-04 a through bore.
-PIVOT_INSERT_L = 3
+# M3 heat-set insert for the clamp screw, pressed in from the floor of the ring's recess, in a bore right through the plate
+# (as before 2026-12-04, now 3.8 mm). 5.35 mm of plate from there to the motor cup's floor: 5 mm is the longest insert that is no longer.
+PIVOT_INSERT_L = 5
 
 # --- Forearm, Y stations
 FA_SEAT = -P.J5_STATOR_Y  # 25.05, plate seat on the body = J5 stator face
@@ -477,7 +477,8 @@ def upper_arm_parts(explode: float = 0.0) -> list:
     pivot = _side_plate(1, **_UA_PLATE)
     pivot = pivot - _cyl_y(MOTOR_CUP_R, UA_SEAT - 1, UA_SEAT + MOTOR_CUP_DEPTH)  # 2.05 mm cup: the motor's rear cap seats on its floor
     pivot = pivot - _cyl_y(PIVOT_BOSS_R + PIVOT_RING_FIT, UA_SEAT + UA_PLATE_T - PIVOT_RING_RECESS, UA_SEAT + UA_PLATE_T + 1)  # recess for the stand-off ring
-    pivot = pivot - _pivot_insert_mouth() * F.insert_bore(PIVOT_INSERT_L)  # insert for the clamp screw
+    mouth = _pivot_insert_mouth()  # insert for the clamp screw: through bore, to 1 mm past the motor cup's floor
+    pivot = pivot - mouth * F.insert_bore(PIVOT_INSERT_L, open_to=mouth.position.Y - (UA_SEAT + MOTOR_CUP_DEPTH) + 1)
     for st in _ua_rear_seats():
         pivot = pivot - _cbore_y(F.M3, st)
     sleeve = pivot_sleeve()

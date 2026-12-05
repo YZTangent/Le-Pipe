@@ -60,11 +60,12 @@ def counterbore(size: Size, above: float = 1.0, sink: float = None):
     return Pos(0, 0, h / 2) * Cylinder(size.cbore_d / 2, h)
 
 
-def insert_bore(length: int, through: float = 0.0):
+def insert_bore(length: int, through: float = 0.0, open_to: float = 0.0):
     """Bore for an M3 heat-set insert `length` long, pressed in along -Z from a face at z = 0. `through` > 0 adds a
-    screw clearance hole on to z = -through, so a long screw passes instead of bottoming."""
+    screw clearance hole on to z = -through, so a long screw passes instead of bottoming. `open_to` > 0 makes it a
+    through bore: full width down to z = -open_to (give a depth past the far face, so no skin is left there)."""
     assert length in INSERT_LENGTHS, length
-    r, depth, lead = INSERT_M3_BORE_D / 2, length + INSERT_EXTRA, INSERT_LEAD
+    r, depth, lead = INSERT_M3_BORE_D / 2, max(length + INSERT_EXTRA, open_to), INSERT_LEAD
     tool = Pos(0, 0, -depth / 2) * Cylinder(r, depth)
     tool = tool + Pos(0, 0, -lead / 2) * Cone(r, r + lead, lead) + Pos(0, 0, 0.5) * Cylinder(r + lead, 1.0)
     if through > depth:

@@ -59,9 +59,9 @@ LUG_H = 2.0  # pocket is 3.3 deep: the disc's face seats on the rotor, not the l
 SLEEVE_R = 4.1  # 8.2 mm OD (owner): press fit in the inner race
 SLEEVE_L = 6.7  # from the boss to 0.3 short of the bearing's outer face
 SLEEVE_LEAD_IN = 0.4  # 45 deg, at the boss end
-# M3 heat-set insert for the sleeve's screw, pressed into the boss's end. 8.5 mm of boss and wall along the bore: an 8 mm
-# insert's bore (8.5) would leave nothing, so 5 mm (bore 5.5, 3.0 mm left). Before 2026-12-04 a through bore.
-J5_PIVOT_INSERT_L = 5
+# M3 heat-set insert for the sleeve's screw, pressed into the boss's end, in a bore right through boss and wall (as before
+# 2026-12-04, now 3.8 mm). 8.5 mm of plastic along it: 8 mm is the longest insert that is no longer.
+J5_PIVOT_INSERT_L = 8
 SLEEVE_HEAD_H = 3.0  # recess for the M3 cap head (5.5 dia x 3): head flush, not F.M3.sink (3.2); it sets how far the screw reaches
 
 
@@ -194,7 +194,8 @@ def j5_bracket():
         part = part - st * F.clearance(F.M3, WALL_T - J5_STATOR_SINK + 1) - st * F.counterbore(F.M3, sink=J5_STATOR_SINK)
     for st in _j5_rear_seats():
         part = part - st * F.clearance(F.M3, WALL_POS_T - F.M3.sink + 1) - st * F.counterbore(F.M3)
-    part = part - _j5_pivot_mouth(a) * F.insert_bore(J5_PIVOT_INSERT_L)  # M3 heat-set insert for the 608 inner-race clamp screw
+    # M3 heat-set insert for the 608 inner-race clamp screw: through bore, to 1 mm past the wall's inside face
+    part = part - _j5_pivot_mouth(a) * F.insert_bore(J5_PIVOT_INSERT_L, open_to=CA_Y_POS - yp_in + 1)
     return part
 
 
