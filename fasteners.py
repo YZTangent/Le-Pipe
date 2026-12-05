@@ -1,7 +1,13 @@
 """Fastener table for the whole arm: one size per hole, the cutters that make them, and the record of each screw.
 Owner, 2026-12-04: M3 clearance 3.1, M4 clearance 4.1, M3 cap-head counterbore 5.8, M4 7.2; M3 heat-set inserts are
 4.0 mm outside, bore 3.8; inserts 3 / 5 / 8 mm long; screws 6 / 8 / 10 / 12 / 18 mm long.
-No part file may define a screw, head, insert or nut dimension of its own (checks/fastener_check.py greps for it).
+No part file may define a screw, head, insert or nut dimension of its own. checks/fastener_check.py has a grep for
+it (rule 8): a lint for the common forms, not a proof. It catches a constant whose name contains SCREW, HEAD, INSERT,
+NUT or CLEAR and ends in _R, _D, _AF, _W, _H, _T, _BORE or _DIA (or is M<n>_R / _D), and a size of this table passed
+as a bare number, '<number> / 2' or radius=<number> to Cylinder, Circle, RegularPolygon, _cyl, _cyl_x/y/z, _hole or
+_radial. It does not catch a size under another name, a size computed from other numbers, or a size passed to any
+other call; rule 9 of the check (every screw-sized hole in the printed parts lies on a declared screw's axis) is the
+net under it.
 """
 import dataclasses
 from dataclasses import dataclass
@@ -79,7 +85,11 @@ M5 = Size(
     min_engage=5.0,
 )
 
+SIZES = (M2, M3, M4, M5)
+
 NUT_M3_AF, NUT_M3_H = 5.5, 2.4  # the M3 hex nut itself, as bought: across flats, thickness
+WASHER_M3_T = 0.5  # plain M3 washer's thickness: from memory, not the owner's figure and not measured
+WASHER_M5_T = 1.0  # plain M5 washer's thickness: from memory, not the owner's figure and not measured
 NUT_M3_AC = 6.4  # the same nut across corners: 5.5 / cos 30 deg = 6.35, taken as 6.4 (gripper_mech's open stop keeps clear of it)
 M2_PILOT_D = 2.0  # hole an M2 screw cuts its own thread in (the rail's screws into the carrier's arms): the thread's nominal diameter, as parts/gripper_mech.py had it
 
@@ -129,11 +139,15 @@ def nut_pocket(size: Size, depth: float | None = None, above: float = 0.0):
 @dataclass(frozen=True)
 class Joint:
     """One group of identical screws. seats: Locations in the frame of the part list that owns the head; origin on
-    the face the head's underside bears on, +Z out through the head (the screw runs along -Z).
+    the face the head (or its washer) bears on, +Z out through the head (the screw runs along -Z).
     into: 'insert:<length>' | 'nut' | 'thread:<motor> <hole group>' | 'free:<reason>' (not checked for engagement, reason shown in the BOM).
+    washer: thickness of what sits between head and seat; the shank below the seat is length - washer.
     grip: 'insert' and 'nut' joints: from the seat along the screw to the insert's mouth, or to the face of the nut
     nearer the head. 'thread' joints leave it 0: checks/fastener_check.py measures it to the motor's hole.
-    pull_in: 'thread' joints: air the model draws in the stack under the head, which the screws close when tightened.
+    The stack between seat and thread, as drawn, may hold air; all of it must be declared here, as one of:
+    pull_in: air that the screw closes when tightened (a spacer or sleeve drawn short);
+    gap: air that stays (a running fit between two parts the screw crosses);
+    undrawn: thickness of bought parts in the stack that are not drawn.
     nut_part: 'nut' joints: label of the part the nut bears on; 'bought:<what>' if that part is not drawn."""
     name: str
     size: Size
@@ -142,7 +156,10 @@ class Joint:
     into: str
     head_part: str  # label of the part the head sits in; 'bought:<what>' if it bears on a part that is not drawn
     grip: float = 0.0
+    washer: float = 0.0
     pull_in: float = 0.0
+    gap: float = 0.0
+    undrawn: float = 0.0
     nut_part: str = ""
 
     def __post_init__(self):
@@ -154,6 +171,16 @@ class Joint:
             raise ValueError(f"{self.name}: into = {self.into!r}: say which thread, or why it is free, after the colon")
         if self.kind == "nut" and (self.target or not self.nut_part):
             raise ValueError(f"{self.name}: a 'nut' joint is into = 'nut' and names nut_part")
+        if self.kind != "nut" and self.nut_part:
+            raise ValueError(f"{self.name}: nut_part is for 'nut' joints only")
+        if self.kind in ("insert", "nut") and not self.grip > 0:
+            raise ValueError(f"{self.name}: an '{self.kind}' joint declares its grip (seat to the insert's mouth or the nut), more than 0")
+        if self.kind in ("thread", "free") and self.grip:
+            raise ValueError(f"{self.name}: grip is for 'insert' and 'nut' joints; a thread's is measured to the motor's hole")
+        if self.kind == "free" and (self.pull_in or self.gap or self.undrawn):
+            raise ValueError(f"{self.name}: pull_in, gap and undrawn describe a tested stack; a 'free:' joint has none")
+        if min(self.washer, self.pull_in, self.gap, self.undrawn) < 0:
+            raise ValueError(f"{self.name}: washer, pull_in, gap and undrawn cannot be negative")
         if self.length is None and self.kind != "free":
             raise ValueError(f"{self.name}: only a 'free:' joint may leave its length undeclared")
         if not self.seats:
@@ -174,13 +201,26 @@ class Joint:
             raise ValueError(f"{self.name} is not into an insert")
         return int(self.target)
 
+    @property
+    def head_bought(self) -> str | None:
+        """What the head bears on, if that is a bought part that is not drawn; else None."""
+        return self.head_part.split(":", 1)[1] if self.head_part.startswith("bought:") else None
+
+    @property
+    def nut_bought(self) -> str | None:
+        """What the nut bears on, if that is a bought part that is not drawn; else None."""
+        return self.nut_part.split(":", 1)[1] if self.nut_part.startswith("bought:") else None
+
     def at(self, frame: Location) -> "Joint":
         return dataclasses.replace(self, seats=tuple(frame * s for s in self.seats))
 
     def head(self):
-        return Pos(0, 0, self.size.head_h / 2) * Cylinder(self.size.head_d / 2, self.size.head_h)
+        """The head and whatever is under it (the washer, drawn as wide as the head), standing on the seat."""
+        h = self.washer + self.size.head_h
+        return Pos(0, 0, h / 2) * Cylinder(self.size.head_d / 2, h)
 
     def shank(self):
+        """The shank: from under the head (washer above the seat) down its whole length."""
         if self.length is None:
             raise ValueError(f"{self.name}: length not declared, no shank")
-        return Pos(0, 0, -self.length / 2) * Cylinder(self.size.d / 2, self.length)
+        return Pos(0, 0, self.washer - self.length / 2) * Cylinder(self.size.d / 2, self.length)

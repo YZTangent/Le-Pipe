@@ -21,7 +21,7 @@ out = []
 disc, ring = G.j6_disc(), G.ring()
 z_head_top = G.Z_RING_LOW + F.M3.sink
 for i, (x, y) in enumerate(G.REAR_XY):
-    head = Pos(x, y, z_head_top - 1.5) * Cylinder(2.75, 3.0)
+    head = Pos(x, y, z_head_top - F.M3.head_h / 2) * Cylinder(F.M3.head_d / 2, F.M3.head_h)
     ov = disc & head
     vol = 0.0 if ov is None else ov.volume
     out.append(f"ring screw head {i}: overlap with disc {vol:.3f} mm3, gap to disc {disc.distance_to(head):.2f} mm, gap to ring {ring.distance_to(head):.2f} mm")

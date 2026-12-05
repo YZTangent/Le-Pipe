@@ -149,5 +149,5 @@ def j6_joints() -> list:
     return [
         F.Joint(name="j6_disc_rotor", size=F.M4, length=8, seats=tuple(_disc_rotor_seats()), into="thread:el05 rotor", head_part="grip_j6_disc"),
         F.Joint(name="ring_rear", size=F.M3, length=12, seats=tuple(_ring_rear_seats()), into="thread:el05 stator_rear", head_part="grip_ring"),
-        F.Joint(name="ring_side", size=F.M3, length=18, seats=tuple(side), into="nut", head_part="grip_ring", grip=nut_grip, nut_part="grip_j6_disc"),
+        F.Joint(name="ring_side", size=F.M3, length=18, seats=tuple(side), into="nut", head_part="grip_ring", grip=nut_grip, gap=P.GRIP_FIT, nut_part="grip_j6_disc"),  # the screw crosses the ring-to-disc fit
     ]
