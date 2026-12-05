@@ -26,7 +26,7 @@ Y_POS = Y_NEG + P.RS00_BODY_L  # +26.05, J5 rear cap
 # --- J5 U-bracket (frame: z = 0 at the J4 rotor face, J5 axis along Y at z = J4_TO_J5)
 WALL_T = 8.0  # -Y wall on J5's front face; thick enough to sink M3 heads
 WALL_POS_T = 7.0  # +Y wall on J5's rear cap (owner, 2026-11-29: 6 -> 7, so its outer face is level with the leg under it, as on -Y)
-BR_LOBE = P.WRIST_BRACKET_HX  # 28.5, wall lobe radius (J5 stator bolts on r = 25: 0.5 mm rim outside their recesses)
+BR_LOBE = P.WRIST_BRACKET_HX  # 28.5, wall lobe radius (J5 stator bolts on r = 25: 0.6 mm rim outside their 5.8 mm recesses)
 BR_BASE_HX = P.WRIST_BRACKET_HX  # floor half width: same 57 mm as the walls, straight sides
 # Owner, 2026-11-29: the floor's two lower edges along the body chamfer onto the 55 mm body (45 deg, from the 57 mm sides in to
 # the body's own faces). Before: rounded in to the legs' width, which left the body's end face showing beside the legs.
@@ -276,8 +276,8 @@ def j5_bracket_joints() -> list:
     """Every screw of j5_bracket_parts(), in its frame. The leg screws go into the nuts in the forearm body (links)."""
     return [
         K.roll_leg_joint("j5_bracket_legs", "wrist_j5_bracket", K.J4_JOINT_OV, Pos(0, 0, 0)),
-        F.Joint("j5_stator", F.M3, 8, tuple(_j5_stator_seats()), "thread:rs00 stator_front", "wrist_j5_bracket"),
-        F.Joint("j5_rear", F.M3, 6, tuple(_j5_rear_seats()), "thread:rs00 stator_rear", "wrist_j5_bracket"),
+        F.Joint(name="j5_stator", size=F.M3, length=8, seats=tuple(_j5_stator_seats()), into="thread:rs00 stator_front", head_part="wrist_j5_bracket"),
+        F.Joint(name="j5_rear", size=F.M3, length=6, seats=tuple(_j5_rear_seats()), into="thread:rs00 stator_rear", head_part="wrist_j5_bracket"),
     ]
 
 
@@ -285,7 +285,7 @@ def j6_carrier_joints() -> list:
     """Every screw of j6_carrier_parts(), in its frame. The sleeve's screw goes into the insert in the bracket's boss."""
     head, mouth = _j5_pivot_seat(), _j5_pivot_mouth(0.0)
     return [
-        F.Joint("j5_rotor", F.M3, 18, tuple(_j5_rotor_seats()), "thread:rs00 rotor", "wrist_j6_carrier"),
-        F.Joint("j5_pivot", F.M3, 8, (head,), f"insert:{J5_PIVOT_INSERT_L}", "wrist_j5_pivot_sleeve", head.position.Y - mouth.position.Y),
-        F.Joint("j6_rear", F.M3, 6, tuple(_j6_rear_seats()), "thread:el05 stator_rear", "wrist_j6_carrier"),
+        F.Joint(name="j5_rotor", size=F.M3, length=18, seats=tuple(_j5_rotor_seats()), into="thread:rs00 rotor", head_part="wrist_j6_carrier", pull_in=SPACER_SHORT),  # j5_spacer is drawn SPACER_SHORT short of the leg
+        F.Joint(name="j5_pivot", size=F.M3, length=8, seats=(head,), into=f"insert:{J5_PIVOT_INSERT_L}", head_part="wrist_j5_pivot_sleeve", grip=head.position.Y - mouth.position.Y),
+        F.Joint(name="j6_rear", size=F.M3, length=8, seats=tuple(_j6_rear_seats()), into="thread:el05 stator_rear", head_part="wrist_j6_carrier"),
     ]

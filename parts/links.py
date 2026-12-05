@@ -17,7 +17,7 @@ counterbore; no countersunk screws (owner, 2026-11-24).
 
 import math
 
-from build123d import Axis, Box, Circle, Cylinder, Edge, Kind, Polygon, Pos, Rectangle, RectangleRounded, RegularPolygon, Rot, Solid, Wire, chamfer, extrude, fillet, offset
+from build123d import Axis, Box, Circle, Cylinder, Edge, Kind, Location, Plane, Polygon, Pos, Rectangle, RectangleRounded, RegularPolygon, Rot, Solid, Wire, chamfer, extrude, fillet, offset
 
 import fasteners as F
 import params as P
@@ -69,7 +69,7 @@ BODY_SCREW_X = 16.0  # was 12.6; head 2.6 mm from the edge of the 43 mm flat fac
 # Plate screws (owner, 2026-11-21): M3 through the body's side wall into a hex nut pushed into a
 # pocket from inside the body. No heat-set inserts.
 # Every screw hole, head counterbore, nut pocket and insert bore takes its size from fasteners.py (owner, 2026-12-04:
-# M3 holes 3.1, heads 5.8; M4 holes 4.1, heads 7.2; insert bores 3.8). Nut pocket: F.M3.nut_af across flats, F.M3.nut_h deep.
+# M3 holes 3.1, heads 5.8; M4 holes 4.1, heads 7.2; insert bores 3.8). Nut pocket: F.M3.nut_pocket_af across flats, F.M3.nut_pocket_h deep.
 # x = 12.6: beside the dovetail's socket, 1.69 mm of body between them with 3.1 mm holes (1.54 with 3.4; dovetail_check wants 1.5) (was 13.5, and 11 before that; owner,
 # 2026-11-24: moved in so the flush cap heads keep 1.5 mm of wall at the 34 mm foot's edge). 7.5 from the seat's
 # ends (was 6): the nut then clears the body's end wall.
@@ -81,7 +81,7 @@ MOTOR_CUP_R = P.RS10P_R + 0.5  # 29: 58 mm cup in each upper-arm plate round the
 # --- Hollow body
 WALL_T = 4.0  # floor, lid top, end walls, side walls away from the plates
 PLATE_WALL = 9.5  # least side wall behind a plate seat (4.45 mm dovetail socket outside on the two bodies, 3 mm nut pockets inside)
-BODY_NUT_Y = UA_BODY_W / 2.0 - PLATE_WALL + F.M3.nut_h  # 21.0: floor of the plate screws' nut pockets, from the body's centre plane (the nut's face nearer the screw's head)
+BODY_NUT_Y = UA_BODY_W / 2.0 - PLATE_WALL + F.M3.nut_pocket_h  # 21.0: floor of the plate screws' nut pockets, from the body's centre plane (the nut's face nearer the screw's head)
 LID_MARGIN = 1.0  # lid edge to the start of the waist's rounded edge
 LID_LIP = 2.0  # ledge the lid panel rests on, all round
 LID_SCREW_END = 20.0  # end lid screws, from the body's end: their bosses sit between the two rows of plate-screw nuts
@@ -302,8 +302,10 @@ def _lid_seats(s, y, z):
     return F.seat((hx - F.M3.sink, s * y, z), (1, 0, 0)), F.seat((hx - WALL_T - LID_PAD, s * y, z), (1, 0, 0))
 
 
-def _body(z0, z1):
+def _body(z0, z1, plate_seats):
     """Hollow 48 (X) x 55 (Y) box z0..z1 with a lid inset in its +X face. Returns (body, lid).
+    plate_seats: the seats, in the body's frame, of every screw of the plates and legs it carries (16): each gets its
+    hole through the side wall and its nut pocket on that screw's axis.
     Both link bodies are this, at two lengths (owner, 2026-11-30); the two ends are alike.
 
     Outside: square corners over each SEAT_L long seat, where the plate's tongue covers the side face edge to edge;
@@ -383,15 +385,14 @@ def _body(z0, z1):
     for y, z in _lid_screw_yz(z0, z1):
         lid_screw(y, z, hw_mid)
 
-    # Plate screws: through hole in the side wall and a hex pocket for the nut in the wall's inside face.
-    # Cut last, after the ribs and bosses, so none of them is put back in a nut's way.
-    nut = RegularPolygon(F.M3.nut_af / math.sqrt(3), 6)
-    for s in (-1, 1):
-        for x in (-BODY_SCREW_X, BODY_SCREW_X):
-            for z in (z0 + SCREW_END, a - SCREW_END, b + SCREW_END, z1 - SCREW_END):
-                body = body - _cyl_y(F.M3.clear_d / 2, s * (hw_seat - 1), s * (hy + 1), x, z)
-                # Cut from 3 mm in front of the wall, so nothing inside stands in the nut's way.
-                body = body - _prism(Pos(x, z) * nut, s * (hw_seat - 3), s * BODY_NUT_Y)
+    # Plate screws: through hole in the side wall and a hex pocket for the nut in the wall's inside face, on the axis
+    # of each screw. Cut last, after the ribs and bosses, so none of them is put back in a nut's way.
+    for st in sorted(plate_seats, key=lambda st: (st.position.Y > 0, round(st.position.X, 6), round(st.position.Z, 6))):
+        s, x, z = (1 if st.position.Y > 0 else -1), st.position.X, st.position.Z
+        body = body - _cyl_y(F.M3.clear_d / 2, s * (hw_seat - 1), s * (hy + 1), x, z)
+        # Pocket from the wall's inside face out to BODY_NUT_Y, two corners along X; cut from 3 mm in front of the wall, so nothing inside stands in the nut's way.
+        pocket_at = Location(Plane(origin=(x, s * hw_seat, z), x_dir=(1, 0, 0), z_dir=(0, -s, 0)))
+        body = body - pocket_at * F.nut_pocket(F.M3, above=3.0)
     # The lower nuts lie below the side ribs' tops (5 mm in front of the wall): a gap in each side rib beside every one.
     for y in (-RIB_Y, RIB_Y):
         for z in (z0 + SCREW_END, a - SCREW_END, b + SCREW_END, z1 - SCREW_END):
@@ -464,7 +465,7 @@ def upper_arm_parts(explode: float = 0.0) -> list:
     rotor through the -Y plate, pivot boss on the +Y plate. The same two plates serve both ends.
     """
     L = P.UPPER_ARM_L
-    body, lid = _body(*_ua_body_z())
+    body, lid = _body(*_ua_body_z(), [st for _, _, seats in _ua_plate_groups() for st in seats])
 
     motor = _side_plate(-1, **_UA_PLATE)
     y_face = -UA_SEAT - UA_PLATE_T  # outside face, away from the motor
@@ -505,24 +506,33 @@ def upper_arm_parts(explode: float = 0.0) -> list:
 def upper_arm_joints() -> list:
     """Every screw of upper_arm_parts(), in its frame, as [F.Joint]. Lengths by the plan's rule; checks/fastener_check.py tests them."""
     out = []
-    for end, at in (("j2", Pos(0, 0, 0)), ("j3", _far_end(P.UPPER_ARM_L))):
-        for side, s in (("motor", -1), ("pivot", 1)):
-            seats = _plate_seats(s, **_UA_PLATE)
-            grip = abs(seats[0].position.Y) - BODY_NUT_Y  # 11.3: plate under the head, body wall, to the nut in its pocket
-            out.append(F.Joint(f"ua_plate_{end}_{side}", F.M3, 18, tuple(at * st for st in seats), "nut", f"upper_arm_plate_{end}_{side}", grip))
-        out.append(F.Joint(f"ua_stator_{end}", F.M4, 6, tuple(at * st for st in _ua_stator_seats()), "thread:rs10p stator_front", f"upper_arm_plate_{end}_motor"))
-        out.append(F.Joint(f"ua_rear_{end}", F.M3, 6, tuple(at * st for st in _ua_rear_seats()), "thread:rs10p stator_rear", f"upper_arm_plate_{end}_pivot"))
+    for end, side, seats in _ua_plate_groups():
+        grip = abs(seats[0].position.Y) - BODY_NUT_Y  # 11.3: plate under the head, body wall, to the nut in its pocket
+        out.append(F.Joint(name=f"ua_plate_{end}_{side}", size=F.M3, length=18, seats=tuple(seats), into="nut", head_part=f"upper_arm_plate_{end}_{side}", grip=grip, nut_part="upper_arm_body"))
+    for end, at in _ua_ends():
+        out.append(F.Joint(name=f"ua_stator_{end}", size=F.M4, length=6, seats=tuple(at * st for st in _ua_stator_seats()), into="thread:rs10p stator_front", head_part=f"upper_arm_plate_{end}_motor"))
+        out.append(F.Joint(name=f"ua_rear_{end}", size=F.M3, length=6, seats=tuple(at * st for st in _ua_rear_seats()), into="thread:rs10p stator_rear", head_part=f"upper_arm_plate_{end}_pivot"))
         head, mouth = _pivot_seat(), _pivot_insert_mouth()
-        out.append(F.Joint(f"ua_pivot_{end}", F.M3, 12, (at * head,), f"insert:{PIVOT_INSERT_L}", f"upper_arm_sleeve_{end}", head.position.Y - mouth.position.Y))
+        out.append(F.Joint(name=f"ua_pivot_{end}", size=F.M3, length=12, seats=(at * head,), into=f"insert:{PIVOT_INSERT_L}", head_part=f"upper_arm_sleeve_{end}", grip=head.position.Y - mouth.position.Y))
     out.append(_lid_joint("ua_lid", "upper_arm_lid", *_ua_body_z()))
     return out
+
+
+def _ua_ends():
+    """The upper arm's two ends: (name, placement of an end drawn at J2)."""
+    return (("j2", Pos(0, 0, 0)), ("j3", _far_end(P.UPPER_ARM_L)))
+
+
+def _ua_plate_groups():
+    """Seats of the four upper-arm plates' screws, in the upper arm's frame: [(end, side, [seat])]."""
+    return [(end, side, [at * st for st in _plate_seats(s, **_UA_PLATE)]) for end, at in _ua_ends() for side, s in (("motor", -1), ("pivot", 1))]
 
 
 def _lid_joint(name, lid_label, z0, z1):
     """The six lid screws of a body z0..z1: M3 through the lid into the inserts in the bosses."""
     pairs = [_lid_seats(s, y, z) for y, z in _lid_screw_yz(z0, z1) for s in (-1, 1)]
     head, mouth = pairs[0]
-    return F.Joint(name, F.M3, 6, tuple(h for h, _ in pairs), f"insert:{LID_INSERT_L}", lid_label, head.position.X - mouth.position.X)
+    return F.Joint(name=name, size=F.M3, length=6, seats=tuple(h for h, _ in pairs), into=f"insert:{LID_INSERT_L}", head_part=lid_label, grip=head.position.X - mouth.position.X)
 
 
 # --- Forearm (fixed to the J3 output). Frame: forearm axis = Z, J3 axis at x = +ELBOW_OFFSET.
@@ -611,14 +621,14 @@ def _j4_mount():
     # Owner, 2026-11-22: chamfer round the face that looks at the floor (the cup's underside).
     part = chamfer(part.edges().filter_by_position(Axis.Z, -floor - 0.01, -floor + 0.01), CUP_BASE_CHAMFER)
     part = part - _cyl_z(r_in, 0.0, h + 1)
-    nut = RegularPolygon(F.M3.nut_af / math.sqrt(3), 6)
+    nut = RegularPolygon(F.M3.nut_pocket_af / math.sqrt(3), 6)
     for s in (-1, 1):
         part = part - _dt_pin(s, CUP_SEAT, -floor - 1, h, DT_FIT)
         for x in (-SCREW_X, SCREW_X):
             y_bore = math.sqrt(r_in**2 - x**2)  # bore wall at this screw
             for z in (SCREW_END, h - SCREW_END):
                 part = part - _cyl_y(F.M3.clear_d / 2, s * (y_bore - 2), s * (CUP_SEAT + 1), x, z)
-                part = part - _prism(Pos(x, z) * nut, s * (y_bore - 2), s * (y_bore + F.M3.nut_h))
+                part = part - _prism(Pos(x, z) * nut, s * (y_bore - 2), s * (y_bore + F.M3.nut_pocket_h))
         # Slot for each plug, open all the way up to the cup's rim (owner, 2026-11-22: nothing above the plug, so the XT30 cable can run straight up).
         part = part - Pos(s * (r_in + r_out) / 2, 0, (h + 1) / 2) * Box(P.J4_CUP_WALL + 4, CUP_WINDOW_W, h + 1)
     for x, y in _ring(4, 19.0, 45):  # RS00 rear cap: 4 x M3 on a 38 mm circle
@@ -790,7 +800,7 @@ def roll_leg_seats(ov):
 def roll_leg_joint(name, head_part, ov, at):
     """The eight leg screws of a part made with add_roll_legs(part, ov) and placed by `at`: M3 into the nuts in the body's pockets."""
     seats = roll_leg_seats(ov)
-    return F.Joint(name, F.M3, 12, tuple(at * st for st in seats), "nut", head_part, abs(seats[0].position.Y) - BODY_NUT_Y)
+    return F.Joint(name=name, size=F.M3, length=12, seats=tuple(at * st for st in seats), into="nut", head_part=head_part, grip=abs(seats[0].position.Y) - BODY_NUT_Y, nut_part="forearm_body")
 
 
 def add_roll_legs(part, ov, clip=None, under_r=0.0, foot=True):
@@ -832,6 +842,13 @@ def _roll_end_at():
 def _fa_body_z():
     """Forearm body: its lower end (42.0, on the J4 end piece's plate) and its upper end (180.5: the J5 bracket's floor sits on it)."""
     return P.J4_HUB_Z + J4_JOINT_T, P.WRIST_BASE_Z
+
+
+def _fa_body_seats():
+    """Seats of the sixteen leg screws the forearm body takes, in forearm_roll_parts' frame: the J4 end piece's legs at its
+    lower end, the J5 bracket's (parts/wrist.py, drawn with the body's upper end at z = 0) at its upper end."""
+    legs = roll_leg_seats(J4_JOINT_OV)
+    return [_roll_end_at() * st for st in legs] + [Pos(0, 0, _fa_body_z()[1]) * st for st in legs]
 
 
 def _roll_end(ov):
@@ -892,7 +909,7 @@ def forearm_roll_parts() -> list:
     bolted through the spacer to the rotor, riding on the thrust bearing; the same 55 x 55 body
     with lid as the upper arm's, shorter. The body's upper end takes the J5 bracket's own two legs (parts/wrist.py).
     Returns [(label, solid, colour)]."""
-    body, lid = _body(*_fa_body_z())
+    body, lid = _body(*_fa_body_z(), _fa_body_seats())
     end = _roll_end(J4_JOINT_OV)
     spacer = _cyl_z(ROLL_SPACER_R, P.J4_ROTOR_Z, P.J4_HUB_Z)
     for st in _roll_end_rotor_seats():
@@ -910,10 +927,10 @@ def forearm_joints() -> list:
     """Every screw of forearm_parts(), in its frame. The ELBOW_HOUSING = False builders (_elbow_plate, _j4_mount, _j4_cap)
     are dormant: they take the table's sizes but declare no joints."""
     if not ELBOW_HOUSING:
-        return []
+        raise NotImplementedError("ELBOW_HOUSING = False: the dormant builders (_elbow_plate, _j4_mount, _j4_cap) declare no screws; declare them before using that variant")
     return [
-        F.Joint("elbow_j4_stator", F.M3, 6, tuple(_j4_stator_seats()), "thread:rs00 stator_front", "forearm_elbow_housing"),
-        F.Joint("elbow_j3_rotor", F.M4, 12, tuple(_j3_rotor_seats()), "thread:rs10p rotor", "forearm_elbow_housing"),
+        F.Joint(name="elbow_j4_stator", size=F.M3, length=6, seats=tuple(_j4_stator_seats()), into="thread:rs00 stator_front", head_part="forearm_elbow_housing"),
+        F.Joint(name="elbow_j3_rotor", size=F.M4, length=12, seats=tuple(_j3_rotor_seats()), into="thread:rs10p rotor", head_part="forearm_elbow_housing"),
     ]
 
 
@@ -921,7 +938,7 @@ def forearm_roll_joints() -> list:
     """Every screw of forearm_roll_parts(), in its frame. (The J5 bracket's leg screws into this body: wrist.j5_bracket_joints.)"""
     at = _roll_end_at()
     return [
-        F.Joint("roll_end_rotor", F.M3, 18, tuple(at * st for st in _roll_end_rotor_seats()), "thread:rs00 rotor", "forearm_roll_end_j4"),
+        F.Joint(name="roll_end_rotor", size=F.M3, length=18, seats=tuple(at * st for st in _roll_end_rotor_seats()), into="thread:rs00 rotor", head_part="forearm_roll_end_j4"),
         roll_leg_joint("roll_end_legs", "forearm_roll_end_j4", J4_JOINT_OV, at),
         _lid_joint("fa_lid", "forearm_lid", *_fa_body_z()),
     ]

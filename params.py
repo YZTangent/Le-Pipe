@@ -19,7 +19,7 @@ WALL = 4.0  # structural wall between two motors (10 perimeters at 0.4 mm)
 SADDLE = 3.0  # thin cradle wall under a motor barrel
 RUN_CLEAR = 1.5  # air gap between parts that move past each other
 RS_HUB_WEB = 6.0  # printed web bolted to an RS00 / RS10P rotor
-EL05_HUB_WEB = 7.0  # printed web bolted to an EL05 rotor (M4x10, thread limit 2.7 mm)
+EL05_HUB_WEB = 7.0  # printed web bolted to an EL05 rotor (declared screws there now: M4x8 through 5.5 mm, parts/gripper.py and gripper_mech.py; tip limit 2.7 mm, thread 2.8 / 3.0)
 EL05_REAR_CLEAR = 1.0  # air behind an EL05 rear cap
 
 # --- Link lengths (owner-specified)

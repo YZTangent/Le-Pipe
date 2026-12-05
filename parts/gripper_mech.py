@@ -89,14 +89,15 @@ ROD_HALF_W = 3.0
 BAR_HALF_W = 5.0
 # Screw holes, cap-head counterbores and the nut pockets take their sizes from fasteners.py (owner, 2026-12-04: M3 3.1 / 5.8, M4 4.1 / 7.2; M2 as it was).
 CARRIAGE_HEAD_SINK = 2.5  # the carriage screws' M2 heads are sunk this deep, not F.M2.sink (2.2); it sets how far the screws reach
-M4_UNDER_HEAD = 5.5  # an M4x8 then goes 2.5 mm into the rotor's 2.7 mm of thread
+M4_UNDER_HEAD = 5.5  # an M4x8 then goes 2.5 mm into the rotor (tip limit 2.7; thread 2.8 in the STEP, 3.0 in the manual)
 M4_USED = (1, 3, 5)
-NUT_H = 2.6  # depth of the hex pocket (F.M3.nut_af across flats, corners along the bar) for the M3 nut under each crank pin; a round 6.6 mm pocket before 2026-12-04
+NUT_H = 2.6  # depth of the hex pocket (F.M3.nut_pocket_af across flats, corners along the bar) for the M3 nut under each crank pin; a round 6.6 mm pocket before 2026-12-04
+PIN_LIP_R = 2.4  # lip on the crank round each pin, under the rod bearing's inner ring
 JAW_CORNER_R = 3.5  # plan corners of the jaw block and of the finger's foot (owner: fillet)
 # Open stop (owner, 2026-11-22): a gusset on the side of each rail arm that the crank lands on at
 # full open, so the carrier itself keeps the crank from turning further. Its face is the crank's own
 # outline at PHI_OPEN: the bar's flat flank, then round the eye. Only the open end has one.
-OPEN_STOP_Y = PIN_Y - 3.2 - 1.3  # 11.5: the gusset's outer edge, 1.3 mm short of the M3 nut (6.4 across corners) under the jaw's rod pin, which passes at y = 16
+OPEN_STOP_Y = PIN_Y - F.NUT_M3_AC / 2 - 1.3  # 11.5: the gusset's outer edge, 1.3 mm short of the M3 nut (6.4 across corners) under the jaw's rod pin, which passes at y = 16
 OPEN_STOP_LAND = 1.5  # flat past the end of the face, before the gusset slopes back to the arm
 OPEN_STOP_RUN = 3.5  # length of that slope along the arm
 
@@ -233,7 +234,7 @@ def carrier():
     for st in _carrier_seats():  # 8 x M3 cap screws: hole to 1 mm below the ring, counterbore to 1 mm above it
         part = part - st * F.clearance(F.M3, Z_RING - F.M3.sink + 1) - st * F.counterbore(F.M3)
     for st in _rail_seats():  # rail screws: 2.0 mm holes the M2 screws cut their own thread in
-        part = part - _cyl(F.M2.clear_d / 2 - 0.2, -1, Z_SEAT + 1, st.position.X, 0)
+        part = part - _cyl(F.M2_PILOT_D / 2, -1, Z_SEAT + 1, st.position.X, 0)
     for sx in (-1, 1):  # grooves the TPU end covers snap into
         for sy in (-1, 1):
             part = part - _cyl(SNAP_R, -1, Z_SEAT + 1, sx * SNAP_X, sy * ARM_HALF_W)
@@ -285,7 +286,7 @@ def crank():
     for st in _crank_pin_seats():
         x = st.position.X
         part = part + _cyl(EYE_R, Z_CRANK0, Z_CRANK1, x)
-        part = part + _cyl(2.4, Z_CRANK1, Z_ROD0 - 0.2, x)  # lip under the bearing's inner ring
+        part = part + _cyl(PIN_LIP_R, Z_CRANK1, Z_ROD0 - 0.2, x)  # lip under the bearing's inner ring
         part = part - _cyl(F.M3.clear_d / 2, Z_CRANK0 - 1, Z_ROD0 + 1, x)
         part = part - Pos(x, 0, Z_CRANK0) * Rot(180, 0, 0) * F.nut_pocket(F.M3, NUT_H, above=1.0)  # open underneath
     for st in _crank_rotor_seats():  # hole to 1 mm below the crank, head recess to 1 mm above it
@@ -381,20 +382,27 @@ def parts(opening: float = P.GRIP_DEFAULT_OPEN) -> list:
 
 def joints(opening: float = P.GRIP_DEFAULT_OPEN) -> list:
     """Every screw of parts(opening), in its frame. The M2 screws and the fingers' screws are 'free:': the code gives neither their length nor what they thread into."""
-    crank_at, jaws = _placements(opening)
-    out = [
-        F.Joint("carrier_stator", F.M3, 6, tuple(_carrier_seats()), "thread:el05 stator_front", "grip_carrier"),
-        F.Joint("crank_rotor", F.M4, 8, tuple(crank_at * st for st in _crank_rotor_seats()), "thread:el05 rotor", "grip_crank"),
-        F.Joint("rail", F.M2, F.LENGTH_UNKNOWN, tuple(_rail_seats()), "free:thread the screw cuts in the carrier arm's 2.0 mm hole; length not in the code", "mgn7_rail"),
+    fixed = [
+        F.Joint(name="carrier_stator", size=F.M3, length=6, seats=tuple(_carrier_seats()), into="thread:el05 stator_front", head_part="grip_carrier"),
+        F.Joint(name="rail", size=F.M2, length=None, seats=tuple(_rail_seats()), into="free:thread the screw cuts in the carrier arm's 2.0 mm hole; length not in the code", head_part="mgn7_rail"),
     ]
+    return fixed + moving_joints(opening)
+
+
+def moving_joints(opening: float = P.GRIP_DEFAULT_OPEN) -> list:
+    """The screws of joints(opening) that move with the jaws: on the crank, the rods and the two jaws. Checks test these at both ends of the travel."""
+    crank_at, jaws = _placements(opening)
+    out = [F.Joint(name="crank_rotor", size=F.M4, length=8, seats=tuple(crank_at * st for st in _crank_rotor_seats()), into="thread:el05 rotor", head_part="grip_crank")]
     pin_grip = Z_ROD1 - (Z_CRANK0 + NUT_H)  # rod and lip, down to the nut in its pocket under the crank
     rod_pin = _rod_pin_seat()
-    for (name, turn, rod_at, jaw_at), pin in zip(jaws, _crank_pin_seats()):
+    for (name, turn, rod_at, jaw_at), pin in zip(jaws, _crank_pin_seats(), strict=True):
+        bearing = f"bought:683ZZ inner ring in grip_rod_{name}"
         out += [
-            F.Joint(f"crank_rod_{name}", F.M3, 12, (crank_at * pin,), "nut", f"bought:683ZZ inner ring in grip_rod_{name}", pin_grip),
-            F.Joint(f"rod_pin_{name}", F.M3, 18, (jaw_at * rod_pin,), "nut", f"grip_jaw_block_{name}", rod_pin.position.Z - Z_ROD0),  # nut under the rod eye, on the lower bearing's inner ring
-            F.Joint(f"carriage_{name}", F.M2, F.LENGTH_UNKNOWN, tuple(jaw_at * st for st in _carriage_seats()), "free:MGN7C carriage's threads (2.5 deep in lib, from memory); length not in the code", f"grip_jaw_block_{name}"),
-            F.Joint(f"finger_{name}", F.M3, F.LENGTH_UNKNOWN, tuple(jaw_at * st for st in _finger_seats()), "free:plain 3.1 mm holes through the jaw block; the code has no nut pocket, insert or thread for them", f"grip_finger_{name}"),
+            F.Joint(name=f"crank_rod_{name}", size=F.M3, length=12, seats=(crank_at * pin,), into="nut", head_part=bearing, grip=pin_grip, nut_part="grip_crank"),
+            # nut under the rod eye, on the lower bearing's inner ring
+            F.Joint(name=f"rod_pin_{name}", size=F.M3, length=18, seats=(jaw_at * rod_pin,), into="nut", head_part=f"grip_jaw_block_{name}", grip=rod_pin.position.Z - Z_ROD0, nut_part=bearing),
+            F.Joint(name=f"carriage_{name}", size=F.M2, length=None, seats=tuple(jaw_at * st for st in _carriage_seats()), into="free:MGN7C carriage's threads (2.5 deep in lib, from memory); length not in the code", head_part=f"grip_jaw_block_{name}"),
+            F.Joint(name=f"finger_{name}", size=F.M3, length=None, seats=tuple(jaw_at * st for st in _finger_seats()), into="free:plain 3.1 mm holes through the jaw block; the code has no nut pocket, insert or thread for them", head_part=f"grip_finger_{name}"),
         ]
     return out
 
