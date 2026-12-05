@@ -20,19 +20,17 @@ under the +X tongue: its head bore runs out through the tongue's face. parts/d40
 
 import math
 
-from build123d import Axis, Box, Cone, Cylinder, Pos, Rot, fillet
+from build123d import Axis, Box, Cylinder, Pos, Rot, fillet
 
 import fasteners as F
 from parts import links as K
 import params as P
 import lib.robstride_el05 as E
 
-M4_CLEAR_R = 2.25
-M4_HEAD_R = 3.6  # recess for an M4 cap head (7 mm dia, 4 mm tall)
+# Screw holes, cap-head recesses and insert bores take their sizes from fasteners.py (owner, 2026-12-04: M3 3.1 / 5.8, M4 4.1 / 7.2, insert bore 3.8).
 M4_UNDER_HEAD = 5.5  # plastic under the M4 heads: an M4x8 then goes 2.5 mm into the 2.7 mm threads
 M4_USED = (1, 3, 5)  # 3 of the rotor's 6 M4 holes (owner: 3 is enough): 90, 210, 330 deg
-M3_HEAD_R, M3_HEAD_SINK = 3.0, 3.2
-NUT_W, NUT_T, NUT_HALF_H = 5.7, 2.7, 3.3  # slot for an M3 hex nut: 5.5 across flats, 2.4 thick, 6.35 across corners
+NUT_W, NUT_T, NUT_HALF_H = F.M3.nut_af, 2.7, 3.3  # slot for an M3 hex nut: 5.5 across flats, 2.4 thick, 6.35 across corners
 NUT_R = 1.8  # inner face of the nut slots, from the axis (owner: as close to the centre as they go; the three nuts would touch at 1.6)
 HEAD_STEP = 0.4  # the disc's scallops are this much bigger in radius than the ring's head recesses
 PIN_R, PIN_DEPTH = E.ROTOR_DOWEL_SLIP_BORE_D / 2, 3.6  # the pins stand 3.0 mm proud
@@ -55,7 +53,7 @@ Z_SIDE = (Z_RING_LOW + Z_TOP) / 2  # side screws at the ring's mid height
 # Accessory pads
 PAD_Z1 = Z_RING_LOW + P.PAD_LEN  # 31.5: forward end of the tongues
 PAD_EDGE_R = 1.0  # rounding of each tongue's two outer edges along the tool axis; no more, so 1.9 mm of plastic stays round the insert bores next to them
-INSERT_R, INSERT_DEPTH, INSERT_LEAD = 2.025, 6.2, 0.5  # bore for an M3 heat-set insert 5.7 mm long, 0.5 mm x 45 deg lead-in
+PAD_INSERT_L = 5  # M3 heat-set inserts 5 mm long: bore 5.5 deep (F.insert_bore; was 6.2 for a 5.7 mm insert). 2.5 mm of pad left under it at the bore's edge nearest the gripper motor's barrel, 3.5 on its axis; an 8 mm insert's bore (8.5) would break through
 PAD_INSERTS = [(s, y, z) for s in (1, -1) for z in P.PAD_INSERT_Z for y in (-P.PAD_INSERT_Y, P.PAD_INSERT_Y)]  # (side, y, z)
 
 
@@ -72,11 +70,11 @@ def j6_disc():
     """On the J6 rotor. A boss the size of the rotor keeps the disc clear of J6's fixed front face."""
     part = K._cyl_z(E.ROTOR_FLANGE_RADIUS, 0.0, Z_BOSS) + K._cyl_z(R_DISC, Z_BOSS, Z_DISC)
     for x, y in REAR_XY:  # scallops in the rim, full height, so the ring's four screw heads clear the disc
-        part = part - _hole(M3_HEAD_R + HEAD_STEP, Z_BOSS, Z_DISC + 1, x, y)
+        part = part - _hole(F.M3.cbore_d / 2 + HEAD_STEP, Z_BOSS, Z_DISC + 1, x, y)
     for k in M4_USED:  # 3 x M4 into the rotor (threads only 2.7 mm deep), heads sunk
         x, y = E.ROTOR_MOUNT_HOLES_XY[k]
-        part = part - _hole(M4_CLEAR_R, -1, Z_DISC + 1, x, y)
-        part = part - _hole(M4_HEAD_R, M4_UNDER_HEAD, Z_DISC + 1, x, y)
+        part = part - _hole(F.M4.clear_d / 2, -1, Z_DISC + 1, x, y)
+        part = part - _hole(F.M4.cbore_d / 2, M4_UNDER_HEAD, Z_DISC + 1, x, y)
     for x, y in E.ROTOR_DOWEL_PINS_XY:  # the rotor's three fixed 4 mm pins
         part = part - _hole(PIN_R, -1, PIN_DEPTH, x, y)
     for a in SIDE_ANGLES:  # side screws: a clearance hole in from the rim to a hex nut in a slot near the centre
@@ -98,10 +96,7 @@ def _pad(sign):
 
 def insert_bore(sign, y, z):
     """Bore for one heat-set insert, in from the mounting face along X, with its lead-in."""
-    tool = Pos(0, 0, -INSERT_DEPTH / 2) * Cylinder(INSERT_R, INSERT_DEPTH)
-    tool = tool + Pos(0, 0, -INSERT_LEAD / 2) * Cone(INSERT_R, INSERT_R + INSERT_LEAD, INSERT_LEAD)
-    tool = tool + Pos(0, 0, 0.5) * Cylinder(INSERT_R + INSERT_LEAD, 1.0)
-    return Pos(sign * P.PAD_FACE_X, y, z) * Rot(0, sign * 90, 0) * tool
+    return Pos(sign * P.PAD_FACE_X, y, z) * Rot(0, sign * 90, 0) * F.insert_bore(PAD_INSERT_L)
 
 
 def ring():
@@ -110,10 +105,10 @@ def ring():
     part = part - K._cyl_z(R_RING_IN, Z_RING_LOW - 1, Z_TOP + 1)
     for x, y in REAR_XY:  # 4 x M3 up through the wall into the gripper motor's rear cap, heads sunk underneath
         part = part - _hole(F.M3.clear_d / 2, Z_RING_LOW - 1, Z_TOP + 1, x, y)
-        part = part - _hole(M3_HEAD_R, Z_RING_LOW - 1, Z_RING_LOW + M3_HEAD_SINK, x, y)
+        part = part - _hole(F.M3.cbore_d / 2, Z_RING_LOW - 1, Z_RING_LOW + F.M3.sink, x, y)
     for a in SIDE_ANGLES:  # side screws through the wall, heads sunk; at 0 deg the head bore runs out through the +X pad
         part = part - _radial(F.M3.clear_d / 2, R_RING_IN - 1, R_OUT + 1, a, Z_SIDE)
-        part = part - _radial(M3_HEAD_R, R_OUT - M3_HEAD_SINK, P.PAD_FACE_X + 1, a, Z_SIDE)
+        part = part - _radial(F.M3.cbore_d / 2, R_OUT - F.M3.sink, P.PAD_FACE_X + 1, a, Z_SIDE)
     for sign, y, z in PAD_INSERTS:
         part = part - insert_bore(sign, y, z)
     return part
