@@ -88,23 +88,52 @@ def build_motors(pose: str) -> list:
 GRIP_MOVING = ("grip_pinion", "mgn7c_carriage", "grip_rack_block", "grip_finger", "grip_pad")
 
 
+def _link_frames(f: dict) -> tuple:
+    """Where each list of _link_stock() is placed, in its order. Parts and their declared screws share these."""
+    return (
+        f["L0"],  # base: fixed to the table
+        f["L1"] * Pos(0, 0, P.J2_AXIS_Z),  # turret: on J1's output
+        f["L2"],  # upper arm: carries the J2 motor's body
+        f["L3F"],  # forearm, fixed to J3's output
+        f["L4"] * Pos(0, 0, -P.WRIST_BASE_Z),  # turning forearm body, on J4's output: L3F turned by q4 about the forearm axis
+        f["L4"],  # J5 bracket, on the roll body's far end
+        f["L5"],  # on J5's output
+        f["L6"],  # on J6's output
+        # Gripper motor's output face; the rail carrier is fixed to that motor, rail turned by GRIP_RAIL_CLOCK.
+        f["L6"] * Pos(0, 0, P.GRIP_FACE_Z) * Rot(0, 0, P.GRIP_RAIL_CLOCK),
+    )
+
+
 def build_links(pose: str, jaws_open: bool = False) -> list:
     f = P.frames(**P.POSES[pose])
-    base, turret, ua, fa, fr, w4, w5, w6, grip = _link_stock()
+    stock = list(_link_stock())
     if jaws_open:
-        grip = _STOCK["grip_open"]
-    out = [_labelled(f["L0"] * s, label, color) for label, s, color in base]  # fixed to the table
-    out += [_labelled(f["L1"] * Pos(0, 0, P.J2_AXIS_Z) * s, label, color) for label, s, color in turret]  # on J1's output
-    out += [_labelled(f["L2"] * s, label, color) for label, s, color in ua]  # carries the J2 motor's body
-    out += [_labelled(f["L3F"] * s, label, color) for label, s, color in fa]  # fixed to J3's output
-    roll = f["L4"] * Pos(0, 0, -P.WRIST_BASE_Z)  # L3F turned by q4 about the forearm axis
-    out += [_labelled(roll * s, label, color) for label, s, color in fr]  # on J4's output
-    out += [_labelled(f["L4"] * s, label, color) for label, s, color in w4]  # on the roll body's far end
-    out += [_labelled(f["L5"] * s, label, color) for label, s, color in w5]  # on J5's output
-    out += [_labelled(f["L6"] * s, label, color) for label, s, color in w6]  # on J6's output
-    # Gripper motor's output face; the rail carrier is fixed to that motor, rail turned by GRIP_RAIL_CLOCK.
-    at_grip = f["L6"] * Pos(0, 0, P.GRIP_FACE_Z) * Rot(0, 0, P.GRIP_RAIL_CLOCK)
-    out += [_labelled(at_grip * s, label, color) for label, s, color in grip]
+        stock[-1] = _STOCK["grip_open"]
+    return [_labelled(frame * s, label, color) for frame, group in zip(_link_frames(f), stock) for label, s, color in group]
+
+
+def _joint_stock(jaws_open: bool = False) -> tuple:
+    """Declared screws of each list of _link_stock(), in its order and its frame."""
+    opening = gripper_mech.JAW_OPEN if jaws_open else P.GRIP_DEFAULT_OPEN
+    return (
+        shoulder.base_joints(),
+        shoulder.turret_joints(),
+        links.upper_arm_joints(),
+        links.forearm_joints(),
+        links.forearm_roll_joints(),
+        wrist.j5_bracket_joints(),
+        wrist.j6_carrier_joints(),
+        gripper.j6_joints() + d405_mount.joints(),
+        gripper_mech.joints(opening),
+    )
+
+
+def build_joints(pose: str = "home", jaws_open: bool = False) -> list:
+    """Every declared screw group (fasteners.Joint), placed like the parts of its link."""
+    f = P.frames(**P.POSES[pose])
+    out = []
+    for frame, joints in zip(_link_frames(f), _joint_stock(jaws_open)):
+        out += [j.at(frame) for j in joints]
     return out
 
 
