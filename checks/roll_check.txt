@@ -1,5 +1,5 @@
 q6=0: no overlap
-q6=90: overlap 93.8 mm3, z 0.00..3.00, solids 3
-   piece 31.3 mm3 at radius 8.55, z 1.50
-   piece 31.3 mm3 at radius 8.55, z 1.50
-   piece 31.3 mm3 at radius 8.55, z 1.50
+q6=90: overlap 99.0 mm3, z 0.00..3.00, solids 3
+   piece 33.0 mm3 at radius 8.63, z 1.50
+   piece 33.0 mm3 at radius 8.63, z 1.50
+   piece 33.0 mm3 at radius 8.63, z 1.50
