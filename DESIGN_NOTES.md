@@ -826,8 +826,10 @@ commit 60eb749.
       the 2.5 mm tap bore begins 2.0 below the face in the spec's non_mounting_bores). The thread is that tap bore,
       "Depth8" in the manual, screw tip at most 7.5 from the face (lib STATOR_REAR_MAX_SCREW_PROTRUSION). Engagement
       there counts from 2.0, the largest of the three figures. Everywhere else the thread starts at the face.
-    - Lower limit, on the joint as drawn: thread engaged >= 3 mm (M3) / 4 mm (M4), or the whole usable thread (limit
-      - start) where that is shorter. Upper limit, on the joint tightened: tip <= limit.
+    - Lower limit, on the joint as drawn: thread engaged >= 3 mm (M3) / 4 mm (M4). Where the thread itself is too
+      short for that (its length in the STEP, floor - start, less 0.3 mm, is under the 3 or 4), the whole thread
+      less 0.3 is wanted instead. The 0.3 is the plan's figure, not the owner's and not a maker's; only the EL05
+      rotor (thread 2.8, so 2.5 wanted) is that short. Upper limit, on the joint tightened: tip <= limit.
     - Tightened: the J2 and J5 spacers are drawn 0.3 mm short (SPACER_SHORT) and the screws close that gap. Those two
       joints declare it (pull_in); the check measures the air in every stack between head and hole and fails on any
       air that is not a declared pull-in. Found: 0.30 at j2_rotor and j5_rotor, 0.00 everywhere else.
@@ -837,10 +839,9 @@ commit 60eb749.
     - gripper motor's rear cap (4 x M3 through the ring, grip 6.8): M3x8 failing -> M3x12: 5.2 / 3.2, passes.
     - RS10P stators at J2 and J3 (6 x M4 each, grip 1.75: the cup leaves 1.75 mm of plate under the heads): M4x6
       failing by 0.05 -> M4x6 passes: tip 4.25, limit 4.5.
-    - EL05 rotors at J6 and the gripper (3 x M4 each, grip 5.5): M4x8 passing with no margin -> M4x8 FAILS: the
-      limit is now 2.7, the usable thread 2.7 is shorter than the 4 asked, so all 2.7 is wanted and M4x8 gives 2.5.
-      Any thread shorter than the engagement asked has a window of zero width (lower limit = upper limit): only a
-      screw whose tip lands exactly on the maker's limit passes. Whether 2.5 of 2.7 is enough is the owner's to say.
+    - EL05 rotors at J6 and the gripper (3 x M4 each, grip 5.5): M4x8 still passes, on the short-thread branch:
+      thread 2.8 in the STEP, 2.5 wanted, 2.5 engaged (margin 0.00); tip limit 2.7 (margin 0.20). A short
+      engagement, not a comfortable fit: 2.5 mm of M4 thread where 4 is normally asked.
     - J5 rotor (6 x M3, grip 13.3 with the 0.3 gap): M3x18 passes at the limit: 4.7 in thread as drawn, tip 5.0
       tightened, limit 5.0.
   - Sites where none of the five lengths fits (the check fails on each):
@@ -849,11 +850,10 @@ commit 60eb749.
       M4x12: 2.25 engaged. M4x18 would go 8.25.
     - J4 rotor (6 x M3 through the 8 mm end plate and spacer; grip 12.8): limit 5.0 (floor 5.8): needs 15.8 to 17.8.
       Declared M3x18: tip 5.2, 0.2 past the maker's limit, 0.6 short of the floor.
-    - J5 rear cap (4 x M3; grip 3.8): limit 3.9: needs 6.8 to 7.7. Declared M3x6: 2.2 engaged (M3x8 would go 4.2,
-      past the floor).
-    - EL05 rotors, as above: needs exactly 8.2. Declared M4x8.
+    - J5 rear cap (4 x M3; grip 3.8): limit 3.9: needs 6.8 to 7.7. Declared M3x6: 2.2 engaged, 3.0 wanted. M3x8,
+      nearer in length, would go 4.2 into a hole 3.9 deep and bottom before its head seats, so M3x6 is declared.
   - Lengths against the comments: J1 stator M3x6, J1 rotor M3x18, D405 plate M3x10, EL05 rotors M4x8: the rule gives
-    the same (the last fails as above). Gripper carrier: the comment said M3x8 (5.1 past the face, limit 4.7), the
+    the same. Gripper carrier: the comment said M3x8 (5.1 past the face, limit 4.7), the
     rule gives M3x6 (3.1), which passes; comment corrected. Pivot screws: upper arm M3x12 (3.2 mm in the 5 mm
     insert, tip 2.15 mm from the motor's rear cap; M3x18 would reach the motor), J5 M3x8 (4.3 mm in the 8 mm insert;
     M3x18 would reach the motor).
@@ -879,9 +879,11 @@ commit 60eb749.
     must pass, run every time; the BOM cross-checked against holes and bores actually cut (every screw-sized hole
     and 3.8 mm bore in the printed parts lies on a declared axis; every declared screw has a hole of its size);
     ELBOW_HOUSING = False raises instead of declaring nothing.
-  - Checked, on the final code: checks/fastener_check.py: 397 ok, FAILURES: 7 (six groups: J2 rotor, J3 rotor,
-    J4 rotor, J5 rear cap, the two EL05 rotors; the crank's fails with the jaws closed and open). No head, shank,
-    stack, nut, insert, gate or cross-check line fails. Wrong declarations tried and removed: J1 stator as M3x12
+  - Checked, on the final code: checks/fastener_check.py: 400 ok, FAILURES: 4 (J2 rotor, J3 rotor, J4 rotor, J5
+    rear cap; under each the check lists what every allowed length would do). No head, shank, stack, nut, insert,
+    gate or cross-check line fails. (With the short-thread limit first written as "all of the usable thread" the
+    two EL05 rotors failed too, 7 lines; that wording left no length that could pass and was replaced by the
+    plan's.) Wrong declarations tried and removed: J1 stator as M3x12
     (fails: tip 10.2, limit 5.0), J5 stator as M3x6 (fails: 1.5 in thread), J1 rotor counterbore cut 5.0 mm (fails:
     head overlaps turret_fork 12.4 mm3), one of the six J4 rotor screws 10 deg off the pattern (fails: no common
     turn), into = "inserts:5" (raises when the Joint is made), a bare 3.1 mm hole added to the carrier (fails the

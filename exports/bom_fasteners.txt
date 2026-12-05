@@ -20,4 +20,4 @@ not checked
   M3, length not declared   qty 4    finger_a: plain 3.1 mm holes through the jaw block; the code has no nut pocket, insert or thread for them
   M2, length not declared   qty 4    carriage_b: MGN7C carriage's threads (2.5 deep in lib, from memory); length not in the code
   M3, length not declared   qty 4    finger_b: plain 3.1 mm holes through the jaw block; the code has no nut pocket, insert or thread for them
-checks/fastener_check.txt: FAILURES: 7 (this list is of screws as declared, fitting or not)
+checks/fastener_check.txt: FAILURES: 4 (this list is of screws as declared, fitting or not)

@@ -18,8 +18,9 @@ the jaws open ('(open)'). Each screw is modelled as a head (size.head_d x size.h
    the STEP (smallest figure given for each).
    Stack: the air along the screw between seat and hole face must equal the joint's declared pull_in (a spacer
    drawn short, which the screws close); any other air fails.
-   Lower limit, joint as drawn: (length - grip) - start >= min(min_engage, limit - start); the line says when the
-   usable thread (limit - start) is shorter than min_engage and so sets the figure.
+   Lower limit, joint as drawn: (length - grip) - start >= min(min_engage, T - 0.3), T being the thread's length
+   in the STEP (floor - start); where T - 0.3 is the smaller, the line says the thread is shorter than the
+   engagement normally asked and gives T, both limits and both margins.
    Upper limit, joint tightened: length - (grip - air) <= limit.
 5. insert: from its mouth (seat moved in by the declared grip) a pin 3.7 mm wide and L + 0.3 long (through
    bore: L long) overlaps nothing; a sleeve 0.6 to 1.6 mm outside the bore over L (through bore: over L - 0.5 if
@@ -59,6 +60,7 @@ AXIS_TOL = 0.05  # mm, screw axis to hole axis: the play a 3.1 / 4.1 mm hole giv
 TURN_TOL = 0.5  # deg: every screw of a rotor joint must sit on its hole at one common turn of the rotor, within this
 AIR_TOL = 0.02  # mm: air in a stack against the declared pull-in
 TIP_ROOM = 0.3  # mm, tip to the bottom of a blind insert bore
+SHORT_THREAD_ROOM = 0.3  # mm: a thread shorter than min_engage is to be taken whole less this. The plan's figure (docs/changes/2026-12-04-fasteners-plan.md, note under the Task 3 table); not the owner's and not a maker's
 BEAR_MIN = 0.90  # share of the ring under a head or a nut that must be in the part it bears on
 BEAR_T = 0.1  # mm, thickness of that ring
 SLEEVE_MIN = 0.999  # share of the sleeve round an insert that must be one part
@@ -317,12 +319,12 @@ def check_joint(j, parts, motors, holes, tag=""):
         ok &= expect(True, f"{name}: {len(j.seats)} of {len(j.seats)} screws each on its own '{j.target}' hole of {found['motor']}, within {AXIS_TOL} mm{turned}")
         figs = [h["fig"] for h, _ in found["pairs"]]
         same = all(f == figs[0] for f in figs)
-        start, limit = max(f["start"] for f in figs), min(f["limit"] for f in figs)
+        start, limit, floor = max(f["start"] for f in figs), min(f["limit"] for f in figs), min(f["floor"] for f in figs)
         fig = figs[0]
         grips = [along for _, along in found["pairs"]]
         airs = [g - tube_plastic(seat, j.size, g, parts) for seat, g in zip(j.seats, grips, strict=True)]
-        usable = limit - start
-        lo = min(j.size.min_engage, usable)
+        thread = floor - start  # T: the thread's length in the STEP
+        lo = min(j.size.min_engage, thread - SHORT_THREAD_ROOM)
         tip_drawn, tip_tight = j.length - max(grips), j.length - min(g - a for g, a in zip(grips, airs, strict=True))
         engaged = tip_drawn - start
         row.update(grip=max(grips), air=max(airs), tip=tip_tight, engage=engaged, room=limit - tip_tight)
@@ -332,9 +334,20 @@ def check_joint(j, parts, motors, holes, tag=""):
         differ = "" if same else "; FIGURES DIFFER between this joint's holes: the largest start and the smallest limit are used"
         note(f"{name}: thread starts {start} below the hole's face [{quote(fig['starts']) or 'at the face: tap drill from the face'}]; maker's limit {fig['maker']} [{quote(fig['makers'])}]; floor in the STEP {fig['floor']} [{quote(fig['floors'])}]; limit used {limit}{advice}{also}{differ}")
         ok &= expect(all(abs(a - j.pull_in) <= AIR_TOL for a in airs), f"{name}: stack under the head: seat to hole face {mm(min(grips))} .. {mm(max(grips))} mm, air in it {mm(min(airs))} .. {mm(max(airs))} mm; declared pull-in {mm(j.pull_in)} (air must equal it: the screws close a spacer drawn short, nothing else)")
-        shallow = f" (usable thread {usable:.2f} = limit {limit} - start {start}, shorter than the {j.size.min_engage:.1f} asked: all of it wanted)" if usable < j.size.min_engage else ""
-        ok &= expect(engaged >= lo - EPS, f"{name}: as drawn, tip {mm(tip_drawn)} mm past the hole's face, {mm(engaged)} mm in thread: at least {mm(lo)} wanted{shallow}; margin {mm(engaged - lo, sign=True)}")
-        ok &= expect(tip_tight <= limit + EPS, f"{name}: tightened, tip {mm(tip_tight)} mm past the hole's face: at most {mm(limit)} allowed; margin {mm(limit - tip_tight, sign=True)}")
+        short = thread - SHORT_THREAD_ROOM < j.size.min_engage
+        shallow = f" (THREAD SHORTER THAN THE {j.size.min_engage:.1f} mm NORMALLY ASKED: it is {mm(thread)} long in the STEP (floor {floor} - start {start}), so the whole thread less {SHORT_THREAD_ROOM} is wanted; maker's limit for the tip {fig['maker']}; margin to that limit {mm(limit - tip_tight, sign=True)}; an ok here is a short engagement, not a comfortable fit)" if short else ""
+        low_ok = expect(engaged >= lo - EPS, f"{name}: as drawn, tip {mm(tip_drawn)} mm past the hole's face, {mm(engaged)} mm in thread: at least {mm(lo)} wanted; margin {mm(engaged - lo, sign=True)}{shallow}")
+        high_ok = expect(tip_tight <= limit + EPS, f"{name}: tightened, tip {mm(tip_tight)} mm past the hole's face: at most {mm(limit)} allowed; margin {mm(limit - tip_tight, sign=True)}")
+        ok &= low_ok and high_ok
+        if not (low_ok and high_ok):  # what each allowed length would do here
+            tried = []
+            for length in F.SCREW_LENGTHS:
+                tip = length - min(g - a for g, a in zip(grips, airs, strict=True))
+                in_thread = length - max(grips) - start
+                verdict = "fits" if in_thread >= lo - EPS and tip <= limit + EPS else (f"{mm(lo - in_thread)} short of the {mm(lo)} wanted" if in_thread < lo - EPS else f"{mm(tip - limit)} past the limit {mm(limit)}" + (f", {mm(tip - floor)} past the hole's floor {mm(floor)}: it would bottom before the head seats" if tip > floor + EPS else f", {mm(floor - tip)} short of the hole's floor {mm(floor)}"))
+                tried.append(f"{j.size.name}x{length}: tip {mm(tip)}, {verdict}")
+            fit_lo, fit_hi = max(grips) + start + lo, min(g - a for g, a in zip(grips, airs, strict=True)) + limit
+            note(f"{name}: a length of {mm(fit_lo)} to {mm(fit_hi)} would fit. " + "; ".join(tried))
     elif j.kind == "insert":  # 5
         length = j.insert_length
         ok &= expect(j.size is F.M3, f"{name}: insert joints are M3 (this one: {j.size.name}): the bore, the pin and the BOM line know no other size")
