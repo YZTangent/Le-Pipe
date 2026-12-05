@@ -6,10 +6,11 @@ No part file may define a screw, head, insert or nut dimension of its own (check
 from dataclasses import dataclass
 import math
 
-from build123d import Cone, Cylinder, Location, Pos, RegularPolygon, extrude
+from build123d import Cone, Cylinder, Location, Plane, Pos, RegularPolygon, extrude
 
 SCREW_LENGTHS = (6, 8, 10, 12, 18)  # owner
 INSERT_LENGTHS = (3, 5, 8)  # owner
+LENGTH_UNKNOWN = 0  # 'free:' joints only: the code gives no length and nothing here can work one out
 
 
 @dataclass(frozen=True)
@@ -30,11 +31,22 @@ M3 = Size("M3", 3.0, 3.1, 5.5, 3.0, 5.8, 3.2, 5.7, 3.0, 3.0)
 M4 = Size("M4", 4.0, 4.1, 7.0, 4.0, 7.2, 4.2, 0.0, 0.0, 4.0)
 # M2 (rail and carriage screws): figures moved from parts/gripper_mech.py unchanged; the owner named M3 and M4 only.
 M2 = Size("M2", 2.0, 2.4, 3.8, 2.0, 4.4, 2.2, 0.0, 0.0, 2.0)
+# M5 (the base's four screws to the board): not the owner's, for the BOM and the head check only. The hole itself is
+# parts/shoulder.py FLANGE_HOLE_R (5.5 mm), as it was.
+M5 = Size("M5", 5.0, 5.5, 8.5, 5.0, 0.0, 0.0, 0.0, 0.0, 5.0)
+
+NUT_M3_AF, NUT_M3_H = 5.5, 2.4  # the M3 hex nut itself, as bought: across flats, thickness
 
 INSERT_M3_OD = 4.0  # owner
 INSERT_M3_BORE_D = 3.8  # owner
 INSERT_EXTRA = 0.5  # bore is this much deeper than the insert
 INSERT_LEAD = 0.5  # 45 deg lead-in at the mouth
+
+
+def seat(point, out) -> Location:
+    """A screw's seat: origin at `point` on the face the head's underside bears on, +Z along `out` (out through the
+    head). Also used for an insert's mouth: origin on the face it is pressed in from, +Z out of the bore."""
+    return Location(Plane(origin=point, z_dir=out))
 
 
 def clearance(size: Size, depth: float):
@@ -70,16 +82,19 @@ def nut_pocket(size: Size, depth: float = None, above: float = 0.0):
 class Joint:
     """One group of identical screws. seats: Locations in the frame of the part list that owns the head; origin on
     the face the head's underside bears on, +Z out through the head (the screw runs along -Z).
-    into: 'insert:<length>' | 'nut' | 'thread:<what>' | 'free:<reason>' (not checked for engagement, reason shown in the BOM)."""
+    into: 'insert:<length>' | 'nut' | 'thread:<motor> <hole group>' | 'free:<reason>' (not checked for engagement, reason shown in the BOM).
+    grip: 'insert' and 'nut' joints: from the seat along the screw to the insert's mouth, or to the face of the nut
+    nearer the head. 'thread' joints leave it 0: checks/fastener_check.py measures it to the motor's hole."""
     name: str
     size: Size
-    length: int
+    length: int  # one of SCREW_LENGTHS; LENGTH_UNKNOWN only with 'free:'
     seats: tuple
     into: str
-    head_part: str  # label of the printed part the head sits in
+    head_part: str  # label of the part the head sits in; 'bought:<what>' if it bears on a part that is not drawn
+    grip: float = 0.0
 
     def at(self, frame: Location) -> "Joint":
-        return Joint(self.name, self.size, self.length, tuple(frame * s for s in self.seats), self.into, self.head_part)
+        return Joint(self.name, self.size, self.length, tuple(frame * s for s in self.seats), self.into, self.head_part, self.grip)
 
     def head(self):
         return Pos(0, 0, self.size.head_h / 2) * Cylinder(self.size.head_d / 2, self.size.head_h)
