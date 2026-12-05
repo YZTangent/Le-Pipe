@@ -13,7 +13,7 @@ Assembly order (Option A: U-bracket J4-J5 + U-bracket J5-J6 with 608 bearing):
 
 import math
 
-from build123d import Box, Circle, Cone, Cylinder, Plane, Polygon, Pos, Rot, extrude, fillet, loft, offset
+from build123d import Box, Circle, Cone, Plane, Polygon, Pos, Rot, extrude, fillet, loft, offset
 
 import fasteners as F
 from parts import links as K
@@ -59,6 +59,9 @@ LUG_H = 2.0  # pocket is 3.3 deep: the disc's face seats on the rotor, not the l
 SLEEVE_R = 4.1  # 8.2 mm OD (owner): press fit in the inner race
 SLEEVE_L = 6.7  # from the boss to 0.3 short of the bearing's outer face
 SLEEVE_LEAD_IN = 0.4  # 45 deg, at the boss end
+# M3 heat-set insert for the sleeve's screw, pressed into the boss's end. 8.5 mm of boss and wall along the bore: an 8 mm
+# insert's bore (8.5) would leave nothing, so 5 mm (bore 5.5, 3.0 mm left). Before 2026-12-04 a through bore.
+J5_PIVOT_INSERT_L = 5
 SLEEVE_HEAD_H = 3.0  # recess for the M3 cap head (5.5 dia x 3): head flush, not F.M3.sink (3.2); it sets how far the screw reaches
 
 
@@ -70,6 +73,44 @@ def _fillet_x(hx, y, z, r, sy, sz):
     """Concave fillet along X in the corner at (y, z); (sy, sz) point into the open side."""
     block = Pos(0, y + sy * r / 2, z + sz * r / 2) * Box(2 * hx, r, r)
     return block - K._cyl_x(r, -hx - 1, hx + 1, y + sy * r, z + sz * r)
+
+
+def _j5_stator_seats():
+    """J5 stator front: 6 x M3 on a 50 mm circle (turned with the motor by J5_CLOCK), heads sunk J5_STATOR_SINK into the -Y wall's outside face."""
+    y = Y_NEG - WALL_T + J5_STATOR_SINK
+    angles = [math.radians(60 * k + P.J5_CLOCK) for k in range(6)]
+    return [K._seat_y(25 * math.cos(t), y, P.J4_TO_J5 + 25 * math.sin(t), -1) for t in angles]
+
+
+def _j5_rear_seats():
+    """J5 rear cap: 4 x M3 on a 38 mm circle (turned with the motor), heads sunk F.M3.sink into the +Y wall's outside face."""
+    y = Y_POS + WALL_POS_T - F.M3.sink
+    angles = [math.radians(45 + 90 * k + P.J5_CLOCK) for k in range(4)]
+    return [K._seat_y(19 * math.cos(t), y, P.J4_TO_J5 + 19 * math.sin(t), 1) for t in angles]
+
+
+def _j5_pivot_mouth(z):
+    """Mouth of the insert for the pivot sleeve's screw: the end of the bracket's boss, on the J5 axis (z = J4_TO_J5 in the bracket's frame, 0 in the J5 output frame)."""
+    return K._seat_y(0, CA_Y_POS, z, 1)
+
+
+def _j5_pivot_seat():
+    """Seat of the sleeve screw's head, SLEEVE_HEAD_H below the sleeve's outer end (J5 output frame)."""
+    return K._seat_y(0, CA_Y_POS + SLEEVE_L - SLEEVE_HEAD_H, 0, 1)
+
+
+def _j5_rotor_seats():
+    """J5 rotor: 6 long M3 through the carrier's drive leg and the loose spacer, heads sunk F.M3.sink into the leg's outside face (J5 output frame)."""
+    y = CA_Y_NEG - LEG_T + F.M3.sink
+    angles = [math.radians(30 + 60 * k) for k in range(6)]
+    return [K._seat_y(13.5 * math.cos(t), y, 13.5 * math.sin(t), -1) for t in angles]
+
+
+def _j6_rear_seats():
+    """J6 rear cap: 4 x M3 on a 38.5 mm circle at 37 deg, up through the carrier's bridge, heads sunk F.M3.sink into its underside."""
+    zb0 = P.J6_FACE_Z - P.EL05_BODY_L - P.J6_BRIDGE_T
+    angles = [math.radians(37 + 90 * k) for k in range(4)]
+    return [F.seat((19.25 * math.cos(t), 19.25 * math.sin(t), zb0 + F.M3.sink), (0, 0, -1)) for t in angles]
 
 
 def j5_bracket():
@@ -149,17 +190,11 @@ def j5_bracket():
     half_l = y_b + PLUG_SLOT_END
     part = part - extrude(K.RectangleRounded(PLUG_SLOT_W, 2 * half_l, PLUG_SLOT_R), top + 1)  # from the floor's underside up: the legs below are not cut
     part = part - K._cyl_y(19.0, y_in + 1, y_out - 1, 0, a)  # the spacer passes through here
-    for k in range(6):  # J5 stator front: 6 x M3 on a 50 mm circle (turned with the motor by J5_CLOCK), heads sunk 3.5 mm
-        ang = math.radians(60 * k + P.J5_CLOCK)
-        x, z = 25 * math.cos(ang), a + 25 * math.sin(ang)
-        part = part - K._cyl_y(F.M3.clear_d / 2, y_in + 1, y_out - 1, x, z)
-        part = part - K._cyl_y(F.M3.cbore_d / 2, y_out + J5_STATOR_SINK, y_out - 1, x, z)
-    for k in range(4):  # J5 rear cap: 4 x M3 on a 38 mm circle (turned with the motor), heads sunk 3.2 mm
-        ang = math.radians(45 + 90 * k + P.J5_CLOCK)
-        x, z = 19 * math.cos(ang), a + 19 * math.sin(ang)
-        part = part - K._cyl_y(F.M3.clear_d / 2, yp_in - 1, yp_out + 1, x, z)
-        part = part - K._cyl_y(F.M3.cbore_d / 2, yp_out - F.M3.sink, yp_out + 1, x, z)
-    part = part - K._cyl_y(F.INSERT_M3_BORE_D / 2, yp_in - 1, CA_Y_POS + 1, 0, a)  # M3 heat-set insert for 608 inner-race clamp screw
+    for st in _j5_stator_seats():  # through the wall to 1 mm past the stator face, counterbore to 1 mm past the outside face
+        part = part - st * F.clearance(F.M3, WALL_T - J5_STATOR_SINK + 1) - st * F.counterbore(F.M3, sink=J5_STATOR_SINK)
+    for st in _j5_rear_seats():
+        part = part - st * F.clearance(F.M3, WALL_POS_T - F.M3.sink + 1) - st * F.counterbore(F.M3)
+    part = part - _j5_pivot_mouth(a) * F.insert_bore(J5_PIVOT_INSERT_L)  # M3 heat-set insert for the 608 inner-race clamp screw
     return part
 
 
@@ -177,19 +212,13 @@ def j6_carrier():
     part = K._round_corners(part, [(-CA_X, zb1, -1, 1), (CA_X, zb1, 1, 1)])
     # Round seat under the J6 motor: same diameter as the EL05 body, so its rear face lands fully and flush.
     part = part + K._cyl_z(J6_SEAT_R, zb0, zb1)
-    for k in range(6):  # 6 long M3 through the leg and the loose spacer into the J5 rotor; heads sunk outside
-        ang = math.radians(30 + 60 * k)
-        x, z = 13.5 * math.cos(ang), 13.5 * math.sin(ang)
-        part = part - K._cyl_y(F.M3.clear_d / 2, CA_Y_NEG + 1, y_lo - 1, x, z)
-        part = part - K._cyl_y(F.M3.cbore_d / 2, y_lo + F.M3.sink, y_lo - 1, x, z)
+    for st in _j5_rotor_seats():  # through the leg to 1 mm past its inside face, counterbore to 1 mm past the outside face
+        part = part - st * F.clearance(F.M3, LEG_T - F.M3.sink + 1) - st * F.counterbore(F.M3)
     # 608 bearing bore (22 mm OD x 7 mm W) from inside, leaving 0.9 mm outer retention lip (18 mm opening)
     part = part - K._cyl_y(11.1, CA_Y_POS - 1, CA_Y_POS + 7.1, 0, 0)
     part = part - K._cyl_y(9.0, CA_Y_POS + 6.5, y_hi + 1, 0, 0)
-    for k in range(4):  # J6 rear cap: 4 x M3 on a 38.5 mm circle at 37 deg; heads flush underneath
-        ang = math.radians(37 + 90 * k)
-        x, y = 19.25 * math.cos(ang), 19.25 * math.sin(ang)
-        part = part - Pos(x, y, (zb0 + zb1) / 2) * Cylinder(F.M3.clear_d / 2, P.J6_BRIDGE_T + 2)
-        part = part - Pos(x, y, zb0 + F.M3.sink / 2) * Cylinder(F.M3.cbore_d / 2, F.M3.sink)
+    for st in _j6_rear_seats():  # through the bridge to 1 mm past its top, counterbore to the underside
+        part = part - st * F.clearance(F.M3, P.J6_BRIDGE_T - F.M3.sink + 1) - st * F.counterbore(F.M3, above=0.0)
     return part
 
 
@@ -207,10 +236,8 @@ def j5_spacer():
     lug = offset(RS00.robstride_rs00_rotor_pocket_outline(), amount=-LUG_CLEAR)
     for ang in RS00.ROTOR_POCKET_ANGLES_DEG:  # same angles as the motor's own frame: its X and Y are this frame's X and Z
         part = part + K._prism(Rot(0, 0, ang) * lug, y_rotor, y_rotor + LUG_H)
-    for k in range(6):
-        ang = math.radians(30 + 60 * k)
-        x, z = 13.5 * math.cos(ang), 13.5 * math.sin(ang)
-        part = part - K._cyl_y(F.M3.clear_d / 2, y_rotor + LUG_H + 1, y_end - 1, x, z)
+    for st in _j5_rotor_seats():
+        part = part - K._cyl_y(F.M3.clear_d / 2, y_rotor + LUG_H + 1, y_end - 1, st.position.X, st.position.Z)
     return part
 
 
@@ -225,8 +252,8 @@ def j5_pivot_sleeve():
     c = SLEEVE_LEAD_IN
     part = K._cyl_y(SLEEVE_R, y0 + c, y1, 0, 0)
     part = part + Pos(0, y0 + c / 2, 0) * Rot(90, 0, 0) * Cone(SLEEVE_R, SLEEVE_R - c, c)  # lead-in at the boss end
-    part = part - K._cyl_y(F.M3.clear_d / 2, y0 - 1, y1 + 1, 0, 0)
-    part = part - K._cyl_y(F.M3.cbore_d / 2, y1 - SLEEVE_HEAD_H, y1 + 1, 0, 0)
+    st = _j5_pivot_seat()  # through the sleeve to 1 mm past its boss end, head recess to 1 mm past its outer end
+    part = part - st * F.clearance(F.M3, SLEEVE_L - SLEEVE_HEAD_H + 1) - st * F.counterbore(F.M3, sink=SLEEVE_HEAD_H)
     return part
 
 
@@ -241,4 +268,23 @@ def j6_carrier_parts() -> list:
         ("wrist_j6_carrier", j6_carrier(), "Goldenrod"),
         ("wrist_j5_spacer", j5_spacer(), "Peru"),
         ("wrist_j5_pivot_sleeve", j5_pivot_sleeve(), "DarkOrange"),
+    ]
+
+
+def j5_bracket_joints() -> list:
+    """Every screw of j5_bracket_parts(), in its frame. The leg screws go into the nuts in the forearm body (links)."""
+    return [
+        K.roll_leg_joint("j5_bracket_legs", "wrist_j5_bracket", K.J4_JOINT_OV, Pos(0, 0, 0)),
+        F.Joint("j5_stator", F.M3, 8, tuple(_j5_stator_seats()), "thread:rs00 stator_front", "wrist_j5_bracket"),
+        F.Joint("j5_rear", F.M3, 6, tuple(_j5_rear_seats()), "thread:rs00 stator_rear", "wrist_j5_bracket"),
+    ]
+
+
+def j6_carrier_joints() -> list:
+    """Every screw of j6_carrier_parts(), in its frame. The sleeve's screw goes into the insert in the bracket's boss."""
+    head, mouth = _j5_pivot_seat(), _j5_pivot_mouth(0.0)
+    return [
+        F.Joint("j5_rotor", F.M3, 18, tuple(_j5_rotor_seats()), "thread:rs00 rotor", "wrist_j6_carrier"),
+        F.Joint("j5_pivot", F.M3, 8, (head,), f"insert:{J5_PIVOT_INSERT_L}", "wrist_j5_pivot_sleeve", head.position.Y - mouth.position.Y),
+        F.Joint("j6_rear", F.M3, 6, tuple(_j6_rear_seats()), "thread:el05 stator_rear", "wrist_j6_carrier"),
     ]
