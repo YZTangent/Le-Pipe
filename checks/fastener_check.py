@@ -8,15 +8,18 @@ One line per joint and rule:
    one of fasteners.INSERT_LENGTHS;
 2. head: overlaps no part and no motor; a ring head_d wide round the hole, 0.1 mm under the seat, lies at least
    90 % in the part the head is declared to sit in;
-3. shank: overlaps no part (motors are not tested: their threads are drawn as tap-drill holes);
+3. shank: overlaps no part; a screw into a nut or an insert must miss the motors too (a screw into a motor's
+   thread is not tested against motors: their threads are drawn as tap-drill holes);
 4. thread: the screw's axis passes within 0.2 mm of a hole of the named motor and group (a rotor's holes may be
    turned about the motor's axis: the motor models do not turn their rotors); engagement = length - (seat to the
-   hole's mouth); min(min_engage, depth) <= engagement <= depth - 0.3, depth being the SMALLEST figure given for
+   hole's mouth); min(min_engage, depth - 0.3) <= engagement <= depth - 0.3 (a thread shallower than min_engage
+   is taken whole, less 0.3: the line says so), depth being the SMALLEST figure given for
    that hole (lib/*_spec.json depth_mm, its max_screw_engagement_mm / datasheet_thread_depth_mm, the maker's
    drawing quoted in its 'thread' text; RS10P rear cap: lib/robstride_rs10p.py);
-5. insert: from its mouth (seat moved in by the declared grip) a pin 3.7 mm wide and L + 0.3 long overlaps
-   nothing; a sleeve 0.6 to 1.6 mm outside the bore over L is at least 99.9 % one part; engagement = length - grip
-   >= min(min_engage, L); where the bore is blind the tip stops 0.3 short of its bottom (L + 0.5);
+5. insert: from its mouth (seat moved in by the declared grip) a pin 3.7 mm wide and L + 0.3 long (through
+   bore: L long) overlaps nothing; a sleeve 0.6 to 1.6 mm outside the bore over L (through bore: over L - 0.5 if
+   the plastic is that much shorter) is at least 99.9 % one part; engagement = length - grip >= min(min_engage, L);
+   where the bore is blind the tip stops 0.3 short of its bottom (L + 0.5); a through bore has no such test;
 6. nut: a disc 5.5 x 2.4 at the declared grip overlaps nothing; the tip reaches the nut's far face;
 7. free: listed with its reason, not tested for engagement;
 8. no part file defines a screw, head, insert or clearance radius of its own, or passes one as a bare number.
@@ -174,9 +177,10 @@ def check_joint(j, parts, motors, holes, tag=""):
     # 3. shank
     if known:
         shank_hits = []
+        against = parts if kind == "thread" else parts + motors
         for seat in j.seats:
-            shank_hits += hits(seat * j.shank(), parts)
-        expect(not shank_hits, f"{name}: shank {j.size.d:.1f} x {j.length} overlaps: {listed(shank_hits)} (nothing wanted)")
+            shank_hits += hits(seat * j.shank(), against)
+        expect(not shank_hits, f"{name}: shank {j.size.d:.1f} x {j.length} overlaps: {listed(shank_hits)} (nothing wanted; tested against parts{'' if kind == 'thread' else ' and motors'})")
     else:
         note(f"{name}: length not declared: shank not tested")
 
@@ -194,26 +198,26 @@ def check_joint(j, parts, motors, holes, tag=""):
             figures = matched[0][0]["depths"]
             depth = min(figures.values())
             engage = [j.length - g for g in grips]
-            lo, hi = min(j.size.min_engage, depth), depth - TIP_ROOM
+            lo, hi = min(j.size.min_engage, depth - TIP_ROOM), depth - TIP_ROOM
             quoted = ", ".join(f"{k} {v}" for k, v in figures.items())
             row.update(grip=max(grips), engage=min(engage), depth=depth)
-            empty = f" (thread shallower than the {j.size.min_engage:.1f} asked: the two limits leave no room for any screw)" if lo > hi + EPS else ""
-            expect(min(engage) >= lo - EPS, f"{name}: grip {min(grips):.2f} .. {max(grips):.2f}, engagement {min(engage):.2f} mm in a thread {depth:.1f} deep ({quoted}): at least {lo:.2f} wanted{empty}")
+            shallow = f" (thread {depth:.1f} deep, shallower than the {j.size.min_engage:.1f} asked: whole thread less {TIP_ROOM} wanted; margin {min(engage) - lo:+.2f})" if depth < j.size.min_engage else ""
+            expect(min(engage) >= lo - EPS, f"{name}: grip {min(grips):.2f} .. {max(grips):.2f}, engagement {min(engage):.2f} mm in a thread {depth:.1f} deep ({quoted}): at least {lo:.2f} wanted{shallow}")
             expect(max(engage) <= hi + EPS, f"{name}: tip stops {depth - max(engage):.2f} mm short of the thread's bottom (at least {TIP_ROOM}: engagement at most {hi:.2f})")
     elif kind == "insert":  # 5
         length = int(j.into.split(":")[1])
         r = F.INSERT_M3_BORE_D / 2
         mouths = [seat * Pos(0, 0, -j.grip) for seat in j.seats]
         engage = j.length - j.grip
-        row.update(grip=j.grip, engage=engage, depth=length + F.INSERT_EXTRA)
-        expect(*insert_bores(name, mouths, length, parts))
         blind = all(hits(m * (Pos(0, 0, -(length + F.INSERT_EXTRA + 0.6)) * Cylinder(0.5, 0.6)), parts) for m in mouths)
+        row.update(grip=j.grip, engage=engage, depth=length + F.INSERT_EXTRA if blind else float(length))
+        expect(*insert_bores(name, mouths, length, parts, through=not blind))
         expect(engage >= min(j.size.min_engage, length) - EPS, f"{name}: grip {j.grip:.2f}, engagement {engage:.2f} mm in a {length} mm insert: at least {min(j.size.min_engage, length):.2f} wanted")
         if blind:
             bottom = length + F.INSERT_EXTRA
             expect(engage <= bottom - TIP_ROOM + EPS, f"{name}: bore blind, {bottom:.1f} deep: tip stops {bottom - engage:.2f} mm short of its bottom (at least {TIP_ROOM})")
         else:
-            note(f"{name}: bore open beyond the insert: the tip is free")
+            note(f"{name}: through bore: no bottom for the tip to stop short of; the shank line above tests what lies behind it (tip {engage:.2f} mm past the mouth)")
     elif kind == "nut":  # 6
         nut_hits = []
         for seat in j.seats:
@@ -228,16 +232,29 @@ def check_joint(j, parts, motors, holes, tag=""):
     return row
 
 
-def insert_bores(name, mouths, length, parts):
-    """(ok, text): the bores at these mouths are there, deep enough for an insert `length` long, and walled all round."""
+def insert_bores(name, mouths, length, parts, through=False):
+    """(ok, text): the bores at these mouths are there, deep enough for an insert `length` long, and walled all round.
+    through: the bore is open at its far end; the pin is the insert's length, and the sleeve may be 0.5 mm shorter
+    than the insert if the plastic is."""
     r = F.INSERT_M3_BORE_D / 2
-    pin_hits, share = [], []
+    pin_l = length if through else length + 0.3
+
+    def walled(over):
+        share = []
+        for m in mouths:
+            sleeve = m * (Pos(0, 0, -over / 2) * (Cylinder(r + 1.6, over) - Cylinder(r + 0.6, over)))
+            share.append(max((v for _, v in hits(sleeve, parts)), default=0.0) / sleeve.volume)
+        return min(share)
+
+    pin_hits = []
     for m in mouths:
-        pin_hits += hits(m * (Pos(0, 0, -(length + 0.3) / 2) * Cylinder(r - 0.05, length + 0.3)), parts)
-        sleeve = m * (Pos(0, 0, -length / 2) * (Cylinder(r + 1.6, length) - Cylinder(r + 0.6, length)))
-        share.append(max((v for _, v in hits(sleeve, parts)), default=0.0) / sleeve.volume)
-    ok = not pin_hits and min(share) >= SLEEVE_MIN
-    return ok, f"{name}: {len(mouths)} bore(s) for a {length} mm insert: pin {2 * r - 0.1:.1f} x {length + 0.3:.1f} overlaps: {listed(pin_hits)} (nothing wanted); sleeve round the bore {100 * min(share):.2f} % one part (at least {100 * SLEEVE_MIN:.1f})"
+        pin_hits += hits(m * (Pos(0, 0, -pin_l / 2) * Cylinder(r - 0.05, pin_l)), parts)
+    over, share = length, walled(length)
+    if through and share < SLEEVE_MIN:
+        over, share = length - F.INSERT_EXTRA, walled(length - F.INSERT_EXTRA)
+    ok = not pin_hits and share >= SLEEVE_MIN
+    kind = "through bore" if through else "blind bore"
+    return ok, f"{name}: {len(mouths)} {kind}(s) for a {length} mm insert: pin {2 * r - 0.1:.1f} x {pin_l:.1f} overlaps: {listed(pin_hits)} (nothing wanted); sleeve round the bore over {over:.1f} mm {100 * share:.2f} % one part (at least {100 * SLEEVE_MIN:.1f})"
 
 
 # --- Build
