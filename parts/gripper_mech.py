@@ -21,8 +21,8 @@ P.GRIP_MOTOR_CLOCK in L6, so in this frame it sits at MOTOR_ANGLE and the carrie
 holes are turned by that angle.
 
 Assembly order:
-1. grip_carrier -> motor front face: 8 x M3x8 cap screws, heads in counterbores 0.2 mm under the ring's top (the crank
-   sweeps over them).
+1. grip_carrier -> motor front face: 8 x M3x6 cap screws, heads in counterbores 0.2 mm under the ring's top (the crank
+   sweeps over them). M3x6: 3.1 mm into a thread 4.8 deep in the STEP (6 in the manual); the M3x8 named here before 2026-12-04 would go 5.1.
    The gusset on the side of each rail arm is the crank's stop at full open.
 2. grip_crank -> rotor: 3 x M4x8, heads sunk; the rotor's three pins in their holes.
 3. Rail -> carrier arms: 4 x M2 per arm. Carriages on the rail.
@@ -177,6 +177,43 @@ def _rounded_box(x0, x1, y0, y1, z0, z1, r):
     return extrude(plan, z1 - z0, dir=(0, 0, 1))
 
 
+def _carrier_seats():
+    """Motor front face: 8 x M3 cap screws (the motor is clocked by MOTOR_ANGLE), heads sunk F.M3.sink below the ring's top."""
+    c, sn = math.cos(math.radians(MOTOR_ANGLE)), math.sin(math.radians(MOTOR_ANGLE))
+    return [F.seat((c * mx - sn * my, sn * mx + c * my, Z_RING - F.M3.sink), (0, 0, 1)) for mx, my in E.STATOR_FRONT_MOUNT_HOLES_XY]
+
+
+def _rail_seats():
+    """Rail screws (M2) into the carrier's two arms: heads in the rail's own counterbores. The rail's holes over the gap between the arms stay empty."""
+    z = Z_SEAT + G.RAIL_H - G.RAIL_CBORE_H
+    return [F.seat((x, 0, z), (0, 0, 1)) for x in G.rail_hole_xs(RAIL_L) if abs(x) > X_ARM_UP + 2]
+
+
+def _crank_rotor_seats():
+    """Rotor: 3 x M4 into 3 of its 6 holes, heads sunk in the crank's top with M4_UNDER_HEAD under them (crank's own frame)."""
+    return [F.seat((*E.ROTOR_MOUNT_HOLES_XY[k], M4_UNDER_HEAD), (0, 0, 1)) for k in M4_USED]
+
+
+def _crank_pin_seats():
+    """The two crank pins (A on +X, B on -X; crank's own frame): M3 down through the rod eye's two bearings, head on the upper one's inner ring at the rod's top."""
+    return [F.seat((s * CRANK_R, 0, Z_ROD1), (0, 0, 1)) for s in (1, -1)]
+
+
+def _carriage_seats():
+    """Jaw block to its carriage: 4 x M2, heads sunk CARRIAGE_HEAD_SINK into the block's top (jaw's frame)."""
+    return [F.seat((x, y, Z_BLOCK1 - CARRIAGE_HEAD_SINK), (0, 0, 1)) for x, y in G.CAR_HOLES_XY]
+
+
+def _finger_seats():
+    """Finger to jaw block: 4 x M3, heads on the finger's foot (jaw's frame)."""
+    return [F.seat((x, y, Z_BLOCK1 + FINGER_SEAT), (0, 0, 1)) for x, y in FINGER_XY]
+
+
+def _rod_pin_seat():
+    """Jaw end of the rod: M3 down through the block and the rod eye, head sunk F.M3.sink into the block's top, under the finger (jaw's frame)."""
+    return F.seat((0, -PIN_Y, Z_BLOCK1 - F.M3.sink), (0, 0, 1))
+
+
 def carrier():
     """Ring on the motor's front face + two arms carrying the rail."""
     x_fair = 45.0  # the ring fairs into the arms out to here
@@ -193,14 +230,10 @@ def carrier():
     for turn in (0, 180):
         part = part + Rot(0, 0, turn) * _open_stop()
     part = part - _cyl(R_BORE, -1, Z_RING + 1)
-    c, sn = math.cos(math.radians(MOTOR_ANGLE)), math.sin(math.radians(MOTOR_ANGLE))
-    for mx, my in E.STATOR_FRONT_MOUNT_HOLES_XY:  # 8 x M3 cap screws, heads sunk flush; the motor is clocked
-        x, y = c * mx - sn * my, sn * mx + c * my
-        part = part - _cyl(F.M3.clear_d / 2, -1, Z_RING + 1, x, y)
-        part = part - _cyl(F.M3.cbore_d / 2, Z_RING - F.M3.sink, Z_RING + 1, x, y)
-    for x in G.rail_hole_xs(RAIL_L):  # rail screws
-        if abs(x) > X_ARM_UP + 2:
-            part = part - _cyl(F.M2.clear_d / 2 - 0.2, -1, Z_SEAT + 1, x, 0)
+    for st in _carrier_seats():  # 8 x M3 cap screws: hole to 1 mm below the ring, counterbore to 1 mm above it
+        part = part - st * F.clearance(F.M3, Z_RING - F.M3.sink + 1) - st * F.counterbore(F.M3)
+    for st in _rail_seats():  # rail screws: 2.0 mm holes the M2 screws cut their own thread in
+        part = part - _cyl(F.M2.clear_d / 2 - 0.2, -1, Z_SEAT + 1, st.position.X, 0)
     for sx in (-1, 1):  # grooves the TPU end covers snap into
         for sy in (-1, 1):
             part = part - _cyl(SNAP_R, -1, Z_SEAT + 1, sx * SNAP_X, sy * ARM_HALF_W)
@@ -249,15 +282,14 @@ def crank():
     """On the rotor. Built with the pins on the X axis; turn it with Rot(0, 0, angle)."""
     part = _cyl(E.ROTOR_FLANGE_RADIUS, 0, Z_CRANK1)
     part = part + _box(-CRANK_R, CRANK_R, -BAR_HALF_W, BAR_HALF_W, Z_CRANK0, Z_CRANK1)
-    for s in (-1, 1):
-        part = part + _cyl(EYE_R, Z_CRANK0, Z_CRANK1, s * CRANK_R)
-        part = part + _cyl(2.4, Z_CRANK1, Z_ROD0 - 0.2, s * CRANK_R)  # lip under the bearing's inner ring
-        part = part - _cyl(F.M3.clear_d / 2, Z_CRANK0 - 1, Z_ROD0 + 1, s * CRANK_R)
-        part = part - Pos(s * CRANK_R, 0, Z_CRANK0) * Rot(180, 0, 0) * F.nut_pocket(F.M3, NUT_H, above=1.0)  # open underneath
-    for k in M4_USED:
-        x, y = E.ROTOR_MOUNT_HOLES_XY[k]
-        part = part - _cyl(F.M4.clear_d / 2, -1, Z_CRANK1 + 1, x, y)
-        part = part - _cyl(F.M4.cbore_d / 2, M4_UNDER_HEAD, Z_CRANK1 + 1, x, y)
+    for st in _crank_pin_seats():
+        x = st.position.X
+        part = part + _cyl(EYE_R, Z_CRANK0, Z_CRANK1, x)
+        part = part + _cyl(2.4, Z_CRANK1, Z_ROD0 - 0.2, x)  # lip under the bearing's inner ring
+        part = part - _cyl(F.M3.clear_d / 2, Z_CRANK0 - 1, Z_ROD0 + 1, x)
+        part = part - Pos(x, 0, Z_CRANK0) * Rot(180, 0, 0) * F.nut_pocket(F.M3, NUT_H, above=1.0)  # open underneath
+    for st in _crank_rotor_seats():  # hole to 1 mm below the crank, head recess to 1 mm above it
+        part = part - st * F.clearance(F.M4, M4_UNDER_HEAD + 1) - st * F.counterbore(F.M4, sink=Z_CRANK1 - M4_UNDER_HEAD)
     for x, y in E.ROTOR_DOWEL_PINS_XY:
         part = part - _cyl(E.ROTOR_DOWEL_SLIP_BORE_D / 2, -1, 3.6, x, y)
     return part
@@ -279,13 +311,12 @@ def jaw_block():
     half_car = G.CAR_W / 2 + 0.25
     part = part - _box(-20, 20, -half_car, BLOCK_HALF_W + 1, Z_BLOCK0 - 1, Z_CAR_TOP)  # sits on the carriage
     part = part - _box(-20, 20, half_car, BLOCK_HALF_W + 1, Z_BLOCK0 - 1, Z_BLOCK_THIN)
-    for x, y in G.CAR_HOLES_XY:  # 4 x M2 into the carriage, heads sunk
-        part = part - _cyl(F.M2.clear_d / 2, Z_BLOCK0 - 1, Z_BLOCK1 + 1, x, y)
-        part = part - _cyl(F.M2.cbore_d / 2, Z_BLOCK1 - CARRIAGE_HEAD_SINK, Z_BLOCK1 + 1, x, y)
-    for x, y in FINGER_XY:
-        part = part - _cyl(F.M3.clear_d / 2, Z_BLOCK0 - 1, Z_BLOCK1 + 1, x, y)
-    part = part - _cyl(F.M3.clear_d / 2, Z_BLOCK0 - 1, Z_BLOCK1 + 1, 0, -PIN_Y)  # rod pin, head sunk under the finger
-    part = part - _cyl(F.M3.cbore_d / 2, Z_BLOCK1 - F.M3.sink, Z_BLOCK1 + 1, 0, -PIN_Y)
+    for st in _carriage_seats():  # 4 x M2 into the carriage, heads sunk: hole to 1 mm below the block, recess to 1 mm above it
+        part = part - st * F.clearance(F.M2, Z_BLOCK1 - CARRIAGE_HEAD_SINK - Z_BLOCK0 + 1) - st * F.counterbore(F.M2, sink=CARRIAGE_HEAD_SINK)
+    for st in _finger_seats():  # the finger's four screws: plain holes right through the block
+        part = part - _cyl(F.M3.clear_d / 2, Z_BLOCK0 - 1, Z_BLOCK1 + 1, st.position.X, st.position.Y)
+    st = _rod_pin_seat()  # rod pin, head sunk under the finger
+    part = part - st * F.clearance(F.M3, Z_BLOCK1 - F.M3.sink - Z_BLOCK0 + 1) - st * F.counterbore(F.M3)
     return part
 
 
@@ -311,11 +342,11 @@ def finger(length: float = FINGER_L):
     part = wedge & _box(-99, 99, -FINGER_SPINE_HW, FINGER_SPINE_HW, z0, top)  # core
     part = part + (wedge & _box(-99, FINGER_WING_X, -hw, hw, z0, top))  # face plate
     part = part + (wedge & _box(-99, 99, -hw, hw, z0, zf))  # foot
-    for x, y in FINGER_XY:
+    for (x, y), st in zip(FINGER_XY, _finger_seats()):
         if x < 0:  # front screws: one fillet between the face plate's back and the core's side, centred on the screw
             y0, y1 = sorted((math.copysign(FINGER_SPINE_HW, y), y))
             part = part + ((_box(FINGER_WING_X, x, y0, y1, zf, top) - _cyl(FINGER_HEAD_R, z0, top + 1, x, y)) & wedge)
-        part = part - _cyl(F.M3.clear_d / 2, z0 - 1, zf + 1, x, y)
+        part = part - st * F.clearance(F.M3, FINGER_SEAT + 1)  # through the foot, 1 mm past each face
     part = part - _box(x_in - 1, x_in + PAD_SINK, -hw - 1, hw + 1, top - PAD_H - PAD_FIT, top + 1)
     return part
 
@@ -329,26 +360,53 @@ def pad():
 
 def parts(opening: float = P.GRIP_DEFAULT_OPEN) -> list:
     """All parts for a given opening between the gripping faces, as (label, solid, colour)."""
+    crank_at, jaws = _placements(opening)
+    rail_at = Pos(0, 0, Z_SEAT)
+    out = [
+        ("grip_carrier", carrier(), "SteelBlue"),
+        ("grip_crank", crank_at * crank(), "Tomato"),
+        ("mgn7_rail", rail_at * G.mgn7_rail(RAIL_L), "Silver"),
+    ]
+    for name, turn, rod_at, jaw_at in jaws:
+        out += [
+            (f"grip_rod_{name}", rod_at * rod(), "Goldenrod"),
+            (f"mgn7c_carriage_{name}", jaw_at * rail_at * G.mgn7c_carriage(), "DarkGray"),
+            (f"grip_jaw_block_{name}", jaw_at * jaw_block(), "SeaGreen"),
+            (f"grip_finger_{name}", jaw_at * finger(), "MediumPurple"),
+            (f"grip_pad_{name}", jaw_at * pad(), "FireBrick"),
+            (f"grip_end_cover_{name}", turn * end_cover(), "Orange"),
+        ]
+    return out
+
+
+def joints(opening: float = P.GRIP_DEFAULT_OPEN) -> list:
+    """Every screw of parts(opening), in its frame. The M2 screws and the fingers' screws are 'free:': the code gives neither their length nor what they thread into."""
+    crank_at, jaws = _placements(opening)
+    out = [
+        F.Joint("carrier_stator", F.M3, 6, tuple(_carrier_seats()), "thread:el05 stator_front", "grip_carrier"),
+        F.Joint("crank_rotor", F.M4, 8, tuple(crank_at * st for st in _crank_rotor_seats()), "thread:el05 rotor", "grip_crank"),
+        F.Joint("rail", F.M2, F.LENGTH_UNKNOWN, tuple(_rail_seats()), "free:thread the screw cuts in the carrier arm's 2.0 mm hole; length not in the code", "mgn7_rail"),
+    ]
+    pin_grip = Z_ROD1 - (Z_CRANK0 + NUT_H)  # rod and lip, down to the nut in its pocket under the crank
+    rod_pin = _rod_pin_seat()
+    for (name, turn, rod_at, jaw_at), pin in zip(jaws, _crank_pin_seats()):
+        out += [
+            F.Joint(f"crank_rod_{name}", F.M3, 12, (crank_at * pin,), "nut", f"bought:683ZZ inner ring in grip_rod_{name}", pin_grip),
+            F.Joint(f"rod_pin_{name}", F.M3, 18, (jaw_at * rod_pin,), "nut", f"grip_jaw_block_{name}", rod_pin.position.Z - Z_ROD0),  # nut under the rod eye, on the lower bearing's inner ring
+            F.Joint(f"carriage_{name}", F.M2, F.LENGTH_UNKNOWN, tuple(jaw_at * st for st in _carriage_seats()), "free:MGN7C carriage's threads (2.5 deep in lib, from memory); length not in the code", f"grip_jaw_block_{name}"),
+            F.Joint(f"finger_{name}", F.M3, F.LENGTH_UNKNOWN, tuple(jaw_at * st for st in _finger_seats()), "free:plain 3.1 mm holes through the jaw block; the code has no nut pocket, insert or thread for them", f"grip_finger_{name}"),
+        ]
+    return out
+
+
+def _placements(opening):
+    """Where parts() puts the moving parts at a given opening: the crank's placement, and per jaw (name, turn, rod's placement, jaw's placement)."""
     phi = phi_at(opening)
     s = stroke_at(phi)
     p = math.radians(phi)
     pin = (CRANK_R * math.cos(p), -CRANK_R * math.sin(p))  # crank pin A
     jaw_pin = (CAR_X0 + s, -PIN_Y)
     rod_angle = math.degrees(math.atan2(jaw_pin[1] - pin[1], jaw_pin[0] - pin[0]))
-    rail_at = Pos(0, 0, Z_SEAT)
-    out = [
-        ("grip_carrier", carrier(), "SteelBlue"),
-        ("grip_crank", Rot(0, 0, -phi) * crank(), "Tomato"),
-        ("mgn7_rail", rail_at * G.mgn7_rail(RAIL_L), "Silver"),
-    ]
     jaw_at = Pos(CAR_X0 + s, 0, 0)
-    for name, turn in (("a", Rot(0, 0, 0)), ("b", Rot(0, 0, 180))):
-        out += [
-            (f"grip_rod_{name}", turn * Pos(pin[0], pin[1], 0) * Rot(0, 0, rod_angle) * rod(), "Goldenrod"),
-            (f"mgn7c_carriage_{name}", turn * jaw_at * rail_at * G.mgn7c_carriage(), "DarkGray"),
-            (f"grip_jaw_block_{name}", turn * jaw_at * jaw_block(), "SeaGreen"),
-            (f"grip_finger_{name}", turn * jaw_at * finger(), "MediumPurple"),
-            (f"grip_pad_{name}", turn * jaw_at * pad(), "FireBrick"),
-            (f"grip_end_cover_{name}", turn * end_cover(), "Orange"),
-        ]
-    return out
+    turns = (("a", Rot(0, 0, 0)), ("b", Rot(0, 0, 180)))
+    return Rot(0, 0, -phi), [(name, turn, turn * Pos(pin[0], pin[1], 0) * Rot(0, 0, rod_angle), turn * jaw_at) for name, turn in turns]
