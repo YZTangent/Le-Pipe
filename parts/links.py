@@ -70,7 +70,7 @@ BODY_SCREW_X = 16.0  # was 12.6; head 2.6 mm from the edge of the 43 mm flat fac
 # pocket from inside the body. No heat-set inserts.
 # Every screw hole, head counterbore, nut pocket and insert bore takes its size from fasteners.py (owner, 2026-12-04:
 # M3 holes 3.1, heads 5.8; M4 holes 4.1, heads 7.2; insert bores 3.8). Nut pocket: F.M3.nut_af across flats, F.M3.nut_h deep.
-# x = 12.6: beside the dovetail's socket, 1.54 mm of body between them (dovetail_check wants 1.5) (was 13.5, and 11 before that; owner,
+# x = 12.6: beside the dovetail's socket, 1.69 mm of body between them with 3.1 mm holes (1.54 with 3.4; dovetail_check wants 1.5) (was 13.5, and 11 before that; owner,
 # 2026-11-24: moved in so the flush cap heads keep 1.5 mm of wall at the 34 mm foot's edge). 7.5 from the seat's
 # ends (was 6): the nut then clears the body's end wall.
 SCREW_X, SCREW_END = 12.6, 7.5
