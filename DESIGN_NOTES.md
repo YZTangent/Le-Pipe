@@ -781,6 +781,81 @@ commit 60eb749.
     146 ok, dovetail_check 0 failures, j4_elbow_check 0 overlapping pairs, roll_check, elbow_housing_mass. Not
     rerun: arm.py's clash list, loads (loads.txt is for the 6 mm plate), the others.
   - Not done: j5_fit, j6_sweep, d405 checks; renders/, README, exports/.
+- 2026-12-04, one fastener table, every screw declared, BOM checked in code (owner; branch fasteners on main c70de15,
+  docs/changes/2026-12-04-fasteners-requirement.md and -plan.md):
+  - Owner: "unify the bore sizes"; screw lengths "checkable/verifiable that they fit". Owner's sizes: M3 hole 3.1,
+    M4 hole 4.1, M3 cap-head counterbore 5.8, M4 7.2 (one each, no tight or loose variants); M3 heat-set inserts 4.0
+    outside, bore 3.8; inserts 3 / 5 / 8 mm long; screws 6 / 8 / 10 / 12 / 18 mm long. Not the owner's: counterbore
+    depths 3.2 / 4.2, nut pocket 5.7 x 3.0, insert bore = length + 0.5 with a 0.5 mm lead-in, engagement wanted 3 mm
+    (M3) / 4 mm (M4), 0.3 mm from tip to the bottom of a blind hole, the M2 and M5 figures.
+  - `fasteners.py` (top level): the size table, the cutters (clearance, counterbore, insert_bore, nut_pocket), seat()
+    and the Joint record. No part file defines a screw, head, insert or nut size now.
+  - Every screw hole changed: M3 3.4 -> 3.1 (the two pivot sleeves were 3.1 already), M4 4.4 (links, shoulder) and
+    4.5 (gripper, gripper_mech) -> 4.1; M3 head counterbores 6.0 / 5.9 / 6.2 -> 5.8 where they were not 5.8; M4 7.6
+    -> 7.2 in links and shoulder. Pad insert bores 4.05 x 6.2 -> 3.8 x 5.5; pivot clamp bores 4.6 -> 3.8; lid boss
+    bores 4.0 -> 3.8. The crank's two nut pockets are hexes, 5.7 across flats, corners along the bar (were round,
+    6.6 mm), same 2.6 mm depth. The disc's scallops for the ring's screw heads 6.8 -> 6.6 (heads 0.55 mm from the
+    disc, 0.65 before). Positions, depths and sinks as they were. Volumes: every part valid, one solid, +0.04 to
+    +3.8 % (most on the small sleeves and spacers).
+  - Insert sites, plastic along the bore probed from the mouth (at the bore's edge / on its axis), longest of 8 / 5 / 3
+    whose bore (length + 0.5) does not break through:
+    - lid bosses, 6 per body: 12.6 / 15.9 mm -> 8 mm insert, bore 8.5 (was a plain 8.0 bore: 0.5 deeper, lead-in added).
+    - upper-arm pivot plates (J2, J3), 1 each, from the floor of the ring's recess: 5.35 mm to the motor cup -> 3 mm
+      insert, blind bore 3.5 (1.85 left; was a through bore). A 5 mm insert needs 5.5; an 8 mm one 8.5 plus a floor:
+      at least 3.2 mm more plate there.
+    - J5 bracket's pivot boss, 1: 8.5 mm of boss and wall -> 5 mm insert, blind bore 5.5 (3.0 left; was a through
+      bore). An 8 mm insert's bore is the whole 8.5: the boss would have to be longer by the floor wanted.
+    - accessory pads, 12: the 8 over the gripper motor's barrel have 8.0 / 9.0 mm -> 5 mm, bore 5.5 (2.5 left at the
+      edge); the 4 in the ring's own row have 12.95 mm and could take 8 mm, left at 5 like the rest. For 8 mm in all
+      twelve the pad face would move out by 0.5 mm plus the floor wanted.
+  - Declared screws (`*_joints()` beside each `*_parts()`, placed by arm.build_joints; holes are cut at the same seats):
+    42 groups, 182 screws. Lengths by the rule: shortest of the owner's five with enough engagement that stops 0.3
+    short of the bottom; thread depth = the smallest figure the lib gives for the hole.
+  - Sites where none of the five lengths fits (declared with the nearest; checks/fastener_check.py fails on each;
+    nothing was resized):
+    - J2 rotor (6 x M4 through the fork wall and spacer) and J3 rotor (6 x M4 through the housing's cheek and spacer):
+      grip 9.75, thread 4.8 (STEP; drawing 5.0): needs 13.75 to 14.25 long. Declared M4x12: 2.25 mm engaged.
+    - RS10P stator at J2 and J3 (6 x M4 each): grip 1.75 (the cup leaves 1.75 mm of plate under the heads), thread 4.5
+      (drawing; STEP 5.2): needs 5.75 to 5.95. Declared M4x6: 4.25 engaged, 0.25 from the drawing's bottom.
+    - J4 rotor (6 x M3 through the 8 mm end plate and spacer): grip 12.8, thread 5.0 (maker's limit; STEP 5.8): needs
+      15.8 to 17.5. Declared M3x18: 5.2 engaged.
+    - J5 rear cap (4 x M3): grip 3.8, thread 3.9: needs 6.8 to 7.4. Declared M3x6: 2.2 engaged (M3x8 would bottom).
+    - J6 rear cap (4 x M3 through the carrier's bridge): grip 2.8, thread 1.7 in the STEP (the datasheet says 8.0; the
+      1.7 may be a counterbore): by 1.7 no screw of 6 mm or more fits. Declared M3x6: 3.2 engaged.
+    - gripper motor's rear cap (4 x M3 through the ring): grip 6.8, same hole. Declared M3x8: 1.2 engaged.
+    - EL05 rotors at J6 and the gripper (3 x M4 each): grip 5.5, thread 2.8. Declared M4x8, as the comments had it:
+      2.5 engaged, 0.3 from the bottom. It fails only because the rule asks at once for the whole 2.8 and for 0.3
+      short of it; the same holds for any thread shallower than the engagement asked (the 1.7 mm one above).
+  - Lengths against the comments: J1 stator M3x6, J1 rotor M3x18, D405 plate M3x10: agree, pass. Gripper carrier: the
+    comment said M3x8 (5.1 into a 4.8 thread; 6.0 by the manual), the rule gives M3x6 (3.1), which passes; comment
+    corrected.
+  - Not declared with a length ('free:', listed in the BOM as not checked): base to board (4 x M5), camera (2 x M3),
+    rail (8 x M2), carriages (4 x M2 each), fingers (4 x M3 each: the jaw block has plain 3.1 mm holes, the code has
+    no nut pocket, insert or thread for them). Not drawn: the washer under each upper-arm pivot screw (M3x12 into
+    the 3 mm insert leaves 0.3 mm to the bore's bottom without it), the 683ZZ bearings the crank-pin heads bear on.
+  - Not taken from the table, still in their part files: shoulder.CAP_ACCESS_R 3.4, shoulder.FLANGE_HOLE_R 2.75 (M5),
+    d405_mount.CUP_HOLE_R 1.6 (reference mesh), d405_mount.DRIVER_R 3.0, gripper_mech.FINGER_HEAD_R 3.0; depths kept
+    by name: shoulder.ROTOR_HEAD_SINK 3.5, wrist.J5_STATOR_SINK 3.5, wrist.SLEEVE_HEAD_H 3.0,
+    gripper_mech.CARRIAGE_HEAD_SINK 2.5, gripper_mech.NUT_H 2.6, both M4_UNDER_HEAD 5.5, gripper.NUT_T, NUT_HALF_H.
+  - Found on the way: checks/skeleton_check.txt and checks/loads.txt as committed on c70de15 did not match what its
+    own code writes (forearm body 140.5 against 138.5; payload at reach 0.77 against 0.76 kg): both were older than
+    the 8 mm J4 end plate. Regenerated here.
+  - Checked, on the final code: checks/fastener_check.py (new; head, shank, thread / insert / nut for every declared
+    screw at home, the gripper's moving screws again with the jaws open, the twelve pad bores, a grep of parts/ for
+    sizes; writes exports/bom_fasteners.txt): 278 ok, FAILURES: 11, all of them the thread engagements listed above
+    (10 groups; the crank's fails open and closed). No head, shank, nut or insert line fails. Three wrong
+    declarations tried and removed: J1 stator as M3x12 (fails: tip 5.2 mm past the bottom), J5 stator as M3x6
+    (fails: 1.5 mm engaged), J1 rotor counterbore cut 5.0 mm (fails: head overlaps turret_fork 12.4 mm3).
+    arm.py 0 clashes in 8 poses. body_check 146 ok, 0 failures. dovetail_check 64 ok, 0 failures (wall beside the
+    J4 cup's socket 1.69, was 1.54). j4_elbow_check 0 overlapping pairs. j6_sweep_check 0 clashes. assembly_check,
+    d405_check, elbow_housing_mass, j5_fit_check, joint_check, loads, rest_contact, roll_check run, exit 0.
+    loads: moving mass 3163 g (3160 on c70de15's code), payload at reach 0.76 kg. roll_check at q6 = 90: the rotor
+    pins' overlap with the disc 99.0 mm3 (93.8). BOM: 152 screws by size and length (M3x6 48, x8 11, x10 4, x12 20,
+    x18 39; M4x6 12, x8 6, x12 12), 30 of undeclared length, 27 inserts (3 mm 2, 5 mm 13, 8 mm 12), 39 M3 nuts.
+  - Not done: renders/, README, exports/ (only exports/bom_fasteners.txt is new); the owner's decision on the sites
+    above; strength of any joint. Comments whose figures were not re-derived: links.BODY_SCREW_X ("head 2.6 mm from
+    the edge of the 43 mm flat face"), gripper.PAD_EDGE_R ("1.9 mm of plastic stays round the insert bores"), the
+    "7 mm thick at the clamp screw's insert" under Open below (5.35 mm from the ring's recess to the motor cup).
 
 - 2026-12-04 .. 06, rack-and-pinion gripper (owner: "prototype an alternative rack and pinion based gripper ... as low
   profile as we can, make the rack and the current slider block a unified piece, and the gripper finger itself bolt
