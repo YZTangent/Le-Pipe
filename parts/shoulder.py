@@ -53,7 +53,7 @@ POCKET_R = P.THRUST_POCKET_D / 2.0  # 26.05
 # 1.5 mm of the 2 mm cage.
 POCKET_DEPTH = P.THRUST_STACK - P.RUN_CLEAR  # 2.5
 STATOR_SCREW_CIRCLE = 25.0  # J1 front face: 6 x M3 on a 50 mm circle, under the lower washer
-CAP_HEAD_R, CAP_HEAD_SINK = F.M3.cbore_d / 2, F.M3.sink  # M3 cap heads (5.5 x 3) in counterbores, 0.2 below the pocket floor (as at J4)
+# Their M3 cap heads (5.5 x 3) sit in counterbores F.M3.sink deep, 0.2 below the pocket floor (as at J4). Sizes: fasteners.py.
 CAP_ACCESS_R = 3.4  # the screws sit 1 mm inside the pocket's wall: a scallop in the rim above each head
 WINDOW_W = 20.0  # plug window
 WINDOW_TOP = P.J1_STATOR_Z - 33.1  # 21.0 above the table (plugs sit at 5.9 .. 13.6)
@@ -88,8 +88,6 @@ FORK_OUT_CHAMFER = 4.0
 Z_ROTOR = -(P.J2_AXIS_Z - P.J1_ROTOR_Z)  # -61.2, J1 rotor face
 Z_FLOOR0 = Z_ROTOR + P.J1_SPACER_T  # -54.7, underside of the fork = top of the upper washer
 Z_FLOOR1 = Z_FLOOR0 + P.TURRET_FLOOR_T  # -45.7: J2's plug swings clear of it (no trough)
-M4_R, M4_HEAD_R, M4_HEAD_SINK = 2.2, 3.8, 4.2
-M3_HEAD_R = 3.0
 ROTOR_HEAD_SINK = 3.5  # J1 rotor screws: 5.5 mm of floor under the head + 8 mm spacer, M3x18 goes 4.5 mm into the rotor (limit 5)
 SPACER_SHORT = W.SPACER_SHORT  # 0.3: the screws pull the drive wall in by this much
 SPACER_R = 17.0  # as the other rotor spacers
@@ -120,7 +118,7 @@ def base_sleeve():
         part = part - Pos(s * (CUP_R_IN + CUP_WALL / 2), 0, WINDOW_TOP / 2 - 0.5) * Box(CUP_WALL + 4, WINDOW_W, WINDOW_TOP + 1)
     for x, y in _ring(6, STATOR_SCREW_CIRCLE, 0):  # J1 front face: 6 x M3 cap screws, heads in counterbores under the lower washer
         part = part - Pos(x, y, (z_face + z_seat) / 2) * Cylinder(F.M3.clear_d / 2, P.J1_SEAT_T + 2)
-        part = part - Pos(x, y, 0) * K._cyl_z(CAP_HEAD_R, z_seat - CAP_HEAD_SINK, z_seat + 0.5)
+        part = part - Pos(x, y, 0) * K._cyl_z(F.M3.cbore_d / 2, z_seat - F.M3.sink, z_seat + 0.5)
         part = part - Pos(x, y, (z_seat + z_rim) / 2 + 0.5) * Cylinder(CAP_ACCESS_R, POCKET_DEPTH + 1)
     for xs, y in zip(FOOT_ROW_X, FOOT_ROW_Y):  # M4 cap screws into the profile's slots
         for x in xs:
@@ -261,10 +259,10 @@ def turret_fork(stops: bool = True, arch: str = None):
         part = part & (Pos(0, 0, Z_FLOOR0 - 1) * extrude(RectangleRounded(2 * STOP_X_OUT, 2 * y_out, STOP_CORNER_R), 200))
     for x, y in _ring(6, 13.5, 30):  # J1 rotor: 6 x M3 on a 27 mm circle, heads sunk 1 mm below the floor
         part = part - Pos(x, y, (Z_FLOOR0 + Z_FLOOR1) / 2) * Cylinder(F.M3.clear_d / 2, P.TURRET_FLOOR_T + 2)
-        part = part - Pos(x, y, Z_FLOOR1 - ROTOR_HEAD_SINK / 2 + 0.5) * Cylinder(M3_HEAD_R, ROTOR_HEAD_SINK + 1)
+        part = part - Pos(x, y, Z_FLOOR1 - ROTOR_HEAD_SINK / 2 + 0.5) * Cylinder(F.M3.cbore_d / 2, ROTOR_HEAD_SINK + 1)
     for x, z in _ring(6, 13.5, 30):  # J2 rotor: 6 long M4 through the -Y wall and the loose disc, heads sunk outside
-        part = part - K._cyl_y(M4_R, -FORK_IN + 1, -y_out - 1, x, z)
-        part = part - K._cyl_y(M4_HEAD_R, -y_out + M4_HEAD_SINK, -y_out - 1, x, z)
+        part = part - K._cyl_y(F.M4.clear_d / 2, -FORK_IN + 1, -y_out - 1, x, z)
+        part = part - K._cyl_y(F.M4.cbore_d / 2, -y_out + F.M4.sink, -y_out - 1, x, z)
     return K.b608_seat(part, 0.0, 0.0, y_out)  # 608 in the +Y wall
 
 
@@ -274,7 +272,7 @@ def j2_spacer():
     y_end = -FORK_IN + SPACER_SHORT
     part = K._cyl_y(17.0, y_rotor, y_end)
     for x, z in _ring(6, 13.5, 30):
-        part = part - K._cyl_y(M4_R, y_rotor + 1, y_end - 1, x, z)
+        part = part - K._cyl_y(F.M4.clear_d / 2, y_rotor + 1, y_end - 1, x, z)
     return part
 
 
