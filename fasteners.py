@@ -1,0 +1,88 @@
+"""Fastener table for the whole arm: one size per hole, the cutters that make them, and the record of each screw.
+Owner, 2026-12-04: M3 clearance 3.1, M4 clearance 4.1, M3 cap-head counterbore 5.8, M4 7.2; M3 heat-set inserts are
+4.0 mm outside, bore 3.8; inserts 3 / 5 / 8 mm long; screws 6 / 8 / 10 / 12 / 18 mm long.
+No part file may define a screw, head, insert or nut dimension of its own (checks/fastener_check.py greps for it).
+"""
+from dataclasses import dataclass
+import math
+
+from build123d import Cone, Cylinder, Location, Pos, RegularPolygon, extrude
+
+SCREW_LENGTHS = (6, 8, 10, 12, 18)  # owner
+INSERT_LENGTHS = (3, 5, 8)  # owner
+
+
+@dataclass(frozen=True)
+class Size:
+    name: str
+    d: float  # thread, nominal
+    clear_d: float  # through hole
+    head_d: float  # cap head, as bought
+    head_h: float
+    cbore_d: float  # counterbore for that head
+    sink: float  # counterbore depth: head_h + 0.2, head just below the face
+    nut_af: float  # pocket for a hex nut, across flats (0: no nut of this size in the arm)
+    nut_h: float  # pocket depth
+    min_engage: float  # thread a screw must be in (not the owner's; nothing calculated)
+
+
+M3 = Size("M3", 3.0, 3.1, 5.5, 3.0, 5.8, 3.2, 5.7, 3.0, 3.0)
+M4 = Size("M4", 4.0, 4.1, 7.0, 4.0, 7.2, 4.2, 0.0, 0.0, 4.0)
+# M2 (rail and carriage screws): figures moved from parts/gripper_mech.py unchanged; the owner named M3 and M4 only.
+M2 = Size("M2", 2.0, 2.4, 3.8, 2.0, 4.4, 2.2, 0.0, 0.0, 2.0)
+
+INSERT_M3_OD = 4.0  # owner
+INSERT_M3_BORE_D = 3.8  # owner
+INSERT_EXTRA = 0.5  # bore is this much deeper than the insert
+INSERT_LEAD = 0.5  # 45 deg lead-in at the mouth
+
+
+def clearance(size: Size, depth: float):
+    """Through hole from the seat (z = 0) down to z = -depth, and 1 mm above the seat."""
+    return Pos(0, 0, (1 - depth) / 2) * Cylinder(size.clear_d / 2, depth + 1)
+
+
+def counterbore(size: Size, above: float = 1.0, sink: float = None):
+    """Room for the cap head: from the seat (z = 0) up `sink` (the face the head is sunk from) and `above` beyond it."""
+    h = (size.sink if sink is None else sink) + above
+    return Pos(0, 0, h / 2) * Cylinder(size.cbore_d / 2, h)
+
+
+def insert_bore(length: int, through: float = 0.0):
+    """Bore for an M3 heat-set insert `length` long, pressed in along -Z from a face at z = 0. `through` > 0 adds a
+    screw clearance hole on to z = -through, so a long screw passes instead of bottoming."""
+    assert length in INSERT_LENGTHS, length
+    r, depth, lead = INSERT_M3_BORE_D / 2, length + INSERT_EXTRA, INSERT_LEAD
+    tool = Pos(0, 0, -depth / 2) * Cylinder(r, depth)
+    tool = tool + Pos(0, 0, -lead / 2) * Cone(r, r + lead, lead) + Pos(0, 0, 0.5) * Cylinder(r + lead, 1.0)
+    if through > depth:
+        tool = tool + Pos(0, 0, -(depth + through) / 2) * Cylinder(M3.clear_d / 2, through - depth + 0.2)
+    return tool
+
+
+def nut_pocket(size: Size, depth: float = None, above: float = 0.0):
+    """Hex pocket, flats along X, from z = 0 down `depth` (default size.nut_h) and `above` over the face."""
+    depth = size.nut_h if depth is None else depth
+    return Pos(0, 0, -depth) * extrude(RegularPolygon(size.nut_af / math.sqrt(3), 6), depth + above)
+
+
+@dataclass(frozen=True)
+class Joint:
+    """One group of identical screws. seats: Locations in the frame of the part list that owns the head; origin on
+    the face the head's underside bears on, +Z out through the head (the screw runs along -Z).
+    into: 'insert:<length>' | 'nut' | 'thread:<what>' | 'free:<reason>' (not checked for engagement, reason shown in the BOM)."""
+    name: str
+    size: Size
+    length: int
+    seats: tuple
+    into: str
+    head_part: str  # label of the printed part the head sits in
+
+    def at(self, frame: Location) -> "Joint":
+        return Joint(self.name, self.size, self.length, tuple(frame * s for s in self.seats), self.into, self.head_part)
+
+    def head(self):
+        return Pos(0, 0, self.size.head_h / 2) * Cylinder(self.size.head_d / 2, self.size.head_h)
+
+    def shank(self):
+        return Pos(0, 0, -self.length / 2) * Cylinder(self.size.d / 2, self.length)
