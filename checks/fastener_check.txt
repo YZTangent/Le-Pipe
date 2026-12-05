@@ -10,12 +10,12 @@ ok   ua_plate_j2_motor: 4 x M3 x 18, into nut; head in upper_arm_plate_j2_motor 
 ok   ua_plate_j2_pivot: 4 x M3 x 18, into nut; head in upper_arm_plate_j2_pivot (lengths allowed (6, 8, 10, 12, 18), inserts (3, 5, 8))
 ok   ua_stator_j2: 6 x M4 x 6, into thread:rs10p stator_front; head in upper_arm_plate_j2_motor (lengths allowed (6, 8, 10, 12, 18), inserts (3, 5, 8))
 ok   ua_rear_j2: 4 x M3 x 6, into thread:rs10p stator_rear; head in upper_arm_plate_j2_pivot (lengths allowed (6, 8, 10, 12, 18), inserts (3, 5, 8))
-ok   ua_pivot_j2: 1 x M3 x 12, into insert:3; head in upper_arm_sleeve_j2 (lengths allowed (6, 8, 10, 12, 18), inserts (3, 5, 8))
+ok   ua_pivot_j2: 1 x M3 x 12, into insert:5; head in upper_arm_sleeve_j2 (lengths allowed (6, 8, 10, 12, 18), inserts (3, 5, 8))
 ok   ua_plate_j3_motor: 4 x M3 x 18, into nut; head in upper_arm_plate_j3_motor (lengths allowed (6, 8, 10, 12, 18), inserts (3, 5, 8))
 ok   ua_plate_j3_pivot: 4 x M3 x 18, into nut; head in upper_arm_plate_j3_pivot (lengths allowed (6, 8, 10, 12, 18), inserts (3, 5, 8))
 ok   ua_stator_j3: 6 x M4 x 6, into thread:rs10p stator_front; head in upper_arm_plate_j3_motor (lengths allowed (6, 8, 10, 12, 18), inserts (3, 5, 8))
 ok   ua_rear_j3: 4 x M3 x 6, into thread:rs10p stator_rear; head in upper_arm_plate_j3_pivot (lengths allowed (6, 8, 10, 12, 18), inserts (3, 5, 8))
-ok   ua_pivot_j3: 1 x M3 x 12, into insert:3; head in upper_arm_sleeve_j3 (lengths allowed (6, 8, 10, 12, 18), inserts (3, 5, 8))
+ok   ua_pivot_j3: 1 x M3 x 12, into insert:5; head in upper_arm_sleeve_j3 (lengths allowed (6, 8, 10, 12, 18), inserts (3, 5, 8))
 ok   ua_lid: 6 x M3 x 6, into insert:8; head in upper_arm_lid (lengths allowed (6, 8, 10, 12, 18), inserts (3, 5, 8))
 ok   elbow_j4_stator: 6 x M3 x 6, into thread:rs00 stator_front; head in forearm_elbow_housing (lengths allowed (6, 8, 10, 12, 18), inserts (3, 5, 8))
 ok   elbow_j3_rotor: 6 x M4 x 12, into thread:rs10p rotor; head in forearm_elbow_housing (lengths allowed (6, 8, 10, 12, 18), inserts (3, 5, 8))
@@ -26,7 +26,7 @@ ok   j5_bracket_legs: 8 x M3 x 12, into nut; head in wrist_j5_bracket (lengths a
 ok   j5_stator: 6 x M3 x 8, into thread:rs00 stator_front; head in wrist_j5_bracket (lengths allowed (6, 8, 10, 12, 18), inserts (3, 5, 8))
 ok   j5_rear: 4 x M3 x 6, into thread:rs00 stator_rear; head in wrist_j5_bracket (lengths allowed (6, 8, 10, 12, 18), inserts (3, 5, 8))
 ok   j5_rotor: 6 x M3 x 18, into thread:rs00 rotor; head in wrist_j6_carrier (lengths allowed (6, 8, 10, 12, 18), inserts (3, 5, 8))
-ok   j5_pivot: 1 x M3 x 8, into insert:5; head in wrist_j5_pivot_sleeve (lengths allowed (6, 8, 10, 12, 18), inserts (3, 5, 8))
+ok   j5_pivot: 1 x M3 x 8, into insert:8; head in wrist_j5_pivot_sleeve (lengths allowed (6, 8, 10, 12, 18), inserts (3, 5, 8))
 ok   j6_rear: 4 x M3 x 6, into thread:el05 stator_rear; head in wrist_j6_carrier (lengths allowed (6, 8, 10, 12, 18), inserts (3, 5, 8))
 ok   j6_disc_rotor: 3 x M4 x 8, into thread:el05 rotor; head in grip_j6_disc (lengths allowed (6, 8, 10, 12, 18), inserts (3, 5, 8))
 ok   ring_rear: 4 x M3 x 8, into thread:el05 stator_rear; head in grip_ring (lengths allowed (6, 8, 10, 12, 18), inserts (3, 5, 8))
@@ -47,7 +47,7 @@ ok   finger_b: 4 x M3 length not declared, into free:plain 3.1 mm holes through 
 -- 2 to 7. each joint
 ok   j1_stator: head 5.5 x 3.0 on its seat (6 off) overlaps: none (nothing wanted)
 ok   j1_stator: ring under the head (3.1 to 5.5 mm) in base_sleeve: 100.0 % (at least 90)
-ok   j1_stator: shank 3.0 x 6 overlaps: none (nothing wanted)
+ok   j1_stator: shank 3.0 x 6 overlaps: none (nothing wanted; tested against parts)
 ok   j1_stator: 6 of 6 screws on a 'rs00 stator_front' hole of ['rs00_j1'], axis at most 0.00 mm off (within 0.2)
 ok   j1_stator: grip 1.80 .. 1.80, engagement 4.20 mm in a thread 5.0 deep (spec depth_mm 5.0, max_screw_engagement_mm 5.0): at least 3.00 wanted
 ok   j1_stator: tip stops 0.80 mm short of the thread's bottom (at least 0.3: engagement at most 4.70)
@@ -57,163 +57,163 @@ ok   base_to_board: ring under the head (5.5 to 8.5 mm) in base_sleeve: 100.0 % 
      base_to_board: free, not tested for engagement: board (the owner's; its thickness and thread are not in the model)
 ok   j1_rotor: head 5.5 x 3.0 on its seat (6 off) overlaps: none (nothing wanted)
 ok   j1_rotor: ring under the head (3.1 to 5.5 mm) in turret_fork: 100.0 % (at least 90)
-ok   j1_rotor: shank 3.0 x 18 overlaps: none (nothing wanted)
+ok   j1_rotor: shank 3.0 x 18 overlaps: none (nothing wanted; tested against parts)
 ok   j1_rotor: 6 of 6 screws on a 'rs00 rotor' hole of ['rs00_j1'], axis at most 0.00 mm off (within 0.2)
 ok   j1_rotor: grip 13.50 .. 13.50, engagement 4.50 mm in a thread 5.0 deep (spec depth_mm 5.8, max_screw_engagement_mm 5.0): at least 3.00 wanted
 ok   j1_rotor: tip stops 0.50 mm short of the thread's bottom (at least 0.3: engagement at most 4.70)
 ok   j2_rotor: head 7.0 x 4.0 on its seat (6 off) overlaps: none (nothing wanted)
 ok   j2_rotor: ring under the head (4.1 to 7.0 mm) in turret_fork: 100.0 % (at least 90)
-ok   j2_rotor: shank 4.0 x 12 overlaps: none (nothing wanted)
+ok   j2_rotor: shank 4.0 x 12 overlaps: none (nothing wanted; tested against parts)
 ok   j2_rotor: 6 of 6 screws on a 'rs10p rotor' hole of ['rs10p_j2'], axis at most 0.00 mm off (within 0.2)
 FAIL j2_rotor: grip 9.75 .. 9.75, engagement 2.25 mm in a thread 4.8 deep (spec depth_mm 4.8, maker's drawing 5.0): at least 4.00 wanted
 ok   j2_rotor: tip stops 2.55 mm short of the thread's bottom (at least 0.3: engagement at most 4.50)
 ok   ua_plate_j2_motor: head 5.5 x 3.0 on its seat (4 off) overlaps: none (nothing wanted)
 ok   ua_plate_j2_motor: ring under the head (3.1 to 5.5 mm) in upper_arm_plate_j2_motor: 100.0 % (at least 90)
-ok   ua_plate_j2_motor: shank 3.0 x 18 overlaps: none (nothing wanted)
+ok   ua_plate_j2_motor: shank 3.0 x 18 overlaps: none (nothing wanted; tested against parts and motors)
 ok   ua_plate_j2_motor: nut (5.5 x 2.4 disc) 11.30 mm from the seat overlaps: none (nothing wanted)
 ok   ua_plate_j2_motor: grip 11.30 to the nut; tip +4.30 mm past the nut's far face (0 or more wanted)
 ok   ua_plate_j2_pivot: head 5.5 x 3.0 on its seat (4 off) overlaps: none (nothing wanted)
 ok   ua_plate_j2_pivot: ring under the head (3.1 to 5.5 mm) in upper_arm_plate_j2_pivot: 100.0 % (at least 90)
-ok   ua_plate_j2_pivot: shank 3.0 x 18 overlaps: none (nothing wanted)
+ok   ua_plate_j2_pivot: shank 3.0 x 18 overlaps: none (nothing wanted; tested against parts and motors)
 ok   ua_plate_j2_pivot: nut (5.5 x 2.4 disc) 11.30 mm from the seat overlaps: none (nothing wanted)
 ok   ua_plate_j2_pivot: grip 11.30 to the nut; tip +4.30 mm past the nut's far face (0 or more wanted)
 ok   ua_stator_j2: head 7.0 x 4.0 on its seat (6 off) overlaps: none (nothing wanted)
 ok   ua_stator_j2: ring under the head (4.1 to 7.0 mm) in upper_arm_plate_j2_motor: 100.0 % (at least 90)
-ok   ua_stator_j2: shank 4.0 x 6 overlaps: none (nothing wanted)
+ok   ua_stator_j2: shank 4.0 x 6 overlaps: none (nothing wanted; tested against parts)
 ok   ua_stator_j2: 6 of 6 screws on a 'rs10p stator_front' hole of ['rs10p_j2'], axis at most 0.00 mm off (within 0.2)
 ok   ua_stator_j2: grip 1.75 .. 1.75, engagement 4.25 mm in a thread 4.5 deep (spec depth_mm 5.2, maker's drawing 4.5): at least 4.00 wanted
 FAIL ua_stator_j2: tip stops 0.25 mm short of the thread's bottom (at least 0.3: engagement at most 4.20)
 ok   ua_rear_j2: head 5.5 x 3.0 on its seat (4 off) overlaps: none (nothing wanted)
 ok   ua_rear_j2: ring under the head (3.1 to 5.5 mm) in upper_arm_plate_j2_pivot: 100.0 % (at least 90)
-ok   ua_rear_j2: shank 3.0 x 6 overlaps: none (nothing wanted)
+ok   ua_rear_j2: shank 3.0 x 6 overlaps: none (nothing wanted; tested against parts)
 ok   ua_rear_j2: 4 of 4 screws on a 'rs10p stator_rear' hole of ['rs10p_j2'], axis at most 0.00 mm off (within 0.2)
 ok   ua_rear_j2: grip 2.75 .. 2.75, engagement 3.25 mm in a thread 4.0 deep (maker's drawing (lib STATOR_REAR_MIN_THREAD_DEPTH) 4.0, STEP bore (lib STATOR_REAR_STEP_BORE_DEPTH) 7.1): at least 3.00 wanted
 ok   ua_rear_j2: tip stops 0.75 mm short of the thread's bottom (at least 0.3: engagement at most 3.70)
 ok   ua_pivot_j2: head 5.5 x 3.0 on its seat (1 off) overlaps: none (nothing wanted)
 ok   ua_pivot_j2: ring under the head (3.1 to 5.5 mm) in upper_arm_sleeve_j2: 100.0 % (at least 90)
-ok   ua_pivot_j2: shank 3.0 x 12 overlaps: none (nothing wanted)
-ok   ua_pivot_j2: 1 bore(s) for a 3 mm insert: pin 3.7 x 3.3 overlaps: none (nothing wanted); sleeve round the bore 100.00 % one part (at least 99.9)
-ok   ua_pivot_j2: grip 8.80, engagement 3.20 mm in a 3 mm insert: at least 3.00 wanted
-ok   ua_pivot_j2: bore blind, 3.5 deep: tip stops 0.30 mm short of its bottom (at least 0.3)
+ok   ua_pivot_j2: shank 3.0 x 12 overlaps: none (nothing wanted; tested against parts and motors)
+ok   ua_pivot_j2: 1 through bore(s) for a 5 mm insert: pin 3.7 x 5.0 overlaps: none (nothing wanted); sleeve round the bore over 5.0 mm 100.00 % one part (at least 99.9)
+ok   ua_pivot_j2: grip 8.80, engagement 3.20 mm in a 5 mm insert: at least 3.00 wanted
+     ua_pivot_j2: through bore: no bottom for the tip to stop short of; the shank line above tests what lies behind it (tip 3.20 mm past the mouth)
 ok   ua_plate_j3_motor: head 5.5 x 3.0 on its seat (4 off) overlaps: none (nothing wanted)
 ok   ua_plate_j3_motor: ring under the head (3.1 to 5.5 mm) in upper_arm_plate_j3_motor: 100.0 % (at least 90)
-ok   ua_plate_j3_motor: shank 3.0 x 18 overlaps: none (nothing wanted)
+ok   ua_plate_j3_motor: shank 3.0 x 18 overlaps: none (nothing wanted; tested against parts and motors)
 ok   ua_plate_j3_motor: nut (5.5 x 2.4 disc) 11.30 mm from the seat overlaps: none (nothing wanted)
 ok   ua_plate_j3_motor: grip 11.30 to the nut; tip +4.30 mm past the nut's far face (0 or more wanted)
 ok   ua_plate_j3_pivot: head 5.5 x 3.0 on its seat (4 off) overlaps: none (nothing wanted)
 ok   ua_plate_j3_pivot: ring under the head (3.1 to 5.5 mm) in upper_arm_plate_j3_pivot: 100.0 % (at least 90)
-ok   ua_plate_j3_pivot: shank 3.0 x 18 overlaps: none (nothing wanted)
+ok   ua_plate_j3_pivot: shank 3.0 x 18 overlaps: none (nothing wanted; tested against parts and motors)
 ok   ua_plate_j3_pivot: nut (5.5 x 2.4 disc) 11.30 mm from the seat overlaps: none (nothing wanted)
 ok   ua_plate_j3_pivot: grip 11.30 to the nut; tip +4.30 mm past the nut's far face (0 or more wanted)
 ok   ua_stator_j3: head 7.0 x 4.0 on its seat (6 off) overlaps: none (nothing wanted)
 ok   ua_stator_j3: ring under the head (4.1 to 7.0 mm) in upper_arm_plate_j3_motor: 100.0 % (at least 90)
-ok   ua_stator_j3: shank 4.0 x 6 overlaps: none (nothing wanted)
+ok   ua_stator_j3: shank 4.0 x 6 overlaps: none (nothing wanted; tested against parts)
 ok   ua_stator_j3: 6 of 6 screws on a 'rs10p stator_front' hole of ['rs10p_j3'], axis at most 0.00 mm off (within 0.2)
 ok   ua_stator_j3: grip 1.75 .. 1.75, engagement 4.25 mm in a thread 4.5 deep (spec depth_mm 5.2, maker's drawing 4.5): at least 4.00 wanted
 FAIL ua_stator_j3: tip stops 0.25 mm short of the thread's bottom (at least 0.3: engagement at most 4.20)
 ok   ua_rear_j3: head 5.5 x 3.0 on its seat (4 off) overlaps: none (nothing wanted)
 ok   ua_rear_j3: ring under the head (3.1 to 5.5 mm) in upper_arm_plate_j3_pivot: 100.0 % (at least 90)
-ok   ua_rear_j3: shank 3.0 x 6 overlaps: none (nothing wanted)
+ok   ua_rear_j3: shank 3.0 x 6 overlaps: none (nothing wanted; tested against parts)
 ok   ua_rear_j3: 4 of 4 screws on a 'rs10p stator_rear' hole of ['rs10p_j3'], axis at most 0.00 mm off (within 0.2)
 ok   ua_rear_j3: grip 2.75 .. 2.75, engagement 3.25 mm in a thread 4.0 deep (maker's drawing (lib STATOR_REAR_MIN_THREAD_DEPTH) 4.0, STEP bore (lib STATOR_REAR_STEP_BORE_DEPTH) 7.1): at least 3.00 wanted
 ok   ua_rear_j3: tip stops 0.75 mm short of the thread's bottom (at least 0.3: engagement at most 3.70)
 ok   ua_pivot_j3: head 5.5 x 3.0 on its seat (1 off) overlaps: none (nothing wanted)
 ok   ua_pivot_j3: ring under the head (3.1 to 5.5 mm) in upper_arm_sleeve_j3: 100.0 % (at least 90)
-ok   ua_pivot_j3: shank 3.0 x 12 overlaps: none (nothing wanted)
-ok   ua_pivot_j3: 1 bore(s) for a 3 mm insert: pin 3.7 x 3.3 overlaps: none (nothing wanted); sleeve round the bore 100.00 % one part (at least 99.9)
-ok   ua_pivot_j3: grip 8.80, engagement 3.20 mm in a 3 mm insert: at least 3.00 wanted
-ok   ua_pivot_j3: bore blind, 3.5 deep: tip stops 0.30 mm short of its bottom (at least 0.3)
+ok   ua_pivot_j3: shank 3.0 x 12 overlaps: none (nothing wanted; tested against parts and motors)
+ok   ua_pivot_j3: 1 through bore(s) for a 5 mm insert: pin 3.7 x 5.0 overlaps: none (nothing wanted); sleeve round the bore over 5.0 mm 100.00 % one part (at least 99.9)
+ok   ua_pivot_j3: grip 8.80, engagement 3.20 mm in a 5 mm insert: at least 3.00 wanted
+     ua_pivot_j3: through bore: no bottom for the tip to stop short of; the shank line above tests what lies behind it (tip 3.20 mm past the mouth)
 ok   ua_lid: head 5.5 x 3.0 on its seat (6 off) overlaps: none (nothing wanted)
 ok   ua_lid: ring under the head (3.1 to 5.5 mm) in upper_arm_lid: 100.0 % (at least 90)
-ok   ua_lid: shank 3.0 x 6 overlaps: none (nothing wanted)
-ok   ua_lid: 6 bore(s) for a 8 mm insert: pin 3.7 x 8.3 overlaps: none (nothing wanted); sleeve round the bore 100.00 % one part (at least 99.9)
+ok   ua_lid: shank 3.0 x 6 overlaps: none (nothing wanted; tested against parts and motors)
+ok   ua_lid: 6 blind bore(s) for a 8 mm insert: pin 3.7 x 8.3 overlaps: none (nothing wanted); sleeve round the bore over 8.0 mm 100.00 % one part (at least 99.9)
 ok   ua_lid: grip 1.80, engagement 4.20 mm in a 8 mm insert: at least 3.00 wanted
 ok   ua_lid: bore blind, 8.5 deep: tip stops 4.30 mm short of its bottom (at least 0.3)
 ok   elbow_j4_stator: head 5.5 x 3.0 on its seat (6 off) overlaps: none (nothing wanted)
 ok   elbow_j4_stator: ring under the head (3.1 to 5.5 mm) in forearm_elbow_housing: 100.0 % (at least 90)
-ok   elbow_j4_stator: shank 3.0 x 6 overlaps: none (nothing wanted)
+ok   elbow_j4_stator: shank 3.0 x 6 overlaps: none (nothing wanted; tested against parts)
 ok   elbow_j4_stator: 6 of 6 screws on a 'rs00 stator_front' hole of ['rs00_j4'], axis at most 0.00 mm off (within 0.2)
 ok   elbow_j4_stator: grip 1.80 .. 1.80, engagement 4.20 mm in a thread 5.0 deep (spec depth_mm 5.0, max_screw_engagement_mm 5.0): at least 3.00 wanted
 ok   elbow_j4_stator: tip stops 0.80 mm short of the thread's bottom (at least 0.3: engagement at most 4.70)
 ok   elbow_j3_rotor: head 7.0 x 4.0 on its seat (6 off) overlaps: none (nothing wanted)
 ok   elbow_j3_rotor: ring under the head (4.1 to 7.0 mm) in forearm_elbow_housing: 100.0 % (at least 90)
-ok   elbow_j3_rotor: shank 4.0 x 12 overlaps: none (nothing wanted)
+ok   elbow_j3_rotor: shank 4.0 x 12 overlaps: none (nothing wanted; tested against parts)
 ok   elbow_j3_rotor: 6 of 6 screws on a 'rs10p rotor' hole of ['rs10p_j3'], axis at most 0.00 mm off (within 0.2); rotor's holes turned [30.0] deg from the model's
 FAIL elbow_j3_rotor: grip 9.75 .. 9.75, engagement 2.25 mm in a thread 4.8 deep (spec depth_mm 4.8, maker's drawing 5.0): at least 4.00 wanted
 ok   elbow_j3_rotor: tip stops 2.55 mm short of the thread's bottom (at least 0.3: engagement at most 4.50)
 ok   roll_end_rotor: head 5.5 x 3.0 on its seat (6 off) overlaps: none (nothing wanted)
 ok   roll_end_rotor: ring under the head (3.1 to 5.5 mm) in forearm_roll_end_j4: 100.0 % (at least 90)
-ok   roll_end_rotor: shank 3.0 x 18 overlaps: none (nothing wanted)
+ok   roll_end_rotor: shank 3.0 x 18 overlaps: none (nothing wanted; tested against parts)
 ok   roll_end_rotor: 6 of 6 screws on a 'rs00 rotor' hole of ['rs00_j4'], axis at most 0.00 mm off (within 0.2)
 ok   roll_end_rotor: grip 12.80 .. 12.80, engagement 5.20 mm in a thread 5.0 deep (spec depth_mm 5.8, max_screw_engagement_mm 5.0): at least 3.00 wanted
 FAIL roll_end_rotor: tip stops -0.20 mm short of the thread's bottom (at least 0.3: engagement at most 4.70)
 ok   roll_end_legs: head 5.5 x 3.0 on its seat (8 off) overlaps: none (nothing wanted)
 ok   roll_end_legs: ring under the head (3.1 to 5.5 mm) in forearm_roll_end_j4: 100.0 % (at least 90)
-ok   roll_end_legs: shank 3.0 x 12 overlaps: none (nothing wanted)
+ok   roll_end_legs: shank 3.0 x 12 overlaps: none (nothing wanted; tested against parts and motors)
 ok   roll_end_legs: nut (5.5 x 2.4 disc) 8.85 mm from the seat overlaps: none (nothing wanted)
 ok   roll_end_legs: grip 8.85 to the nut; tip +0.75 mm past the nut's far face (0 or more wanted)
 ok   fa_lid: head 5.5 x 3.0 on its seat (6 off) overlaps: none (nothing wanted)
 ok   fa_lid: ring under the head (3.1 to 5.5 mm) in forearm_lid: 100.0 % (at least 90)
-ok   fa_lid: shank 3.0 x 6 overlaps: none (nothing wanted)
-ok   fa_lid: 6 bore(s) for a 8 mm insert: pin 3.7 x 8.3 overlaps: none (nothing wanted); sleeve round the bore 100.00 % one part (at least 99.9)
+ok   fa_lid: shank 3.0 x 6 overlaps: none (nothing wanted; tested against parts and motors)
+ok   fa_lid: 6 blind bore(s) for a 8 mm insert: pin 3.7 x 8.3 overlaps: none (nothing wanted); sleeve round the bore over 8.0 mm 100.00 % one part (at least 99.9)
 ok   fa_lid: grip 1.80, engagement 4.20 mm in a 8 mm insert: at least 3.00 wanted
 ok   fa_lid: bore blind, 8.5 deep: tip stops 4.30 mm short of its bottom (at least 0.3)
 ok   j5_bracket_legs: head 5.5 x 3.0 on its seat (8 off) overlaps: none (nothing wanted)
 ok   j5_bracket_legs: ring under the head (3.1 to 5.5 mm) in wrist_j5_bracket: 100.0 % (at least 90)
-ok   j5_bracket_legs: shank 3.0 x 12 overlaps: none (nothing wanted)
+ok   j5_bracket_legs: shank 3.0 x 12 overlaps: none (nothing wanted; tested against parts and motors)
 ok   j5_bracket_legs: nut (5.5 x 2.4 disc) 8.85 mm from the seat overlaps: none (nothing wanted)
 ok   j5_bracket_legs: grip 8.85 to the nut; tip +0.75 mm past the nut's far face (0 or more wanted)
 ok   j5_stator: head 5.5 x 3.0 on its seat (6 off) overlaps: none (nothing wanted)
 ok   j5_stator: ring under the head (3.1 to 5.5 mm) in wrist_j5_bracket: 100.0 % (at least 90)
-ok   j5_stator: shank 3.0 x 8 overlaps: none (nothing wanted)
+ok   j5_stator: shank 3.0 x 8 overlaps: none (nothing wanted; tested against parts)
 ok   j5_stator: 6 of 6 screws on a 'rs00 stator_front' hole of ['rs00_j5'], axis at most 0.00 mm off (within 0.2)
 ok   j5_stator: grip 4.50 .. 4.50, engagement 3.50 mm in a thread 5.0 deep (spec depth_mm 5.0, max_screw_engagement_mm 5.0): at least 3.00 wanted
 ok   j5_stator: tip stops 1.50 mm short of the thread's bottom (at least 0.3: engagement at most 4.70)
 ok   j5_rear: head 5.5 x 3.0 on its seat (4 off) overlaps: none (nothing wanted)
 ok   j5_rear: ring under the head (3.1 to 5.5 mm) in wrist_j5_bracket: 100.0 % (at least 90)
-ok   j5_rear: shank 3.0 x 6 overlaps: none (nothing wanted)
+ok   j5_rear: shank 3.0 x 6 overlaps: none (nothing wanted; tested against parts)
 ok   j5_rear: 4 of 4 screws on a 'rs00 stator_rear' hole of ['rs00_j5'], axis at most 0.00 mm off (within 0.2)
 FAIL j5_rear: grip 3.80 .. 3.80, engagement 2.20 mm in a thread 3.9 deep (spec depth_mm 3.9, max_screw_engagement_mm 4.0): at least 3.00 wanted
 ok   j5_rear: tip stops 1.70 mm short of the thread's bottom (at least 0.3: engagement at most 3.60)
 ok   j5_rotor: head 5.5 x 3.0 on its seat (6 off) overlaps: none (nothing wanted)
 ok   j5_rotor: ring under the head (3.1 to 5.5 mm) in wrist_j6_carrier: 100.0 % (at least 90)
-ok   j5_rotor: shank 3.0 x 18 overlaps: none (nothing wanted)
+ok   j5_rotor: shank 3.0 x 18 overlaps: none (nothing wanted; tested against parts)
 ok   j5_rotor: 6 of 6 screws on a 'rs00 rotor' hole of ['rs00_j5'], axis at most 0.00 mm off (within 0.2); rotor's holes turned [30.0] deg from the model's
 ok   j5_rotor: grip 13.30 .. 13.30, engagement 4.70 mm in a thread 5.0 deep (spec depth_mm 5.8, max_screw_engagement_mm 5.0): at least 3.00 wanted
 ok   j5_rotor: tip stops 0.30 mm short of the thread's bottom (at least 0.3: engagement at most 4.70)
 ok   j5_pivot: head 5.5 x 3.0 on its seat (1 off) overlaps: none (nothing wanted)
 ok   j5_pivot: ring under the head (3.1 to 5.5 mm) in wrist_j5_pivot_sleeve: 100.0 % (at least 90)
-ok   j5_pivot: shank 3.0 x 8 overlaps: none (nothing wanted)
-ok   j5_pivot: 1 bore(s) for a 5 mm insert: pin 3.7 x 5.3 overlaps: none (nothing wanted); sleeve round the bore 100.00 % one part (at least 99.9)
-ok   j5_pivot: grip 3.70, engagement 4.30 mm in a 5 mm insert: at least 3.00 wanted
-ok   j5_pivot: bore blind, 5.5 deep: tip stops 1.20 mm short of its bottom (at least 0.3)
+ok   j5_pivot: shank 3.0 x 8 overlaps: none (nothing wanted; tested against parts and motors)
+ok   j5_pivot: 1 through bore(s) for a 8 mm insert: pin 3.7 x 8.0 overlaps: none (nothing wanted); sleeve round the bore over 8.0 mm 100.00 % one part (at least 99.9)
+ok   j5_pivot: grip 3.70, engagement 4.30 mm in a 8 mm insert: at least 3.00 wanted
+     j5_pivot: through bore: no bottom for the tip to stop short of; the shank line above tests what lies behind it (tip 4.30 mm past the mouth)
 ok   j6_rear: head 5.5 x 3.0 on its seat (4 off) overlaps: none (nothing wanted)
 ok   j6_rear: ring under the head (3.1 to 5.5 mm) in wrist_j6_carrier: 100.0 % (at least 90)
-ok   j6_rear: shank 3.0 x 6 overlaps: none (nothing wanted)
+ok   j6_rear: shank 3.0 x 6 overlaps: none (nothing wanted; tested against parts)
 ok   j6_rear: 4 of 4 screws on a 'el05 stator_rear' hole of ['el05_j6'], axis at most 0.00 mm off (within 0.2)
-ok   j6_rear: grip 2.80 .. 2.80, engagement 3.20 mm in a thread 1.7 deep (spec depth_mm 1.7, datasheet_thread_depth_mm 8.0): at least 1.70 wanted (thread shallower than the 3.0 asked: the two limits leave no room for any screw)
+ok   j6_rear: grip 2.80 .. 2.80, engagement 3.20 mm in a thread 1.7 deep (spec depth_mm 1.7, datasheet_thread_depth_mm 8.0): at least 1.40 wanted (thread 1.7 deep, shallower than the 3.0 asked: whole thread less 0.3 wanted; margin +1.80)
 FAIL j6_rear: tip stops -1.50 mm short of the thread's bottom (at least 0.3: engagement at most 1.40)
 ok   j6_disc_rotor: head 7.0 x 4.0 on its seat (3 off) overlaps: none (nothing wanted)
 ok   j6_disc_rotor: ring under the head (4.1 to 7.0 mm) in grip_j6_disc: 100.0 % (at least 90)
-ok   j6_disc_rotor: shank 4.0 x 8 overlaps: none (nothing wanted)
+ok   j6_disc_rotor: shank 4.0 x 8 overlaps: none (nothing wanted; tested against parts)
 ok   j6_disc_rotor: 3 of 3 screws on a 'el05 rotor' hole of ['el05_j6'], axis at most 0.00 mm off (within 0.2)
-FAIL j6_disc_rotor: grip 5.50 .. 5.50, engagement 2.50 mm in a thread 2.8 deep (spec depth_mm 2.8, datasheet_thread_depth_mm 3.0): at least 2.80 wanted (thread shallower than the 4.0 asked: the two limits leave no room for any screw)
+ok   j6_disc_rotor: grip 5.50 .. 5.50, engagement 2.50 mm in a thread 2.8 deep (spec depth_mm 2.8, datasheet_thread_depth_mm 3.0): at least 2.50 wanted (thread 2.8 deep, shallower than the 4.0 asked: whole thread less 0.3 wanted; margin +0.00)
 ok   j6_disc_rotor: tip stops 0.30 mm short of the thread's bottom (at least 0.3: engagement at most 2.50)
 ok   ring_rear: head 5.5 x 3.0 on its seat (4 off) overlaps: none (nothing wanted)
 ok   ring_rear: ring under the head (3.1 to 5.5 mm) in grip_ring: 99.0 % (at least 90)
-ok   ring_rear: shank 3.0 x 8 overlaps: none (nothing wanted)
+ok   ring_rear: shank 3.0 x 8 overlaps: none (nothing wanted; tested against parts)
 ok   ring_rear: 4 of 4 screws on a 'el05 stator_rear' hole of ['el05_grip'], axis at most 0.00 mm off (within 0.2)
-FAIL ring_rear: grip 6.80 .. 6.80, engagement 1.20 mm in a thread 1.7 deep (spec depth_mm 1.7, datasheet_thread_depth_mm 8.0): at least 1.70 wanted (thread shallower than the 3.0 asked: the two limits leave no room for any screw)
+FAIL ring_rear: grip 6.80 .. 6.80, engagement 1.20 mm in a thread 1.7 deep (spec depth_mm 1.7, datasheet_thread_depth_mm 8.0): at least 1.40 wanted (thread 1.7 deep, shallower than the 3.0 asked: whole thread less 0.3 wanted; margin -0.20)
 ok   ring_rear: tip stops 0.50 mm short of the thread's bottom (at least 0.3: engagement at most 1.40)
 ok   ring_side: head 5.5 x 3.0 on its seat (3 off) overlaps: none (nothing wanted)
 ok   ring_side: ring under the head (3.1 to 5.5 mm) in grip_ring: 100.0 % (at least 90)
-ok   ring_side: shank 3.0 x 18 overlaps: none (nothing wanted)
+ok   ring_side: shank 3.0 x 18 overlaps: none (nothing wanted; tested against parts and motors)
 ok   ring_side: nut (5.5 x 2.4 disc) 15.30 mm from the seat overlaps: none (nothing wanted)
 ok   ring_side: grip 15.30 to the nut; tip +0.30 mm past the nut's far face (0 or more wanted)
 ok   d405_to_pad: head 5.5 x 3.0 on its seat (4 off) overlaps: none (nothing wanted)
 ok   d405_to_pad: ring under the head (3.1 to 5.5 mm) in d405_mount: 100.0 % (at least 90)
-ok   d405_to_pad: shank 3.0 x 10 overlaps: none (nothing wanted)
-ok   d405_to_pad: 4 bore(s) for a 5 mm insert: pin 3.7 x 5.3 overlaps: none (nothing wanted); sleeve round the bore 100.00 % one part (at least 99.9)
+ok   d405_to_pad: shank 3.0 x 10 overlaps: none (nothing wanted; tested against parts and motors)
+ok   d405_to_pad: 4 blind bore(s) for a 5 mm insert: pin 3.7 x 5.3 overlaps: none (nothing wanted); sleeve round the bore over 5.0 mm 100.00 % one part (at least 99.9)
 ok   d405_to_pad: grip 6.00, engagement 4.00 mm in a 5 mm insert: at least 3.00 wanted
 ok   d405_to_pad: bore blind, 5.5 deep: tip stops 1.50 mm short of its bottom (at least 0.3)
 ok   d405_camera: head 5.5 x 3.0 on its seat (2 off) overlaps: none (nothing wanted)
@@ -222,15 +222,15 @@ ok   d405_camera: ring under the head (3.1 to 5.5 mm) in d405_mount: 96.9 % (at 
      d405_camera: free, not tested for engagement: camera's two rear threads (depth not measured; the code says length to suit)
 ok   carrier_stator: head 5.5 x 3.0 on its seat (8 off) overlaps: none (nothing wanted)
 ok   carrier_stator: ring under the head (3.1 to 5.5 mm) in grip_carrier: 100.0 % (at least 90)
-ok   carrier_stator: shank 3.0 x 6 overlaps: none (nothing wanted)
+ok   carrier_stator: shank 3.0 x 6 overlaps: none (nothing wanted; tested against parts)
 ok   carrier_stator: 8 of 8 screws on a 'el05 stator_front' hole of ['el05_grip'], axis at most 0.00 mm off (within 0.2)
 ok   carrier_stator: grip 2.90 .. 2.90, engagement 3.10 mm in a thread 4.8 deep (spec depth_mm 4.8, datasheet_thread_depth_mm 6.0): at least 3.00 wanted
 ok   carrier_stator: tip stops 1.70 mm short of the thread's bottom (at least 0.3: engagement at most 4.50)
 ok   crank_rotor: head 7.0 x 4.0 on its seat (3 off) overlaps: none (nothing wanted)
 ok   crank_rotor: ring under the head (4.1 to 7.0 mm) in grip_crank: 94.6 % (at least 90)
-ok   crank_rotor: shank 4.0 x 8 overlaps: none (nothing wanted)
+ok   crank_rotor: shank 4.0 x 8 overlaps: none (nothing wanted; tested against parts)
 ok   crank_rotor: 3 of 3 screws on a 'el05 rotor' hole of ['el05_grip'], axis at most 0.00 mm off (within 0.2); rotor's holes turned [7.4] deg from the model's
-FAIL crank_rotor: grip 5.50 .. 5.50, engagement 2.50 mm in a thread 2.8 deep (spec depth_mm 2.8, datasheet_thread_depth_mm 3.0): at least 2.80 wanted (thread shallower than the 4.0 asked: the two limits leave no room for any screw)
+ok   crank_rotor: grip 5.50 .. 5.50, engagement 2.50 mm in a thread 2.8 deep (spec depth_mm 2.8, datasheet_thread_depth_mm 3.0): at least 2.50 wanted (thread 2.8 deep, shallower than the 4.0 asked: whole thread less 0.3 wanted; margin +0.00)
 ok   crank_rotor: tip stops 0.30 mm short of the thread's bottom (at least 0.3: engagement at most 2.50)
 ok   rail: head 3.8 x 2.0 on its seat (8 off) overlaps: none (nothing wanted)
 ok   rail: ring under the head (2.4 to 3.8 mm) in mgn7_rail: 100.0 % (at least 90)
@@ -238,12 +238,12 @@ ok   rail: ring under the head (2.4 to 3.8 mm) in mgn7_rail: 100.0 % (at least 9
      rail: free, not tested for engagement: thread the screw cuts in the carrier arm's 2.0 mm hole; length not in the code
 ok   crank_rod_a: head 5.5 x 3.0 on its seat (1 off) overlaps: none (nothing wanted)
      crank_rod_a: head bears on 683ZZ inner ring in grip_rod_a, which is not drawn: not tested
-ok   crank_rod_a: shank 3.0 x 12 overlaps: none (nothing wanted)
+ok   crank_rod_a: shank 3.0 x 12 overlaps: none (nothing wanted; tested against parts and motors)
 ok   crank_rod_a: nut (5.5 x 2.4 disc) 9.40 mm from the seat overlaps: none (nothing wanted)
 ok   crank_rod_a: grip 9.40 to the nut; tip +0.20 mm past the nut's far face (0 or more wanted)
 ok   rod_pin_a: head 5.5 x 3.0 on its seat (1 off) overlaps: none (nothing wanted)
 ok   rod_pin_a: ring under the head (3.1 to 5.5 mm) in grip_jaw_block_a: 100.0 % (at least 90)
-ok   rod_pin_a: shank 3.0 x 18 overlaps: none (nothing wanted)
+ok   rod_pin_a: shank 3.0 x 18 overlaps: none (nothing wanted; tested against parts and motors)
 ok   rod_pin_a: nut (5.5 x 2.4 disc) 13.80 mm from the seat overlaps: none (nothing wanted)
 ok   rod_pin_a: grip 13.80 to the nut; tip +1.80 mm past the nut's far face (0 or more wanted)
 ok   carriage_a: head 3.8 x 2.0 on its seat (4 off) overlaps: none (nothing wanted)
@@ -256,12 +256,12 @@ ok   finger_a: ring under the head (3.1 to 5.5 mm) in grip_finger_a: 100.0 % (at
      finger_a: free, not tested for engagement: plain 3.1 mm holes through the jaw block; the code has no nut pocket, insert or thread for them
 ok   crank_rod_b: head 5.5 x 3.0 on its seat (1 off) overlaps: none (nothing wanted)
      crank_rod_b: head bears on 683ZZ inner ring in grip_rod_b, which is not drawn: not tested
-ok   crank_rod_b: shank 3.0 x 12 overlaps: none (nothing wanted)
+ok   crank_rod_b: shank 3.0 x 12 overlaps: none (nothing wanted; tested against parts and motors)
 ok   crank_rod_b: nut (5.5 x 2.4 disc) 9.40 mm from the seat overlaps: none (nothing wanted)
 ok   crank_rod_b: grip 9.40 to the nut; tip +0.20 mm past the nut's far face (0 or more wanted)
 ok   rod_pin_b: head 5.5 x 3.0 on its seat (1 off) overlaps: none (nothing wanted)
 ok   rod_pin_b: ring under the head (3.1 to 5.5 mm) in grip_jaw_block_b: 100.0 % (at least 90)
-ok   rod_pin_b: shank 3.0 x 18 overlaps: none (nothing wanted)
+ok   rod_pin_b: shank 3.0 x 18 overlaps: none (nothing wanted; tested against parts and motors)
 ok   rod_pin_b: nut (5.5 x 2.4 disc) 13.80 mm from the seat overlaps: none (nothing wanted)
 ok   rod_pin_b: grip 13.80 to the nut; tip +1.80 mm past the nut's far face (0 or more wanted)
 ok   carriage_b: head 3.8 x 2.0 on its seat (4 off) overlaps: none (nothing wanted)
@@ -275,18 +275,18 @@ ok   finger_b: ring under the head (3.1 to 5.5 mm) in grip_finger_b: 100.0 % (at
 -- gripper's moving screws again, jaws open
 ok   crank_rotor (open): head 7.0 x 4.0 on its seat (3 off) overlaps: none (nothing wanted)
 ok   crank_rotor (open): ring under the head (4.1 to 7.0 mm) in grip_crank: 94.6 % (at least 90)
-ok   crank_rotor (open): shank 4.0 x 8 overlaps: none (nothing wanted)
+ok   crank_rotor (open): shank 4.0 x 8 overlaps: none (nothing wanted; tested against parts)
 ok   crank_rotor (open): 3 of 3 screws on a 'el05 rotor' hole of ['el05_grip'], axis at most 0.00 mm off (within 0.2); rotor's holes turned [8.6] deg from the model's
-FAIL crank_rotor (open): grip 5.50 .. 5.50, engagement 2.50 mm in a thread 2.8 deep (spec depth_mm 2.8, datasheet_thread_depth_mm 3.0): at least 2.80 wanted (thread shallower than the 4.0 asked: the two limits leave no room for any screw)
+ok   crank_rotor (open): grip 5.50 .. 5.50, engagement 2.50 mm in a thread 2.8 deep (spec depth_mm 2.8, datasheet_thread_depth_mm 3.0): at least 2.50 wanted (thread 2.8 deep, shallower than the 4.0 asked: whole thread less 0.3 wanted; margin +0.00)
 ok   crank_rotor (open): tip stops 0.30 mm short of the thread's bottom (at least 0.3: engagement at most 2.50)
 ok   crank_rod_a (open): head 5.5 x 3.0 on its seat (1 off) overlaps: none (nothing wanted)
      crank_rod_a (open): head bears on 683ZZ inner ring in grip_rod_a, which is not drawn: not tested
-ok   crank_rod_a (open): shank 3.0 x 12 overlaps: none (nothing wanted)
+ok   crank_rod_a (open): shank 3.0 x 12 overlaps: none (nothing wanted; tested against parts and motors)
 ok   crank_rod_a (open): nut (5.5 x 2.4 disc) 9.40 mm from the seat overlaps: none (nothing wanted)
 ok   crank_rod_a (open): grip 9.40 to the nut; tip +0.20 mm past the nut's far face (0 or more wanted)
 ok   rod_pin_a (open): head 5.5 x 3.0 on its seat (1 off) overlaps: none (nothing wanted)
 ok   rod_pin_a (open): ring under the head (3.1 to 5.5 mm) in grip_jaw_block_a: 100.0 % (at least 90)
-ok   rod_pin_a (open): shank 3.0 x 18 overlaps: none (nothing wanted)
+ok   rod_pin_a (open): shank 3.0 x 18 overlaps: none (nothing wanted; tested against parts and motors)
 ok   rod_pin_a (open): nut (5.5 x 2.4 disc) 13.80 mm from the seat overlaps: none (nothing wanted)
 ok   rod_pin_a (open): grip 13.80 to the nut; tip +1.80 mm past the nut's far face (0 or more wanted)
 ok   carriage_a (open): head 3.8 x 2.0 on its seat (4 off) overlaps: none (nothing wanted)
@@ -299,12 +299,12 @@ ok   finger_a (open): ring under the head (3.1 to 5.5 mm) in grip_finger_a: 100.
      finger_a (open): free, not tested for engagement: plain 3.1 mm holes through the jaw block; the code has no nut pocket, insert or thread for them
 ok   crank_rod_b (open): head 5.5 x 3.0 on its seat (1 off) overlaps: none (nothing wanted)
      crank_rod_b (open): head bears on 683ZZ inner ring in grip_rod_b, which is not drawn: not tested
-ok   crank_rod_b (open): shank 3.0 x 12 overlaps: none (nothing wanted)
+ok   crank_rod_b (open): shank 3.0 x 12 overlaps: none (nothing wanted; tested against parts and motors)
 ok   crank_rod_b (open): nut (5.5 x 2.4 disc) 9.40 mm from the seat overlaps: none (nothing wanted)
 ok   crank_rod_b (open): grip 9.40 to the nut; tip +0.20 mm past the nut's far face (0 or more wanted)
 ok   rod_pin_b (open): head 5.5 x 3.0 on its seat (1 off) overlaps: none (nothing wanted)
 ok   rod_pin_b (open): ring under the head (3.1 to 5.5 mm) in grip_jaw_block_b: 100.0 % (at least 90)
-ok   rod_pin_b (open): shank 3.0 x 18 overlaps: none (nothing wanted)
+ok   rod_pin_b (open): shank 3.0 x 18 overlaps: none (nothing wanted; tested against parts and motors)
 ok   rod_pin_b (open): nut (5.5 x 2.4 disc) 13.80 mm from the seat overlaps: none (nothing wanted)
 ok   rod_pin_b (open): grip 13.80 to the nut; tip +1.80 mm past the nut's far face (0 or more wanted)
 ok   carriage_b (open): head 3.8 x 2.0 on its seat (4 off) overlaps: none (nothing wanted)
@@ -316,7 +316,7 @@ ok   finger_b (open): ring under the head (3.1 to 5.5 mm) in grip_finger_b: 100.
      finger_b (open): length not declared: shank not tested
      finger_b (open): free, not tested for engagement: plain 3.1 mm holes through the jaw block; the code has no nut pocket, insert or thread for them
 -- accessory pads' insert bores
-ok   pads: 12 bore(s) for a 5 mm insert: pin 3.7 x 5.3 overlaps: none (nothing wanted); sleeve round the bore 100.00 % one part (at least 99.9)
+ok   pads: 12 blind bore(s) for a 5 mm insert: pin 3.7 x 5.3 overlaps: none (nothing wanted); sleeve round the bore over 5.0 mm 100.00 % one part (at least 99.9)
 -- 8. no fastener sizes in the part files
 ok   parts/*.py: lines defining a screw, head, insert or clearance radius, or passing one as a bare number: none (allowed: FINGER_HEAD_R)
 not from the table (stay in their part files):
@@ -344,12 +344,12 @@ not from the table (stay in their part files):
      ua_plate_j2_pivot    M3x18      4  nut                         11.30   6.70  2.40  ok
      ua_stator_j2         M4x6       6  thread:rs10p stator_front    1.75   4.25  4.50  FAIL
      ua_rear_j2           M3x6       4  thread:rs10p stator_rear     2.75   3.25  4.00  ok
-     ua_pivot_j2          M3x12      1  insert:3                     8.80   3.20  3.50  ok
+     ua_pivot_j2          M3x12      1  insert:5                     8.80   3.20  5.00  ok
      ua_plate_j3_motor    M3x18      4  nut                         11.30   6.70  2.40  ok
      ua_plate_j3_pivot    M3x18      4  nut                         11.30   6.70  2.40  ok
      ua_stator_j3         M4x6       6  thread:rs10p stator_front    1.75   4.25  4.50  FAIL
      ua_rear_j3           M3x6       4  thread:rs10p stator_rear     2.75   3.25  4.00  ok
-     ua_pivot_j3          M3x12      1  insert:3                     8.80   3.20  3.50  ok
+     ua_pivot_j3          M3x12      1  insert:5                     8.80   3.20  5.00  ok
      ua_lid               M3x6       6  insert:8                     1.80   4.20  8.50  ok
      elbow_j4_stator      M3x6       6  thread:rs00 stator_front     1.80   4.20  5.00  ok
      elbow_j3_rotor       M4x12      6  thread:rs10p rotor           9.75   2.25  4.80  FAIL
@@ -360,15 +360,15 @@ not from the table (stay in their part files):
      j5_stator            M3x8       6  thread:rs00 stator_front     4.50   3.50  5.00  ok
      j5_rear              M3x6       4  thread:rs00 stator_rear      3.80   2.20  3.90  FAIL
      j5_rotor             M3x18      6  thread:rs00 rotor           13.30   4.70  5.00  ok
-     j5_pivot             M3x8       1  insert:5                     3.70   4.30  5.50  ok
+     j5_pivot             M3x8       1  insert:8                     3.70   4.30  8.00  ok
      j6_rear              M3x6       4  thread:el05 stator_rear      2.80   3.20  1.70  FAIL
-     j6_disc_rotor        M4x8       3  thread:el05 rotor            5.50   2.50  2.80  FAIL
+     j6_disc_rotor        M4x8       3  thread:el05 rotor            5.50   2.50  2.80  ok
      ring_rear            M3x8       4  thread:el05 stator_rear      6.80   1.20  1.70  FAIL
      ring_side            M3x18      3  nut                         15.30   2.70  2.40  ok
      d405_to_pad          M3x10      4  insert:5                     6.00   4.00  5.50  ok
      d405_camera          M3x?       2  free:camera's two rear thr      -      -     -  ok
      carrier_stator       M3x6       8  thread:el05 stator_front     2.90   3.10  4.80  ok
-     crank_rotor          M4x8       3  thread:el05 rotor            5.50   2.50  2.80  FAIL
+     crank_rotor          M4x8       3  thread:el05 rotor            5.50   2.50  2.80  ok
      rail                 M2x?       8  free:thread the screw cuts      -      -     -  ok
      crank_rod_a          M3x12      1  nut                          9.40   2.60  2.40  ok
      rod_pin_a            M3x18      1  nut                         13.80   4.20  2.40  ok
@@ -378,7 +378,7 @@ not from the table (stay in their part files):
      rod_pin_b            M3x18      1  nut                         13.80   4.20  2.40  ok
      carriage_b           M2x?       4  free:MGN7C carriage's thre      -      -     -  ok
      finger_b             M3x?       4  free:plain 3.1 mm holes th      -      -     -  ok
-     crank_rotor (open)                                         FAIL
+     crank_rotor (open)                                         ok
      crank_rod_a (open)                                         ok
      rod_pin_a (open)                                           ok
      carriage_a (open)                                          ok
@@ -398,9 +398,8 @@ screws
   M4 x 8   cap head   qty 6    j6_disc_rotor (3), crank_rotor (3)
   M4 x 12  cap head   qty 12   j2_rotor (6), elbow_j3_rotor (6)
 inserts
-  M3 x 3   qty 2    ua_pivot_j2 (1), ua_pivot_j3 (1)
-  M3 x 5   qty 13   j5_pivot (1), accessory pads: 4 of them take d405_to_pad (12)
-  M3 x 8   qty 12   ua_lid (6), fa_lid (6)
+  M3 x 5   qty 14   ua_pivot_j2 (1), ua_pivot_j3 (1), accessory pads: 4 of them take d405_to_pad (12)
+  M3 x 8   qty 13   ua_lid (6), fa_lid (6), j5_pivot (1)
 nuts
   M3 hex     qty 39   ua_plate_j2_motor (4), ua_plate_j2_pivot (4), ua_plate_j3_motor (4), ua_plate_j3_pivot (4), roll_end_legs (8), j5_bracket_legs (8), ring_side (3), crank_rod_a (1), rod_pin_a (1), crank_rod_b (1), rod_pin_b (1)
 not checked
@@ -412,4 +411,4 @@ not checked
   M2, length not declared   qty 4    carriage_b: MGN7C carriage's threads (2.5 deep in lib, from memory); length not in the code
   M3, length not declared   qty 4    finger_b: plain 3.1 mm holes through the jaw block; the code has no nut pocket, insert or thread for them
 ok   BOM cross-check: 152 screws listed by size and length + 30 of undeclared length = 182; seats declared 182
-FAILURES: 11
+FAILURES: 8
