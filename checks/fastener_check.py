@@ -6,22 +6,27 @@ the jaws open ('(open)'). Each screw is modelled as a head (size.head_d x size.h
 (size.d x declared length). One line per joint and rule:
 1. names unique; length one of fasteners.SCREW_LENGTHS (only a 'free:' joint may leave it undeclared); insert
    lengths one of fasteners.INSERT_LENGTHS; inserts and nuts are M3 (the only size these rules and the BOM know);
-2. head: overlaps no part and no motor; a ring head_d wide round the hole, 0.1 mm under the seat, lies at least
-   90 % in the part the head is declared to sit in;
-3. shank: overlaps no part; a screw into a nut or an insert must miss the motors too (a screw into a motor's
-   thread is not tested against motors: their threads are drawn as tap-drill holes);
-4. thread: every screw's axis lies within 0.05 mm of its own hole of the named motor and group (a rotor's holes
-   may be turned about the motor's axis, all by one angle: the motor models do not turn their rotors).
+2. head: with its declared washer under it, overlaps no part and no motor; a ring head_d wide round the hole,
+   0.1 mm under the seat, lies at least 90 % in the part the head is declared to sit in;
+3. shank (length less the washer, where the tightened screw puts it): overlaps no part and no motor, except that
+   a screw into a motor's thread is not tested against that one motor (threads are drawn as tap-drill holes, or
+   not drawn at all: see 4);
+   Stack, for every tested joint: the air along the screw between its seat and the thread, insert mouth or nut
+   must equal what the joint declares (pull_in the screw closes + gap that stays + bought parts not drawn); any
+   other air fails. Lower limits are tested on the joint as drawn, tip limits with pull_in closed.
+4. thread: every screw lies within 0.05 mm of its own hole of the named motor and group, and its seat does not
+   lie inside the motor. A rotor's holes may be turned about the motor's axis, all by one angle (the motor models
+   do not turn their rotors): the 0.05 mm then counts along the arc at the hole's radius. Where the hole is not
+   drawn in the motor model (found by probing the model on the hole's axis) the line says so: the result then
+   rests on the lib's figures alone.
    Figures per hole group come from lib/robstride_*.py and lib/*_spec.json (named on the line):
    start = how far below the hole's face the thread begins (largest figure given; 0 where none is);
    limit = how far past the face the tip may go: the smaller of the maker's stated limit and the hole's floor in
    the STEP (smallest figure given for each).
-   Stack: the air along the screw between seat and hole face must equal the joint's declared pull_in (a spacer
-   drawn short, which the screws close); any other air fails.
    Lower limit, joint as drawn: (length - grip) - start >= min(min_engage, T - 0.3), T being the thread's length
    in the STEP (floor - start); where T - 0.3 is the smaller, the line says the thread is shorter than the
    engagement normally asked and gives T, both limits and both margins.
-   Upper limit, joint tightened: length - (grip - air) <= limit.
+   Upper limit, joint tightened: length - (grip - pull_in) <= limit.
 5. insert: from its mouth (seat moved in by the declared grip) a pin 3.7 mm wide and L + 0.3 long (through
    bore: L long) overlaps nothing; a sleeve 0.6 to 1.6 mm outside the bore over L (through bore: over L - 0.5 if
    the plastic is that much shorter) is at least 99.9 % one part; engagement = length - grip >= min(min_engage, L);
@@ -29,12 +34,13 @@ the jaws open ('(open)'). Each screw is modelled as a head (size.head_d x size.h
 6. nut: a disc 5.5 x 2.4 at the declared grip overlaps nothing; a ring under the nut's near face lies at least
    90 % in the part it is declared to bear on; there is plastic between head and nut (or one of them bears on a
    bought part that is not drawn); the tip reaches the nut's far face;
-7. free: listed with its reason, not tested for engagement;
+7. free: listed with its reason; only its head is tested, its result is 'not tested';
 8. no part file defines a screw, head, insert, nut or clearance size of its own, or passes one as a bare number
-   (the patterns are tried on sample lines first, on every run);
+   (a lint for the common forms, tried on sample lines first on every run; fasteners.py says what it misses);
 9. every screw-sized hole and insert bore in the printed parts lies on the axis of a declared screw or insert, and
    every declared screw has a hole of its size on its axis: the BOM quantities are counted from those.
 """
+import dataclasses
 import glob
 import json
 import math
@@ -42,23 +48,29 @@ import os
 import re
 import sys
 
-from build123d import Cylinder, GeomType, Pos, Vector
-from OCP.BRepAdaptor import BRepAdaptor_Surface
-
-import arm
-import fasteners as F
-import lib.robstride_el05 as EL05
-import lib.robstride_rs00 as RS00
-import lib.robstride_rs10p as RS10P
-import params as P
-from parts import d405_mount, gripper, gripper_mech, shoulder, wrist
-
 OUT_TXT, OUT_BOM = "checks/fastener_check.txt", "exports/bom_fasteners.txt"
+for _path in (OUT_TXT, OUT_BOM):  # before anything that can fail: an old result must not outlive a run that dies half way
+    if os.path.exists(_path):
+        os.remove(_path)
+
+from build123d import Cylinder, GeomType, Pos, Vector  # noqa: E402
+from OCP.BRepAdaptor import BRepAdaptor_Surface  # noqa: E402
+
+import arm  # noqa: E402
+import fasteners as F  # noqa: E402
+import lib.robstride_el05 as EL05  # noqa: E402
+import lib.robstride_rs00 as RS00  # noqa: E402
+import lib.robstride_rs10p as RS10P  # noqa: E402
+import params as P  # noqa: E402
+from parts import d405_mount, gripper, gripper_mech, shoulder, wrist  # noqa: E402
+
 TOL = 0.01  # mm3: overlaps below this are none
 EPS = 1e-6  # mm, on comparisons of lengths
-AXIS_TOL = 0.05  # mm, screw axis to hole axis: the play a 3.1 / 4.1 mm hole gives its screw
-TURN_TOL = 0.5  # deg: every screw of a rotor joint must sit on its hole at one common turn of the rotor, within this
-AIR_TOL = 0.02  # mm: air in a stack against the declared pull-in
+AXIS_TOL = 0.05  # mm, screw to hole: the play a 3.1 / 4.1 mm hole gives its screw. Across the axis, and for a rotor along the arc at the hole's radius after the one common turn
+TURN_SHOWN = 0.05  # deg: a rotor's common turn is printed from this size up
+AIR_TOL = 0.02  # mm: air in a stack against what the joint declares
+THREAD_PROBE = 0.5  # mm into the thread: where the motor model is probed on a hole's axis to see whether the hole is drawn
+SINK_OVER_HEAD = 0.2  # mm: a counterbore is this much deeper than its head is tall
 TIP_ROOM = 0.3  # mm, tip to the bottom of a blind insert bore
 SHORT_THREAD_ROOM = 0.3  # mm: a thread shorter than min_engage is to be taken whole less this. The plan's figure (docs/changes/2026-12-04-fasteners-plan.md, note under the Task 3 table); not the owner's and not a maker's
 BEAR_MIN = 0.90  # share of the ring under a head or a nut that must be in the part it bears on
@@ -222,8 +234,10 @@ def motor_holes():
 
 def match_thread(j, holes):
     """The motor holes the screws of a 'thread' joint go into: dict(motor, turn, pairs=[(hole, seat-to-face mm)]) for
-    the motor on which every screw finds its own hole of the declared kind and group, or None. Stator holes: by
-    position. Rotor holes: at one common turn of the rotor about the motor's axis."""
+    the motor on which every screw finds its own hole of the declared kind and group within AXIS_TOL, or None.
+    A rotor's holes are tried at every turn about the motor's axis that puts the first screw on a hole; the same
+    turn then holds for all, and each screw's distance to its hole is the arc at the hole's radius and the radial
+    offset together. A stator's holes are not turned. A seat inside the motor (more than AXIS_TOL) matches nothing."""
     d = z_dir(j.seats[0]) * -1
     best = None
     for motor in sorted({h["motor"] for h in holes}):
@@ -242,10 +256,9 @@ def match_thread(j, holes):
             pairs = []
             for seat, (r, ang) in zip(j.seats, seat_pol, strict=True):
                 k = min(range(len(cand)), key=lambda i: abs(wrap(ang - turn - hole_pol[i][1])))
-                off_deg, off_r = abs(wrap(ang - turn - hole_pol[k][1])), abs(r - hole_pol[k][0])
-                on_hole = off_r <= AXIS_TOL and (off_deg <= TURN_TOL if turn else math.radians(off_deg) * r <= AXIS_TOL)
+                arc = math.radians(abs(wrap(ang - turn - hole_pol[k][1]))) * hole_pol[k][0]
                 along = (cand[k]["mouth"] - seat.position).dot(d)
-                if on_hole and along > -0.5:
+                if math.hypot(arc, r - hole_pol[k][0]) <= AXIS_TOL and along >= -AXIS_TOL:
                     pairs.append((k, along))
             if len(pairs) == len(j.seats) and len({k for k, _ in pairs}) == len(pairs):  # every screw on a hole of its own
                 found = dict(motor=motor, turn=turn, pairs=[(cand[k], along) for k, along in pairs])
@@ -254,6 +267,18 @@ def match_thread(j, holes):
                     best = (reach, found)
                 break
     return None if best is None else best[1]
+
+
+_DRAWN = {}
+
+
+def hole_drawn(hole, motors):
+    """Is this hole drawn in the motor's model? Probed on its axis, THREAD_PROBE into the thread: solid there means it is not."""
+    key = (hole["motor"], hole["group"])
+    if key not in _DRAWN:
+        solid = next(s for s, _ in motors if s.label == hole["motor"])
+        _DRAWN[key] = not solid.is_inside(hole["mouth"] + hole["inward"] * (hole["fig"]["start"] + THREAD_PROBE))
+    return _DRAWN[key]
 
 
 def insert_bores(name, mouths, length, parts):
@@ -283,108 +308,164 @@ def insert_bores(name, mouths, length, parts):
     return ok, text, blind
 
 
+def tried(j, verdict):
+    """What each allowed length would do in this joint, by verdict(length) -> words."""
+    return "; ".join(f"{j.size.name}x{length}: {verdict(length)}" for length in F.SCREW_LENGTHS)
+
+
+def shank_meets(j, length, parts, motors):
+    """What a screw of this length would run into, tightened: the listed() text, or '' if nothing."""
+    trial = dataclasses.replace(j, length=length)
+    found = [hit for seat in j.seats for hit in hits(seat * Pos(0, 0, -j.pull_in) * trial.shank(), parts + motors)]
+    return listed(found) if found else ""
+
+
 def check_joint(j, parts, motors, holes, tag=""):
     """Rules 2 to 7 for one placed joint. Returns a row for the summary table."""
     name = j.name + tag
     row = dict(name=name, grip=None, air=None, tip=None, engage=None, room=None)
     ok = True
+    washer = f" on a {j.washer} mm washer (not drawn; taken as wide as the head)" if j.washer else ""
+    declared_air = j.pull_in + j.gap + j.undrawn
+    air_words = f"declared: {mm(j.pull_in)} the screw closes + {mm(j.gap)} fit that stays + {mm(j.undrawn)} bought parts not drawn = {mm(declared_air)} (the air must equal it)"
+    below = None if j.length is None else j.length - j.washer  # shank below the seat
 
     # 2. head
     head_hits, bear = [], []
     for seat in j.seats:
         head_hits += hits(seat * j.head(), parts + motors)
-        if not j.head_part.startswith("bought:"):
+        if j.head_bought is None:
             bear.append(bearing_share(seat, j.size.clear_d, j.size.head_d, j.head_part, parts))
-    ok &= expect(not head_hits, f"{name}: head {j.size.head_d:.1f} x {j.size.head_h:.1f} on its seat ({len(j.seats)} off) overlaps: {listed(head_hits)} (nothing wanted)")
-    if j.head_part.startswith("bought:"):
-        note(f"{name}: head bears on {j.head_part[7:]}, which is not drawn: not tested")
+    ok &= expect(not head_hits, f"{name}: head {j.size.head_d:.1f} x {j.size.head_h:.1f}{washer} on its seat ({len(j.seats)} off) overlaps: {listed(head_hits)} (nothing wanted)")
+    if j.head_bought:
+        note(f"{name}: head bears on {j.head_bought}, which is not drawn: not tested")
     else:
         ok &= expect(min(bear) >= BEAR_MIN, f"{name}: ring under the head ({j.size.clear_d:.1f} to {j.size.head_d:.1f} mm) in {j.head_part}: {100 * min(bear):.1f} % (at least {100 * BEAR_MIN:.0f})")
 
-    # 3. shank
+    found = match_thread(j, holes) if j.kind == "thread" else None
+
+    # 3. shank, where the tightened screw puts it
     if j.length is not None:
+        if j.kind == "thread":
+            against = parts + [m for m in motors if found is not None and m[0].label != found["motor"]]
+            scope = f"parts and every motor but {found['motor']}, whose thread it enters" if found else "parts"
+        else:
+            against, scope = parts + motors, "parts and motors"
         shank_hits = []
-        against = parts if j.kind == "thread" else parts + motors
         for seat in j.seats:
-            shank_hits += hits(seat * j.shank(), against)
-        ok &= expect(not shank_hits, f"{name}: shank {j.size.d:.1f} x {j.length} overlaps: {listed(shank_hits)} (nothing wanted; tested against parts{'' if j.kind == 'thread' else ' and motors'})")
+            shank_hits += hits(seat * Pos(0, 0, -j.pull_in) * j.shank(), against)
+        ok &= expect(not shank_hits, f"{name}: shank {j.size.d:.1f} x {j.length}{', less the washer,' if j.washer else ''} tightened, overlaps: {listed(shank_hits)} (nothing wanted; tested against {scope})")
     else:
         note(f"{name}: length not declared: shank not tested")
 
     if j.kind == "thread":  # 4
-        found = match_thread(j, holes)
         if found is None:
-            return dict(row, ok=expect(False, f"{name}: no motor has a '{j.target}' hole on every one of these {len(j.seats)} screws' axes (within {AXIS_TOL} mm, each screw its own hole, a rotor's all at one turn within {TURN_TOL} deg)") and False)
-        turned = f", rotor's holes turned {found['turn']:+.1f} deg from the model's" if found["turn"] else ""
-        ok &= expect(True, f"{name}: {len(j.seats)} of {len(j.seats)} screws each on its own '{j.target}' hole of {found['motor']}, within {AXIS_TOL} mm{turned}")
+            return dict(row, ok=expect(False, f"{name}: no motor has a '{j.target}' hole for every one of these {len(j.seats)} screws: each screw its own hole within {AXIS_TOL} mm (across the axis; a rotor's also along the arc at the hole's radius, all at one turn), its seat not inside the motor") and False)
+        drawn = hole_drawn(found["pairs"][0][0], motors)
+        turned = f", the rotor's holes turned {found['turn']:+.2f} deg from the model's" if abs(found["turn"]) >= TURN_SHOWN else ""
+        evidence = "" if drawn else "; THESE HOLES ARE NOT DRAWN IN THE MOTOR MODEL: their place and depth rest on the lib's figures alone"
+        rotor = "; across the axis and along the arc at the hole's radius, all screws at one turn of the rotor" if found["pairs"][0][0]["group"] == "rotor" else ""
+        ok &= expect(True, f"{name}: {len(j.seats)} of {len(j.seats)} screws each on its own '{j.target}' hole of {found['motor']}, within {AXIS_TOL} mm{rotor}{turned}{evidence}")
         figs = [h["fig"] for h, _ in found["pairs"]]
         same = all(f == figs[0] for f in figs)
         start, limit, floor = max(f["start"] for f in figs), min(f["limit"] for f in figs), min(f["floor"] for f in figs)
         fig = figs[0]
         grips = [along for _, along in found["pairs"]]
-        airs = [g - tube_plastic(seat, j.size, g, parts) for seat, g in zip(j.seats, grips, strict=True)]
+        airs = [g - tube_plastic(seat, j.size, g, parts) if g > TOL else 0.0 for seat, g in zip(j.seats, grips, strict=True)]
         thread = floor - start  # T: the thread's length in the STEP
         lo = min(j.size.min_engage, thread - SHORT_THREAD_ROOM)
-        tip_drawn, tip_tight = j.length - max(grips), j.length - min(g - a for g, a in zip(grips, airs, strict=True))
+        tip_drawn, tip_tight = below - max(grips), below - (min(grips) - j.pull_in)
         engaged = tip_drawn - start
         row.update(grip=max(grips), air=max(airs), tip=tip_tight, engage=engaged, room=limit - tip_tight)
         quote = lambda items: ", ".join(f"{v} ({k})" for k, v in items)  # noqa: E731
         advice = f"; maker's advice: thickness + {fig['advice'][0]} to {fig['advice'][1]}" if fig["advice"] else ""
         also = f"; {'; '.join(fig['also'])}" if fig["also"] else ""
         differ = "" if same else "; FIGURES DIFFER between this joint's holes: the largest start and the smallest limit are used"
-        note(f"{name}: thread starts {start} below the hole's face [{quote(fig['starts']) or 'at the face: tap drill from the face'}]; maker's limit {fig['maker']} [{quote(fig['makers'])}]; floor in the STEP {fig['floor']} [{quote(fig['floors'])}]; limit used {limit}{advice}{also}{differ}")
-        ok &= expect(all(abs(a - j.pull_in) <= AIR_TOL for a in airs), f"{name}: stack under the head: seat to hole face {mm(min(grips))} .. {mm(max(grips))} mm, air in it {mm(min(airs))} .. {mm(max(airs))} mm; declared pull-in {mm(j.pull_in)} (air must equal it: the screws close a spacer drawn short, nothing else)")
+        note(f"{name}: thread starts {start} below the hole's face [{quote(fig['starts']) or 'at the face: tap drill from the face'}]; maker's limit {fig['maker']} [{quote(fig['makers'])}]; floor in the STEP {fig['floor']} [{quote(fig['floors'])}]; limit used {limit}{advice}{also}{differ}{'' if drawn else '; hole not drawn in the motor model'}")
+        ok &= expect(min(grips) >= -EPS and all(abs(a - declared_air) <= AIR_TOL for a in airs), f"{name}: stack under the head: seat to hole face {mm(min(grips))} .. {mm(max(grips))} mm (0 or more wanted: a seat inside the motor fails); air in it {mm(min(airs))} .. {mm(max(airs))} mm; {air_words}")
         short = thread - SHORT_THREAD_ROOM < j.size.min_engage
         shallow = f" (THREAD SHORTER THAN THE {j.size.min_engage:.1f} mm NORMALLY ASKED: it is {mm(thread)} long in the STEP (floor {floor} - start {start}), so the whole thread less {SHORT_THREAD_ROOM} is wanted; maker's limit for the tip {fig['maker']}; margin to that limit {mm(limit - tip_tight, sign=True)}; an ok here is a short engagement, not a comfortable fit)" if short else ""
         low_ok = expect(engaged >= lo - EPS, f"{name}: as drawn, tip {mm(tip_drawn)} mm past the hole's face, {mm(engaged)} mm in thread: at least {mm(lo)} wanted; margin {mm(engaged - lo, sign=True)}{shallow}")
         high_ok = expect(tip_tight <= limit + EPS, f"{name}: tightened, tip {mm(tip_tight)} mm past the hole's face: at most {mm(limit)} allowed; margin {mm(limit - tip_tight, sign=True)}")
         ok &= low_ok and high_ok
         if not (low_ok and high_ok):  # what each allowed length would do here
-            tried = []
-            for length in F.SCREW_LENGTHS:
-                tip = length - min(g - a for g, a in zip(grips, airs, strict=True))
-                in_thread = length - max(grips) - start
-                verdict = "fits" if in_thread >= lo - EPS and tip <= limit + EPS else (f"{mm(lo - in_thread)} short of the {mm(lo)} wanted" if in_thread < lo - EPS else f"{mm(tip - limit)} past the limit {mm(limit)}" + (f", {mm(tip - floor)} past the hole's floor {mm(floor)}: it would bottom before the head seats" if tip > floor + EPS else f", {mm(floor - tip)} short of the hole's floor {mm(floor)}"))
-                tried.append(f"{j.size.name}x{length}: tip {mm(tip)}, {verdict}")
-            fit_lo, fit_hi = max(grips) + start + lo, min(g - a for g, a in zip(grips, airs, strict=True)) + limit
-            note(f"{name}: a length of {mm(fit_lo)} to {mm(fit_hi)} would fit. " + "; ".join(tried))
+
+            def verdict(length):
+                tip, in_thread = length - j.washer - (min(grips) - j.pull_in), length - j.washer - max(grips) - start
+                if in_thread < lo - EPS:
+                    return f"tip {mm(tip)}, {mm(lo - in_thread)} short of the {mm(lo)} wanted"
+                if tip <= limit + EPS:
+                    return f"tip {mm(tip)}, fits"
+                if abs(limit - floor) < EPS:
+                    return f"tip {mm(tip)}, {mm(tip - limit)} past the limit and the hole's floor {mm(limit)}: it would bottom before the head seats"
+                beyond = f"{mm(tip - floor)} past the hole's floor {mm(floor)}: it would bottom before the head seats" if tip > floor + EPS else f"{mm(floor - tip)} short of the hole's floor {mm(floor)}"
+                return f"tip {mm(tip)}, {mm(tip - limit)} past the limit {mm(limit)}, {beyond}"
+
+            fit_lo, fit_hi = max(grips) + j.washer + start + lo, min(grips) - j.pull_in + j.washer + limit
+            note(f"{name}: a length of {mm(fit_lo)} to {mm(fit_hi)} would fit. " + tried(j, verdict))
     elif j.kind == "insert":  # 5
         length = j.insert_length
         ok &= expect(j.size is F.M3, f"{name}: insert joints are M3 (this one: {j.size.name}): the bore, the pin and the BOM line know no other size")
         mouths = [seat * Pos(0, 0, -j.grip) for seat in j.seats]
-        engage = j.length - j.grip
+        airs = [j.grip - tube_plastic(seat, j.size, j.grip, parts) for seat in j.seats]
+        ok &= expect(all(abs(a - declared_air) <= AIR_TOL for a in airs), f"{name}: stack under the head: seat to the insert's mouth {mm(j.grip)} mm; air in it {mm(min(airs))} .. {mm(max(airs))} mm; {air_words}")
         bores_ok, text, blind = insert_bores(name, mouths, length, parts)
         ok &= expect(bores_ok, text)
-        row.update(grip=j.grip, tip=engage, engage=engage)
-        ok &= expect(engage >= min(j.size.min_engage, length) - EPS, f"{name}: grip {j.grip:.2f}, engagement {engage:.2f} mm in a {length} mm insert: at least {min(j.size.min_engage, length):.2f} wanted")
+        engage, engage_tight = below - j.grip, below - (j.grip - j.pull_in)
+        lo, bottom = min(j.size.min_engage, length), length + F.INSERT_EXTRA
+        row.update(grip=j.grip, air=max(airs), tip=engage_tight, engage=engage)
+        low_ok = expect(engage >= lo - EPS, f"{name}: as drawn, screw {j.length}{f' less the {j.washer} washer' if j.washer else ''} less the grip {mm(j.grip)}: {mm(engage)} mm in the {length} mm insert: at least {mm(lo)} wanted; margin {mm(engage - lo, sign=True)}")
+        high_ok = True
         if any(blind):
-            bottom = length + F.INSERT_EXTRA
-            row.update(room=bottom - TIP_ROOM - engage)
-            ok &= expect(engage <= bottom - TIP_ROOM + EPS, f"{name}: {blind.count(True)} blind bore(s), {bottom:.1f} deep: tip stops {bottom - engage:.2f} mm short of the bottom (at least {TIP_ROOM})")
+            row.update(room=bottom - TIP_ROOM - engage_tight)
+            high_ok = expect(engage_tight <= bottom - TIP_ROOM + EPS, f"{name}: tightened, tip {mm(engage_tight)} mm past the mouth; {blind.count(True)} blind bore(s), {bottom:.1f} deep: tip stops {mm(bottom - engage_tight)} mm short of the bottom (at least {TIP_ROOM})")
         if not all(blind):
-            note(f"{name}: {blind.count(False)} through bore(s): no bottom for the tip to stop short of; the shank line above tests what lies behind (tip {engage:.2f} mm past the mouth)")
+            note(f"{name}: {blind.count(False)} through bore(s): no bottom for the tip to stop short of; the shank line above tests what lies behind (tightened, tip {mm(engage_tight)} mm past the mouth)")
+        ok &= low_ok and high_ok
+        if not (low_ok and high_ok):
+
+            def verdict(n):
+                e = n - j.washer - j.grip
+                if e < lo - EPS:
+                    return f"{mm(e)} in the insert, {mm(lo - e)} short of the {mm(lo)} wanted"
+                if any(blind) and e + j.pull_in > bottom - TIP_ROOM + EPS:
+                    return f"{mm(e)} in the insert, tip {mm(e + j.pull_in - (bottom - TIP_ROOM))} too near the blind bore's bottom"
+                met = shank_meets(j, n, parts, motors)
+                return f"{mm(e)} in the insert, but the shank meets {met}" if met else f"{mm(e)} in the insert, fits"
+
+            upper = f" and at most {mm(j.grip - j.pull_in + j.washer + bottom - TIP_ROOM)}" if all(blind) else ", and short enough to miss what lies behind the through bore"
+            note(f"{name}: a length of at least {mm(j.grip + j.washer + lo)} is wanted{upper}. " + tried(j, verdict))
     elif j.kind == "nut":  # 6
         ok &= expect(j.size is F.M3, f"{name}: nut joints are M3 (this one: {j.size.name}): the nut's size and the BOM line know no other size")
-        nut_hits, shares, plastic = [], [], []
+        nut_hits, shares, airs = [], [], []
         for seat in j.seats:
             near = seat * Pos(0, 0, -j.grip)  # the nut's face nearer the head
             nut_hits += hits(near * (Pos(0, 0, -F.NUT_M3_H / 2) * Cylinder(F.NUT_M3_AF / 2, F.NUT_M3_H)), parts + motors)
-            if not j.nut_part.startswith("bought:"):
+            if j.nut_bought is None:
                 shares.append(bearing_share(near * Pos(0, 0, BEAR_T), j.size.clear_d, F.NUT_M3_AF, j.nut_part, parts))
-            plastic.append(tube_plastic(seat, j.size, j.grip, parts))
-        past = j.length - j.grip - F.NUT_M3_H
-        row.update(grip=j.grip, air=j.grip - min(plastic), tip=j.length - j.grip, engage=F.NUT_M3_H if past >= -EPS else j.length - j.grip, room=past)
-        ok &= expect(not nut_hits, f"{name}: nut ({F.NUT_M3_AF} x {F.NUT_M3_H} disc) {j.grip:.2f} mm from the seat overlaps: {listed(nut_hits)} (nothing wanted)")
-        if j.nut_part.startswith("bought:"):
-            note(f"{name}: nut bears on {j.nut_part[7:]}, which is not drawn: not tested")
+            airs.append(j.grip - tube_plastic(seat, j.size, j.grip, parts))
+        past = below - j.grip - F.NUT_M3_H
+        row.update(grip=j.grip, air=max(airs), tip=below - (j.grip - j.pull_in), engage=F.NUT_M3_H if past >= -EPS else below - j.grip, room=past)
+        ok &= expect(all(abs(a - declared_air) <= AIR_TOL for a in airs), f"{name}: stack between head and nut: {mm(j.grip)} mm; air in it {mm(min(airs))} .. {mm(max(airs))} mm; {air_words}")
+        ok &= expect(not nut_hits, f"{name}: nut ({F.NUT_M3_AF} x {F.NUT_M3_H} disc) {mm(j.grip)} mm from the seat overlaps: {listed(nut_hits)} (nothing wanted)")
+        if j.nut_bought:
+            note(f"{name}: nut bears on {j.nut_bought}, which is not drawn: not tested")
         else:
             ok &= expect(min(shares) >= BEAR_MIN, f"{name}: ring under the nut ({j.size.clear_d:.1f} to {F.NUT_M3_AF:.1f} mm) in {j.nut_part}: {100 * min(shares):.1f} % (at least {100 * BEAR_MIN:.0f})")
-        bought = [p[7:] for p in (j.head_part, j.nut_part) if p.startswith("bought:")]
-        rest = f"; the rest is air or parts not drawn ({'; '.join(bought)})" if bought else ""
-        ok &= expect(min(plastic) > BEAR_T or bought, f"{name}: between head and nut ({j.grip:.2f} mm): {min(plastic):.2f} mm of plastic{rest} (some plastic wanted, or a bought part named)")
-        ok &= expect(past >= -EPS, f"{name}: grip {j.grip:.2f} to the nut; tip {past:+.2f} mm past the nut's far face (0 or more wanted)")
+        reach_ok = expect(past >= -EPS, f"{name}: as drawn, screw {j.length}{f' less the {j.washer} washer' if j.washer else ''}, grip {mm(j.grip)} to the nut: tip {mm(past, sign=True)} mm past the nut's far face (0 or more wanted); tightened {mm(past + j.pull_in, sign=True)}")
+        ok &= reach_ok
+        if not reach_ok:
+
+            def verdict(n):
+                e = n - j.washer - j.grip - F.NUT_M3_H
+                if e < -EPS:
+                    return f"tip {mm(-e)} short of the nut's far face"
+                met = shank_meets(j, n, parts, motors)
+                return f"tip {mm(e, sign=True)} past the nut, but the shank meets {met}" if met else f"tip {mm(e, sign=True)} past the nut, fits"
+
+            note(f"{name}: a length of at least {mm(j.grip + j.washer + F.NUT_M3_H)} is wanted. " + tried(j, verdict))
     elif j.kind == "free":  # 7
-        note(f"{name}: free, not tested for engagement: {j.target}")
+        note(f"{name}: free, not tested beyond its head: {j.target}")
     else:
         ok &= expect(False, f"{name}: into = {j.into!r}: no rule for this kind")
     row["ok"] = ok
@@ -394,25 +475,31 @@ def check_joint(j, parts, motors, holes, tag=""):
 # --- 8. The grep gate's patterns
 LEGACY = (1.55, 1.7, 2.0, 2.025, 2.2, 2.25, 2.3, 2.9, 2.95, 3.0, 3.1, 3.6, 3.8)  # sizes the part files had before the table
 SIZE_WORDS = ("SCREW", "HEAD", "INSERT", "NUT", "CLEAR")
+SIZE_SUFFIXES = ("_R", "_D", "_AF", "_W", "_H", "_T", "_BORE", "_DIA")
 ALLOWED_NAMES = {  # (file, name): why it may stay
     ("parts/gripper_mech.py", "FINGER_HEAD_R"): "room round a head on the finger; also a fillet radius, it shapes the finger",
+    ("parts/gripper_mech.py", "NUT_H"): "depth of the crank's nut pockets, 2.6: not the table's pocket depth, the crank is 5 mm thick",
     ("parts/gripper.py", "NUT_R"): "where the nut slots sit, from the axis: a position, not a size",
+    ("parts/gripper.py", "NUT_W"): "the nut slot's width: reads F.M3.nut_pocket_af",
+    ("parts/gripper.py", "NUT_T"): "the nut slot's thickness, 2.7 for a 2.4 nut: a slot, not the table's pocket",
+    ("parts/gripper.py", "NUT_HALF_H"): "the nut slot's half height: the nut rests on its lower corner",
+    ("parts/wrist.py", "SLEEVE_HEAD_H"): "depth of the head recess in the J5 pivot sleeve, 3.0: sets the screw's reach",
 }
 ASSIGN = re.compile(r"^\s*((?:[A-Z][A-Z0-9_]*\s*,\s*)*[A-Z][A-Z0-9_]*)\s*=(?!=)")
 NUMBER = r"(\d+(?:\.\d+)?)"
-BARE = re.compile(r"(?:\b(?:Cylinder|_hole|_radial)|_cyl(?:_[xyz])?)\(\s*" + NUMBER + r"\s*(?:/\s*2(?:\.0)?\s*)?[,)]|\bradius\s*=\s*" + NUMBER)
+BARE = re.compile(r"(?:\b(?:Cylinder|Circle|RegularPolygon|_hole|_radial)|_cyl(?:_[xyz])?)\(\s*" + NUMBER + r"\s*(?:/\s*2(?:\.0)?\s*)?[,)]|\bradius\s*=\s*" + NUMBER)
 
 
 def table_literals():
     """Every size in fasteners.py, as a diameter and as a radius, and the sizes the part files used to carry."""
     diameters = {F.INSERT_M3_BORE_D, F.NUT_M3_AF, F.NUT_M3_AC, F.M2_PILOT_D}
-    for size in (F.M2, F.M3, F.M4, F.M5):
+    for size in F.SIZES:
         diameters |= {v for v in (size.clear_d, size.cbore_d, size.head_d, size.nut_pocket_af) if v is not None}
     return sorted({round(v, 4) for v in diameters} | {round(v / 2, 4) for v in diameters} | set(LEGACY))
 
 
 def forbidden_name(name):
-    return name.endswith(("_R", "_D")) and (any(w in name for w in SIZE_WORDS) or re.fullmatch(r"M\d+_[RD]", name) is not None)
+    return (name.endswith(SIZE_SUFFIXES) and any(w in name for w in SIZE_WORDS)) or re.fullmatch(r"M\d+_[RD]", name) is not None
 
 
 def gate(path, line, literals):
@@ -442,6 +529,18 @@ GATE_SAMPLES = (  # (line, must it be caught)
     ("    tool = Cylinder(radius=1.9, height=5.5)", True),
     ("    part = part - _hole(2.05, -1, 9, x, y)", True),
     ("    part = part - _radial(1.55, 0, 20, a, z)", True),
+    ("    section = Circle(1.55) + Rectangle(2, 2)", True),
+    ("    nut = RegularPolygon(2.85, 6)", True),
+    ("INSERT_BORE = 4.05", True),
+    ("M3_HEAD_DIA = 6.0", True),
+    ("NUT_AF, NUT_POCKET_H = 5.7, 3.0", True),
+    ("PLATE_SCREW_W = 3.4", True),
+    ("HEAD_T = 3.0", True),
+    ("    section = Circle(R_LOBE) + taper", False),
+    ("    nut = RegularPolygon(F.M3.nut_pocket_af / math.sqrt(3), 6)", False),
+    ("LID_INSERT_L = 8", False),
+    ("    ok = SCREW_R == 1.7", False),
+    ("SCREW_R == 1.7", False),
     ("SCREW_X, SCREW_END = 12.6, 7.5", False),
     ("ROTOR_HEAD_SINK = 3.5", False),
     ("    part = part - st * F.clearance(F.M3, 6) - st * F.counterbore(F.M3)", False),
@@ -452,33 +551,43 @@ GATE_SAMPLES = (  # (line, must it be caught)
 )
 
 # --- Build
-for path in (OUT_TXT, OUT_BOM):  # an old result must not outlive a run that dies half way
-    if os.path.exists(path):
-        os.remove(path)
 os.makedirs(os.path.dirname(OUT_BOM), exist_ok=True)
 parts = boxed(arm.build_links("home"))
 motors = boxed(arm.build_motors("home"))
 joints = arm.build_joints("home")
 holes = motor_holes()
 out.append(f"arm at home: {len(parts)} parts, {len(motors)} motors, {len(joints)} joints, {sum(len(j.seats) for j in joints)} screws, {len(holes)} motor holes")
-out.append("sizes: " + "; ".join(f"{s.name} hole {s.clear_d} head {s.head_d} x {s.head_h} in a {s.cbore_d} x {s.sink} counterbore" for s in (F.M2, F.M3, F.M4)) + f"; insert bore {F.INSERT_M3_BORE_D}, blind depth L + {F.INSERT_EXTRA}")
+out.append("sizes: " + "; ".join(f"{s.name} hole {s.clear_d} head {s.head_d} x {s.head_h}" + (f" in a {s.cbore_d} x {s.sink} counterbore" if s.cbore_d else ", no counterbore") for s in F.SIZES) + f"; insert bore {F.INSERT_M3_BORE_D}, blind depth L + {F.INSERT_EXTRA}; washers M3 {F.WASHER_M3_T}, M5 {F.WASHER_M5_T} thick (from memory)")
+groups = {}
+for h in holes:
+    groups.setdefault((h["motor"], h["group"]), h)
+not_drawn = sorted(f"{motor} {group}" for (motor, group), h in groups.items() if not hole_drawn(h, motors))
+out.append(f"motor holes: {len(groups) - len(not_drawn)} of {len(groups)} hole groups are drawn in the motor models (as tap-drill holes; probed on each hole's axis). Not drawn: {', '.join(not_drawn) or 'none'}: a screw into one of those is tested against the lib's figures alone, with no geometry behind them")
 
 # --- 1. declarations
 out.append("-- 1. declarations")
 names = [j.name for j in joints]
 expect(len(set(names)) == len(names), f"joint names unique: {len(names)} names, {len(set(names))} different")
+for size in F.SIZES:
+    if size.sink is not None:
+        expect(abs(size.sink - (size.head_h + SINK_OVER_HEAD)) < EPS, f"{size.name}: counterbore depth {size.sink} = head height {size.head_h} + {SINK_OVER_HEAD}")
 for j in joints:
     length_ok = j.length in F.SCREW_LENGTHS or (j.kind == "free" and j.length is None)
     insert_ok = j.kind != "insert" or j.insert_length in F.INSERT_LENGTHS
     shown = f"x {j.length}" if j.length is not None else "length not declared"
-    expect(j.kind in F.JOINT_KINDS and length_ok and insert_ok, f"{j.name}: {len(j.seats)} x {j.size.name} {shown}, into {j.into}; head in {j.head_part} (lengths allowed {F.SCREW_LENGTHS}, inserts {F.INSERT_LENGTHS})")
+    text = f"{j.name}: {len(j.seats)} x {j.size.name} {shown}{f', washer {j.washer}' if j.washer else ''}, into {j.into}; head in {j.head_part} (lengths allowed {F.SCREW_LENGTHS}, inserts {F.INSERT_LENGTHS})"
+    if j.kind == "free" and length_ok:
+        note(f"{text}: declared free, NOT TESTED for fit")
+    else:
+        expect(j.kind in F.JOINT_KINDS and length_ok and insert_ok, text)
 
 # --- 2 to 7
 out.append("-- 2 to 7. each joint")
 rows = [check_joint(j, parts, motors, holes) for j in joints]
 out.append("-- gripper's moving screws again, jaws open")
 parts_open = boxed(arm.build_links("home", jaws_open=True))
-rows_open = [check_joint(j, parts_open, motors, holes, " (open)") for j in arm.build_moving_joints("home", jaws_open=True)]
+open_joints = arm.build_moving_joints("home", jaws_open=True)
+rows_open = [check_joint(j, parts_open, motors, holes, " (open)") for j in open_joints]
 
 # --- Pad inserts: all twelve bores, with or without a screw
 out.append("-- accessory pads' insert bores")
@@ -498,27 +607,23 @@ for path in sorted(glob.glob("parts/*.py")):
             why = gate(path, line, literals)
             if why:
                 bad.append(f"{path}:{n} {why}: {line.strip()[:70]}")
-expect(not bad, f"parts/*.py: lines that define a size name (ending _R or _D with one of {', '.join(SIZE_WORDS)}, or M<n>_R / _D) or pass a table size as a bare first argument, '<size> / 2' or radius=: {bad or 'none'}")
+expect(not bad, f"parts/*.py: lines that define a size name (one of {', '.join(SIZE_WORDS)} in it and ending {', '.join(SIZE_SUFFIXES)}; or M<n>_R / _D) or pass a table size to Cylinder, Circle, RegularPolygon, _cyl, _cyl_x/y/z, _hole or _radial as a bare first argument, '<size> / 2' or radius=: {bad or 'none'} (a lint for these forms, not a proof: see fasteners.py)")
 note(f"sizes looked for as bare numbers: {literals}")
 out.append("allowed names (stay in their part files):")
 for (path, const), why in ALLOWED_NAMES.items():
-    module = {"parts/gripper_mech.py": gripper_mech, "parts/gripper.py": gripper}[path]
+    module = {"parts/gripper_mech.py": gripper_mech, "parts/gripper.py": gripper, "parts/wrist.py": wrist}[path]
     note(f"{path} {const} = {getattr(module, const)}: {why}")
 out.append("not from the table (stay in their part files):")
 for mod, const, why in (
     (shoulder, "CAP_ACCESS_R", "scallop in the pocket rim above each J1 stator screw's head"),
-    (shoulder, "FLANGE_HOLE_R", "M5 holes to the board; reads F.M5.clear_d"),
     (d405_mount, "CUP_HOLE_R", "camera screws' holes, as in the reference mesh"),
     (d405_mount, "DRIVER_R", "room for a driver over a cap head"),
     (shoulder, "ROTOR_HEAD_SINK", "depth, not F.M3.sink"),
     (wrist, "J5_STATOR_SINK", "depth, not F.M3.sink"),
-    (wrist, "SLEEVE_HEAD_H", "depth, not F.M3.sink"),
     (gripper_mech, "CARRIAGE_HEAD_SINK", "depth, not F.M2.sink"),
-    (gripper_mech, "NUT_H", "crank nut pocket's depth, not F.M3.nut_pocket_h"),
     (gripper, "M4_UNDER_HEAD", "disc under the J6 rotor screws' heads"),
     (gripper_mech, "M4_UNDER_HEAD", "crank under the rotor screws' heads"),
-    (gripper, "NUT_T", "nut slot's thickness"),
-    (gripper, "NUT_HALF_H", "nut slot's half height"),
+    (gripper_mech, "PIN_LIP_R", "lip on the crank under each rod bearing"),
 ):
     note(f"{mod.__name__.split('.')[-1]}.{const} = {getattr(mod, const)}: {why}")
 
@@ -552,7 +657,7 @@ def on_axis(point, direction, a, e):
 
 out.append("-- 9. holes cut against screws and inserts declared")
 hole_radii = lambda size: [size.clear_d / 2] + ([F.M2_PILOT_D / 2] if size is F.M2 else [])  # noqa: E731
-all_radii = sorted({r for size in (F.M2, F.M3, F.M4, F.M5) for r in hole_radii(size)})
+all_radii = sorted({r for size in F.SIZES for r in hole_radii(size)})
 drawn = [(s.label, hole_faces(s, all_radii)) for s, _ in parts]
 seat_axes = [(j, seat.position, z_dir(seat)) for j in joints for seat in j.seats]
 unclaimed = []
@@ -572,7 +677,7 @@ for j in joints:
         expect(holed[j.name] == len(j.seats), f"{j.name}: {holed[j.name]} of {len(j.seats)} screws have a hole of their size ({' or '.join(f'{2 * r:.1f}' for r in hole_radii(j.size))} mm) on their axis in a drawn part")
 insert_mouths = [(j.name, j.insert_length, seat * Pos(0, 0, -j.grip)) for j in joints if j.kind == "insert" for seat in j.seats]
 on_pad = lambda m: any((m.position - p.position).length < 0.01 for p in pad_mouths)  # noqa: E731
-insert_mouths += [("pads", gripper.PAD_INSERT_L, m) for m in pad_mouths if not any((m.position - q.position).length < 0.01 for _, _, q in insert_mouths)]
+insert_mouths += [("pads without a screw", gripper.PAD_INSERT_L, m) for m in pad_mouths if not any((m.position - q.position).length < 0.01 for _, _, q in insert_mouths)]
 bores = [(label, face) for label, faces in ((s.label, hole_faces(s, [F.INSERT_M3_BORE_D / 2])) for s, _ in parts) if label not in NOT_PRINTED for face in faces]
 stray = [f"{label}: at ({c.X:.1f}, {c.Y:.1f}, {c.Z:.1f})" for label, (_, a, e, c) in bores if not any(on_axis(m.position, z_dir(m), a, e) for _, _, m in insert_mouths)]
 expect(not stray, f"printed parts: {F.INSERT_M3_BORE_D} mm bores that lie on no declared insert's axis: {stray or 'none'}")
@@ -589,9 +694,11 @@ out.append(f"     {'name':20s} {'screw':8s} {'qty':>3s}  {'into':26s} {'grip':>6
 fmt = lambda v, w=6: " " * (w - 1) + "-" if v is None else f"{mm(v):>{w}s}"  # noqa: E731
 for j, row in zip(joints, rows, strict=True):
     screw = f"{j.size.name}x{j.length}" if j.length is not None else f"{j.size.name}x?"
-    out.append(f"     {j.name:20s} {screw:8s} {len(j.seats):3d}  {j.into.split(' (')[0][:26]:26s} {fmt(row['grip'])} {fmt(row['air'], 5)} {fmt(row['tip'])} {fmt(row['engage'], 7)} {fmt(row['room'])}  {'ok' if row['ok'] else 'FAIL'}")
-for row in rows_open:
-    out.append(f"     {row['name']:66s} {'ok' if row['ok'] else 'FAIL'}")
+    result = "FAIL" if not row["ok"] else ("not tested" if j.kind == "free" else "ok")
+    out.append(f"     {j.name:20s} {screw:8s} {len(j.seats):3d}  {j.into.split(' (')[0].split(',')[0][:26]:26s} {fmt(row['grip'])} {fmt(row['air'], 5)} {fmt(row['tip'])} {fmt(row['engage'], 7)} {fmt(row['room'])}  {result}")
+for j, row in zip(open_joints, rows_open, strict=True):
+    result = "FAIL" if not row["ok"] else ("not tested" if j.kind == "free" else "ok")
+    out.append(f"     {row['name']:66s} {result}")
 
 # --- BOM, from the same joints (inserts and nuts: M3 only, rule 1)
 screws, inserts, nuts, unchecked = {}, {}, [], []
@@ -610,9 +717,9 @@ for j in joints:
             inserts.setdefault(j.insert_length, []).append((j.name, n))
     if j.kind == "nut":
         nuts.append((j.name, n))
-used = ", ".join(f"{n} of them take {name}" for name, n in pad_used)
-inserts.setdefault(gripper.PAD_INSERT_L, []).append((f"accessory pads: {used}" if used else "accessory pads", len(pad_mouths)))
-where = lambda items: ", ".join(f"{name} ({n})" for name, n in items)  # noqa: E731
+pad_detail = ": " + ", ".join([f"{name} uses {n}" for name, n in pad_used] + [f"{len(pad_mouths) - sum(n for _, n in pad_used)} unused"])
+inserts.setdefault(gripper.PAD_INSERT_L, []).append(("accessory pads", len(pad_mouths)))
+where = lambda items: ", ".join(f"{name} ({n}){pad_detail if name == 'accessory pads' else ''}" for name, n in items)  # noqa: E731
 bom = ["screws"]
 for (size, length), items in sorted(screws.items()):
     bom.append(f"  {size} x {length:<3d} cap head   qty {sum(n for _, n in items):<3d}  {where(items)}")
