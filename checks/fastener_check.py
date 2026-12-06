@@ -619,7 +619,7 @@ for mod, const, why in (
     (d405_mount, "CUP_HOLE_R", "camera screws' holes, as in the reference mesh"),
     (d405_mount, "DRIVER_R", "room for a driver over a cap head"),
     (shoulder, "ROTOR_HEAD_SINK", "depth, not F.M3.sink"),
-    (wrist, "J5_STATOR_SINK", "depth, not F.M3.sink"),
+    (wrist, "J5_WALL_SINK", "depth, not F.M3.sink"),
     (gripper_mech, "CARRIAGE_HEAD_SINK", "depth, not F.M2.sink"),
     (gripper, "M4_UNDER_HEAD", "disc under the J6 rotor screws' heads"),
     (gripper_mech, "M4_UNDER_HEAD", "crank under the rotor screws' heads"),

@@ -24,8 +24,11 @@ Y_NEG = P.J5_STATOR_Y  # -25.05, J5 stator front face (the output side)
 Y_POS = Y_NEG + P.RS00_BODY_L  # +26.05, J5 rear cap
 
 # --- J5 U-bracket (frame: z = 0 at the J4 rotor face, J5 axis along Y at z = J4_TO_J5)
-WALL_T = 8.0  # -Y wall on J5's front face; thick enough to sink M3 heads
-WALL_POS_T = 7.0  # +Y wall on J5's rear cap (owner, 2026-11-29: 6 -> 7, so its outer face is level with the leg under it, as on -Y)
+# Owner, 2026-12-06: both walls 7.5 mm (were 8 and 7), heads sunk 3.0, so M3x8 fits J5's front face and its rear cap alike:
+# 4.5 mm of wall under the head, 3.5 mm in thread (rear thread 3.9 deep: M3x6 was 0.8 short there, M3x8 bottomed).
+# The walls' outer faces are no longer level with the legs under them: -Y 0.5 mm inside, +Y 0.5 mm outside.
+WALL_T = 7.5  # -Y wall on J5's front face
+WALL_POS_T = 7.5  # +Y wall on J5's rear cap (7 before: owner, 2026-11-29, level with the leg under it)
 BR_LOBE = P.WRIST_BRACKET_HX  # 28.5, wall lobe radius (J5 stator bolts on r = 25: 0.6 mm rim outside their 5.8 mm recesses)
 BR_BASE_HX = P.WRIST_BRACKET_HX  # floor half width: same 57 mm as the walls, straight sides
 # Owner, 2026-11-29: the floor's two lower edges along the body chamfer onto the 55 mm body (45 deg, from the 57 mm sides in to
@@ -45,11 +48,11 @@ LEG_T = 8.0  # 8 mm legs (fits 7 mm wide 608 bearing + 0.9 mm outer retention li
 CA_X = 22.0  # half width, and radius of the leg lobes
 CA_GAP = P.RUN_CLEAR
 J6_SEAT_R = 23.0  # EL05 body radius (46 mm OD)
-CA_Y_NEG = Y_NEG - WALL_T - CA_GAP  # -34.55, inner face of the drive leg
-CA_Y_POS = Y_POS + WALL_POS_T + CA_GAP  # +34.55, inner face of the bearing leg
+CA_Y_NEG = Y_NEG - WALL_T - CA_GAP  # -34.05, inner face of the drive leg
+CA_Y_POS = Y_POS + WALL_POS_T + CA_GAP  # +35.05, inner face of the bearing leg
 SPACER_SHORT = 0.3  # the screws pull the drive leg in by this much
 # Screw holes, cap-head recesses and the insert bore take their sizes from fasteners.py (owner, 2026-12-04: M3 holes 3.1, heads 5.8, insert bore 3.8).
-J5_STATOR_SINK = 3.5  # the six J5 stator screws' heads are sunk this deep, not F.M3.sink (3.2): 4.5 mm of wall under them; it sets how far the screws reach
+J5_WALL_SINK = 3.0  # J5's stator and rear-cap screws' heads are sunk this deep (flush), not F.M3.sink (3.2): 4.5 mm of wall under them; it sets how far the screws reach
 
 # --- J5 spacer lugs, in the RS00 rotor's three relief pockets (outline and depth: lib/robstride_rs00.py)
 LUG_CLEAR = 0.2  # all round, against the pocket's outline
@@ -76,15 +79,15 @@ def _fillet_x(hx, y, z, r, sy, sz):
 
 
 def _j5_stator_seats():
-    """J5 stator front: 6 x M3 on a 50 mm circle (turned with the motor by J5_CLOCK), heads sunk J5_STATOR_SINK into the -Y wall's outside face."""
-    y = Y_NEG - WALL_T + J5_STATOR_SINK
+    """J5 stator front: 6 x M3 on a 50 mm circle (turned with the motor by J5_CLOCK), heads sunk J5_WALL_SINK into the -Y wall's outside face."""
+    y = Y_NEG - WALL_T + J5_WALL_SINK
     angles = [math.radians(60 * k + P.J5_CLOCK) for k in range(6)]
     return [K._seat_y(25 * math.cos(t), y, P.J4_TO_J5 + 25 * math.sin(t), -1) for t in angles]
 
 
 def _j5_rear_seats():
-    """J5 rear cap: 4 x M3 on a 38 mm circle (turned with the motor), heads sunk F.M3.sink into the +Y wall's outside face."""
-    y = Y_POS + WALL_POS_T - F.M3.sink
+    """J5 rear cap: 4 x M3 on a 38 mm circle (turned with the motor), heads sunk J5_WALL_SINK into the +Y wall's outside face."""
+    y = Y_POS + WALL_POS_T - J5_WALL_SINK
     angles = [math.radians(45 + 90 * k + P.J5_CLOCK) for k in range(4)]
     return [K._seat_y(19 * math.cos(t), y, P.J4_TO_J5 + 19 * math.sin(t), 1) for t in angles]
 
@@ -191,9 +194,9 @@ def j5_bracket():
     part = part - extrude(K.RectangleRounded(PLUG_SLOT_W, 2 * half_l, PLUG_SLOT_R), top + 1)  # from the floor's underside up: the legs below are not cut
     part = part - K._cyl_y(19.0, y_in + 1, y_out - 1, 0, a)  # the spacer passes through here
     for st in _j5_stator_seats():  # through the wall to 1 mm past the stator face, counterbore to 1 mm past the outside face
-        part = part - st * F.clearance(F.M3, WALL_T - J5_STATOR_SINK + 1) - st * F.counterbore(F.M3, sink=J5_STATOR_SINK)
+        part = part - st * F.clearance(F.M3, WALL_T - J5_WALL_SINK + 1) - st * F.counterbore(F.M3, sink=J5_WALL_SINK)
     for st in _j5_rear_seats():
-        part = part - st * F.clearance(F.M3, WALL_POS_T - F.M3.sink + 1) - st * F.counterbore(F.M3)
+        part = part - st * F.clearance(F.M3, WALL_POS_T - J5_WALL_SINK + 1) - st * F.counterbore(F.M3, sink=J5_WALL_SINK)
     # M3 heat-set insert for the 608 inner-race clamp screw: through bore, to 1 mm past the wall's inside face
     part = part - _j5_pivot_mouth(a) * F.insert_bore(J5_PIVOT_INSERT_L, open_to=CA_Y_POS - yp_in + 1)
     return part
@@ -277,7 +280,7 @@ def j5_bracket_joints() -> list:
     return [
         K.roll_leg_joint("j5_bracket_legs", "wrist_j5_bracket", K.J4_JOINT_OV, Pos(0, 0, 0)),
         F.Joint(name="j5_stator", size=F.M3, length=8, seats=tuple(_j5_stator_seats()), into="thread:rs00 stator_front", head_part="wrist_j5_bracket"),
-        F.Joint(name="j5_rear", size=F.M3, length=6, seats=tuple(_j5_rear_seats()), into="thread:rs00 stator_rear", head_part="wrist_j5_bracket"),
+        F.Joint(name="j5_rear", size=F.M3, length=8, seats=tuple(_j5_rear_seats()), into="thread:rs00 stator_rear", head_part="wrist_j5_bracket"),
     ]
 
 
@@ -285,7 +288,7 @@ def j6_carrier_joints() -> list:
     """Every screw of j6_carrier_parts(), in its frame. The sleeve's screw goes into the insert in the bracket's boss."""
     head, mouth = _j5_pivot_seat(), _j5_pivot_mouth(0.0)
     return [
-        F.Joint(name="j5_rotor", size=F.M3, length=18, seats=tuple(_j5_rotor_seats()), into="thread:rs00 rotor", head_part="wrist_j6_carrier", pull_in=SPACER_SHORT),  # j5_spacer is drawn SPACER_SHORT short of the leg
+        F.Joint(name="j5_rotor", size=F.M3, length=16, seats=tuple(_j5_rotor_seats()), into="thread:rs00 rotor", head_part="wrist_j6_carrier", pull_in=SPACER_SHORT),  # j5_spacer is drawn SPACER_SHORT short of the leg
         F.Joint(name="j5_pivot", size=F.M3, length=8, seats=(head,), into=f"insert:{J5_PIVOT_INSERT_L}", head_part="wrist_j5_pivot_sleeve", grip=head.position.Y - mouth.position.Y),
         F.Joint(name="j6_rear", size=F.M3, length=8, seats=tuple(_j6_rear_seats()), into="thread:el05 stator_rear", head_part="wrist_j6_carrier"),
     ]

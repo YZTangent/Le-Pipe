@@ -1,8 +1,8 @@
-spacer: valid=True solids=1 Y -34.25 .. -24.05 (rotor face at -26.05)
+spacer: valid=True solids=1 Y -33.75 .. -24.05 (rotor face at -26.05)
 spacer vs motor, as designed: overlap 0.000 mm3
 spacer vs motor, turned 60 deg: overlap 336.330 mm3 (must be > 0: lugs only fit the pockets)
 lugs: 3 solids, volume 334.65 mm3, smallest gap to the motor 0.200 mm
-sleeve: valid=True solids=1 OD 8.20 length 6.70 Y 34.55 .. 41.25
+sleeve: valid=True solids=1 OD 8.20 length 6.70 Y 35.05 .. 41.75
 sleeve cylinder radii (mm): [1.55, 2.9, 4.1]
 sleeve vs bracket: overlap 0.000 mm3, gap 0.000 mm
 sleeve vs carrier: overlap 0.000 mm3, gap 4.916 mm

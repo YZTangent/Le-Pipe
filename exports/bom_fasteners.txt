@@ -1,9 +1,10 @@
 screws
-  M3 x 6   cap head   qty 44   j1_stator (6), ua_rear_j2 (4), ua_rear_j3 (4), ua_lid (6), elbow_j4_stator (6), fa_lid (6), j5_rear (4), carrier_stator (8)
-  M3 x 8   cap head   qty 11   j5_stator (6), j5_pivot (1), j6_rear (4)
+  M3 x 6   cap head   qty 40   j1_stator (6), ua_rear_j2 (4), ua_rear_j3 (4), ua_lid (6), elbow_j4_stator (6), fa_lid (6), carrier_stator (8)
+  M3 x 8   cap head   qty 15   j5_stator (6), j5_rear (4), j5_pivot (1), j6_rear (4)
   M3 x 10  cap head   qty 4    d405_to_pad (4)
   M3 x 12  cap head   qty 24   ua_pivot_j2 (1), ua_pivot_j3 (1), roll_end_legs (8), j5_bracket_legs (8), ring_rear (4), crank_rod_a (1), crank_rod_b (1)
-  M3 x 18  cap head   qty 39   j1_rotor (6), ua_plate_j2_motor (4), ua_plate_j2_pivot (4), ua_plate_j3_motor (4), ua_plate_j3_pivot (4), roll_end_rotor (6), j5_rotor (6), ring_side (3), rod_pin_a (1), rod_pin_b (1)
+  M3 x 16  cap head   qty 6    j5_rotor (6)
+  M3 x 18  cap head   qty 33   j1_rotor (6), ua_plate_j2_motor (4), ua_plate_j2_pivot (4), ua_plate_j3_motor (4), ua_plate_j3_pivot (4), roll_end_rotor (6), ring_side (3), rod_pin_a (1), rod_pin_b (1)
   M4 x 6   cap head   qty 12   ua_stator_j2 (6), ua_stator_j3 (6)
   M4 x 8   cap head   qty 6    j6_disc_rotor (3), crank_rotor (3)
   M4 x 12  cap head   qty 12   j2_rotor (6), elbow_j3_rotor (6)
@@ -20,4 +21,4 @@ not checked
   M3, length not declared   qty 4    finger_a: plain 3.1 mm holes through the jaw block, nothing drawn to thread into; under the block the two rod-side screws have 0.5 mm before the rod (no room for a nut), the two thin-side screws 4.4 mm
   M2, length not declared   qty 4    carriage_b: MGN7C carriage's threads (2.5 deep in lib, from memory); length not in the code
   M3, length not declared   qty 4    finger_b: plain 3.1 mm holes through the jaw block, nothing drawn to thread into; under the block the two rod-side screws have 0.5 mm before the rod (no room for a nut), the two thin-side screws 4.4 mm
-checks/fastener_check.txt: FAILURES: 6 (this list is of screws as declared, fitting or not)
+checks/fastener_check.txt: FAILURES: 5 (this list is of screws as declared, fitting or not)

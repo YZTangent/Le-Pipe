@@ -15,7 +15,7 @@ import math
 
 from build123d import Cone, Cylinder, Location, Plane, Pos, RegularPolygon, extrude
 
-SCREW_LENGTHS = (6, 8, 10, 12, 18)  # owner
+SCREW_LENGTHS = (6, 8, 10, 12, 16, 18)  # owner (16 added 2026-12-06, for the J5 rotor screws)
 INSERT_LENGTHS = (3, 5, 8)  # owner
 JOINT_KINDS = ("insert", "nut", "thread", "free")  # what a screw goes into: the part of Joint.into before the colon
 
