@@ -14,7 +14,6 @@ from parts import shoulder
 from parts import wrist
 from parts import d405_mount
 from parts import gripper
-from parts import gripper_mech
 from parts import gripper_rack
 import lib.mgn7c_linear_guide  # noqa: F401  (named here so the sandbox bundler ships it)
 import params as P
@@ -74,7 +73,7 @@ _LINKS = (
     ("w5", lambda f: f["L5"], wrist.j6_carrier_parts, wrist.j6_carrier_joints),  # on J5's output
     ("w6", lambda f: f["L6"], _w6_parts, _w6_joints),  # on J6's output
     # Gripper motor's output face; the rail carrier is fixed to that motor, rail turned by GRIP_RAIL_CLOCK. Jaws at params.GRIP_DEFAULT_OPEN (closed).
-    ("grip", lambda f: f["L6"] * Pos(0, 0, P.GRIP_FACE_Z) * Rot(0, 0, P.GRIP_RAIL_CLOCK), gripper_rack.parts, gripper_mech.joints),  # joints: still the crank-slider's until gripper_rack declares its own
+    ("grip", lambda f: f["L6"] * Pos(0, 0, P.GRIP_FACE_Z) * Rot(0, 0, P.GRIP_RAIL_CLOCK), gripper_rack.parts, gripper_rack.joints),
 )
 
 
@@ -133,15 +132,15 @@ def build_joints(pose: str = "home", jaws_open: bool = False) -> list:
     f = P.frames(**P.POSES[pose])
     out = []
     for key, frame, _, joints_fn in _LINKS:
-        joints = gripper_mech.joints(gripper_mech.JAW_OPEN) if key == "grip" and jaws_open else joints_fn()
+        joints = gripper_rack.joints(gripper_rack.JAW_OPEN) if key == "grip" and jaws_open else joints_fn()
         out += [j.at(frame(f)) for j in joints]
     return out
 
 
 def build_moving_joints(pose: str = "home", jaws_open: bool = True) -> list:
-    """The gripper's screws that move with the jaws (gripper_mech.moving_joints), placed in `pose` with the jaws open or closed."""
-    opening = gripper_mech.JAW_OPEN if jaws_open else P.GRIP_DEFAULT_OPEN
-    return [j.at(link_frame("grip", pose)) for j in gripper_mech.moving_joints(opening)]
+    """The gripper's screws that move with the jaws (gripper_rack.moving_joints), placed in `pose` with the jaws open or closed."""
+    opening = gripper_rack.JAW_OPEN if jaws_open else P.GRIP_DEFAULT_OPEN
+    return [j.at(link_frame("grip", pose)) for j in gripper_rack.moving_joints(opening)]
 
 
 def build(pose: str = "home") -> Compound:

@@ -1,11 +1,13 @@
 """Check of every declared screw (fasteners.Joint) against the assembled arm. Writes fastener_check.txt and
 exports/bom_fasteners.txt.
 
-Arm at 'home', jaws closed; the gripper's moving screws (gripper_mech.moving_joints) are tested a second time with
+Arm at 'home', jaws closed; the gripper's moving screws (gripper_rack.moving_joints) are tested a second time with
 the jaws open ('(open)'). Each screw is modelled as a head (size.head_d x size.head_h) on its seat and a shank
 (size.d x declared length). One line per joint and rule:
-1. names unique; length one of fasteners.SCREW_LENGTHS (only a 'free:' joint may leave it undeclared); insert
-   lengths one of fasteners.INSERT_LENGTHS; inserts and nuts are M3 (the only size these rules and the BOM know);
+1. names unique; length one of the lengths allowed for the size (fasteners.allowed_lengths: the owner's for M3 and
+   M4, M2's own; only a 'free:' joint may leave it undeclared; an accessory's screws marked counted=False are
+   outside this rule and the BOM's totals, and still tested); insert lengths one of fasteners.INSERT_LENGTHS;
+   inserts and nuts are M3 (the only size these rules and the BOM know);
 2. head: with its declared washer under it, overlaps no part and no motor; a ring head_d wide round the hole,
    0.1 mm under the seat, lies at least 90 % in the part the head is declared to sit in;
 3. shank (length less the washer, where the tightened screw puts it): overlaps no part and no motor, except that
@@ -14,7 +16,7 @@ the jaws open ('(open)'). Each screw is modelled as a head (size.head_d x size.h
    Stack, for every tested joint: the air along the screw between its seat and the thread, insert mouth or nut
    must equal what the joint declares (pull_in the screw closes + gap that stays + bought parts not drawn); any
    other air fails. Lower limits are tested on the joint as drawn, tip limits with pull_in closed.
-4. thread: every screw lies within 0.05 mm of its own hole of the named motor and group, and its seat does not
+4. thread (a motor's, or an MGN7C carriage's): every screw lies within 0.05 mm of its own hole of the named motor and group, and its seat does not
    lie inside the motor. A rotor's holes may be turned about the motor's axis, all by one angle (the motor models
    do not turn their rotors): the 0.05 mm then counts along the arc at the hole's radius. Where the hole is not
    drawn in the motor model (found by probing the model on the hole's axis) the line says so: the result then
@@ -62,7 +64,8 @@ import lib.robstride_el05 as EL05  # noqa: E402
 import lib.robstride_rs00 as RS00  # noqa: E402
 import lib.robstride_rs10p as RS10P  # noqa: E402
 import params as P  # noqa: E402
-from parts import d405_mount, gripper, gripper_mech, shoulder, wrist  # noqa: E402
+import lib.mgn7c_linear_guide as MGN7  # noqa: E402
+from parts import d405_mount, gripper, gripper_mech, gripper_rack, shoulder, wrist  # noqa: E402
 
 TOL = 0.01  # mm3: overlaps below this are none
 EPS = 1e-6  # mm, on comparisons of lengths
@@ -153,7 +156,8 @@ def bearing_share(at, size_in_d, size_out_d, host, parts):
 
 
 # --- Motor holes, placed as params.motor_mounts places the motors; thread figures from the lib modules and specs
-LIBS = {"rs00": RS00, "rs10p": RS10P, "el05": EL05}
+LIBS = {"rs00": RS00, "rs10p": RS10P, "el05": EL05, "mgn7c": MGN7}
+LIB_FILES = {"rs00": "lib/robstride_rs00.py", "rs10p": "lib/robstride_rs10p.py", "el05": "lib/robstride_el05.py", "mgn7c": "lib/mgn7c_linear_guide.py"}
 # Per motor and hole group, the lib constants that give: the maker's limit on how far a screw may go past the hole's face;
 # the hole's floor in the STEP; where the thread starts below the face (only where it does not start at the face);
 # and the spec's fasteners[] entry (id, which '+ a to b mm' in its text) with the maker's advised engagement.
@@ -167,6 +171,8 @@ THREAD_SOURCES = {
     ("el05", "rotor"): dict(limit="ROTOR_MOUNT_MAX_SCREW_PROTRUSION", floor="ROTOR_MOUNT_DEPTH"),
     ("el05", "stator_front"): dict(limit="STATOR_FRONT_MAX_SCREW_PROTRUSION", floor="STATOR_FRONT_MOUNT_STEP_DEPTH"),
     ("el05", "stator_rear"): dict(limit="STATOR_REAR_MAX_SCREW_PROTRUSION", floor="STATOR_REAR_STEP_TOTAL_DEPTH", start="STATOR_REAR_CBORE_DEPTH"),
+    # MGN7C carriage's four M2 threads: the lib has one figure, the hole's depth as drawn ("as I remember", not checked against the catalogue); it serves as limit and floor
+    ("mgn7c", "carriage"): dict(limit="CAR_HOLE_DEPTH", floor="CAR_HOLE_DEPTH"),
 }
 
 
@@ -179,7 +185,7 @@ def thread_figures(kind, group, pos, axis, spec_hole, spec):
     """Where the thread of one motor hole starts and how far a screw may go, each with every figure the lib module and
     the spec give for it: dict(start, starts, maker, makers, floor, floors, limit, advice, also)."""
     src, lib = THREAD_SOURCES[(kind, group)], LIBS[kind]
-    name = f"lib/robstride_{kind}.py"
+    name = LIB_FILES[kind]
     makers = [(f"{name} {src['limit']}", getattr(lib, src["limit"]))]
     floors = [(f"{name} {src['floor']}", getattr(lib, src["floor"]))]
     starts = [(f"{name} {src['start']}", getattr(lib, src["start"]))] if "start" in src else []
@@ -232,6 +238,18 @@ def motor_holes():
     return table
 
 
+def carriage_holes(opening):
+    """The MGN7C carriages' M2 threads at a given jaw opening, as motor_holes() gives a motor's: each carriage's four holes, from its top face down."""
+    table = []
+    for label, placement in gripper_rack.carriage_placements(opening):
+        loc = arm.link_frame("grip") * placement
+        o, d = loc.position, z_dir(loc)
+        fig = thread_figures("mgn7c", "carriage", (0.0, 0.0, MGN7.CAR_TOP), (0.0, 0.0, -1.0), None, {})
+        for x, y in MGN7.CAR_HOLES_XY:
+            table.append(dict(motor=label, kind="mgn7c", group="carriage", mouth=(loc * Pos(x, y, MGN7.CAR_TOP)).position, inward=d * -1, axis_o=o, axis_d=d, fig=fig))
+    return table
+
+
 def match_thread(j, holes):
     """The motor holes the screws of a 'thread' joint go into: dict(motor, turn, pairs=[(hole, seat-to-face mm)]) for
     the motor on which every screw finds its own hole of the declared kind and group within AXIS_TOL, or None.
@@ -272,11 +290,11 @@ def match_thread(j, holes):
 _DRAWN = {}
 
 
-def hole_drawn(hole, motors):
-    """Is this hole drawn in the motor's model? Probed on its axis, THREAD_PROBE into the thread: solid there means it is not."""
+def hole_drawn(hole, solids):
+    """Is this hole drawn in the model of the motor (or carriage) it is in? Probed on its axis, THREAD_PROBE into the thread: solid there means it is not."""
     key = (hole["motor"], hole["group"])
     if key not in _DRAWN:
-        solid = next(s for s, _ in motors if s.label == hole["motor"])
+        solid = next(s for s, _ in solids if s.label == hole["motor"])
         _DRAWN[key] = not solid.is_inside(hole["mouth"] + hole["inward"] * (hole["fig"]["start"] + THREAD_PROBE))
     return _DRAWN[key]
 
@@ -310,7 +328,7 @@ def insert_bores(name, mouths, length, parts):
 
 def tried(j, verdict):
     """What each allowed length would do in this joint, by verdict(length) -> words."""
-    return "; ".join(f"{j.size.name}x{length}: {verdict(length)}" for length in F.SCREW_LENGTHS)
+    return "; ".join(f"{j.size.name}x{length}: {verdict(length)}" for length in F.allowed_lengths(j.size))
 
 
 def shank_meets(j, length, parts, motors):
@@ -347,8 +365,8 @@ def check_joint(j, parts, motors, holes, tag=""):
     # 3. shank, where the tightened screw puts it
     if j.length is not None:
         if j.kind == "thread":
-            against = parts + [m for m in motors if found is not None and m[0].label != found["motor"]]
-            scope = f"parts and every motor but {found['motor']}, whose thread it enters" if found else "parts"
+            against = [m for m in parts + motors if found is not None and m[0].label != found["motor"]] if found else parts
+            scope = f"every part and motor but {found['motor']}, whose thread it enters" if found else "parts"
         else:
             against, scope = parts + motors, "parts and motors"
         shank_hits = []
@@ -361,7 +379,7 @@ def check_joint(j, parts, motors, holes, tag=""):
     if j.kind == "thread":  # 4
         if found is None:
             return dict(row, ok=expect(False, f"{name}: no motor has a '{j.target}' hole for every one of these {len(j.seats)} screws: each screw its own hole within {AXIS_TOL} mm (across the axis; a rotor's also along the arc at the hole's radius, all at one turn), its seat not inside the motor") and False)
-        drawn = hole_drawn(found["pairs"][0][0], motors)
+        drawn = hole_drawn(found["pairs"][0][0], parts + motors)
         turned = f", the rotor's holes turned {found['turn']:+.2f} deg from the model's" if abs(found["turn"]) >= TURN_SHOWN else ""
         evidence = "" if drawn else "; THESE HOLES ARE NOT DRAWN IN THE MOTOR MODEL: their place and depth rest on the lib's figures alone"
         rotor = "; across the axis and along the arc at the hole's radius, all screws at one turn of the rotor" if found["pairs"][0][0]["group"] == "rotor" else ""
@@ -555,14 +573,14 @@ os.makedirs(os.path.dirname(OUT_BOM), exist_ok=True)
 parts = boxed(arm.build_links("home"))
 motors = boxed(arm.build_motors("home"))
 joints = arm.build_joints("home")
-holes = motor_holes()
+holes = motor_holes() + carriage_holes(P.GRIP_DEFAULT_OPEN)
 out.append(f"arm at home: {len(parts)} parts, {len(motors)} motors, {len(joints)} joints, {sum(len(j.seats) for j in joints)} screws, {len(holes)} motor holes")
 out.append("sizes: " + "; ".join(f"{s.name} hole {s.clear_d} head {s.head_d} x {s.head_h}" + (f" in a {s.cbore_d} x {s.sink} counterbore" if s.cbore_d else ", no counterbore") for s in F.SIZES) + f"; insert bore {F.INSERT_M3_BORE_D}, blind depth L + {F.INSERT_EXTRA}; washers M3 {F.WASHER_M3_T}, M5 {F.WASHER_M5_T} thick (from memory)")
 groups = {}
 for h in holes:
     groups.setdefault((h["motor"], h["group"]), h)
-not_drawn = sorted(f"{motor} {group}" for (motor, group), h in groups.items() if not hole_drawn(h, motors))
-out.append(f"motor holes: {len(groups) - len(not_drawn)} of {len(groups)} hole groups are drawn in the motor models (as tap-drill holes; probed on each hole's axis). Not drawn: {', '.join(not_drawn) or 'none'}: a screw into one of those is tested against the lib's figures alone, with no geometry behind them")
+not_drawn = sorted(f"{motor} {group}" for (motor, group), h in groups.items() if not hole_drawn(h, parts + motors))
+out.append(f"threaded holes (motors and the two MGN7C carriages): {len(groups) - len(not_drawn)} of {len(groups)} hole groups are drawn in the models (as tap-drill holes; probed on each hole's axis). Not drawn: {', '.join(not_drawn) or 'none'}: a screw into one of those is tested against the lib's figures alone, with no geometry behind them")
 
 # --- 1. declarations
 out.append("-- 1. declarations")
@@ -572,12 +590,14 @@ for size in F.SIZES:
     if size.sink is not None:
         expect(abs(size.sink - (size.head_h + SINK_OVER_HEAD)) < EPS, f"{size.name}: counterbore depth {size.sink} = head height {size.head_h} + {SINK_OVER_HEAD}")
 for j in joints:
-    length_ok = j.length in F.SCREW_LENGTHS or (j.kind == "free" and j.length is None)
+    length_ok = j.length in F.allowed_lengths(j.size) or (j.kind == "free" and j.length is None) or not j.counted
     insert_ok = j.kind != "insert" or j.insert_length in F.INSERT_LENGTHS
     shown = f"x {j.length}" if j.length is not None else "length not declared"
-    text = f"{j.name}: {len(j.seats)} x {j.size.name} {shown}{f', washer {j.washer}' if j.washer else ''}, into {j.into}; head in {j.head_part} (lengths allowed {F.SCREW_LENGTHS}, inserts {F.INSERT_LENGTHS})"
+    text = f"{j.name}: {len(j.seats)} x {j.size.name} {shown}{f', washer {j.washer}' if j.washer else ''}, into {j.into}; head in {j.head_part} (lengths allowed for {j.size.name}: {F.allowed_lengths(j.size)}, inserts {F.INSERT_LENGTHS})"
     if j.kind == "free" and length_ok:
-        note(f"{text}: declared free, NOT TESTED for fit")
+        note(f"{text}: declared free, NOT TESTED for fit" + ("" if j.counted else "; an accessory, not counted"))
+    elif not j.counted:
+        note(f"{text}: an accessory, NOT COUNTED: outside the allowed lengths and the BOM's totals (owner, 2026-12-06); still tested below")
     else:
         expect(j.kind in F.JOINT_KINDS and length_ok and insert_ok, text)
 
@@ -587,7 +607,8 @@ rows = [check_joint(j, parts, motors, holes) for j in joints]
 out.append("-- gripper's moving screws again, jaws open")
 parts_open = boxed(arm.build_links("home", jaws_open=True))
 open_joints = arm.build_moving_joints("home", jaws_open=True)
-rows_open = [check_joint(j, parts_open, motors, holes, " (open)") for j in open_joints]
+holes_open = motor_holes() + carriage_holes(gripper_rack.JAW_OPEN)
+rows_open = [check_joint(j, parts_open, motors, holes_open, " (open)") for j in open_joints]
 
 # --- Pad inserts: all twelve bores, with or without a screw
 out.append("-- accessory pads' insert bores")
@@ -613,6 +634,7 @@ out.append("allowed names (stay in their part files):")
 for (path, const), why in ALLOWED_NAMES.items():
     module = {"parts/gripper_mech.py": gripper_mech, "parts/gripper.py": gripper, "parts/wrist.py": wrist}[path]
     note(f"{path} {const} = {getattr(module, const)}: {why}")
+out.append("parts/gripper_mech.py (the crank-slider gripper) is NOT PART OF THE ARM since 2026-12-06 (arm.py builds parts/gripper_rack.py): its screws are not declared to the arm, not tested and not in the BOM; the file still builds and takes its sizes from the table, and the grep above covers it")
 out.append("not from the table (stay in their part files):")
 for mod, const, why in (
     (shoulder, "CAP_ACCESS_R", "scallop in the pocket rim above each J1 stator screw's head"),
@@ -620,10 +642,12 @@ for mod, const, why in (
     (d405_mount, "DRIVER_R", "room for a driver over a cap head"),
     (shoulder, "ROTOR_HEAD_SINK", "depth, not F.M3.sink"),
     (wrist, "J5_WALL_SINK", "depth, not F.M3.sink"),
-    (gripper_mech, "CARRIAGE_HEAD_SINK", "depth, not F.M2.sink"),
+    (gripper_mech, "CARRIAGE_HEAD_SINK", "depth, not F.M2.sink (crank-slider gripper, not in the arm)"),
+    (gripper_rack, "FINGER_M2_SEAT", "finger under the M2 heads, on the pocket's floor"),
+    (gripper_rack, "Z_FLANGE", "pinion's flange under the M4 button heads"),
     (gripper, "M4_UNDER_HEAD", "disc under the J6 rotor screws' heads"),
-    (gripper_mech, "M4_UNDER_HEAD", "crank under the rotor screws' heads"),
-    (gripper_mech, "PIN_LIP_R", "lip on the crank under each rod bearing"),
+    (gripper_mech, "M4_UNDER_HEAD", "crank under the rotor screws' heads (crank-slider gripper, not in the arm)"),
+    (gripper_mech, "PIN_LIP_R", "lip on the crank under each rod bearing (crank-slider gripper, not in the arm)"),
 ):
     note(f"{mod.__name__.split('.')[-1]}.{const} = {getattr(mod, const)}: {why}")
 
@@ -690,25 +714,28 @@ for (name, length), has in bored.items():
 
 # --- Summary table
 out.append("-- joints (mm; air: in the stack under the head; tip: past the hole's face / insert's mouth / nut's near face, tightened; engaged: in thread, insert or nut; room: to the limit, the bore's bottom less 0.3, or past the nut)")
-out.append(f"     {'name':20s} {'screw':8s} {'qty':>3s}  {'into':26s} {'grip':>6s} {'air':>5s} {'tip':>6s} {'engaged':>7s} {'room':>6s}  result")
+out.append(f"     {'name':20s} {'screw':11s} {'qty':>3s}  {'into':26s} {'grip':>6s} {'air':>5s} {'tip':>6s} {'engaged':>7s} {'room':>6s}  result")
 fmt = lambda v, w=6: " " * (w - 1) + "-" if v is None else f"{mm(v):>{w}s}"  # noqa: E731
 for j, row in zip(joints, rows, strict=True):
-    screw = f"{j.size.name}x{j.length}" if j.length is not None else f"{j.size.name}x?"
+    screw = f"{j.size.name.split()[0]}x{j.length if j.length is not None else '?'}" + ("" if j.size.head == "cap" else f" {j.size.head}")
     result = "FAIL" if not row["ok"] else ("not tested" if j.kind == "free" else "ok")
-    out.append(f"     {j.name:20s} {screw:8s} {len(j.seats):3d}  {j.into.split(' (')[0].split(',')[0][:26]:26s} {fmt(row['grip'])} {fmt(row['air'], 5)} {fmt(row['tip'])} {fmt(row['engage'], 7)} {fmt(row['room'])}  {result}")
+    out.append(f"     {j.name:20s} {screw:11s} {len(j.seats):3d}  {j.into.split(' (')[0].split(',')[0][:26]:26s} {fmt(row['grip'])} {fmt(row['air'], 5)} {fmt(row['tip'])} {fmt(row['engage'], 7)} {fmt(row['room'])}  {result}")
 for j, row in zip(open_joints, rows_open, strict=True):
     result = "FAIL" if not row["ok"] else ("not tested" if j.kind == "free" else "ok")
     out.append(f"     {row['name']:66s} {result}")
 
 # --- BOM, from the same joints (inserts and nuts: M3 only, rule 1)
-screws, inserts, nuts, unchecked = {}, {}, [], []
+screws, inserts, nuts, unchecked, accessories = {}, {}, [], [], []
+heads = {size.name: size.head for size in F.SIZES}
 pad_used = []
 for j in joints:
     n = len(j.seats)
-    if j.kind == "free":
-        length = f" x {j.length}" if j.length is not None else ", length not declared"
+    length = f" x {j.length}" if j.length is not None else ", length not declared"
+    if not j.counted:
+        accessories.append(f"  {j.size.name}{length}   qty {n:<3d}  {j.name}: into {j.into}")
+    elif j.kind == "free":
         unchecked.append(f"  {j.size.name}{length}   qty {n:<3d}  {j.name}: {j.target}")
-    if j.length is not None:
+    elif j.length is not None:
         screws.setdefault((j.size.name, j.length), []).append((j.name, n))
     if j.kind == "insert":
         if all(on_pad(seat * Pos(0, 0, -j.grip)) for seat in j.seats):
@@ -722,20 +749,23 @@ inserts.setdefault(gripper.PAD_INSERT_L, []).append(("accessory pads", len(pad_m
 where = lambda items: ", ".join(f"{name} ({n}){pad_detail if name == 'accessory pads' else ''}" for name, n in items)  # noqa: E731
 bom = ["screws"]
 for (size, length), items in sorted(screws.items()):
-    bom.append(f"  {size} x {length:<3d} cap head   qty {sum(n for _, n in items):<3d}  {where(items)}")
+    bom.append(f"  {size.split()[0]} x {length:<3d} {heads[size]} head   qty {sum(n for _, n in items):<3d}  {where(items)}")
+bom.append("lengths in use: " + "; ".join(f"{cls}: {', '.join(str(n) for n in sorted({length for (size, length) in screws if size.split()[0] == cls}))}" for cls in sorted({size.split()[0] for size, _ in screws})))
 bom.append("inserts")
 for length, items in sorted(inserts.items()):
     bom.append(f"  M3 x {length:<3d} qty {sum(n for _, n in items):<3d}  {where(items)}")
 bom.append("nuts")
 bom.append(f"  M3 hex     qty {sum(n for _, n in nuts):<3d}  {where(nuts)}")
-bom.append("not checked")
+bom.append("not checked (length not declared; only the head is tested)")
 bom += unchecked
+bom.append("accessories, not counted (owner, 2026-12-06: outside the totals above and the allowed lengths)")
+bom += accessories
 out.append("-- BOM (exports/bom_fasteners.txt)")
 out += bom
 # Cross-check against what is cut (rule 9), not against the list the BOM was summed from.
 cut = {}
 for j in joints:
-    if j.length is not None:
+    if j.length is not None and j.counted and j.kind != "free":
         cut[(j.size.name, j.length)] = cut.get((j.size.name, j.length), 0) + holed[j.name]
 listed_qty = {key: sum(n for _, n in items) for key, items in screws.items()}
 expect(cut == listed_qty, f"BOM cross-check, screws: holes of the screw's size found on declared axes, by size and length: {dict(sorted(cut.items()))}; BOM: {dict(sorted(listed_qty.items()))}")
@@ -744,7 +774,7 @@ for (name, length), has in bored.items():
     bores_found[length] = bores_found.get(length, 0) + sum(has)
 insert_qty = {length: sum(n for _, n in items) for length, items in inserts.items()}
 expect(bores_found == insert_qty, f"BOM cross-check, inserts: {F.INSERT_M3_BORE_D} mm bores found under declared mouths, by insert length: {dict(sorted(bores_found.items()))}; BOM: {dict(sorted(insert_qty.items()))}")
-note("nuts have no feature of their own to count in every joint (three sit in slots, two under bearings): their BOM line is the sum over 'nut' joints, each tested by rule 6")
+note("nuts have no feature of their own to count in every joint (ring_side's three sit in slots, not pockets): their BOM line is the sum over 'nut' joints, each tested by rule 6")
 bom.append(f"checks/fastener_check.txt: FAILURES: {fails}" + (" (this list is of screws as declared, fitting or not)" if fails else ""))
 
 out.append(f"FAILURES: {fails}")

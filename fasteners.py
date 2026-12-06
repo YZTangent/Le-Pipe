@@ -16,6 +16,7 @@ import math
 from build123d import Cone, Cylinder, Location, Plane, Pos, RegularPolygon, extrude
 
 SCREW_LENGTHS = (6, 8, 10, 12, 16, 18)  # owner (16 added 2026-12-06, for the J5 rotor screws)
+M2_LENGTHS = (10,)  # the fingers' screws on the rack gripper (parts/gripper_rack.py states M2x10); the owner's lengths are for M3 and M4
 INSERT_LENGTHS = (3, 5, 8)  # owner
 JOINT_KINDS = ("insert", "nut", "thread", "free")  # what a screw goes into: the part of Joint.into before the colon
 
@@ -27,6 +28,7 @@ class Size:
     clear_d: float  # through hole
     head_d: float  # cap head, as bought
     head_h: float  # cap head's height, as bought
+    head: str  # head style, for the BOM: 'cap' (socket head cap screw) or 'button' (button / low head)
     cbore_d: float | None  # counterbore for that head; None: no counterbored head of this size in the arm
     sink: float | None  # counterbore depth: head_h + 0.2, head just below the face
     nut_pocket_af: float | None  # POCKET for a hex nut, across flats (the nut itself: NUT_M3_AF); None: no pocket of this size
@@ -36,6 +38,7 @@ class Size:
 
 M3 = Size(
     name="M3",
+    head="cap",
     d=3.0,
     clear_d=3.1,  # owner
     head_d=5.5,
@@ -48,6 +51,7 @@ M3 = Size(
 )
 M4 = Size(
     name="M4",
+    head="cap",
     d=4.0,
     clear_d=4.1,  # owner
     head_d=7.0,
@@ -61,6 +65,7 @@ M4 = Size(
 # M2 (rail and carriage screws): figures moved from parts/gripper_mech.py unchanged; the owner named M3 and M4 only.
 M2 = Size(
     name="M2",
+    head="cap",
     d=2.0,
     clear_d=2.4,
     head_d=3.8,
@@ -74,6 +79,7 @@ M2 = Size(
 # M5 (the base's four screws to the board): not the owner's. Hole as parts/shoulder.py had it (5.5 mm); heads sit on the foot.
 M5 = Size(
     name="M5",
+    head="cap",
     d=5.0,
     clear_d=5.5,
     head_d=8.5,
@@ -85,7 +91,17 @@ M5 = Size(
     min_engage=5.0,
 )
 
-SIZES = (M2, M3, M4, M5)
+# M4 button / low head (the rack gripper's three pinion screws, parts/gripper_rack.py): M4 with a lower, wider head and no
+# counterbore. Height 2.2 is that file's figure (flange 3.5, "head top 5.7 mm"); diameter 7.6 is ISO 7380's from memory,
+# the file states none. Neither is the owner's.
+M4_BUTTON = dataclasses.replace(M4, name="M4 button", head="button", head_d=7.6, head_h=2.2, cbore_d=None, sink=None)
+
+SIZES = (M2, M3, M4, M4_BUTTON, M5)
+
+
+def allowed_lengths(size: Size) -> tuple:
+    """The screw lengths a joint of this size may declare: the owner's for M3, M4 and M5, M2's own."""
+    return M2_LENGTHS if size is M2 else SCREW_LENGTHS
 
 NUT_M3_AF, NUT_M3_H = 5.5, 2.4  # the M3 hex nut itself, as bought: across flats, thickness
 WASHER_M3_T = 0.5  # plain M3 washer's thickness: from memory, not the owner's figure and not measured
@@ -140,7 +156,8 @@ def nut_pocket(size: Size, depth: float | None = None, above: float = 0.0):
 class Joint:
     """One group of identical screws. seats: Locations in the frame of the part list that owns the head; origin on
     the face the head (or its washer) bears on, +Z out through the head (the screw runs along -Z).
-    into: 'insert:<length>' | 'nut' | 'thread:<motor> <hole group>' | 'free:<reason>' (not checked for engagement, reason shown in the BOM).
+    into: 'insert:<length>' | 'nut' | 'thread:<motor or carriage> <hole group>' | 'free:<reason>' (not checked for engagement, reason shown in the BOM).
+    counted: False for an accessory's screws the owner leaves out of the BOM's totals and of the allowed lengths; they are still tested.
     washer: thickness of what sits between head and seat; the shank below the seat is length - washer.
     grip: 'insert' and 'nut' joints: from the seat along the screw to the insert's mouth, or to the face of the nut
     nearer the head. 'thread' joints leave it 0: checks/fastener_check.py measures it to the motor's hole.
@@ -161,6 +178,7 @@ class Joint:
     gap: float = 0.0
     undrawn: float = 0.0
     nut_part: str = ""
+    counted: bool = True
 
     def __post_init__(self):
         if self.kind not in JOINT_KINDS:
