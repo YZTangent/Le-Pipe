@@ -509,7 +509,8 @@ def upper_arm_joints() -> list:
     out = []
     for end, side, seats in _ua_plate_groups():
         grip = abs(seats[0].position.Y) - BODY_NUT_Y  # 11.3: plate under the head, body wall, to the nut in its pocket
-        out.append(F.Joint(name=f"ua_plate_{end}_{side}", size=F.M3, length=18, seats=tuple(seats), into="nut", head_part=f"upper_arm_plate_{end}_{side}", grip=grip, nut_part="upper_arm_body"))
+        # M3x16 (owner, 2026-12-06; was M3x18): the tip stands 2.3 mm past the nut, 1.7 mm into the cavity
+        out.append(F.Joint(name=f"ua_plate_{end}_{side}", size=F.M3, length=16, seats=tuple(seats), into="nut", head_part=f"upper_arm_plate_{end}_{side}", grip=grip, nut_part="upper_arm_body"))
     for end, at in _ua_ends():
         out.append(F.Joint(name=f"ua_stator_{end}", size=F.M4, length=6, seats=tuple(at * st for st in _ua_stator_seats()), into="thread:rs10p stator_front", head_part=f"upper_arm_plate_{end}_motor"))
         out.append(F.Joint(name=f"ua_rear_{end}", size=F.M3, length=6, seats=tuple(at * st for st in _ua_rear_seats()), into="thread:rs10p stator_rear", head_part=f"upper_arm_plate_{end}_pivot"))
@@ -940,7 +941,7 @@ def forearm_roll_joints() -> list:
     """Every screw of forearm_roll_parts(), in its frame. (The J5 bracket's leg screws into this body: wrist.j5_bracket_joints.)"""
     at = _roll_end_at()
     return [
-        F.Joint(name="roll_end_rotor", size=F.M3, length=18, seats=tuple(at * st for st in _roll_end_rotor_seats()), into="thread:rs00 rotor", head_part="forearm_roll_end_j4"),
+        F.Joint(name="roll_end_rotor", size=F.M3, length=16, seats=tuple(at * st for st in _roll_end_rotor_seats()), into="thread:rs00 rotor", head_part="forearm_roll_end_j4"),
         roll_leg_joint("roll_end_legs", "forearm_roll_end_j4", J4_JOINT_OV, at),
         _lid_joint("fa_lid", "forearm_lid", *_fa_body_z()),
     ]
