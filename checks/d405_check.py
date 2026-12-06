@@ -12,7 +12,7 @@ from build123d import Cylinder, Pos, Rot, Vertex
 import params as P
 from parts import d405_mount as D
 from parts import gripper as G
-from parts import gripper_mech as M
+from parts import gripper_rack as M
 from lib.robstride_el05 import robstride_el05
 
 out = []
