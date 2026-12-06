@@ -974,6 +974,64 @@ commit 60eb749.
   - Not checked, not sized: tooth and rack strength (the 125 N / 417 N the check prints is rotor torque over the
     pitch radius, 1.8 / 6 N.m, with no losses); how far the racks are pushed off the pinion under load now that
     nothing backs them; the block's 3 mm top plate under the finger's bending load; print orientation of any part.
+- 2026-12-06, fewer screw lengths; rack gripper on the fastener table (owner; branch fasteners rebased onto main
+  62a41b5, which builds the rack-and-pinion gripper):
+  - Owner: "squash bugs of this kind" (one kind of joint with different or non-fitting screws because of the plastic's
+    thickness); "dont need to force everything into the same length and diameter"; "minimize the number of different
+    lengths"; "with these changes we should only need x6 x8 x12 and x16 screws"; that set is "not hard and fast rule,
+    but bringing it down with smart material accounting is nice"; M4 needing three lengths "cant quite be helped".
+    "fuck the d405 mount (we dont count them)". "make the upper arm pivot screws m3x12" (they are, since the ring's
+    recess went). "make the J6/gripper screws M3x16". "remove the 2 slider crank screws (newly merged rack n pinion
+    design on main supercedes these)". Upper-arm plates: "lets not [sink the heads deeper]. lets make them x16
+    instead".
+  - Allowed lengths for M3 and M4 in fasteners.py: 6 / 8 / 12 / 16 (were 6 / 8 / 10 / 12 / 16 / 18). M2 has its own
+    set, 10 only (not the owner's: it is what gripper_rack.py states for the fingers).
+  - Screws only, no plastic changed: upper-arm plates M3x18 -> M3x16 (16 screws; tip 2.3 mm past the nut, 1.7 mm
+    into the body's cavity, touching nothing); J4 rotor M3x18 -> M3x16 (3.2 mm in thread; M3x18 was 0.2 past the
+    maker's limit).
+  - With a change to plastic (none of these three figures is the owner's):
+    - J1 rotor M3x18 -> M3x16: heads sunk 4.4 mm into the fork floor (shoulder.ROTOR_HEAD_SINK, was 3.5): 4.6 mm of
+      floor under them (5.5), 3.4 mm in thread (limit 5.0). 4.0 would have given exactly the 3.0 wanted.
+    - J2 and J3 rotors M4x12 (no fit, 2.25 mm in thread) -> M4x16: heads sunk 2.2 mm (links.RS10P_ROTOR_HEAD_SINK,
+      was 4.2) in the fork's -Y wall and the elbow housing's drive cheek: 5.8 mm of wall under them, stack 11.75,
+      4.25 mm in thread, tip 4.55 (J2, tightened) and 4.25 (J3) against a limit of 4.8. The 4 mm heads stand 1.8 mm
+      proud of the outside faces. Proud heads placed in 90 poses (params.POSES, q2 -90..90 at q3 0 / 90 / 180, q3
+      0..180, folded and rest with q4 and q5 turned): nearest part that is not in the screw's own stack is
+      wrist_j6_carrier at 12.2 mm (rest, q4 270, q5 90). This item is the agent's reading of the owner's list (M4x16),
+      not his word.
+    - ring_side (3, ring to disc) M3x18 -> M3x16: the disc's nut slots 2.0 mm further out (gripper.NUT_R 3.8, was
+      1.8: "as close to the centre as they go", owner, 2026-11); the ring is untouched (sinking the heads 1.7 mm
+      deeper instead would have left 1.45 mm of ring under them). Grip 13.3, tip 0.3 past the nut. Walls in the disc
+      round a slot: 1.39 mm to an M4 head recess, 2.65 to a pin hole, 2.94 to an M4 hole, 3.73 to the next slot.
+  - D405 mount: its joints stay declared and tested (counted=False), outside the allowed lengths and the BOM's totals,
+    under "accessories, not counted": 4 x M3x10, 2 x M3 to the camera. The 12 pad inserts stay counted (in the ring).
+  - Rack gripper (parts/gripper_rack.py) on the table: M3 holes 3.4 -> 3.1 and counterbores 5.9 -> 5.8 in the carrier,
+    M4 holes 4.5 -> 4.1 in the pinion, M2 unchanged; holes cut at seats. grip_carrier +52.1 mm3, grip_pinion +28.4,
+    nothing else. Walls: 1.35 mm each side of the carrier's counterbores (1.30); M4 hole to the flange's edge 0.95
+    (0.75); rack over the button heads 0.3, unchanged. Declared: carrier_stator 8 x M3x6 (4.2 mm in thread, limit
+    4.7); pinion_rotor 3 x M4x6 button head (2.5 mm of a 2.8 mm thread: the short-thread case, as the J6 disc's);
+    finger_a / _b 4 x M2x10 each through finger (4.8) and block (3.0) into the carriage (2.2 mm in thread, 2.0
+    wanted, 0.3 from the hole's floor; the carriage's 2.5 mm depth is the lib's figure "as I remember", not checked
+    against the catalogue); rail 8 x M2, no length in the file, free. Button head: 2.2 tall is the file's figure,
+    7.6 across is ISO 7380's from memory (F.M4_BUTTON); at 7.6 it reaches 0.8 mm past the flange's edge (91 % of the
+    ring under it is on the flange) and stays 0.7 mm inside the carrier's bore.
+  - The crank-slider gripper (parts/gripper_mech.py) is not part of the arm: its screws left the check and the BOM. The
+    file still builds and takes its sizes from the table.
+  - Lengths in use after this: M3 6 / 8 / 12 / 16; M4 6 / 8 / 16 (and M4x6 button head); M2 10. Outside 6 / 8 / 12 /
+    16: only the D405 mount's M3x10 (not counted) and the screws of undeclared length (board M5, rail M2, camera M3).
+    M4x8 remains at the J6 disc (3, EL05 rotor): no plastic was changed to remove it.
+  - Checked, on the final code: checks/fastener_check.py 353 ok, FAILURES: 0 (the first time; the J6 disc's and the
+    pinion's M4 screws pass on the short-thread rule, 2.5 mm engaged, margin 0.00). arm.py 0 clashes in 8 poses.
+    body_check 146 ok, 0 failures. dovetail_check 64 ok, 0 failures. j4_elbow_check 0 overlapping pairs.
+    j6_sweep_check 0 clashes. assembly_check, d405_check, elbow_housing_mass, j5_fit_check, joint_check, loads,
+    rest_contact, roll_check run, exit 0. loads: moving mass 3132 g, payload at reach 0.80 kg (with the rack
+    gripper). joint_check: ring screw heads 0.55 mm from the disc, as before. Proud heads: above.
+  - Volumes, against the rebased branch before these changes: turret_fork +228.2 mm3 (six M4 counterbores 2 mm
+    shallower, six M3 ones 0.9 deeper), forearm_elbow_housing +330.2 (six M4 counterbores 2 mm shallower),
+    grip_j6_disc +45.3 (three radial holes 2 mm shorter), grip_carrier +52.1, grip_pinion +28.4; the other 55 parts
+    unchanged; all valid, one solid each.
+  - Not done: exports/stl, exports/step, renders/, README; nothing in the rack gripper's design beyond its hole
+    sizes; the owner has not seen the proud heads, the 4.4 mm sink or the moved nut slots.
 - 2026-12-06 / 07, J2 end stops on the turret fork, fork outline, 80 mm base (owner: "add the blocking tiles on the
   upper arms to ensure that the J2 limits is 0..180 physically. this holds the arm in place when it is unpowered";
   branch explore/j2-stops; PROTOTYPE, judged on renders; docs/changes/2026-12-06-j2-stops-requirement.md):
