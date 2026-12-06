@@ -1,6 +1,6 @@
 # Le-Pipe
 
-A 3D-printed 6-axis robot arm with RobStride actuators, a spherical wrist and a slider-crank parallel gripper.
+A 3D-printed 6-axis robot arm with RobStride actuators, a spherical wrist and a rack-and-pinion parallel gripper.
 
 ![Le-Pipe in its home pose](renders/arm_home_iso_front.png)
 
@@ -15,11 +15,11 @@ A 3D-printed 6-axis robot arm with RobStride actuators, a spherical wrist and a 
 | Upper arm | 220 mm (J2 axis to J3 axis) |
 | Forearm | 220 mm (J3 axis to J5 axis), with a 66.5 mm elbow offset |
 | Wrist to fingertips | 237.6 mm (J5 axis to fingertips) |
-| Reach | about 680 mm from the shoulder axis to the fingertips, fully extended |
+| Reach | about 670 mm from the shoulder axis to the fingertips, fully extended |
 | Payload | about 0.8 kg at full reach on the shoulder motor's rated torque, with the camera fitted (static estimate from the CAD; screws and cables not counted) |
-| Moving mass | about 3.0 kg (same estimate) |
+| Moving mass | about 3.1 kg (same estimate) |
 | Bearings | Needle thrust bearings (AXK3552) under the base and forearm roll joints; 608 ball bearings on the off side of the shoulder, elbow and wrist pitch joints |
-| Gripper | Parallel-jaw, double slider-crank on an MGN7 linear rail; 105 mm opening, 70 mm fingers |
+| Gripper | Parallel-jaw, rack and pinion on an MGN7 linear rail; 105 mm opening, 70 mm fingers |
 | Accessories | Two bolt pads on the wrist, each with six M3 heat-set inserts (24 x 10 mm pattern); a mount for an Intel RealSense D405 on the upper one |
 | Material | PETG |
 
@@ -41,9 +41,9 @@ A 3D-printed 6-axis robot arm with RobStride actuators, a spherical wrist and a 
 |---|---|
 | ![Forearm with the roll motor at the elbow](renders/j4elbow_forearm_iso.png) | ![Gripper joint with the D405 mount](renders/joint_d405_iso.png) |
 
-| Gripper mechanism | Crank on its open stops |
+| Gripper mechanism | Pulled apart |
 |---|---|
-| ![Gripper mechanism with the jaws open](renders/grip_mech_open_iso.png) | ![Gripper crank against the two stops on the rail carrier](renders/grip_open_stop_top.png) |
+| ![Gripper mechanism with the jaws open](renders/grip_rack_open_iso.png) | ![Gripper pulled apart: carrier, pinion, rail and carriages, rack blocks, fingers](renders/grip_rack_exploded_iso.png) |
 
 ## Design highlights
 
@@ -53,8 +53,8 @@ A 3D-printed 6-axis robot arm with RobStride actuators, a spherical wrist and a 
 - **Roll motor at the elbow.** The forearm roll motor (J4) sits in a cup between the elbow plates, and the whole forearm turns on it. A needle thrust bearing on a printed cap on the motor's face takes the forearm's bending load. The base joint uses the same bearing.
 - **Two-bracket wrist.** Two U-shaped brackets hold the pitch and roll motors, so all three wrist axes meet at one point. The first slides straight onto the forearm body on dovetails, and the pitch motor's plug sits in a slot in its floor.
 - **Bolt-on accessories.** The ring that joins the gripper to the wrist carries two flat pads that turn with the gripper. A wrist camera mount bolts to the upper one.
-- **One motor, two jaws.** A crank on the gripper motor drives both jaws through a pair of rods; the jaws ride on a single linear rail. At full opening the crank lands on two stops on the rail carrier, so the motor cannot turn it further.
-- **Fingers.** Each finger is a 40 mm gripping plate backed by a solid 25 mm core as deep as its screw-down foot. A 45 degree chamfer runs from the foot's underside to the gripping face, and a 2 mm rubber pad sits flush in the tip.
+- **One motor, two jaws.** A small pinion on the gripper motor drives a rack on each jaw; the jaws ride on a single linear rail. Each rack is one printed part with the block that sits on the rail carriage, and the same print serves both jaws.
+- **Fingers.** Each finger is 32 mm wide and bolts straight through the rack block into the rail carriage with four M2 screws, reached in an open pocket in its back. A 45 degree chamfer runs from its underside to the gripping face, and a 2 mm rubber pad sits flush in the tip.
 
 ## Build it
 

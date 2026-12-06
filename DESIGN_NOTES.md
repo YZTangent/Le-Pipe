@@ -4,7 +4,7 @@ Decisions made with the owner, in order. Numbers live in `params.py`.
 
 ## Folders
 Since 2026-11-21 (owner, branch reorg-dirs) the scripts are sorted by kind: `parts/` (links, shoulder, wrist,
-gripper, gripper_mech), `checks/` (the `*_check.py` scripts, rest_contact.py and every `.txt` they and arm.py
+gripper, gripper_mech, and since 2026-12-06 gripper_rack, the gripper the arm builds), `checks/` (the `*_check.py` scripts, rest_contact.py and every `.txt` they and arm.py
 write), `views/` (render scripts), `export/` (export_wrist.py). `arm.py` and `params.py` stay at the top. Entries
 below written before that date name the files without their folder. Scripts are run from the top folder; the
 checks write to `checks/<name>.txt` relative to it.
@@ -23,8 +23,9 @@ commit 60eb749.
 - Elbow: in-plane offset of 66.5 mm, sized so the forearm folds flat onto the upper arm.
 - Wrist: J5 motor centred across the forearm, J6 and gripper motors in line after it.
   The side-mounted J5 motor (Maker Arm style) was tried and rejected.
-- Gripper: copy the Maker Arm gripper (crank and rods onto a 160 mm MGN7 rail, about 105 mm
-  opening), housing resized for the EL05.
+- Gripper: rack and pinion on a 160 mm MGN7 rail, 105 mm opening (2026-12-06, see "Rack-and-pinion gripper";
+  replaces the copy of the Maker Arm's crank-and-rods gripper, which is kept in parts/gripper_mech.py and at tag
+  gripper/slider-crank).
 - Link bodies (edges, key and S-curve length superseded 2026-11-21, see "Body outline and sliding dovetails"): bevelled boxes, 46 mm thick (thinned from 58 so the J4 bearing clears the
   upper arm when folded, elbow offset stays 66.5 mm); ends 60 mm wide (upper arm) and
   55 mm (forearm), waisted to 46 / 41 mm in the middle.
@@ -781,6 +782,46 @@ commit 60eb749.
     rerun: arm.py's clash list, loads (loads.txt is for the 6 mm plate), the others.
   - Not done: j5_fit, j6_sweep, d405 checks; renders/, README, exports/.
 
+- 2026-12-04 .. 06, rack-and-pinion gripper (owner: "prototype an alternative rack and pinion based gripper ... as low
+  profile as we can, make the rack and the current slider block a unified piece, and the gripper finger itself bolt
+  onto the slider on top of that block"; branches gripper-rack, gripper-rack-arm; main before it is tagged
+  gripper/slider-crank):
+  - parts/gripper_rack.py; the arm builds it since 2026-12-06 (owner: "use this rack block and the new head, and wire
+    it to the arm"). parts/gripper_mech.py stays as the crank-slider gripper with its own rail seat height (14.1);
+    params.GRIP_RAIL_SEAT is now the rack gripper's 12.4.
+  - Pinion: 12 teeth, module 1.2, 20 deg, 16.8 mm over the tips (owner: not the size of the motor's face; the first
+    draft was 26 teeth, module 1.5, 42 mm), 5.6 mm wide, on a 3.5 mm flange on the EL05 rotor. 3 x M4 through the
+    flange outside the teeth; the screws are meant to be M4x6 low or button heads (2.5 mm into the rotor), not
+    modelled. The three rotor pins' bores go through the flange (owner).
+  - grip_rack_block, one print for both jaws: the block on the MGN7C carriage and the rack are one part. Top face
+    22.5 x 32 mm, 3 mm over the carriage, with only the four M2 through holes. On the rack's side the body goes
+    straight down to the rack's underside; on the other side it stops at a 2 mm lip beside the carriage, so the other
+    jaw's rack passes under it with 6.8 mm of air (owner; a full-depth leg with a tunnel was tried and dropped). The
+    rack's spine is 7.05 mm, its back flush with the block's side; the corner the rack leaves from is square over the
+    full height (owner), the other three R3.5. 18 teeth. The two racks span 32 mm.
+  - Finger: 32 mm wide at its foot (owner: halfway between the 24 mm rack span of that draft and the old 40 mm
+    finger; block and finger the same width), 70 mm long, bolted through the block into the carriage with 4 x M2x10
+    (4.8 mm of finger, 3.0 of block, 2.2 into the carriage's 2.5 mm threads). The screws sit on a flat floor in an
+    open pocket 19 mm wide in the finger's back (owner). Gripping face, chamfer and flush pad as before.
+  - Carrier: ring 5.0 mm (8 x M3 cap screws, 3.2 mm counterbores, 1.8 under the heads), arms 10 mm wide, rail seat
+    12.4 mm above the motor's face. No walls behind the racks (owner: "dont need the blocker"; the second draft had
+    them, 0.25 mm behind each rack).
+  - Heights above the motor's face: finger base 23.4 mm (crank-slider 30.1). J5 axis -> fingertips 230.9 mm (237.6).
+  - Checked: views/gripper_rack_view.py, 0 overlaps at 0 / 26.25 / 52.5 / 78.75 / 105 mm, pinion on the rotor with
+    its pins 0 mm3, tooth flanks 0.083 .. 0.086 mm apart. arm.py: all 8 poses clear, 0 clashes, jaws closed and
+    open. j6_sweep_check: 0 clashes. d405_check rerun: mount and screw numbers unchanged; camera axis 34.9 mm from
+    the tool axis at the fingertips (33.1). loads: moving mass 3128 g, payload at reach 0.80 kg; loads.txt before
+    this (3157 g, 0.77 kg) was for the 6 mm J4 end plate, so the difference is not the gripper's alone.
+    rest_contact rerun: gaps unchanged (5.50 mm J5 bracket to the J2 plates; folded, grip_ring 4.85 mm from the base).
+    export_arm rerun: 25 STLs (grip_pinion and grip_rack_block new; grip_crank, grip_rod, grip_jaw_block removed)
+    and arm_home.step. Whole-arm renders (views/clean_*.py, 2400 x 1600, --distance 1150, white) and
+    renders/grip_rack_*.png (1600 x 1200, white) redone; the crank gripper's renders removed. README updated.
+  - Not rerun: body, dovetail, j4_elbow, j5_fit, joint, roll, assembly checks, elbow_housing_mass, export_wrist
+    (none of them builds the gripper mechanism).
+  - Not checked, not sized: tooth and rack strength (the 125 N / 417 N the check prints is rotor torque over the
+    pitch radius, 1.8 / 6 N.m, with no losses); how far the racks are pushed off the pinion under load now that
+    nothing backs them; the block's 3 mm top plate under the finger's bending load; print orientation of any part.
+
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
   rectangular one): J2's and J3's body-facing plugs point at the body's end wall, outside its cable opening (2026-12-02: the body's ends now stand 12.5 mm off the barrels, the plug sits in that gap);
@@ -789,3 +830,6 @@ commit 60eb749.
   elbow offset 66.5 - 32.5 plate end - 28.5 bracket end). Owner: fix on a later branch; no mated plugs in the clash list; nothing sized or load-checked.
 - Forearm: elbow bracket (66.5 mm offset) -> body -> J4 motor mount. Wrist bracket on J4's
   output carrying the J5 motor. To be designed.
+- Rack-and-pinion gripper (2026-12-06): nothing but the TPU end covers stops the jaws at full open (the crank
+  gripper had stops on the carrier), and nothing but the pads meeting stops them closed. MGN7C carriage sizes in
+  lib/mgn7c_linear_guide.py are still from memory, and the fingers now hang on its four M2 threads alone.

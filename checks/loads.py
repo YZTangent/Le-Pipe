@@ -12,7 +12,7 @@ from build123d import CenterOf, Pos, Rot, Vector
 
 import arm
 import params as P
-from parts import gripper_mech
+from parts import gripper_rack
 import lib.mgn7c_linear_guide  # noqa: F401  (named here so the sandbox bundler ships it)
 import lib.robstride_el05  # noqa: F401
 import lib.robstride_rs00  # noqa: F401
@@ -41,7 +41,7 @@ JOINT_MOTOR = {1: "rs00", 2: "rs10p", 3: "rs10p", 4: "rs00", 5: "rs00", 6: "el05
 
 def part_mass(label: str, shape) -> float:
     if label.startswith("mgn7_rail"):
-        return RAIL_KG_PER_M * gripper_mech.RAIL_L / 1000.0
+        return RAIL_KG_PER_M * gripper_rack.RAIL_L / 1000.0
     if label.startswith("mgn7c_carriage"):
         return CARRIAGE_KG
     if label.startswith("d405_camera"):
@@ -106,7 +106,7 @@ def joints(pose: dict) -> dict:
 
 def fingertip(pose: dict) -> Vector:
     f = P.frames(**pose)
-    return at(f["L6"], Vector(0, 0, P.GRIP_FACE_Z + gripper_mech.Z_BLOCK1 + P.JAW_L))
+    return at(f["L6"], Vector(0, 0, P.GRIP_FACE_Z + gripper_rack.Z_BLOCK1 + P.JAW_L))
 
 
 def moment(mass_list: list, first_link: int, origin: Vector, payload: float, tip: Vector) -> Vector:
