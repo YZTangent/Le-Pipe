@@ -21,4 +21,4 @@ not checked
   M3, length not declared   qty 4    finger_a: plain 3.1 mm holes through the jaw block, nothing drawn to thread into; under the block the two rod-side screws have 0.5 mm before the rod (no room for a nut), the two thin-side screws 4.4 mm
   M2, length not declared   qty 4    carriage_b: MGN7C carriage's threads (2.5 deep in lib, from memory); length not in the code
   M3, length not declared   qty 4    finger_b: plain 3.1 mm holes through the jaw block, nothing drawn to thread into; under the block the two rod-side screws have 0.5 mm before the rod (no room for a nut), the two thin-side screws 4.4 mm
-checks/fastener_check.txt: FAILURES: 5 (this list is of screws as declared, fitting or not)
+checks/fastener_check.txt: FAILURES: 3 (this list is of screws as declared, fitting or not)

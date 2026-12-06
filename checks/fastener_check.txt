@@ -130,11 +130,10 @@ ok   ua_pivot_j2: head 5.5 x 3.0 on a 0.5 mm washer (not drawn; taken as wide as
 ok   ua_pivot_j2: ring under the head (3.1 to 5.5 mm) in upper_arm_sleeve_j2: 100.0 % (at least 90)
 ok   ua_pivot_j2: shank 3.0 x 12, less the washer, tightened, overlaps: none (nothing wanted; tested against parts and motors)
 ok   ua_pivot_j2: insert joints are M3 (this one: M3): the bore, the pin and the BOM line know no other size
-ok   ua_pivot_j2: stack under the head: seat to the insert's mouth 8.80 mm; air in it 0.20 .. 0.20 mm; declared: 0.20 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.20 (the air must equal it)
+ok   ua_pivot_j2: stack under the head: seat to the insert's mouth 8.20 mm; air in it 0.20 .. 0.20 mm; declared: 0.20 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.20 (the air must equal it)
 ok   ua_pivot_j2: 1 bore(s) for a 5 mm insert (1 through bore): pin 3.7 wide, 5.3 long in a blind bore and 5.0 in a through bore, overlaps: none (nothing wanted); sleeve round the bore 100.00 % one part (at least 99.9)
-FAIL ua_pivot_j2: as drawn, screw 12 less the 0.5 washer less the grip 8.80: 2.70 mm in the 5 mm insert: at least 3.00 wanted; margin -0.30
-     ua_pivot_j2: 1 through bore(s): no bottom for the tip to stop short of; the shank line above tests what lies behind (tightened, tip 2.90 mm past the mouth)
-     ua_pivot_j2: a length of at least 12.30 is wanted, and short enough to miss what lies behind the through bore. M3x6: -3.30 in the insert, 6.30 short of the 3.00 wanted; M3x8: -1.30 in the insert, 4.30 short of the 3.00 wanted; M3x10: 0.70 in the insert, 2.30 short of the 3.00 wanted; M3x12: 2.70 in the insert, 0.30 short of the 3.00 wanted; M3x16: 6.70 in the insert, but the shank meets rs10p_j2 10.956 mm3; M3x18: 8.70 in the insert, but the shank meets rs10p_j2 25.093 mm3
+ok   ua_pivot_j2: as drawn, screw 12 less the 0.5 washer less the grip 8.20: 3.30 mm in the 5 mm insert: at least 3.00 wanted; margin +0.30
+     ua_pivot_j2: 1 through bore(s): no bottom for the tip to stop short of; the shank line above tests what lies behind (tightened, tip 3.50 mm past the mouth)
 ok   ua_stator_j3: head 7.0 x 4.0 on its seat (6 off) overlaps: none (nothing wanted)
 ok   ua_stator_j3: ring under the head (4.1 to 7.0 mm) in upper_arm_plate_j3_motor: 100.0 % (at least 90)
 ok   ua_stator_j3: shank 4.0 x 6 tightened, overlaps: none (nothing wanted; tested against parts and every motor but rs10p_j3, whose thread it enters)
@@ -155,11 +154,10 @@ ok   ua_pivot_j3: head 5.5 x 3.0 on a 0.5 mm washer (not drawn; taken as wide as
 ok   ua_pivot_j3: ring under the head (3.1 to 5.5 mm) in upper_arm_sleeve_j3: 100.0 % (at least 90)
 ok   ua_pivot_j3: shank 3.0 x 12, less the washer, tightened, overlaps: none (nothing wanted; tested against parts and motors)
 ok   ua_pivot_j3: insert joints are M3 (this one: M3): the bore, the pin and the BOM line know no other size
-ok   ua_pivot_j3: stack under the head: seat to the insert's mouth 8.80 mm; air in it 0.20 .. 0.20 mm; declared: 0.20 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.20 (the air must equal it)
+ok   ua_pivot_j3: stack under the head: seat to the insert's mouth 8.20 mm; air in it 0.20 .. 0.20 mm; declared: 0.20 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.20 (the air must equal it)
 ok   ua_pivot_j3: 1 bore(s) for a 5 mm insert (1 through bore): pin 3.7 wide, 5.3 long in a blind bore and 5.0 in a through bore, overlaps: none (nothing wanted); sleeve round the bore 100.00 % one part (at least 99.9)
-FAIL ua_pivot_j3: as drawn, screw 12 less the 0.5 washer less the grip 8.80: 2.70 mm in the 5 mm insert: at least 3.00 wanted; margin -0.30
-     ua_pivot_j3: 1 through bore(s): no bottom for the tip to stop short of; the shank line above tests what lies behind (tightened, tip 2.90 mm past the mouth)
-     ua_pivot_j3: a length of at least 12.30 is wanted, and short enough to miss what lies behind the through bore. M3x6: -3.30 in the insert, 6.30 short of the 3.00 wanted; M3x8: -1.30 in the insert, 4.30 short of the 3.00 wanted; M3x10: 0.70 in the insert, 2.30 short of the 3.00 wanted; M3x12: 2.70 in the insert, 0.30 short of the 3.00 wanted; M3x16: 6.70 in the insert, but the shank meets rs10p_j3 10.956 mm3; M3x18: 8.70 in the insert, but the shank meets rs10p_j3 25.093 mm3
+ok   ua_pivot_j3: as drawn, screw 12 less the 0.5 washer less the grip 8.20: 3.30 mm in the 5 mm insert: at least 3.00 wanted; margin +0.30
+     ua_pivot_j3: 1 through bore(s): no bottom for the tip to stop short of; the shank line above tests what lies behind (tightened, tip 3.50 mm past the mouth)
 ok   ua_lid: head 5.5 x 3.0 on its seat (6 off) overlaps: none (nothing wanted)
 ok   ua_lid: ring under the head (3.1 to 5.5 mm) in upper_arm_lid: 100.0 % (at least 90)
 ok   ua_lid: shank 3.0 x 6 tightened, overlaps: none (nothing wanted; tested against parts and motors)
@@ -507,10 +505,10 @@ ok   pads without a screw: 8 of 8 declared 5 mm inserts have a 3.8 mm bore under
      ua_plate_j3_pivot    M3x18      4  nut                         11.30  0.00   6.70    2.40   4.30  ok
      ua_stator_j2         M4x6       6  thread:rs10p stator_front    1.75  0.00   4.25    4.25   0.25  ok
      ua_rear_j2           M3x6       4  thread:rs10p stator_rear     2.75  0.00   3.25    3.25   0.75  ok
-     ua_pivot_j2          M3x12      1  insert:5                     8.80  0.20   2.90    2.70      -  FAIL
+     ua_pivot_j2          M3x12      1  insert:5                     8.20  0.20   3.50    3.30      -  ok
      ua_stator_j3         M4x6       6  thread:rs10p stator_front    1.75  0.00   4.25    4.25   0.25  ok
      ua_rear_j3           M3x6       4  thread:rs10p stator_rear     2.75  0.00   3.25    3.25   0.75  ok
-     ua_pivot_j3          M3x12      1  insert:5                     8.80  0.20   2.90    2.70      -  FAIL
+     ua_pivot_j3          M3x12      1  insert:5                     8.20  0.20   3.50    3.30      -  ok
      ua_lid               M3x6       6  insert:8                     1.80  0.00   4.20    4.20   4.00  ok
      elbow_j4_stator      M3x6       6  thread:rs00 stator_front     1.80  0.00   4.20    4.20   0.80  ok
      elbow_j3_rotor       M4x12      6  thread:rs10p rotor           9.75  0.00   2.25    2.25   2.55  FAIL
@@ -575,4 +573,4 @@ not checked
 ok   BOM cross-check, screws: holes of the screw's size found on declared axes, by size and length: {('M3', 6): 40, ('M3', 8): 15, ('M3', 10): 4, ('M3', 12): 24, ('M3', 16): 6, ('M3', 18): 33, ('M4', 6): 12, ('M4', 8): 6, ('M4', 12): 12}; BOM: {('M3', 6): 40, ('M3', 8): 15, ('M3', 10): 4, ('M3', 12): 24, ('M3', 16): 6, ('M3', 18): 33, ('M4', 6): 12, ('M4', 8): 6, ('M4', 12): 12}
 ok   BOM cross-check, inserts: 3.8 mm bores found under declared mouths, by insert length: {5: 14, 8: 13}; BOM: {5: 14, 8: 13}
      nuts have no feature of their own to count in every joint (three sit in slots, two under bearings): their BOM line is the sum over 'nut' joints, each tested by rule 6
-FAILURES: 5
+FAILURES: 3

@@ -116,16 +116,17 @@ B608_LIP_R = 9.0  # opening left by the 0.9 mm lip
 B608_W = 7.1
 PIVOT_BOSS_R = 6.0  # 12 mm stand-off ring against the inner ring
 # Owner, 2026-11-26: the pivot plate's outside face stays flat so it prints face down. The 1.5 mm stand-off to
-# the 608's inner ring is a separate 12 mm ring at the bottom of the sleeve, pressed into a shallow recess in the
-# plate (it goes on before the arm drops into the fork: a ring on the sleeve itself could not pass the 8 mm bore).
-PIVOT_RING_RECESS = 0.6  # recess in the plate's outside face that holds the ring
-PIVOT_RING_FIT = 0.05  # the recess is this much larger in radius: light press
+# the 608's inner ring is a separate 12 mm ring at the bottom of the sleeve (it goes on before the arm drops into
+# the fork: a ring on the sleeve itself could not pass the 8 mm bore). Owner, 2026-12-06: no recess for it in the
+# plate ("harder to print for 0 benefit"; it was 0.6 deep, a light press): the ring lies loose on the plate's flat
+# face, 1.5 mm long (was 2.1), until the clamp screw is in.
 MOTOR_PLATE_CHAMFER = 2.0  # owner, 2026-11-26: 2 mm x 45 deg round the motor plates' outside face
 PIVOT_SLEEVE_R = 3.95  # 8 mm sleeve in the inner ring
 PIVOT_SLEEVE_OUT = 6.7  # the sleeve's outer end, from PIVOT_IN: the clamp screw's head (and washer) bears on it
 PIVOT_SLEEVE_GAP = 0.2  # the sleeve is drawn this far off the stand-off ring; the clamp screw closes it
-# M3 heat-set insert for the clamp screw, pressed in from the floor of the ring's recess, in a bore right through the plate
-# (as before 2026-12-04, now 3.8 mm). 5.35 mm of plate from there to the motor cup's floor: 5 mm is the longest insert that is no longer.
+# M3 heat-set insert for the clamp screw, pressed in from the plate's outside face, in a bore right through the plate
+# (as before 2026-12-04, now 3.8 mm). 5.95 mm of plate from there to the motor cup's floor (5.35 under the ring's recess,
+# gone 2026-12-06): 5 mm is the longest insert that is no longer.
 PIVOT_INSERT_L = 5
 
 # --- Forearm, Y stations
@@ -414,7 +415,7 @@ def _far_end(length):
 
 def pivot_ring(x=0.0, z=0.0):
     """12 mm stand-off ring between the pivot plate and the 608's inner ring, at the bottom of the sleeve; the clamp screw passes through it."""
-    y0 = UA_SEAT + UA_PLATE_T - PIVOT_RING_RECESS
+    y0 = UA_SEAT + UA_PLATE_T  # the plate's outside face
     return _cyl_y(PIVOT_BOSS_R, y0, PIVOT_IN, x, z) - _cyl_y(F.M3.clear_d / 2, y0 - 1, PIVOT_IN + 1, x, z)
 
 
@@ -424,8 +425,8 @@ def _pivot_seat(x=0.0, z=0.0):
 
 
 def _pivot_insert_mouth():
-    """Mouth of the clamp screw's insert in a pivot plate: the floor of the ring's recess in its outside face."""
-    return _seat_y(0.0, UA_SEAT + UA_PLATE_T - PIVOT_RING_RECESS, 0.0, 1)
+    """Mouth of the clamp screw's insert in a pivot plate: its outside face, under the stand-off ring."""
+    return _seat_y(0.0, UA_SEAT + UA_PLATE_T, 0.0, 1)
 
 
 def pivot_sleeve(x=0.0, z=0.0):
@@ -478,7 +479,6 @@ def upper_arm_parts(explode: float = 0.0) -> list:
         motor = motor - _cbore_y(F.M4, st)
     pivot = _side_plate(1, **_UA_PLATE)
     pivot = pivot - _cyl_y(MOTOR_CUP_R, UA_SEAT - 1, UA_SEAT + MOTOR_CUP_DEPTH)  # 2.05 mm cup: the motor's rear cap seats on its floor
-    pivot = pivot - _cyl_y(PIVOT_BOSS_R + PIVOT_RING_FIT, UA_SEAT + UA_PLATE_T - PIVOT_RING_RECESS, UA_SEAT + UA_PLATE_T + 1)  # recess for the stand-off ring
     mouth = _pivot_insert_mouth()  # insert for the clamp screw: through bore, to 1 mm past the motor cup's floor
     pivot = pivot - mouth * F.insert_bore(PIVOT_INSERT_L, open_to=mouth.position.Y - (UA_SEAT + MOTOR_CUP_DEPTH) + 1)
     for st in _ua_rear_seats():
