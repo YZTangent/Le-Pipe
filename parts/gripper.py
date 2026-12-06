@@ -31,7 +31,7 @@ import lib.robstride_el05 as E
 M4_UNDER_HEAD = 5.5  # plastic under the M4 heads: an M4x8 then goes 2.5 mm into the rotor (tip limit 2.7; thread 2.8 in the STEP, 3.0 in the manual)
 M4_USED = (1, 3, 5)  # 3 of the rotor's 6 M4 holes (owner: 3 is enough): 90, 210, 330 deg
 NUT_W, NUT_T, NUT_HALF_H = F.M3.nut_pocket_af, 2.7, 3.3  # slot for an M3 hex nut: 5.5 across flats, 2.4 thick, 6.35 across corners
-NUT_R = 1.8  # inner face of the nut slots, from the axis (owner: as close to the centre as they go; the three nuts would touch at 1.6)
+NUT_R = 3.8  # inner face of the nut slots, from the axis. 2026-12-06: 2.0 mm further out (was 1.8, owner then: as close to the centre as they go; the three nuts would touch at 1.6), so the side screws are M3x16: grip 13.3, tip 0.3 past the nut. 3.8 is not the owner's figure
 HEAD_STEP = 0.4  # the disc's scallops are this much bigger in radius than the ring's head recesses
 PIN_R, PIN_DEPTH = E.ROTOR_DOWEL_SLIP_BORE_D / 2, 3.6  # the pins stand 3.0 mm proud
 SIDE_ANGLES = (0.0, 120.0, 240.0)  # side screws: clear of the M4 screws and the pins
@@ -149,5 +149,5 @@ def j6_joints() -> list:
     return [
         F.Joint(name="j6_disc_rotor", size=F.M4, length=8, seats=tuple(_disc_rotor_seats()), into="thread:el05 rotor", head_part="grip_j6_disc"),
         F.Joint(name="ring_rear", size=F.M3, length=12, seats=tuple(_ring_rear_seats()), into="thread:el05 stator_rear", head_part="grip_ring"),
-        F.Joint(name="ring_side", size=F.M3, length=18, seats=tuple(side), into="nut", head_part="grip_ring", grip=nut_grip, gap=P.GRIP_FIT, nut_part="grip_j6_disc"),  # the screw crosses the ring-to-disc fit
+        F.Joint(name="ring_side", size=F.M3, length=16, seats=tuple(side), into="nut", head_part="grip_ring", grip=nut_grip, gap=P.GRIP_FIT, nut_part="grip_j6_disc"),  # the screw crosses the ring-to-disc fit
     ]
