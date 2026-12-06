@@ -1,6 +1,6 @@
 """Fastener table for the whole arm: one size per hole, the cutters that make them, and the record of each screw.
 Owner, 2026-12-04: M3 clearance 3.1, M4 clearance 4.1, M3 cap-head counterbore 5.8, M4 7.2; M3 heat-set inserts are
-4.0 mm outside, bore 3.8; inserts 3 / 5 / 8 mm long; screws 6 / 8 / 10 / 12 / 18 mm long.
+4.0 mm outside, bore 3.8; inserts 3 / 5 / 8 mm long. Owner, 2026-12-06: screws 6 / 8 / 12 / 16 mm long (were 6 / 8 / 10 / 12 / 18).
 No part file may define a screw, head, insert or nut dimension of its own. checks/fastener_check.py has a grep for
 it (rule 8): a lint for the common forms, not a proof. It catches a constant whose name contains SCREW, HEAD, INSERT,
 NUT or CLEAR and ends in _R, _D, _AF, _W, _H, _T, _BORE or _DIA (or is M<n>_R / _D), and a size of this table passed
@@ -15,7 +15,7 @@ import math
 
 from build123d import Cone, Cylinder, Location, Plane, Pos, RegularPolygon, extrude
 
-SCREW_LENGTHS = (6, 8, 10, 12, 16, 18)  # owner (16 added 2026-12-06, for the J5 rotor screws)
+SCREW_LENGTHS = (6, 8, 12, 16)  # owner, 2026-12-06, for M3 and M4 ("we should only need x6 x8 x12 and x16"; not a hard rule: a site that cannot meet it is reported). Before: 6 / 8 / 10 / 12 / 18
 M2_LENGTHS = (10,)  # the fingers' screws on the rack gripper (parts/gripper_rack.py states M2x10); the owner's lengths are for M3 and M4
 INSERT_LENGTHS = (3, 5, 8)  # owner
 JOINT_KINDS = ("insert", "nut", "thread", "free")  # what a screw goes into: the part of Joint.into before the colon

@@ -158,6 +158,6 @@ def parts() -> list:
 def joints() -> list:
     """Every screw of parts(), in its frame."""
     return [
-        F.Joint(name="d405_to_pad", size=F.M3, length=10, seats=tuple(_plate_seats()), into=f"insert:{G.PAD_INSERT_L}", head_part="d405_mount", grip=PLATE_T),
-        F.Joint(name="d405_camera", size=F.M3, length=None, seats=tuple(AT_CUP * st for st in _camera_seats()), into="free:camera's two rear threads (depth not measured; the code says length to suit)", head_part="d405_mount"),
+        F.Joint(name="d405_to_pad", size=F.M3, length=10, seats=tuple(_plate_seats()), into=f"insert:{G.PAD_INSERT_L}", head_part="d405_mount", grip=PLATE_T, counted=False),  # owner, 2026-12-06: the mount's screws are not counted
+        F.Joint(name="d405_camera", size=F.M3, length=None, seats=tuple(AT_CUP * st for st in _camera_seats()), into="free:camera's two rear threads (depth not measured; the code says length to suit)", head_part="d405_mount", counted=False),
     ]
