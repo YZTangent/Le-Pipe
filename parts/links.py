@@ -122,6 +122,10 @@ PIVOT_BOSS_R = 6.0  # 12 mm stand-off ring against the inner ring
 # face, 1.5 mm long (was 2.1), until the clamp screw is in.
 MOTOR_PLATE_CHAMFER = 2.0  # owner, 2026-11-26: 2 mm x 45 deg round the motor plates' outside face
 PIVOT_SLEEVE_R = 3.95  # 8 mm sleeve in the inner ring
+# RS10P rotor screws at J2 (turret fork's wall) and J3 (elbow housing's cheek): 6 x M4x16 through an 8 mm wall and the spacer.
+# 2026-12-06: heads sunk 2.2 (was F.M4.sink, 4.2, with M4x12 that reached 2.25 mm of thread): 5.8 mm of wall under the head,
+# stack 11.75, 4.25 mm in thread (limit 4.8). The 4 mm heads stand 1.8 mm proud of the wall's outside face. Not the owner's figure.
+RS10P_ROTOR_HEAD_SINK = 2.2
 PIVOT_SLEEVE_OUT = 6.7  # the sleeve's outer end, from PIVOT_IN: the clamp screw's head (and washer) bears on it
 PIVOT_SLEEVE_GAP = 0.2  # the sleeve is drawn this far off the stand-off ring; the clamp screw closes it
 # M3 heat-set insert for the clamp screw, pressed in from the plate's outside face, in a bore right through the plate
@@ -705,10 +709,10 @@ def _j4_stator_seats():
 
 
 def _j3_rotor_seats():
-    """J3 rotor: 6 x M4 on a 27 mm circle through the drive cheek, cap heads sunk F.M4.sink below the outside face where it is nearest the cheek's inside."""
+    """J3 rotor: 6 x M4 on a 27 mm circle through the drive cheek, cap heads sunk RS10P_ROTOR_HEAD_SINK below the outside face where it is nearest the cheek's inside (they stand proud)."""
     e = P.ELBOW_OFFSET
     y_face = min(_housing_half_width(e + x) for x, _ in _ring(6, 13.5 + F.M4.cbore_d / 2, 0))
-    return [_seat_y(e + x, -y_face + F.M4.sink, z, -1) for x, z in _ring(6, 13.5, 30)]
+    return [_seat_y(e + x, -y_face + RS10P_ROTOR_HEAD_SINK, z, -1) for x, z in _ring(6, 13.5, 30)]
 
 
 def _elbow_housing():
@@ -745,7 +749,7 @@ def _elbow_housing():
     part = part - Pos((r_in + hx) / 2, 0, -floor - 50) * Box(hx - r_in + 4, CUP_WINDOW_W, 100)
     for st in _j3_rotor_seats():  # through the cheek to 1 mm past its inside face; counterbore out to 1 mm past the outside face
         y_head = -st.position.Y
-        part = part - st * F.clearance(F.M4, y_head - y_in + 1) - st * F.counterbore(F.M4, above=y_out - y_head - F.M4.sink + 1)
+        part = part - st * F.clearance(F.M4, y_head - y_in + 1) - st * F.counterbore(F.M4, sink=RS10P_ROTOR_HEAD_SINK, above=y_out - y_head - RS10P_ROTOR_HEAD_SINK + 1)
     part = b608_seat(part, e, 0.0, y_out)
     return part
 
@@ -933,7 +937,7 @@ def forearm_joints() -> list:
         raise NotImplementedError("ELBOW_HOUSING = False: the dormant builders (_elbow_plate, _j4_mount, _j4_cap) declare no screws; declare them before using that variant")
     return [
         F.Joint(name="elbow_j4_stator", size=F.M3, length=6, seats=tuple(_j4_stator_seats()), into="thread:rs00 stator_front", head_part="forearm_elbow_housing"),
-        F.Joint(name="elbow_j3_rotor", size=F.M4, length=12, seats=tuple(_j3_rotor_seats()), into="thread:rs10p rotor", head_part="forearm_elbow_housing"),
+        F.Joint(name="elbow_j3_rotor", size=F.M4, length=16, seats=tuple(_j3_rotor_seats()), into="thread:rs10p rotor", head_part="forearm_elbow_housing"),
     ]
 
 
