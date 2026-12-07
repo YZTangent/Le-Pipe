@@ -56,6 +56,13 @@ and place using this arm."
 | C8 | The interactive viewer opens on the scene. |
 | C9 | Results in `sim/checks.txt`; renders in `sim/renders/`. |
 
+## Changed since (2026-12-07)
+
+A3 and R2 describe the crank-slider gripper. `main` now builds the rack-and-pinion gripper
+(`parts/gripper_rack.py`): the bodies are jaw_a, jaw_b and pinion, and each jaw's travel is tied to the
+pinion's turn (7.2 mm per rad), exact in both the MJCF and the URDF. The CAD pose `folded` was dropped
+on `main`, so C2, C5 and C6 run on seven poses. See `DESIGN_NOTES.md`, 2026-12-07.
+
 ## Out of scope
 
 Motor friction and backlash, cable models, ROS packaging, controllers for the real motors, RL.

@@ -21,8 +21,8 @@
     <geom name="floor" type="plane" size="0 0 0.05" material="board" friction="1 0.01 0.001" condim="4"/>
   </worldbody>
   <keyframe>
-    <key name="rest" qpos="0 0 0 0 0 0 0 0 0 0 0" ctrl="0 0 0 0 0 0 0"/>
-    <key name="home" qpos="0 1.5708 1.5708 0 0 0 0 0 0 0 0" ctrl="0 1.5708 1.5708 0 0 0 0"/>
-    <key name="work" qpos="0.523599 2.0944 1.74533 0 0.698132 0 0 0 0 0 0" ctrl="0.523599 2.0944 1.74533 0 0.698132 0 0"/>
+    <key name="rest" qpos="0 0 0 0 0 0 0 0 0" ctrl="0 0 0 0 0 0 0"/>
+    <key name="home" qpos="0 1.5708 1.5708 0 0 0 0 0 0" ctrl="0 1.5708 1.5708 0 0 0 0"/>
+    <key name="work" qpos="0.523599 2.0944 1.74533 0 0.698132 0 0 0 0" ctrl="0.523599 2.0944 1.74533 0 0.698132 0 0"/>
   </keyframe>
 </mujoco>

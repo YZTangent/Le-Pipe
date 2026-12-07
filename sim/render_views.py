@@ -31,12 +31,11 @@ def place(m, d, s, jaw):
     import sys
 
     sys.path.insert(0, SIM)
-    from conventions import MM, grip_state
+    from conventions import MM, pinion_turn
 
     d.qpos[:] = m.qpos0
     d.qpos[:6] = np.array(s) * DEG
-    c, r = grip_state(jaw / MM)
-    for name, v in (("jaw_a", jaw), ("jaw_b", jaw), ("crank", c), ("rod_a", r), ("rod_b", r)):
+    for name, v in (("jaw_a", jaw), ("jaw_b", jaw), ("pinion", pinion_turn(jaw / MM))):
         d.qpos[m.joint(name).qposadr[0]] = v
     mujoco.mj_forward(m, d)
 

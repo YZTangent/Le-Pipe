@@ -40,7 +40,7 @@ the collision pieces (group 3), 2 to hide the visual meshes.
 | `meshes/visual/` | One STL per CAD part, in its link's frame, metres. |
 | `meshes/collision/` | Convex pieces of each part (CoACD where a part's hull is over 20 % bigger than the part). |
 | `build_model.py` | Writes all of the above. About 1 minute once `sim/.cache/` holds the convex pieces, 12 the first time. |
-| `conventions.py` | Joint ranges, the mapping to the CAD angles, the gripper linkage. |
+| `conventions.py` | Joint ranges, the mapping to the CAD angles, the gripper's rack-and-pinion ratio. |
 | `verify.py` -> `checks.txt` | Model against the CAD. |
 | `pick_place.py` -> `pick_place.txt` | Pick and place. Video: `renders/pick_place.mp4`. |
 | `showcase.py` -> `showcase.txt` | All six joints. Video: `renders/showcase.mp4`. |
@@ -72,31 +72,31 @@ to the joint range; `gripper`, target = travel of each jaw from closed, in m (0 
 | RS00 | 120 | 2 | 0.004 (assumed) | 14 N.m |
 | RS10P | 250 | 6 | 0.00625 | 42 N.m |
 | EL05 | 60 | 1.5 | 0.0045 | 6 N.m |
-| gripper | 4000 N/m | damper 200 N.s/m on each jaw | 0.0045 on the crank | 40 N per jaw (assumed) |
+| gripper | 4000 N/m | damper 400 N.s/m on each jaw | 0.0045 on the pinion | 40 N per jaw (assumed) |
 
 Gains and inertias are the `mujoco` blocks of `lib/*_spec.json`; the limits are the motors' peak torques.
 
 ## What is modelled how
 
-- **Bodies:** base, link1 .. link6, jaw_a, jaw_b, crank, rod_a, rod_b. Each motor is one rigid piece
+- **Bodies:** base, link1 .. link6, jaw_a, jaw_b, pinion. Each motor is one rigid piece
   on the link that carries its body; rotors do not turn.
 - **Mass:** as `checks/loads.py` works it out from the CAD as it is (PETG 1.27 g/cm3 x 0.7; motor masses from the specs). Each part's
   inertia is that of a uniform solid of its mass. No screws, cables or plugs.
-- **Gripper:** the jaws slide; the crank and rods are held to them by constraints that carry the
-  slider-crank relation (quartics, within 0.08 mm). The servo acts on the jaws, not on the crank.
-  In the URDF the jaws, crank and rods are `mimic` joints, which are straight lines: there the crank
-  is up to 8 deg and the rods up to 18 deg off. Use the MJCF where the linkage matters.
-- **Collision:** convex pieces of every part except the crank, rods and pads. The pads are boxes
+- **Gripper:** rack and pinion (`parts/gripper_rack.py`). The jaws slide; the pinion is held to them
+  by a constraint, 7.2 mm of jaw travel per radian (418 deg closed to open). The teeth are not in
+  contact: the constraint stands for them, so there is no backlash. The servo acts on the jaws, not
+  on the pinion. In the URDF the second jaw and the pinion are `mimic` joints of the first, exact.
+- **Collision:** convex pieces of every part except the pinion and pads. The pads are boxes
   0.5 mm proud of the gripping face (drawn flush), friction 1.5. Pairs that never collide: base/link1
   (the J1 spacer runs through the base's flange), jaw_a/jaw_b (they meet at the closed stop).
-- **Floor:** z = 0, the board the base stands on. `params.POSES["folded"]` reaches 120 mm below it.
+- **Floor:** z = 0, the board the base stands on. With J3 = 0 (forearm folded on the upper arm) the gripper meets the base from J2 = 90 up; J3 = 0 is clear below that (tried every 2 deg).
 
 ## Pick and place
 
 `pick_place.py` finds joint values for each way point by inverse kinematics on the model (tool
 straight down, jaws closing along Y), moves between them with smooth joint blends, and adds
 (gravity torque) / kp to each position command so the servos do not droop
-(`--no-feedforward` runs without: the cube then lands 3.6 mm off the mark instead of 0.1 mm).
+(`--no-feedforward` runs without: the cube then lands 3.5 mm off the mark instead of 0.1 mm).
 
 With the tool pointing straight down, the inverse kinematics finds the tool centre point out to
 0.42 m from the J1 axis at cube height and out to 0.36 m at 110 mm (tried from 0.14 m outwards in
@@ -115,6 +115,6 @@ With the tool pointing straight down, the inverse kinematics finds the tool cent
 3. Tool straight down round a level 160 mm circle, twice (five joints; J4 is not needed for it).
 
 It checks itself as it runs (`showcase.txt`): every joint within 1 deg of both ends of its range,
-no contact with itself or the floor, worst torque 27 % of peak (J2), joints at most 0.5 deg behind
-their commands. J4 stops at +/-89.74: the gravity feed-forward is clipped at the end of the
+no contact with itself or the floor, worst torque 26 % of peak (J2), joints at most 0.5 deg behind
+their commands. J4 stops at +/-89.76: the gravity feed-forward is clipped at the end of the
 control range, so the servo droops a quarter of a degree there.

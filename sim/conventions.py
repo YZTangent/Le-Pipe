@@ -1,6 +1,6 @@
 """Joint conventions of the simulation model, shared by build_model.py, verify.py and pick_place.py.
 
-Light: imports params and gripper_mech only (no part is built).
+Light: imports params and gripper_rack only (no part is built).
 
 The model's joint values s are zero in the CAD pose 'rest' (docs/adr/0001):
     q1 = s1, q2 = s2 - 90, q3 = 180 - s3, q4 = s4, q5 = s5, q6 = s6      (q as in params.frames)
@@ -20,7 +20,7 @@ if ROOT not in sys.path:
 from build123d import Location, Pos  # noqa: E402
 
 import params as P  # noqa: E402
-from parts import gripper_mech as GM  # noqa: E402
+from parts import gripper_rack as GM  # noqa: E402  (the gripper arm.py builds)
 
 DEG = math.pi / 180.0
 MM = 1e-3
@@ -63,41 +63,14 @@ def mat(loc: Location) -> np.ndarray:
     return m
 
 
-
 # ---------------------------------------------------------------------------------------------
-# Gripper linkage
+# Gripper: rack and pinion (parts/gripper_rack.py). One pinion on the motor, a rack on each jaw.
 # ---------------------------------------------------------------------------------------------
-def grip_state(stroke_mm: float):
-    """For one jaw's travel from closed: crank turn c (rad, from closed, about +Z of the gripper
-    frame) and rod turn r relative to the crank (rad, from closed)."""
-    phi = GM.phi_at(2.0 * stroke_mm)
-    return math.radians(GM.PHI_CLOSED - phi), _rod_angle(phi) - _rod_angle(GM.PHI_CLOSED) - math.radians(GM.PHI_CLOSED - phi)
+PINION_M_PER_RAD = GM.R_PITCH * MM  # jaw travel per radian of pinion turn: the pitch radius, 7.2 mm
+PINION_MAX = GM.STROKE / GM.R_PITCH  # rad, closed -> fully open (7.29 rad = 418 deg)
 
 
-def _rod_angle(phi: float) -> float:
-    """Rod direction in the gripper frame, as gripper_mech.parts() places rod A."""
-    p = math.radians(phi)
-    pin = (GM.CRANK_R * math.cos(p), -GM.CRANK_R * math.sin(p))
-    jaw_pin = (GM.CAR_X0 + GM.stroke_at(phi), -GM.PIN_Y)
-    return math.atan2(jaw_pin[1] - pin[1], jaw_pin[0] - pin[0])
-
-
-def grip_fits():
-    """Quartics through zero in the crank turn c: jaw travel (m) and rod turn (rad). MuJoCo's joint
-    equality takes exactly this form. Also the straight lines the URDF's mimic joints use, in the
-    jaw travel. Returns the coefficients and the worst errors."""
-    cs = np.linspace(0.0, math.radians(GM.PHI_CLOSED - GM.PHI_OPEN), 600)
-    phis = GM.PHI_CLOSED - np.degrees(cs)
-    s = np.array([GM.stroke_at(p) for p in phis]) * MM
-    r = np.array([_rod_angle(p) - _rod_angle(GM.PHI_CLOSED) for p in phis]) - cs
-    a = np.vstack([cs**k for k in range(1, 5)]).T
-    jaw_c = np.linalg.lstsq(a, s, rcond=None)[0]
-    rod_c = np.linalg.lstsq(a, r, rcond=None)[0]
-    lin_crank = float(np.linalg.lstsq(s[:, None], cs, rcond=None)[0][0])  # crank turn per metre of jaw travel
-    lin_rod = float(np.linalg.lstsq(s[:, None], r, rcond=None)[0][0])
-    return dict(
-        jaw=jaw_c, rod=rod_c, crank_max=float(cs[-1]), rod_min=float(r.min()), rod_max=float(r.max()),
-        jaw_err_mm=float(np.abs(a @ jaw_c - s).max() / MM), rod_err_deg=float(np.abs(a @ rod_c - r).max() / DEG),
-        lin_crank=lin_crank, lin_rod=lin_rod,
-        lin_crank_err_deg=float(np.abs(lin_crank * s - cs).max() / DEG), lin_rod_err_deg=float(np.abs(lin_rod * s - r).max() / DEG),
-    )
+def pinion_turn(stroke_mm: float) -> float:
+    """Pinion turn (rad, from closed, about +Z of the gripper frame; positive opens) for one jaw's travel
+    from closed. The same as gripper_rack.pinion_angle_deg(2 * stroke)."""
+    return stroke_mm / GM.R_PITCH

@@ -1143,6 +1143,23 @@ commit 60eb749.
     contact about 212 mm2 per limit, not measured); nothing between the 10 deg steps, jaws closed only; body,
     dovetail, j4_elbow, d405, j6_sweep, joint, roll, assembly checks not rerun; J2's mated plug and cable between
     the +Y pads; README, renders/ and exports/ not updated.
+- 2026-12-07, simulation rebuilt on the rack-and-pinion gripper and the J2 stops (owner: "rebase onto main and
+  rerender both animations"). mujoco-sim rebased onto main a6f2579; no conflicts. This time the model generator had
+  to change, not only be rerun; ASSUMED, not reviewed by the owner:
+  - Gripper bodies: jaw_a, jaw_b, pinion (crank, rod_a, rod_b gone). Each jaw's travel is tied to the pinion's turn,
+    7.2 mm per rad (gripper_rack.R_PITCH), in the MJCF by a constraint and in the URDF by mimic, both exact. The
+    teeth do not collide; no backlash. conventions.py reads gripper_rack; grip_body() now fails on a part it does
+    not know instead of putting it on link6.
+  - Jaw damping 400 N.s/m (was 200): the EL05's rotor inertia through the 7.2 mm pinion is 87 kg at each jaw
+    (5 kg on the 30.5 mm crank); with 200 the jaws overshot and were 0.7 mm off after 1.5 s. Force limit kept at
+    40 N per jaw; the pinion would give 125 N at the motor's rated torque.
+  - verify.py: the gripper is checked against where gripper_rack.parts() puts the jaws and the pinion; J3 is driven
+    to 0 with J2 = 0, not 90: with J2 = 90 the grip ring is 2.5 mm inside the 80 mm base sleeve (the dropped pose
+    'folded'). At J3 = 0 the model finds contact from J2 = 90 to 180 and none below (every 2 deg); at J3 = 10
+    from J2 = 120.
+  - `sim/` rebuilt: 52 parts, 318 collision pieces, moving mass 3161.1 g (loads.txt 3161), base 590.2 g.
+    sim/checks.txt, pick_place.txt, showcase.txt all pass; the J2 stop pads cause no contact at J2 = 0 or 180.
+    Both videos, the stills and the viewer screenshot redone.
 
 - 2026-12-07, all heat-set inserts 5 mm (owner: "we can make them all 5mm"; branch fasteners): the lid bosses' twelve
   (links.LID_INSERT_L 8 -> 5, bores 5.5 deep, were 8.5) and the J5 bracket's pivot boss (wrist.J5_PIVOT_INSERT_L 8 -> 5,

@@ -11,8 +11,8 @@ Joint values. The model's joint values s are zero in the CAD pose 'rest' (docs/a
 Ranges (owner, 2026-11-27, deg): J1 -210..210, J2 0..180, J3 0..270, J4, J5, J6 -90..90.
 
 Bodies. base, link1..link6 with frames L0, L1, L2, L3, L4, L5, L6 of params.frames (link3 is L3,
-on the J3 axis, not L3F), then on link6: jaw_a, jaw_b (slides), crank (hinge) and rod_a, rod_b
-(hinges on the crank). Every part is on the link checks/loads.py puts it on.
+on the J3 axis, not L3F), then on link6: jaw_a, jaw_b (slides) and pinion (hinge), the rack-and-pinion
+gripper of parts/gripper_rack.py. Every part is on the link checks/loads.py puts it on.
 
 Not modelled: screws, cables, plugs, motor friction, backlash, the motors' torque-speed curve.
 The motors' rotors do not turn; each motor is one rigid piece on the link that carries its body.
@@ -39,11 +39,11 @@ from PIL import ImageColor  # noqa: E402
 import arm  # noqa: E402
 import params as P  # noqa: E402
 from checks import loads  # noqa: E402
-from parts import gripper_mech as GM  # noqa: E402
+from parts import gripper_rack as GM  # noqa: E402
 
 sys.path.insert(0, SIM)
 from conventions import (  # noqa: E402
-    AXIS, DEG, FRAME, JAW_STROKE, JOINT_MOTOR, MM, RANGE_DEG, _rod_angle, cad_angles, grip_fits, loads_masses, mat, sim_angles,
+    AXIS, DEG, FRAME, JAW_STROKE, JOINT_MOTOR, MM, PINION_M_PER_RAD, PINION_MAX, RANGE_DEG, cad_angles, loads_masses, mat, sim_angles,
 )
 
 # --- Actuators. kp, kv, armature from the `mujoco` block of lib/*_spec.json; peak torque as the limit.
@@ -55,13 +55,15 @@ MOTOR_SIM = {
     "el05": dict(kp=60.0, kv=1.5, armature=0.0045, peak=6.0, rpm=430.0),
 }
 # Gripper actuator: a position servo on the mean jaw travel (m). Force limit on that mean travel:
-# 80 N, i.e. 40 N per jaw. ASSUMED; the EL05's rated 1.8 N.m on the 30.5 mm crank gives about 30 N
-# per jaw mid-stroke, its peak 6 N.m about 100 N.
-# The jaws' free speed is capped by a damper on each slide: 40 N / JAW_DAMPING = 0.2 m/s (ASSUMED; the
+# 80 N, i.e. 40 N per jaw. ASSUMED, kept from the crank-slider gripper so the motions compare; on the
+# 7.2 mm pinion the EL05's rated 1.8 N.m is 125 N per jaw and its peak 6 N.m 417 N, friction aside.
+# The jaws' free speed is capped by a damper on each slide: 40 N / JAW_DAMPING = 0.1 m/s (ASSUMED; the
 # real speed is not known). A damper on the joint, not kv on the servo: the servo's force is clipped
 # at its limit, and a clipped damping term chatters at this step size.
-# The gripper motor's rotor inertia (EL05 spec) sits on the crank.
-GRIP_KP, GRIP_KV, GRIP_FORCE, JAW_DAMPING = 4000.0, 0.0, 80.0, 200.0
+# The gripper motor's rotor inertia (EL05 spec) sits on the pinion.
+# 400 (was 200 with the crank): through the 7.2 mm pinion the rotor's inertia is 87 kg at each jaw (5 kg on the
+# 30.5 mm crank); with 200 the jaws overshot and took over 1.5 s to settle, with 400 they settle in 1.3 s.
+GRIP_KP, GRIP_KV, GRIP_FORCE, JAW_DAMPING = 4000.0, 0.0, 80.0, 400.0
 PAD_PROUD = 0.5  # mm: the pads' collision boxes stand this far proud of the gripping face (the drawn pads are flush)
 PAD_FRICTION = "1.5 0.02 0.001"  # rubber; ASSUMED
 
@@ -73,7 +75,7 @@ COACD_THRESHOLD, COACD_MAX = 0.06, 10
 # thrust bearing (MuJoCo drops parent-child pairs by itself, except when the parent is fixed to the
 # world). jaw_a/jaw_b: the jaws meet at the closed stop, which is the joints' lower limit.
 EXCLUDE = [("base", "link1"), ("jaw_a", "jaw_b")]
-NO_COLLISION = ("grip_crank", "grip_rod", "grip_pad")  # crank and rods run inside the carrier; pads get boxes
+NO_COLLISION = ("grip_pinion", "grip_pad")  # the pinion runs in mesh with the racks (the constraint stands for the teeth); pads get boxes
 
 
 def quat(r: np.ndarray):
@@ -105,33 +107,29 @@ def gripper_frame(f):
 def body_frames(f) -> dict:
     """World placement of every body's frame, gripper closed."""
     g = gripper_frame(f)
-    pin = (GM.CRANK_R * math.cos(math.radians(GM.PHI_CLOSED)), -GM.CRANK_R * math.sin(math.radians(GM.PHI_CLOSED)))
-    crank = g * Rot(0, 0, -GM.PHI_CLOSED)  # crank() is drawn with pin A on +X; this is where parts() puts it, closed
-    rod_turn = Rot(0, 0, math.degrees(_rod_angle(GM.PHI_CLOSED)))
     out = {"base": f["L0"]}
     out.update({f"link{k}": f[FRAME[k]] for k in range(1, 7)})
     out["jaw_a"] = g * Pos(GM.CAR_X0, 0, 0)  # at the carriage centre; slides along its +X
     out["jaw_b"] = g * Rot(0, 0, 180) * Pos(GM.CAR_X0, 0, 0)
-    out["crank"] = crank
-    out["rod_a"] = g * Pos(pin[0], pin[1], 0) * rod_turn  # at crank pin A, +X along the rod
-    out["rod_b"] = g * Rot(0, 0, 180) * Pos(pin[0], pin[1], 0) * rod_turn
+    out["pinion"] = g  # on the motor axis; parts() draws it unturned when closed
     return out
 
 
 PARENT = {
     "link1": "base", "link2": "link1", "link3": "link2", "link4": "link3", "link5": "link4", "link6": "link5",
-    "jaw_a": "link6", "jaw_b": "link6", "crank": "link6", "rod_a": "crank", "rod_b": "crank",
+    "jaw_a": "link6", "jaw_b": "link6", "pinion": "link6",
 }
-BODIES = ["base", "link1", "link2", "link3", "link4", "link5", "link6", "jaw_a", "jaw_b", "crank", "rod_a", "rod_b"]
+BODIES = ["base", "link1", "link2", "link3", "link4", "link5", "link6", "jaw_a", "jaw_b", "pinion"]
 
 
 def grip_body(label: str) -> str:
-    if label == "grip_crank":
-        return "crank"
-    for stem in ("grip_rod", "mgn7c_carriage", "grip_jaw_block", "grip_finger", "grip_pad"):
-        if label.startswith(stem):
-            return ("rod_" if stem == "grip_rod" else "jaw_") + label[-1]
-    return "link6"  # carrier, rail, end covers
+    if label == "grip_pinion":
+        return "pinion"
+    if label.startswith(("mgn7c_carriage", "grip_rack_block", "grip_finger", "grip_pad")):
+        return "jaw_" + label[-1]
+    if label.startswith(("grip_carrier", "mgn7_rail", "grip_end_cover")):
+        return "link6"
+    raise ValueError(f"gripper part {label!r} has no body: build_model.py does not know this gripper")
 
 
 def collect_parts():
@@ -212,7 +210,6 @@ def build():
     parts, f0 = collect_parts()
     frames0 = body_frames(f0)
     rest = body_frames(P.frames(**cad_angles([0, 0, 0, 0, 0, 0])))
-    fits = grip_fits()
 
     model = {b: dict(visual=[], collision=[], inertia=[], boxes=[]) for b in BODIES}
     report = []
@@ -246,8 +243,8 @@ def build():
     # tool centre point: on the tool axis, mid-height of the pads; axes of the gripper frame (X along the rail)
     tcp = np.linalg.inv(mat(f0["L6"])) @ mat(gripper_frame(f0) * Pos(0, 0, GM.Z_BLOCK1 + GM.FINGER_L - GM.PAD_H / 2))
 
-    write_mjcf(model, inertial, rel, tcp, fits)
-    write_urdf(model, inertial, rel, tcp, fits)
+    write_mjcf(model, inertial, rel, tcp)
+    write_urdf(model, inertial, rel, tcp)
     write_scenes()
 
     moving = sum(inertial[b][0] for b in BODIES if b != "base")
@@ -259,14 +256,14 @@ def build():
         f"parts {len(parts)}, visual meshes {len(parts)}, collision meshes {sum(len(model[b]['collision']) for b in BODIES)}",
         "body masses (g): " + ", ".join(f"{b} {inertial[b][0] * 1000:.1f}" for b in BODIES),
         f"moving mass (all but base): {moving * 1000:.1f} g   (part list: {cad_moving * 1000:.1f}; checks/loads.txt as committed: {loads_masses()[0]:g})",
-        f"gripper, quartic in the crank turn (MJCF): jaw travel worst error {fits['jaw_err_mm']:.4f} mm, rod turn worst error {fits['rod_err_deg']:.4f} deg",
-        f"gripper, straight line in the jaw travel (URDF mimic): crank worst error {fits['lin_crank_err_deg']:.2f} deg, rod worst error {fits['lin_rod_err_deg']:.2f} deg",
-        f"crank turn closed -> open: {fits['crank_max'] / DEG:.2f} deg; rod turn relative to the crank: {fits['rod_min'] / DEG:.2f} .. {fits['rod_max'] / DEG:.2f} deg",
+        f"gripper: rack and pinion, jaw travel = {PINION_M_PER_RAD / MM:g} mm per rad of pinion turn (exact in the MJCF and in the URDF's mimic)",
+        f"pinion turn closed -> open: {PINION_MAX / DEG:.2f} deg",
         "",
     ] + report
     open(os.path.join(SIM, "build_model.txt"), "w").write("\n".join(lines) + "\n")
     json.dump(
-        dict(cad_moving_g=cad_moving * 1000, cad_base_g=cad_base * 1000, tcp_in_link6=tcp.tolist(), jaw_stroke_m=JAW_STROKE, range_deg={f"joint{k}": v for k, v in RANGE_DEG.items()}),
+        dict(cad_moving_g=cad_moving * 1000, cad_base_g=cad_base * 1000, tcp_in_link6=tcp.tolist(),
+             gripper_in_link6=(np.linalg.inv(mat(f0["L6"])) @ mat(gripper_frame(f0))).tolist(), jaw_stroke_m=JAW_STROKE, range_deg={f"joint{k}": v for k, v in RANGE_DEG.items()}),
         open(os.path.join(SIM, "model_info.json"), "w"), indent=1,
     )
     print("\n".join(lines[:8]))
@@ -275,7 +272,7 @@ def build():
 # ---------------------------------------------------------------------------------------------
 # MJCF
 # ---------------------------------------------------------------------------------------------
-def write_mjcf(model, inertial, rel, tcp, fits):
+def write_mjcf(model, inertial, rel, tcp):
     o = []
     o.append("<!-- Written by sim/build_model.py. Do not edit. Joint value 0 = CAD pose 'rest' (docs/adr/0001). -->")
     o.append('<mujoco model="le_pipe">')
@@ -291,8 +288,7 @@ def write_mjcf(model, inertial, rel, tcp, fits):
     for kind, m in MOTOR_SIM.items():
         o.append(f'      <default class="{kind}"><joint armature="{m["armature"]:g}"/><position kp="{m["kp"]:g}" kv="{m["kv"]:g}" forcerange="{-m["peak"]:g} {m["peak"]:g}"/></default>')
     o.append(f'      <default class="jaw"><joint type="slide" axis="1 0 0" damping="{JAW_DAMPING:g}"/></default>')
-    o.append('      <default class="linkage"><joint type="hinge" axis="0 0 1" armature="1e-5" damping="1e-4"/></default>')
-    o.append(f'      <default class="crank"><joint type="hinge" axis="0 0 1" armature="{MOTOR_SIM["el05"]["armature"]:g}" damping="1e-3"/></default>')
+    o.append(f'      <default class="pinion"><joint type="hinge" axis="0 0 1" armature="{MOTOR_SIM["el05"]["armature"]:g}" damping="1e-3"/></default>')
     o.append("    </default>")
     o.append("  </default>")
     o.append("  <asset>")
@@ -313,9 +309,7 @@ def write_mjcf(model, inertial, rel, tcp, fits):
             return f'<joint name="joint{k}" class="{JOINT_MOTOR[k]}" axis="{fmt(AXIS[k])}" range="{lo:.9g} {hi:.9g}"/>'
         if b.startswith("jaw"):
             return f'<joint name="{b}" class="jaw" range="0 {JAW_STROKE:.6g}"/>'
-        if b == "crank":
-            return f'<joint name="crank" class="crank" range="-0.05 {fits["crank_max"] + 0.05:.6g}"/>'
-        return f'<joint name="{b}" class="linkage" range="{fits["rod_min"] - 0.05:.6g} {fits["rod_max"] + 0.05:.6g}"/>'
+        return f'<joint name="pinion" class="pinion" range="-0.05 {PINION_MAX + 0.05:.6g}"/>'
 
     def body_xml(b, ind):
         pad = "  " * ind
@@ -349,12 +343,9 @@ def write_mjcf(model, inertial, rel, tcp, fits):
     o.append('    <fixed name="grip"><joint joint="jaw_a" coef="0.5"/><joint joint="jaw_b" coef="0.5"/></fixed>')
     o.append("  </tendon>")
     o.append("  <equality>")
-    o.append("    <!-- slider-crank: jaw travel (m) and rod turn (rad) as quartics in the crank turn (rad) -->")
-    jc, rc = "0 " + fmt(fits["jaw"]), "0 " + fmt(fits["rod"])
+    o.append("    <!-- rack and pinion: jaw travel (m) = pitch radius x pinion turn (rad) -->")
     for j in ("jaw_a", "jaw_b"):
-        o.append(f'    <joint joint1="{j}" joint2="crank" polycoef="{jc}" solref="0.004 1" solimp="0.998 0.999 0.0001"/>')
-    for j in ("rod_a", "rod_b"):
-        o.append(f'    <joint joint1="{j}" joint2="crank" polycoef="{rc}" solref="0.004 1" solimp="0.998 0.999 0.0001"/>')
+        o.append(f'    <joint joint1="{j}" joint2="pinion" polycoef="0 {PINION_M_PER_RAD:.9g} 0 0 0" solref="0.004 1" solimp="0.998 0.999 0.0001"/>')
     o.append("  </equality>")
     o.append("  <actuator>")
     for k in range(1, 7):
@@ -389,7 +380,8 @@ def write_scenes():
 
     def key(name, s, extra=""):
         q = " ".join(f"{x * DEG:.6g}" for x in s)
-        return f'    <key name="{name}" qpos="{q} 0 0 0 0 0{extra}" ctrl="{q} 0"/>'
+        grip = " ".join("0" for b in BODIES if not b.startswith(("base", "link")))  # the gripper's joints, closed
+        return f'    <key name="{name}" qpos="{q} {grip}{extra}" ctrl="{q} 0"/>'
 
     common = """  <statistic center="0.15 0 0.2" extent="0.9"/>
   <visual>
@@ -457,11 +449,10 @@ CUBE_XY, TARGET_XY = (0.29, -0.14), (0.26, 0.18)  # both inside the reach of the
 # ---------------------------------------------------------------------------------------------
 # URDF
 # ---------------------------------------------------------------------------------------------
-def write_urdf(model, inertial, rel, tcp, fits):
+def write_urdf(model, inertial, rel, tcp):
     o = ['<?xml version="1.0"?>']
     o.append("<!-- Written by sim/build_model.py. Do not edit. Joint value 0 = CAD pose 'rest' (docs/adr/0001).")
-    o.append("     Gripper: jaw_a is the driven joint (m of travel per jaw); jaw_b, crank, rod_a, rod_b mimic it.")
-    o.append("     mimic is linear, so the crank and rods are only roughly placed here; the MJCF holds the true linkage. -->")
+    o.append("     Gripper: jaw_a is the driven joint (m of travel per jaw); jaw_b and the pinion mimic it. -->")
     o.append('<robot name="le_pipe">')
     o.append("  <!-- read by MuJoCo only: keep the mesh paths and the visual geometry, do not merge links -->")
     o.append('  <mujoco><compiler strippath="false" discardvisual="false" fusestatic="false" balanceinertia="false"/></mujoco>')
@@ -515,13 +506,13 @@ def write_urdf(model, inertial, rel, tcp, fits):
             if b == "jaw_b":
                 o.append('    <mimic joint="jaw_a" multiplier="1" offset="0"/>')
         else:
-            lo, hi = (-0.05, fits["crank_max"] + 0.05) if b == "crank" else (fits["rod_min"] - 0.05, fits["rod_max"] + 0.05)
+            lo, hi = -0.05, PINION_MAX + 0.05
             o.append(f'  <joint name="{b}" type="revolute">')
             o.append(f"    {origin(t)}")
             o.append(f'    <parent link="{PARENT[b]}"/><child link="{b}"/>')
             o.append('    <axis xyz="0 0 1"/>')
             o.append(f'    <limit lower="{lo:.6g}" upper="{hi:.6g}" effort="6" velocity="45"/>')
-            o.append(f'    <mimic joint="jaw_a" multiplier="{fits["lin_crank"] if b == "crank" else fits["lin_rod"]:.6g}" offset="0"/>')
+            o.append(f'    <mimic joint="jaw_a" multiplier="{1.0 / PINION_M_PER_RAD:.9g}" offset="0"/>')
         o.append("  </joint>")
     o.append('  <joint name="tcp" type="fixed">')
     o.append(f"    {origin(tcp)}")
