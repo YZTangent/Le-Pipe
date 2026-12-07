@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""robstride_piper_arm_v2 — whole arm: base, turret, links, wrist, gripper joint, camera mount, gripper.
+"""robstride_piper_arm_v2 — whole arm: base, turret, links, wrist, gripper joint, camera mount, gripper (rack and pinion).
 
 `assembly` is the home pose. `build(pose)` gives any pose in params.POSES.
 Running this file checks every pose for intersections and writes skeleton_check.txt.
@@ -14,7 +14,7 @@ from parts import shoulder
 from parts import wrist
 from parts import d405_mount
 from parts import gripper
-from parts import gripper_mech
+from parts import gripper_rack
 import lib.mgn7c_linear_guide  # noqa: F401  (named here so the sandbox bundler ships it)
 import params as P
 import lib.robstride_rs00 as RS00
@@ -61,8 +61,8 @@ def _link_stock():
         _STOCK["w4"] = wrist.j5_bracket_parts()
         _STOCK["w5"] = wrist.j6_carrier_parts()
         _STOCK["w6"] = gripper.j6_parts() + d405_mount.parts()  # joint, then the camera mount on the ring's -X pad
-        _STOCK["grip"] = gripper_mech.parts()  # jaws at params.GRIP_DEFAULT_OPEN (closed)
-        _STOCK["grip_open"] = gripper_mech.parts(gripper_mech.JAW_OPEN)  # for the clash check only
+        _STOCK["grip"] = gripper_rack.parts()  # jaws at params.GRIP_DEFAULT_OPEN (closed)
+        _STOCK["grip_open"] = gripper_rack.parts(gripper_rack.JAW_OPEN)  # for the clash check only
         _STOCK["base"], _STOCK["turret"] = shoulder.base_parts(), shoulder.turret_parts()
     return tuple(_STOCK[k] for k in ("base", "turret", "ua", "fa", "fr", "w4", "w5", "w6", "grip"))
 
@@ -85,7 +85,7 @@ def build_motors(pose: str) -> list:
     return out
 
 
-GRIP_MOVING = ("grip_crank", "grip_rod", "mgn7c_carriage", "grip_jaw_block", "grip_finger", "grip_pad")
+GRIP_MOVING = ("grip_pinion", "mgn7c_carriage", "grip_rack_block", "grip_finger", "grip_pad")
 
 
 def build_links(pose: str, jaws_open: bool = False) -> list:
@@ -185,7 +185,7 @@ if __name__ == "__main__":
         print(f"J4 rotor face (from J3)   : {P.J4_ROTOR_Z:.1f} mm")
         print(f"Wrist frame -> J5 axis    : {P.J4_TO_J5:.1f} mm")
         print(f"J5 axis -> rail seat      : {P.J5_AXIS_TO_RAIL:.1f} mm")
-        print(f"J5 axis -> fingertips     : {P.J6_FACE_Z + P.GRIP_FACE_Z + gripper_mech.Z_BLOCK1 + P.JAW_L:.1f} mm")
+        print(f"J5 axis -> fingertips     : {P.J6_FACE_Z + P.GRIP_FACE_Z + gripper_rack.Z_BLOCK1 + P.JAW_L:.1f} mm")
         print(f"Elbow offset              : {P.ELBOW_OFFSET:.1f} mm")
         for group in _link_stock():
             for label, s, _ in group:

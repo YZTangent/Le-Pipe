@@ -73,7 +73,7 @@ Z_FLANGE = 3.5  # pinion lower rotor flange (3 x M4x6 button-head: 2.5 mm into r
 Z_GEAR0 = 6.0  # pinion & rack underside (1.0 mm over carrier ring, 0.3 mm over M4x6 button heads)
 GEAR_H = 5.6  # gear face width
 Z_GEAR1 = Z_GEAR0 + GEAR_H  # 11.6 mm pinion & rack top
-Z_SEAT = 12.4  # rail seat (0.8 mm air above pinion top; was 14.1 mm)
+Z_SEAT = P.GRIP_RAIL_SEAT  # 12.4: rail seat (0.8 mm air above pinion top; crank-slider: 14.1 mm)
 Z_STOP = Z_SEAT + 5.0  # 17.4 mm rail end stops
 Z_CAR_TOP = Z_SEAT + G.CAR_TOP  # 20.4 mm carriage top (was 22.1 mm)
 BLOCK_WEB_T = 3.0  # unified block top plate clamped between finger and carriage
@@ -236,6 +236,11 @@ def rack_block():
     half_car = G.CAR_W / 2.0 + CAR_LIP_CLEAR  # 8.75 mm
     body = _rounded_box(
         -BLOCK_HALF_L, BLOCK_HALF_L, -BLOCK_HALF_W, BLOCK_HALF_W, Z_GEAR0, Z_BLOCK1, JAW_CORNER_R
+    )
+    # The corner the rack leaves from is square over the full height (owner, 2026-12-06), so the block's side and
+    # the rack's back are one flat face; the rounding left a notch on top of the rack there.
+    body = body + _box(
+        -BLOCK_HALF_L, -BLOCK_HALF_L + JAW_CORNER_R, -BLOCK_HALF_W, -BLOCK_HALF_W + JAW_CORNER_R, Z_GEAR0, Z_BLOCK1
     )
     body = body - _box(-BLOCK_HALF_L - 1, BLOCK_HALF_L + 1, Y_RACK_ROOT, half_car, Z_GEAR0 - 1, Z_CAR_TOP)
     body = body - _box(

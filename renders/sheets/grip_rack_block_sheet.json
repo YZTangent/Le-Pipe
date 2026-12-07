@@ -75,9 +75,9 @@
   },
   "load": "selective load",
   "timings_s": {
-    "load_s": 5.5,
-    "tessellate_s": 0.12,
-    "render_s": 1.69
+    "load_s": 3.98,
+    "tessellate_s": 0.17,
+    "render_s": 3.18
   },
   "warnings": [],
   "output_dir": "/usr/local/google/home/tanyuanzheng/Documents/slop/robstride_piper_arm_v2/renders/sheets"

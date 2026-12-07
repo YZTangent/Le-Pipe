@@ -33,7 +33,7 @@ SAME = {
     "upper_arm_ring_j2": "upper_arm_ring",
     "upper_arm_ring_j3": "upper_arm_ring",
 }
-for name in ("grip_rod", "grip_jaw_block", "grip_finger", "grip_pad", "grip_end_cover"):
+for name in ("grip_rack_block", "grip_finger", "grip_pad", "grip_end_cover"):
     SAME[name + "_a"] = SAME[name + "_b"] = name
 # Print orientation the owner has settled: lid face (+X) up. Everything else is written as it is drawn.
 LID_UP = ("upper_arm_body", "upper_arm_lid", "forearm_body", "forearm_lid", "forearm_roll_end_j4")

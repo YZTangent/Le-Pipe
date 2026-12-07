@@ -135,7 +135,7 @@ test = Placed(q["q2"] + 90, 180 - q["q3"], (q["q4"], q["q5"], q["q6"]))
 theirs = {p.label: p for p in arm.build_motors("rolled") + arm.build_links("rolled")}
 worst = 0.0
 for it in test.items:
-    if it[0] in ("forearm_body", "wrist_j6_carrier", "grip_carrier", "d405_mount", "el05_grip", "rs00_j4", "upper_arm_body"):
+    if it[0] in ("forearm_body", "wrist_j6_carrier", "grip_ring", "d405_mount", "el05_grip", "rs00_j4", "upper_arm_body"):
         mine = test.solid(it)
         worst = max(worst, abs(mine.volume - volume(mine, theirs[it[0]])))
 out.append(f"self-test: seven parts placed here against arm.py's 'rolled' pose, largest volume not shared {worst:.3f} mm3 (0 = same place)")

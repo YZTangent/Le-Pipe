@@ -134,16 +134,16 @@ PAD_LEN = 30.0  # along the tool axis, from the ring's lower edge
 PAD_BARREL_AIR = 0.3  # between a tongue and the gripper motor's barrel
 PAD_INSERT_Y = 12.0  # inserts at y = +/-12 ...
 PAD_INSERT_Z = (6.5, 16.5, 26.5)  # ... and these heights above the J6 output face (24 x 10 mm pattern)
-# Gripper mechanism (gripper_mech.py) sits on the gripper motor's output face: the L6 frame moved
+# Gripper mechanism (gripper_rack.py, rack and pinion; owner, 2026-12-06) sits on the gripper motor's output face: the L6 frame moved
 # out by GRIP_FACE_Z and turned by GRIP_RAIL_CLOCK about the tool axis.
 GRIP_RAIL_CLOCK = 90.0  # deg (owner): at q6 = 0 the rail lies along L6's Y, parallel to the J5 axis (was X)
 GRIP_DEFAULT_OPEN = 0.0  # mm between the gripping faces in the default views and in arm.py (owner: closed)
-GRIP_RAIL_SEAT = 14.1  # gripper motor's face to the rail's underside (Maker Arm: 12.6; +1.5 for the thicker cap-screw carrier ring, owner 2026-11-24)
-RAIL_PLANE_Z = GRIP_FACE_Z + GRIP_RAIL_SEAT  # 69.6 from the J6 output face
+GRIP_RAIL_SEAT = 12.4  # gripper motor's face to the rail's underside: 0.8 mm over the pinion's top (gripper_rack.Z_GEAR1 = 11.6). The crank-slider gripper (gripper_mech.py, tag gripper/slider-crank) had 14.1
+RAIL_PLANE_Z = GRIP_FACE_Z + GRIP_RAIL_SEAT  # 67.9 from the J6 output face
 JAW_L = 70.0  # owner: finger length, jaw block to tip (Maker Arm is 80)
 JAW_OPEN_MM = 105.0  # owner: at least 105 (Maker Arm opens 104.8)
 
-J5_AXIS_TO_RAIL = J6_FACE_Z + RAIL_PLANE_Z  # 150.1
+J5_AXIS_TO_RAIL = J6_FACE_Z + RAIL_PLANE_Z  # 149.9
 
 POSES = {
     # q2 = 0 is upper arm straight up; q3 = 0 is forearm in line with the upper arm.
