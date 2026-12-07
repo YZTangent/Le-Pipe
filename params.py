@@ -37,7 +37,7 @@ THRUST_POCKET_D = 52.1  # owner: 52.0 or 52.1, a printed pocket comes out tight;
 # The motor goes into the base sleeve from underneath and hangs from its front face, screwed
 # to the sleeve's top flange; its rear cap touches nothing, so the motor's length (51 +/- 1)
 # does not matter. The flange's top is the pocket for the thrust bearing.
-BASE_FOOT_T = 6.0  # foot plate on the board
+BASE_FOOT_T = 8.0  # foot plate on the profile (owner, 2026-12-06: 8, was 6)
 BASE_REAR_AIR = 3.0  # board to J1's rear cap
 J1_STATOR_Z = BASE_REAR_AIR + RS00_BODY_L  # 54.1, underside of the sleeve's flange
 J1_ROTOR_Z = J1_STATOR_Z + RS00_ROTOR_H  # 55.1
@@ -153,7 +153,8 @@ POSES = {
     "wrist_up": dict(q1=0, q2=0, q3=90, q4=0, q5=-90, q6=0),
     "wrist_down": dict(q1=0, q2=0, q3=90, q4=0, q5=90, q6=0),
     "rolled": dict(q1=0, q2=0, q3=90, q4=90, q5=60, q6=90),
-    "folded": dict(q1=0, q2=0, q3=180, q4=0, q5=0, q6=0),
+    # 'folded' (q2 = 0, q3 = 180: forearm hanging in front of the base) was dropped by the owner on 2026-12-06:
+    # the gripper there is inside the 80 mm base sleeve.
     # Upper arm laid back horizontal, forearm folded flat on top of it, pointing forward.
     "rest": dict(q1=0, q2=-90, q3=180, q4=0, q5=0, q6=0),
 }

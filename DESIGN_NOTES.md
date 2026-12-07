@@ -821,6 +821,60 @@ commit 60eb749.
   - Not checked, not sized: tooth and rack strength (the 125 N / 417 N the check prints is rotor torque over the
     pitch radius, 1.8 / 6 N.m, with no losses); how far the racks are pushed off the pinion under load now that
     nothing backs them; the block's 3 mm top plate under the finger's bending load; print orientation of any part.
+- 2026-12-06 / 07, J2 end stops on the turret fork, fork outline, 80 mm base (owner: "add the blocking tiles on the
+  upper arms to ensure that the J2 limits is 0..180 physically. this holds the arm in place when it is unpowered";
+  branch explore/j2-stops; PROTOTYPE, judged on renders; docs/changes/2026-12-06-j2-stops-requirement.md):
+  - Angles: the owner's, 0 = rest pose (J2 0 .. 180 = q2 -90 .. +90 in params.frames). That mapping is on the
+    mujoco-sim branch, not on main.
+  - Where (owner, in turn): tiles bolted on the J2 plate tongues; then "what if we put it on the shoulder Y socket
+    instead"; then, on the agent's "integral stops need overhangs on the fork print": "can be designed with no
+    overhangs". Built: four pads on turret_fork, one piece with it, one per corner. Direct PETG contact, 0.0 mm at
+    0 and at 180 deg (owner). The upper arm's parts are unchanged; J2 and J3 plates stay one print.
+  - Pads: blocks standing on the fork's floor inside each wall, x = 22 .. 39 mm from the J2 axis, |y| = 27.5 .. 37,
+    every side vertical (fork assumed printed floor down; not recorded before). Their tops are a plane at 12.82 deg:
+    at either limit the sloping flank of each J2 plate, between its round end and its tongue, lies on it. Not the
+    tongue's edge, as first proposed: since the 48 mm bodies that edge starts 42.7 mm from the axis.
+  - Fork (owner, on the renders, several rounds): floor 78 x 90 (was 57 x 90), corners R3; walls stand on the floor's
+    full length and cover the pads from the side; outer edge of each wall rounded R3 from the floor up and over the
+    top (R6 first: "quite something"). Wall outline: "bell" (owner, picked from four drawn side by side: tangent,
+    tombstone, ellipse, bell; shoulder.FORK_ARCH, views/fork_arch_view.py; the other three are still in
+    shoulder._stop_wall): the R21 round end, a hollow R18.5 arc out to each end, R6 corners. The pads are cut to
+    that outline (owner: a pad's corner showed past the wall), which takes 2.3 mm off each pad's 17 mm top.
+    Floor thickness 9 mm and the six rotor screws are unchanged.
+  - Known: on the drive wall the six M4 head recesses (to 17.3 mm from the axis) break into the R3 edge of the
+    R21 round end. Owner saw it on the renders; left.
+  - Base (owner): sleeve 80 x 80 outside (was 65.3), corners R3 (were 11), "to align the screw holes with 8020
+    profiles" (20 mm slot pitch). Foot 80 x 160 x 8 (was 65.3 x 100 x 6). 12 x M4 cap screws, heads sunk 3.2:
+    each side the two beside the rib, 60 apart and 10 from the foot's long edges, and a row of four 20 apart
+    further out. Not the owner's figures: rows at y = 50 and 70, foot length 160, rib stopping at y = 60 (it ran
+    to the foot's end; the outer row's inner screws are in line with it). An M4 cap head is 4 mm tall: it stands
+    0.8 mm above the foot. The plug windows now pass through an 11.35 mm wall (was 4); no plug is modelled.
+  - 'folded' pose removed from params.POSES (owner): the gripper there is inside the 80 mm sleeve.
+    checks/rest_contact.py lists 'rest' only.
+  - Checked (branch, before the merge): checks/j2_stop_check.py: both plates on the pads at q2 = -90 and +90,
+    0.000 mm, 0.00 mm3; 0.26 mm clear one degree short; 38 and 49 mm3 cut one degree past; fork one valid solid,
+    78.0 x 90.0 x 75.7, 124.3 cm3. rest_contact: 5.50 mm as before. loads: base_sleeve 263 g (114), turret_fork
+    110 g (78), moving mass 3192 g, payload at J2 0.76 kg.
+    arm.py (7 poses, 0 clashes) and checks/j2_range_check.py were run on the bell fork just before the pads were
+    cut to the wall's outline, which only removed material (j2_range_check.txt says 37.9 cm3 added; the fork is
+    slightly less).
+  - Range of motion (checks/j2_range_check.py; owner's ranges J1 -210..210, J2 0..180, J3 0..270, J4 / J5 / J6
+    -90..90; J2 x J3 in 10 deg steps, wrist at the ends of J4 and J5 and J6 at 0 / 90: 9576 positions; the new fork
+    against the old one, so pads, wider floor and wider walls together): 381 positions come within 1.5 mm of the
+    added material, all with the forearm within 50 deg of fully folded; in 373 a moving part also cuts into the
+    base, the old fork or the upper arm. Left: sim J2 100 .. 120, J3 0, J5 -90 (J5 bracket, then the J5 motor,
+    on the fork; at 120 and with J6 = 90 a part is also below z = 0, which means nothing on a profile), and
+    J2 60, J3 40, J5 90 (a fingertip touches, 0.0 / 0.1 mm3). Shown to the owner, who then asked for the merge; whether to trim the fork for it was asked and not answered.
+  - After merging main (rack-and-pinion gripper in the arm, 62a41b5) into the branch, all rerun on the merged tree
+    with the final fork: arm.py 7 poses, 0 clashes; j2_stop_check as above; rest_contact 5.50 mm; loads: moving mass
+    3161 g, payload at J2 0.80 kg; j2_range_check: 368 positions within 1.5 mm of the added material (37.8 cm3), 362
+    of them blocked by something else as well; left: sim J2 110 .. 120, J3 0, J5 -90 (J5 bracket cuts 363 mm3 at 110;
+    J2 100 is now more than 1.5 mm clear) and J2 70, J3 40, J5 90 (a finger cuts 84 mm3, with J6 = 90 its pad 109 mm3;
+    J2 60 with the crank gripper). The figures in the two items above are for the branch, with the crank gripper.
+  - Not done: nothing sized for load (hand sum: about 370 N on the pair of pads at the 180 deg end, no payload;
+    contact about 212 mm2 per limit, not measured); nothing between the 10 deg steps, jaws closed only; body,
+    dovetail, j4_elbow, d405, j6_sweep, joint, roll, assembly checks not rerun; J2's mated plug and cable between
+    the +Y pads; README, renders/ and exports/ not updated.
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the

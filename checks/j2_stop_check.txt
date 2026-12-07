@@ -1,0 +1,45 @@
+turret_fork: solids=1 valid=True size 78.0 x 90.0 x 75.7 volume 124.3 cm3
+ear: x 22.0 .. 39.00, |y| 27.5 .. 45.0, flank 12.82 deg, tangent point (7.21, -31.69), neck fillet from x = 39.36
+J2 plates against the fork (gap mm / overlap mm3):
+  q2  -91: upper_arm_plate_j2_motor 0.000 / 38.25; upper_arm_plate_j2_pivot 0.000 / 49.30
+  q2  -90: upper_arm_plate_j2_motor 0.000 / 0.00; upper_arm_plate_j2_pivot 0.000 / 0.00
+  q2  -89: upper_arm_plate_j2_motor 0.260 / 0.00; upper_arm_plate_j2_pivot 0.260 / 0.00
+  q2  -88: upper_arm_plate_j2_motor 0.509 / 0.00; upper_arm_plate_j2_pivot 0.509 / 0.00
+  q2   88: upper_arm_plate_j2_motor 0.509 / 0.00; upper_arm_plate_j2_pivot 0.509 / 0.00
+  q2   89: upper_arm_plate_j2_motor 0.260 / 0.00; upper_arm_plate_j2_pivot 0.260 / 0.00
+  q2   90: upper_arm_plate_j2_motor 0.000 / 0.00; upper_arm_plate_j2_pivot 0.000 / 0.00
+  q2   91: upper_arm_plate_j2_motor 0.000 / 38.25; upper_arm_plate_j2_pivot 0.000 / 49.30
+q2 sweep, fork against everything but the two J2 plates (nearest part, gap mm; largest overlap mm3):
+  q2  -90:   3.83 upper_arm_body; overlap 0.00 
+  q2  -75:   5.07 upper_arm_sleeve_j2; overlap 0.00 
+  q2  -60:   5.07 upper_arm_sleeve_j2; overlap 0.00 
+  q2  -45:   5.07 upper_arm_sleeve_j2; overlap 0.00 
+  q2  -30:   5.07 upper_arm_sleeve_j2; overlap 0.00 
+  q2  -15:   5.07 upper_arm_sleeve_j2; overlap 0.00 
+  q2    0:   5.07 upper_arm_sleeve_j2; overlap 0.00 
+  q2   15:   5.07 upper_arm_sleeve_j2; overlap 0.00 
+  q2   30:   5.07 upper_arm_sleeve_j2; overlap 0.00 
+  q2   45:   5.07 upper_arm_sleeve_j2; overlap 0.00 
+  q2   60:   5.07 upper_arm_sleeve_j2; overlap 0.00 
+  q2   75:   5.07 upper_arm_sleeve_j2; overlap 0.00 
+  q2   90:   3.83 upper_arm_body; overlap 0.00 
+poses, fork against everything (nearest part, gap mm; largest overlap mm3):
+  home      :   1.50 upper_arm_plate_j2_pivot; overlap 0.00 
+  reach     :   0.00 upper_arm_plate_j2_motor; overlap 0.00 
+  work      :   1.50 upper_arm_plate_j2_pivot; overlap 0.00 
+  wrist_up  :   1.50 upper_arm_plate_j2_pivot; overlap 0.00 
+  wrist_down:   1.50 upper_arm_plate_j2_pivot; overlap 0.00 
+  rolled    :   1.50 upper_arm_plate_j2_pivot; overlap 0.00 
+  rest      :   0.00 upper_arm_plate_j2_motor; overlap 0.00 
+folded forearm (q3 = 180), fork against everything but the two J2 plates:
+  q2  -90:   3.83 upper_arm_body; overlap 0.00 
+  q2  -60:   5.07 upper_arm_sleeve_j2; overlap 0.00 
+  q2  -30:   5.07 upper_arm_sleeve_j2; overlap 0.00 
+  q2  -15:   5.07 upper_arm_sleeve_j2; overlap 0.00 
+  q2   -5:   5.07 upper_arm_sleeve_j2; overlap 0.00 
+  q2    0:   4.50 el05_j6; overlap 0.00 
+fork against the base parts:
+  q1   0: rs00_j1 8.00; base_sleeve 1.50; as3552_j1_lower 3.00; axk3552_j1 1.00
+  q1  30: rs00_j1 8.00; base_sleeve 1.50; as3552_j1_lower 3.00; axk3552_j1 1.00
+  q1  45: rs00_j1 8.00; base_sleeve 1.50; as3552_j1_lower 3.00; axk3552_j1 1.00
+  q1  90: rs00_j1 8.00; base_sleeve 1.50; as3552_j1_lower 3.00; axk3552_j1 1.00

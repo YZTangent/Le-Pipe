@@ -2,7 +2,7 @@
 
 DESIGN_NOTES: when folded, the J5 bracket is meant to land on the upper arm's shoulder plate
 (zero gap), and that contact is the elbow's fold stop. This lists the smallest gap between
-every part beyond the elbow and every part at the shoulder, in the 'rest' and 'folded' poses.
+every part beyond the elbow and every part at the shoulder, in the 'rest' pose.
 """
 import arm
 # Unused here: the sandbox runner only bundles the lib/ modules that the script it runs imports itself.
@@ -16,7 +16,7 @@ NEAR = ("upper_arm_plate_j2", "upper_arm_sleeve_j2", "upper_arm_ring_j2", "turre
 LIMIT = 15.0  # only list pairs closer than this
 
 out = []
-for pose in ("rest", "folded"):
+for pose in ("rest",):  # 'folded' is no longer a pose (params.POSES, 2026-12-06)
     parts = arm.build_motors(pose) + arm.build_links(pose)
     far = [p for p in parts if p.label.startswith(FAR)]
     near = [p for p in parts if p.label.startswith(NEAR)]
