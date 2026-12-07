@@ -89,7 +89,7 @@ LID_SCREW_END = 20.0  # end lid screws, from the body's end: their bosses sit be
 LID_SCREW_IN = 6.0  # screw centre, in from the lid's edge: y = +/-14.5 (was 4: 16.5; a counterbore there breaks out of the side of the lid's plug)
 LID_PAD = 1.0  # pad under the lid at each screw: 5 mm of lid there, 1.8 mm under the head's counterbore; the bosses start this much lower
 LID_BOSS_SLOPE = 30.0  # deg between a boss's underside and the side wall (was 45). Not the owner's figure: "less steep"
-LID_INSERT_L = 8  # M3 heat-set inserts in the lid bosses: bore 8.5 deep (F.insert_bore; a plain 8.0 bore before 2026-12-04), 12.6 mm of boss at the bore's edge nearest the cavity
+LID_INSERT_L = 5  # M3 heat-set inserts in the lid bosses, 5 mm long (owner, 2026-12-07: all inserts 5 mm; 8 before): bore 5.5 deep (F.insert_bore)
 LID_TAB_FIT = 0.15  # air each side of the lid's end tabs in the end walls' slots
 RIB_NOTCH = 8.0  # the two side ribs are cut away this long beside each lower plate-screw nut
 # Cable openings (owner, 2026-11-30): end wall, floor and lid at each end, all the same shape and size.

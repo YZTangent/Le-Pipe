@@ -10,8 +10,7 @@ screws
   M4 x 6   button head   qty 3    pinion_rotor (3)
 lengths in use: M2: 10; M3: 6, 8, 12, 16; M4: 6, 8, 16
 inserts
-  M3 x 5   qty 14   ua_pivot_j2 (1), ua_pivot_j3 (1), accessory pads (12): d405_to_pad uses 4, 8 unused
-  M3 x 8   qty 13   ua_lid (6), fa_lid (6), j5_pivot (1)
+  M3 x 5   qty 27   ua_pivot_j2 (1), ua_pivot_j3 (1), ua_lid (6), fa_lid (6), j5_pivot (1), accessory pads (12): d405_to_pad uses 4, 8 unused
 nuts
   M3 hex     qty 35   ua_plate_j2_motor (4), ua_plate_j2_pivot (4), ua_plate_j3_motor (4), ua_plate_j3_pivot (4), roll_end_legs (8), j5_bracket_legs (8), ring_side (3)
 not checked (length not declared; only the head is tested)

@@ -1087,6 +1087,12 @@ commit 60eb749.
     dovetail, j4_elbow, d405, j6_sweep, joint, roll, assembly checks not rerun; J2's mated plug and cable between
     the +Y pads; README, renders/ and exports/ not updated.
 
+- 2026-12-07, all heat-set inserts 5 mm (owner: "we can make them all 5mm"; branch fasteners): the lid bosses' twelve
+  (links.LID_INSERT_L 8 -> 5, bores 5.5 deep, were 8.5) and the J5 bracket's pivot boss (wrist.J5_PIVOT_INSERT_L 8 -> 5,
+  bore still right through). Screws unchanged: lids M3x6, 4.20 mm in the insert, 1.30 short of the bore's bottom;
+  J5 pivot M3x8, 4.30 in. BOM: 27 x M3 x 5, no other insert. fastener_check 0 failures, body_check 0 failures,
+  joint_check and j5_fit_check run. arm.py and the other checks not rerun (material only added inside the bosses).
+
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
   rectangular one): J2's and J3's body-facing plugs point at the body's end wall, outside its cable opening (2026-12-02: the body's ends now stand 12.5 mm off the barrels, the plug sits in that gap);

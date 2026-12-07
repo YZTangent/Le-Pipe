@@ -63,8 +63,8 @@ SLEEVE_R = 4.1  # 8.2 mm OD (owner): press fit in the inner race
 SLEEVE_L = 6.7  # from the boss to 0.3 short of the bearing's outer face
 SLEEVE_LEAD_IN = 0.4  # 45 deg, at the boss end
 # M3 heat-set insert for the sleeve's screw, pressed into the boss's end, in a bore right through boss and wall (as before
-# 2026-12-04, now 3.8 mm). 8.5 mm of plastic along it: 8 mm is the longest insert that is no longer.
-J5_PIVOT_INSERT_L = 8
+# 2026-12-04, now 3.8 mm). 8.5 mm of plastic along it (an 8 mm insert would fit; see below).
+J5_PIVOT_INSERT_L = 5  # owner, 2026-12-07: all inserts 5 mm (8 before); the bore still runs right through the 8.5 mm of boss and wall
 SLEEVE_HEAD_H = 3.0  # recess for the M3 cap head (5.5 dia x 3): head flush, not F.M3.sink (3.2); it sets how far the screw reaches
 
 
