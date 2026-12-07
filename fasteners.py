@@ -104,7 +104,7 @@ def allowed_lengths(size: Size) -> tuple:
     return M2_LENGTHS if size is M2 else SCREW_LENGTHS
 
 NUT_M3_AF, NUT_M3_H = 5.5, 2.4  # the M3 hex nut itself, as bought: across flats, thickness
-WASHER_M3_T = 0.5  # plain M3 washer's thickness: from memory, not the owner's figure and not measured
+WASHER_M3_T = 0.5  # plain M3 washer's thickness: from memory, not the owner's figure and not measured. No joint uses one since 2026-12-07 (the upper-arm pivot screws lost theirs)
 WASHER_M5_T = 1.0  # plain M5 washer's thickness: from memory, not the owner's figure and not measured
 NUT_M3_AC = 6.4  # the same nut across corners: 5.5 / cos 30 deg = 6.35, taken as 6.4 (gripper_mech's open stop keeps clear of it)
 M2_PILOT_D = 2.0  # hole an M2 screw cuts its own thread in (the rail's screws into the carrier's arms): the thread's nominal diameter, as parts/gripper_mech.py had it

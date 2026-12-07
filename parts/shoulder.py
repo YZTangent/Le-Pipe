@@ -25,7 +25,7 @@ Assembly order:
 4. Fork: 6 x M3x18 down through the fork floor and the spacer into the J1 rotor.
 5. Press a 608 into the fork's +Y wall from inside. Sit j2_spacer on the J2 rotor, inside the arm plate's hole.
 6. Lower the upper arm (J2 motor already between its plates) straight into the fork.
-7. 6 long M4 through the -Y wall and j2_spacer into the J2 rotor; sleeve, washer and M3 from outside on +Y.
+7. 6 long M4 through the -Y wall and j2_spacer into the J2 rotor; sleeve and M3 from outside on +Y (no washer).
 """
 
 import math

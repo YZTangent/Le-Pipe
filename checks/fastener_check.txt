@@ -16,10 +16,10 @@ ok   ua_plate_j3_motor: 4 x M3 x 16, into nut; head in upper_arm_plate_j3_motor 
 ok   ua_plate_j3_pivot: 4 x M3 x 16, into nut; head in upper_arm_plate_j3_pivot (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8))
 ok   ua_stator_j2: 6 x M4 x 6, into thread:rs10p stator_front; head in upper_arm_plate_j2_motor (lengths allowed for M4: (6, 8, 12, 16), inserts (3, 5, 8))
 ok   ua_rear_j2: 4 x M3 x 6, into thread:rs10p stator_rear; head in upper_arm_plate_j2_pivot (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8))
-ok   ua_pivot_j2: 1 x M3 x 12, washer 0.5, into insert:5; head in upper_arm_sleeve_j2 (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8))
+ok   ua_pivot_j2: 1 x M3 x 12, into insert:5; head in upper_arm_sleeve_j2 (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8))
 ok   ua_stator_j3: 6 x M4 x 6, into thread:rs10p stator_front; head in upper_arm_plate_j3_motor (lengths allowed for M4: (6, 8, 12, 16), inserts (3, 5, 8))
 ok   ua_rear_j3: 4 x M3 x 6, into thread:rs10p stator_rear; head in upper_arm_plate_j3_pivot (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8))
-ok   ua_pivot_j3: 1 x M3 x 12, washer 0.5, into insert:5; head in upper_arm_sleeve_j3 (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8))
+ok   ua_pivot_j3: 1 x M3 x 12, into insert:5; head in upper_arm_sleeve_j3 (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8))
 ok   ua_lid: 6 x M3 x 6, into insert:5; head in upper_arm_lid (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8))
 ok   elbow_j4_stator: 6 x M3 x 6, into thread:rs00 stator_front; head in forearm_elbow_housing (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8))
 ok   elbow_j3_rotor: 6 x M4 x 16, into thread:rs10p rotor; head in forearm_elbow_housing (lengths allowed for M4: (6, 8, 12, 16), inserts (3, 5, 8))
@@ -119,14 +119,14 @@ ok   ua_rear_j2: 4 of 4 screws each on its own 'rs10p stator_rear' hole of rs10p
 ok   ua_rear_j2: stack under the head: seat to hole face 2.75 .. 2.75 mm (0 or more wanted: a seat inside the motor fails); air in it 0.00 .. 0.00 mm; declared: 0.00 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.00 (the air must equal it)
 ok   ua_rear_j2: as drawn, tip 3.25 mm past the hole's face, 3.25 mm in thread: at least 3.00 wanted; margin +0.25
 ok   ua_rear_j2: tightened, tip 3.25 mm past the hole's face: at most 4.00 allowed; margin +0.75
-ok   ua_pivot_j2: head 5.5 x 3.0 on a 0.5 mm washer (not drawn; taken as wide as the head) on its seat (1 off) overlaps: none (nothing wanted)
+ok   ua_pivot_j2: head 5.5 x 3.0 on its seat (1 off) overlaps: none (nothing wanted)
 ok   ua_pivot_j2: ring under the head (3.1 to 5.5 mm) in upper_arm_sleeve_j2: 100.0 % (at least 90)
-ok   ua_pivot_j2: shank 3.0 x 12, less the washer, tightened, overlaps: none (nothing wanted; tested against parts and motors)
+ok   ua_pivot_j2: shank 3.0 x 12 tightened, overlaps: none (nothing wanted; tested against parts and motors)
 ok   ua_pivot_j2: insert joints are M3 (this one: M3): the bore, the pin and the BOM line know no other size
 ok   ua_pivot_j2: stack under the head: seat to the insert's mouth 8.20 mm; air in it 0.20 .. 0.20 mm; declared: 0.20 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.20 (the air must equal it)
 ok   ua_pivot_j2: 1 bore(s) for a 5 mm insert (1 through bore): pin 3.7 wide, 5.3 long in a blind bore and 5.0 in a through bore, overlaps: none (nothing wanted); sleeve round the bore 100.00 % one part (at least 99.9)
-ok   ua_pivot_j2: as drawn, screw 12 less the 0.5 washer less the grip 8.20: 3.30 mm in the 5 mm insert: at least 3.00 wanted; margin +0.30
-     ua_pivot_j2: 1 through bore(s): no bottom for the tip to stop short of; the shank line above tests what lies behind (tightened, tip 3.50 mm past the mouth)
+ok   ua_pivot_j2: as drawn, screw 12 less the grip 8.20: 3.80 mm in the 5 mm insert: at least 3.00 wanted; margin +0.80
+     ua_pivot_j2: 1 through bore(s): no bottom for the tip to stop short of; the shank line above tests what lies behind (tightened, tip 4.00 mm past the mouth)
 ok   ua_stator_j3: head 7.0 x 4.0 on its seat (6 off) overlaps: none (nothing wanted)
 ok   ua_stator_j3: ring under the head (4.1 to 7.0 mm) in upper_arm_plate_j3_motor: 100.0 % (at least 90)
 ok   ua_stator_j3: shank 4.0 x 6 tightened, overlaps: none (nothing wanted; tested against every part and motor but rs10p_j3, whose thread it enters)
@@ -143,14 +143,14 @@ ok   ua_rear_j3: 4 of 4 screws each on its own 'rs10p stator_rear' hole of rs10p
 ok   ua_rear_j3: stack under the head: seat to hole face 2.75 .. 2.75 mm (0 or more wanted: a seat inside the motor fails); air in it 0.00 .. 0.00 mm; declared: 0.00 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.00 (the air must equal it)
 ok   ua_rear_j3: as drawn, tip 3.25 mm past the hole's face, 3.25 mm in thread: at least 3.00 wanted; margin +0.25
 ok   ua_rear_j3: tightened, tip 3.25 mm past the hole's face: at most 4.00 allowed; margin +0.75
-ok   ua_pivot_j3: head 5.5 x 3.0 on a 0.5 mm washer (not drawn; taken as wide as the head) on its seat (1 off) overlaps: none (nothing wanted)
+ok   ua_pivot_j3: head 5.5 x 3.0 on its seat (1 off) overlaps: none (nothing wanted)
 ok   ua_pivot_j3: ring under the head (3.1 to 5.5 mm) in upper_arm_sleeve_j3: 100.0 % (at least 90)
-ok   ua_pivot_j3: shank 3.0 x 12, less the washer, tightened, overlaps: none (nothing wanted; tested against parts and motors)
+ok   ua_pivot_j3: shank 3.0 x 12 tightened, overlaps: none (nothing wanted; tested against parts and motors)
 ok   ua_pivot_j3: insert joints are M3 (this one: M3): the bore, the pin and the BOM line know no other size
 ok   ua_pivot_j3: stack under the head: seat to the insert's mouth 8.20 mm; air in it 0.20 .. 0.20 mm; declared: 0.20 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.20 (the air must equal it)
 ok   ua_pivot_j3: 1 bore(s) for a 5 mm insert (1 through bore): pin 3.7 wide, 5.3 long in a blind bore and 5.0 in a through bore, overlaps: none (nothing wanted); sleeve round the bore 100.00 % one part (at least 99.9)
-ok   ua_pivot_j3: as drawn, screw 12 less the 0.5 washer less the grip 8.20: 3.30 mm in the 5 mm insert: at least 3.00 wanted; margin +0.30
-     ua_pivot_j3: 1 through bore(s): no bottom for the tip to stop short of; the shank line above tests what lies behind (tightened, tip 3.50 mm past the mouth)
+ok   ua_pivot_j3: as drawn, screw 12 less the grip 8.20: 3.80 mm in the 5 mm insert: at least 3.00 wanted; margin +0.80
+     ua_pivot_j3: 1 through bore(s): no bottom for the tip to stop short of; the shank line above tests what lies behind (tightened, tip 4.00 mm past the mouth)
 ok   ua_lid: head 5.5 x 3.0 on its seat (6 off) overlaps: none (nothing wanted)
 ok   ua_lid: ring under the head (3.1 to 5.5 mm) in upper_arm_lid: 100.0 % (at least 90)
 ok   ua_lid: shank 3.0 x 6 tightened, overlaps: none (nothing wanted; tested against parts and motors)
@@ -430,10 +430,10 @@ ok   pads without a screw: 8 of 8 declared 5 mm inserts have a 3.8 mm bore under
      ua_plate_j3_pivot    M3x16         4  nut                         11.30  0.00   4.70    2.40   2.30  ok
      ua_stator_j2         M4x6          6  thread:rs10p stator_front    1.75  0.00   4.25    4.25   0.25  ok
      ua_rear_j2           M3x6          4  thread:rs10p stator_rear     2.75  0.00   3.25    3.25   0.75  ok
-     ua_pivot_j2          M3x12         1  insert:5                     8.20  0.20   3.50    3.30      -  ok
+     ua_pivot_j2          M3x12         1  insert:5                     8.20  0.20   4.00    3.80      -  ok
      ua_stator_j3         M4x6          6  thread:rs10p stator_front    1.75  0.00   4.25    4.25   0.25  ok
      ua_rear_j3           M3x6          4  thread:rs10p stator_rear     2.75  0.00   3.25    3.25   0.75  ok
-     ua_pivot_j3          M3x12         1  insert:5                     8.20  0.20   3.50    3.30      -  ok
+     ua_pivot_j3          M3x12         1  insert:5                     8.20  0.20   4.00    3.80      -  ok
      ua_lid               M3x6          6  insert:5                     1.80  0.00   4.20    4.20   1.00  ok
      elbow_j4_stator      M3x6          6  thread:rs00 stator_front     1.80  0.00   4.20    4.20   0.80  ok
      elbow_j3_rotor       M4x16         6  thread:rs10p rotor          11.75  0.00   4.25    4.25   0.55  ok

@@ -110,7 +110,8 @@ PIVOT_IN = UA_SEAT + UA_PLATE_T + P.RUN_CLEAR  # 37.0, inner face of whatever st
 # --- Off-side pivot at J2 and J3 (owner, 2026-11-21: same as the J5 coupling). A 608 bearing
 # (8 x 22 x 7) sits in the straddling part, pressed in from inside against a lip. The upper
 # arm's off-side plate has a short boss up to the bearing's inner ring; a sleeve goes in from
-# outside and one M3 screw with a washer clamps it.
+# outside and one M3 screw holds it in. Owner, 2026-12-07: no washer under the head; nothing clamps the inner ring
+# from outside: the 608 is held by its outer ring's press fit against the lip, and by the stand-off ring inside.
 B608_BORE_R = 11.1  # pocket for the 22 mm outer ring
 B608_LIP_R = 9.0  # opening left by the 0.9 mm lip
 B608_W = 7.1
@@ -126,7 +127,7 @@ PIVOT_SLEEVE_R = 3.95  # 8 mm sleeve in the inner ring
 # 2026-12-06: heads sunk 2.2 (was F.M4.sink, 4.2, with M4x12 that reached 2.25 mm of thread): 5.8 mm of wall under the head,
 # stack 11.75, 4.25 mm in thread (limit 4.8). The 4 mm heads stand 1.8 mm proud of the wall's outside face. Not the owner's figure.
 RS10P_ROTOR_HEAD_SINK = 2.2
-PIVOT_SLEEVE_OUT = 6.7  # the sleeve's outer end, from PIVOT_IN: the clamp screw's head (and washer) bears on it
+PIVOT_SLEEVE_OUT = 6.7  # the sleeve's outer end, from PIVOT_IN: the clamp screw's head bears on it
 PIVOT_SLEEVE_GAP = 0.2  # the sleeve is drawn this far off the stand-off ring; the clamp screw closes it
 # M3 heat-set insert for the clamp screw, pressed in from the plate's outside face, in a bore right through the plate
 # (as before 2026-12-04, now 3.8 mm). 5.95 mm of plate from there to the motor cup's floor (5.35 under the ring's recess,
@@ -424,7 +425,7 @@ def pivot_ring(x=0.0, z=0.0):
 
 
 def _pivot_seat(x=0.0, z=0.0):
-    """Seat of the clamp screw's washer and head on the sleeve's outer end (the washer is declared in the joint, F.WASHER_M3_T; it is not drawn)."""
+    """Seat of the clamp screw's head on the sleeve's outer end (no washer: owner, 2026-12-07)."""
     return _seat_y(x, PIVOT_IN + PIVOT_SLEEVE_OUT, z, 1)
 
 
@@ -434,7 +435,7 @@ def _pivot_insert_mouth():
 
 
 def pivot_sleeve(x=0.0, z=0.0):
-    """8 mm sleeve slipped into a 608's inner ring from outside (+Y), clamped by an M3 screw and washer."""
+    """8 mm sleeve slipped into a 608's inner ring from outside (+Y), held by an M3 screw (no washer)."""
     part = _cyl_y(PIVOT_SLEEVE_R, PIVOT_IN + PIVOT_SLEEVE_GAP, _pivot_seat(x, z).position.Y, x, z)
     return part - _cyl_y(F.M3.clear_d / 2, PIVOT_IN - 1, PIVOT_IN + 8, x, z)
 
@@ -519,8 +520,8 @@ def upper_arm_joints() -> list:
         out.append(F.Joint(name=f"ua_stator_{end}", size=F.M4, length=6, seats=tuple(at * st for st in _ua_stator_seats()), into="thread:rs10p stator_front", head_part=f"upper_arm_plate_{end}_motor"))
         out.append(F.Joint(name=f"ua_rear_{end}", size=F.M3, length=6, seats=tuple(at * st for st in _ua_rear_seats()), into="thread:rs10p stator_rear", head_part=f"upper_arm_plate_{end}_pivot"))
         head, mouth = _pivot_seat(), _pivot_insert_mouth()
-        # Clamp screw: washer, sleeve, the gap the screw closes, stand-off ring, insert. No allowed length fits (checks/fastener_check.py): M3x12 is the longest that stays clear of the motor.
-        out.append(F.Joint(name=f"ua_pivot_{end}", size=F.M3, length=12, seats=(at * head,), into=f"insert:{PIVOT_INSERT_L}", head_part=f"upper_arm_sleeve_{end}", grip=head.position.Y - mouth.position.Y, washer=F.WASHER_M3_T, pull_in=PIVOT_SLEEVE_GAP))
+        # Clamp screw: sleeve, the gap the screw closes, stand-off ring, insert. M3x12 is the longest allowed length that stays clear of the motor.
+        out.append(F.Joint(name=f"ua_pivot_{end}", size=F.M3, length=12, seats=(at * head,), into=f"insert:{PIVOT_INSERT_L}", head_part=f"upper_arm_sleeve_{end}", grip=head.position.Y - mouth.position.Y, pull_in=PIVOT_SLEEVE_GAP))
     out.append(_lid_joint("ua_lid", "upper_arm_lid", *_ua_body_z()))
     return out
 

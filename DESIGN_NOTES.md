@@ -1112,6 +1112,14 @@ commit 60eb749.
     arm.py 0 clashes; j6_sweep_check 0 clashes. Not rerun: body, dovetail, j4_elbow, j5_fit, elbow_housing_mass
     (they do not build the gripper joint). No review pass. exports/stl, renders/, README not regenerated.
 
+- 2026-12-07, upper-arm pivot screws: no washer (owner: the outer ring's press fit holds the bearing; the part between
+  the bearing and the plate is the printed stand-off ring, not a bought washer). The 0.5 mm washer taken from the older
+  comments ("one M3 screw with a washer clamps it") is removed from ua_pivot_j2 / _j3 and from the comments. Nothing
+  clamps the 608's inner ring from outside: outer ring against the lip, inner ring against the stand-off ring; the arm's
+  sideways position is set on the drive side. M3x12 now 3.80 mm in the 5 mm insert (3.30 with the washer).
+  fastener_check 0 failures; no geometry changed. Not changed: the sleeve is 7.9 mm, a slip fit in the 8 mm bore
+  (J5's is 8.2, a press fit).
+
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
   rectangular one): J2's and J3's body-facing plugs point at the body's end wall, outside its cable opening (2026-12-02: the body's ends now stand 12.5 mm off the barrels, the plug sits in that gap);
