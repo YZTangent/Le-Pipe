@@ -68,8 +68,8 @@ FOOT_ROW_Y = (50.0, 70.0)  # the row of two beside the rib (10 mm outside the sl
 FLANGE_L = 2 * (FOOT_ROW_Y[1] + 10.0)  # 160, along Y: 10 mm from the outer row to the end
 FLANGE_CORNER_R = 8.0
 FOOT_ROW_X = ((-30.0, 30.0), (-30.0, -10.0, 10.0, 30.0))
-FOOT_HOLE_R, FOOT_HEAD_R = 2.2, 3.8  # M4 through hole, counterbore for its 7 mm cap head
-FOOT_HEAD_SINK = 3.2  # owner. An M4 cap head is 4 mm tall, so it stands 0.8 mm above the foot; 4.8 mm of foot under it.
+# Hole and counterbore sizes: fasteners.py (F.M4: 4.1 and 7.2; 4.4 and 7.6 as first drawn on 2026-12-06).
+FOOT_HEAD_SINK = 3.2  # owner (not F.M4.sink, 4.2). An M4 cap head is 4 mm tall, so it stands 0.8 mm above the foot; 4.8 mm of foot under it.
 # One wide rib per side (owner, 2026-11-22), square on the sleeve's +/-Y face, between the two screws of the
 # first row. It stops 10 mm short of the second row, whose inner two screws are in line with it (it ran to the
 # foot's end before).
@@ -88,7 +88,7 @@ FORK_OUT_CHAMFER = 4.0
 Z_ROTOR = -(P.J2_AXIS_Z - P.J1_ROTOR_Z)  # -61.2, J1 rotor face
 Z_FLOOR0 = Z_ROTOR + P.J1_SPACER_T  # -54.7, underside of the fork = top of the upper washer
 Z_FLOOR1 = Z_FLOOR0 + P.TURRET_FLOOR_T  # -45.7: J2's plug swings clear of it (no trough)
-ROTOR_HEAD_SINK = 3.5  # J1 rotor screws: 5.5 mm of floor under the head + 8 mm spacer, M3x18 goes 4.5 mm into the rotor (limit 5)
+ROTOR_HEAD_SINK = 4.4  # J1 rotor screws: 4.6 mm of floor under the head + 8 mm spacer, M3x16 goes 3.4 mm into the rotor (limit 5). 2026-12-06: was 3.5 with M3x18 (4.5 in); 4.0 would give exactly the 3.0 wanted. 4.4 is not the owner's figure
 SPACER_SHORT = W.SPACER_SHORT  # 0.3: the screws pull the drive wall in by this much
 SPACER_R = 17.0  # as the other rotor spacers
 SPACER_GUIDE_R = 17.45  # 34.9 mm: centres the cage and the upper washer (35 mm bores)
@@ -100,6 +100,26 @@ def _ring(n, radius, start):
 
 def _washer(za, zb):
     return K._cyl_z(P.AXK3552_OD / 2, za, zb) - K._cyl_z(P.AXK3552_ID / 2, za - 1, zb + 1)
+
+
+def _j1_stator_seats():
+    """J1 front face: 6 x M3 cap screws, heads in counterbores F.M3.sink below the pocket floor, under the lower washer."""
+    return [F.seat((x, y, P.J1_SEAT_Z - F.M3.sink), (0, 0, 1)) for x, y in _ring(6, STATOR_SCREW_CIRCLE, 0)]
+
+
+def _foot_seats():
+    """The foot's twelve M4 cap screws into the profile's slots: heads sunk FOOT_HEAD_SINK into the foot's top face."""
+    return [F.seat((x, sy * y, P.BASE_FOOT_T - FOOT_HEAD_SINK), (0, 0, 1)) for xs, y in zip(FOOT_ROW_X, FOOT_ROW_Y) for x in xs for sy in (-1, 1)]
+
+
+def _j1_rotor_seats():
+    """J1 rotor: 6 x M3 on a 27 mm circle down through the fork floor and the spacer, heads sunk ROTOR_HEAD_SINK below the floor."""
+    return [F.seat((x, y, Z_FLOOR1 - ROTOR_HEAD_SINK), (0, 0, 1)) for x, y in _ring(6, 13.5, 30)]
+
+
+def _j2_rotor_seats():
+    """J2 rotor: 6 x M4x16 through the -Y wall and the loose disc, heads sunk K.RS10P_ROTOR_HEAD_SINK into the wall's outside face (they stand proud)."""
+    return [K._seat_y(x, -(FORK_IN + FORK_WALL_T) + K.RS10P_ROTOR_HEAD_SINK, z, -1) for x, z in _ring(6, 13.5, 30)]
 
 
 def base_sleeve():
@@ -116,15 +136,11 @@ def base_sleeve():
     part = part - K._cyl_z(POCKET_R, z_seat, z_rim + 1)  # bearing pocket
     for s in (-1, 1):  # plug windows, open to the bottom edge
         part = part - Pos(s * (CUP_R_IN + CUP_WALL / 2), 0, WINDOW_TOP / 2 - 0.5) * Box(CUP_WALL + 4, WINDOW_W, WINDOW_TOP + 1)
-    for x, y in _ring(6, STATOR_SCREW_CIRCLE, 0):  # J1 front face: 6 x M3 cap screws, heads in counterbores under the lower washer
-        part = part - Pos(x, y, (z_face + z_seat) / 2) * Cylinder(F.M3.clear_d / 2, P.J1_SEAT_T + 2)
-        part = part - Pos(x, y, 0) * K._cyl_z(F.M3.cbore_d / 2, z_seat - F.M3.sink, z_seat + 0.5)
-        part = part - Pos(x, y, (z_seat + z_rim) / 2 + 0.5) * Cylinder(CAP_ACCESS_R, POCKET_DEPTH + 1)
-    for xs, y in zip(FOOT_ROW_X, FOOT_ROW_Y):  # M4 cap screws into the profile's slots
-        for x in xs:
-            for sy in (-1, 1):
-                part = part - Pos(x, sy * y, foot / 2) * Cylinder(FOOT_HOLE_R, foot + 2)
-                part = part - Pos(x, sy * y, 0) * K._cyl_z(FOOT_HEAD_R, foot - FOOT_HEAD_SINK, foot + 1)
+    for st in _j1_stator_seats():  # through hole to 1 mm below the stator face, counterbore to 0.5 above the pocket floor, scallop in the rim
+        part = part - st * F.clearance(F.M3, P.J1_SEAT_T - F.M3.sink + 1) - st * F.counterbore(F.M3, above=0.5)
+        part = part - Pos(st.position.X, st.position.Y, (z_seat + z_rim) / 2 + 0.5) * Cylinder(CAP_ACCESS_R, POCKET_DEPTH + 1)
+    for st in _foot_seats():  # M4 cap screws into the profile's slots: through the foot to 1 mm below it, counterbore to 1 mm above it
+        part = part - st * F.clearance(F.M4, foot - FOOT_HEAD_SINK + 1) - st * F.counterbore(F.M4, sink=FOOT_HEAD_SINK)
     return part
 
 
@@ -132,8 +148,8 @@ def j1_spacer():
     """Stepped: 34 mm through the flange and the lower washer (which stands still), 34.9 mm in the cage and the upper washer."""
     z_step = Z_FLOOR0 - (P.THRUST_STACK - P.AS3552_T)  # top of the lower washer
     part = K._cyl_z(SPACER_R, Z_ROTOR, z_step) + K._cyl_z(SPACER_GUIDE_R, z_step, Z_FLOOR0)
-    for x, y in _ring(6, 13.5, 30):
-        part = part - Pos(x, y, (Z_ROTOR + Z_FLOOR0) / 2) * Cylinder(F.M3.clear_d / 2, P.J1_SPACER_T + 2)
+    for st in _j1_rotor_seats():
+        part = part - Pos(st.position.X, st.position.Y, (Z_ROTOR + Z_FLOOR0) / 2) * Cylinder(F.M3.clear_d / 2, P.J1_SPACER_T + 2)
     return part
 
 
@@ -257,12 +273,10 @@ def turret_fork(stops: bool = True, arch: str = None):
         part = part - Pos(0, s * y_out, Z_FLOOR0) * Rot(45, 0, 0) * Box(2 * STOP_X_OUT + 2, d, d)  # along the ears too
     if stops:  # round the floor's four corners (the walls' ends above them are rounded already, to the same radius)
         part = part & (Pos(0, 0, Z_FLOOR0 - 1) * extrude(RectangleRounded(2 * STOP_X_OUT, 2 * y_out, STOP_CORNER_R), 200))
-    for x, y in _ring(6, 13.5, 30):  # J1 rotor: 6 x M3 on a 27 mm circle, heads sunk 1 mm below the floor
-        part = part - Pos(x, y, (Z_FLOOR0 + Z_FLOOR1) / 2) * Cylinder(F.M3.clear_d / 2, P.TURRET_FLOOR_T + 2)
-        part = part - Pos(x, y, Z_FLOOR1 - ROTOR_HEAD_SINK / 2 + 0.5) * Cylinder(F.M3.cbore_d / 2, ROTOR_HEAD_SINK + 1)
-    for x, z in _ring(6, 13.5, 30):  # J2 rotor: 6 long M4 through the -Y wall and the loose disc, heads sunk outside
-        part = part - K._cyl_y(F.M4.clear_d / 2, -FORK_IN + 1, -y_out - 1, x, z)
-        part = part - K._cyl_y(F.M4.cbore_d / 2, -y_out + F.M4.sink, -y_out - 1, x, z)
+    for st in _j1_rotor_seats():  # through the floor to 1 mm below it, counterbore to 1 mm above it
+        part = part - st * F.clearance(F.M3, P.TURRET_FLOOR_T - ROTOR_HEAD_SINK + 1) - st * F.counterbore(F.M3, sink=ROTOR_HEAD_SINK)
+    for st in _j2_rotor_seats():  # through the wall to 1 mm past its inside face, counterbore to 1 mm past the outside face
+        part = part - st * F.clearance(F.M4, FORK_WALL_T - K.RS10P_ROTOR_HEAD_SINK + 1) - st * F.counterbore(F.M4, sink=K.RS10P_ROTOR_HEAD_SINK)
     return K.b608_seat(part, 0.0, 0.0, y_out)  # 608 in the +Y wall
 
 
@@ -271,8 +285,8 @@ def j2_spacer():
     y_rotor = P.RS10P_STATOR_Y - P.RS10P_ROTOR_H
     y_end = -FORK_IN + SPACER_SHORT
     part = K._cyl_y(17.0, y_rotor, y_end)
-    for x, z in _ring(6, 13.5, 30):
-        part = part - K._cyl_y(F.M4.clear_d / 2, y_rotor + 1, y_end - 1, x, z)
+    for st in _j2_rotor_seats():
+        part = part - K._cyl_y(F.M4.clear_d / 2, y_rotor + 1, y_end - 1, st.position.X, st.position.Z)
     return part
 
 
@@ -293,4 +307,20 @@ def turret_parts(explode: float = 0.0) -> list:
         ("j1_spacer", Pos(0, 0, -explode) * j1_spacer(), "Peru"),
         ("as3552_j1_upper", Pos(0, 0, -explode) * _washer(Z_FLOOR0 - P.AS3552_T, Z_FLOOR0), "Silver"),
         ("j2_spacer", Pos(0, -explode, 0) * j2_spacer(), "Peru"),
+    ]
+
+
+def base_joints() -> list:
+    """Every screw of base_parts(), in its frame."""
+    return [
+        F.Joint(name="j1_stator", size=F.M3, length=6, seats=tuple(_j1_stator_seats()), into="thread:rs00 stator_front", head_part="base_sleeve"),
+        F.Joint(name="base_to_profile", size=F.M4, length=None, seats=tuple(_foot_seats()), into="free:T-nuts in the slots of the 20 mm profile the foot sits on (profile and nuts not drawn); 4.8 mm of foot under the head, length not in the code", head_part="base_sleeve"),
+    ]
+
+
+def turret_joints() -> list:
+    """Every screw of turret_parts(), in its frame. (The +Y wall's 608 runs on the upper arm's sleeve: links.upper_arm_joints.)"""
+    return [
+        F.Joint(name="j1_rotor", size=F.M3, length=16, seats=tuple(_j1_rotor_seats()), into="thread:rs00 rotor", head_part="turret_fork"),
+        F.Joint(name="j2_rotor", size=F.M4, length=16, seats=tuple(_j2_rotor_seats()), into="thread:rs10p rotor", head_part="turret_fork", pull_in=SPACER_SHORT),  # j2_spacer is drawn SPACER_SHORT short of the wall
     ]

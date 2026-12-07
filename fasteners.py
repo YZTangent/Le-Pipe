@@ -76,36 +76,20 @@ M2 = Size(
     nut_pocket_h=None,
     min_engage=2.0,
 )
-# M5 (the base's four screws to the board): not the owner's. Hole as parts/shoulder.py had it (5.5 mm); heads sit on the foot.
-M5 = Size(
-    name="M5",
-    head="cap",
-    d=5.0,
-    clear_d=5.5,
-    head_d=8.5,
-    head_h=5.0,
-    cbore_d=None,
-    sink=None,
-    nut_pocket_af=None,
-    nut_pocket_h=None,
-    min_engage=5.0,
-)
-
 # M4 button / low head (the rack gripper's three pinion screws, parts/gripper_rack.py): M4 with a lower, wider head and no
 # counterbore. Height 2.2 is that file's figure (flange 3.5, "head top 5.7 mm"); diameter 7.6 is ISO 7380's from memory,
 # the file states none. Neither is the owner's.
 M4_BUTTON = dataclasses.replace(M4, name="M4 button", head="button", head_d=7.6, head_h=2.2, cbore_d=None, sink=None)
 
-SIZES = (M2, M3, M4, M4_BUTTON, M5)
+SIZES = (M2, M3, M4, M4_BUTTON)
 
 
 def allowed_lengths(size: Size) -> tuple:
-    """The screw lengths a joint of this size may declare: the owner's for M3, M4 and M5, M2's own."""
+    """The screw lengths a joint of this size may declare: the owner's for M3 and M4, M2's own."""
     return M2_LENGTHS if size is M2 else SCREW_LENGTHS
 
 NUT_M3_AF, NUT_M3_H = 5.5, 2.4  # the M3 hex nut itself, as bought: across flats, thickness
 WASHER_M3_T = 0.5  # plain M3 washer's thickness: from memory, not the owner's figure and not measured. No joint uses one since 2026-12-07 (the upper-arm pivot screws lost theirs)
-WASHER_M5_T = 1.0  # plain M5 washer's thickness: from memory, not the owner's figure and not measured
 NUT_M3_AC = 6.4  # the same nut across corners: 5.5 / cos 30 deg = 6.35, taken as 6.4 (gripper_mech's open stop keeps clear of it)
 M2_PILOT_D = 2.0  # hole an M2 screw cuts its own thread in (the rail's screws into the carrier's arms): the thread's nominal diameter, as parts/gripper_mech.py had it
 

@@ -575,7 +575,7 @@ motors = boxed(arm.build_motors("home"))
 joints = arm.build_joints("home")
 holes = motor_holes() + carriage_holes(P.GRIP_DEFAULT_OPEN)
 out.append(f"arm at home: {len(parts)} parts, {len(motors)} motors, {len(joints)} joints, {sum(len(j.seats) for j in joints)} screws, {len(holes)} motor holes")
-out.append("sizes: " + "; ".join(f"{s.name} hole {s.clear_d} head {s.head_d} x {s.head_h}" + (f" in a {s.cbore_d} x {s.sink} counterbore" if s.cbore_d else ", no counterbore") for s in F.SIZES) + f"; insert bore {F.INSERT_M3_BORE_D}, blind depth L + {F.INSERT_EXTRA}; washers M3 {F.WASHER_M3_T}, M5 {F.WASHER_M5_T} thick (from memory)")
+out.append("sizes: " + "; ".join(f"{s.name} hole {s.clear_d} head {s.head_d} x {s.head_h}" + (f" in a {s.cbore_d} x {s.sink} counterbore" if s.cbore_d else ", no counterbore") for s in F.SIZES) + f"; insert bore {F.INSERT_M3_BORE_D}, blind depth L + {F.INSERT_EXTRA}; washer M3 {F.WASHER_M3_T} thick (from memory; no joint uses one)")
 groups = {}
 for h in holes:
     groups.setdefault((h["motor"], h["group"]), h)
