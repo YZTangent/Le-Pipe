@@ -28,7 +28,10 @@ import params as P
 import lib.robstride_el05 as E
 
 # Screw holes, cap-head recesses and insert bores take their sizes from fasteners.py (owner, 2026-12-04: M3 3.1 / 5.8, M4 4.1 / 7.2, insert bore 3.8).
-M4_UNDER_HEAD = 5.5  # plastic under the M4 heads: an M4x8 then goes 2.5 mm into the rotor (tip limit 2.7; thread 2.8 in the STEP, 3.0 in the manual)
+M4_UNDER_HEAD = 3.5  # plastic under the M4 heads (owner, 2026-12-07: M4x6 here, not M4x8; 5.5 before): an M4x6 then goes 2.5 mm into the rotor (tip limit 2.7; thread 2.8 in the STEP, 3.0 in the manual). As the rack gripper's pinion flange
+# Ring's four screws into the gripper motor's rear cap: heads sunk this deep into the ring's underside (F.M3.sink, 3.2, before 2026-12-07). The ring is 7.5 tall now (was 10): 2.5 mm of it is left
+# under the heads and an M3x8 then goes 5.5 mm past the rear cap's face (thread from 2.0, limit 7.5); with 3.2 no allowed length fits (M3x12 goes 7.7). 5.0 is not the owner's figure.
+RING_REAR_SINK = 5.0
 M4_USED = (1, 3, 5)  # 3 of the rotor's 6 M4 holes (owner: 3 is enough): 90, 210, 330 deg
 NUT_W, NUT_T, NUT_HALF_H = F.M3.nut_pocket_af, 2.7, 3.3  # slot for an M3 hex nut: 5.5 across flats, 2.4 thick, 6.35 across corners
 NUT_R = 3.8  # inner face of the nut slots, from the axis. 2026-12-06: 2.0 mm further out (was 1.8, owner then: as close to the centre as they go; the three nuts would touch at 1.6), so the side screws are M3x16: grip 13.3, tip 0.3 past the nut. 3.8 is not the owner's figure
@@ -72,8 +75,8 @@ def _disc_rotor_seats():
 
 
 def _ring_rear_seats():
-    """Gripper motor's rear cap: 4 x M3 up through the ring's wall, heads sunk F.M3.sink into its underside."""
-    return [F.seat((x, y, Z_RING_LOW + F.M3.sink), (0, 0, -1)) for x, y in REAR_XY]
+    """Gripper motor's rear cap: 4 x M3 up through the ring's wall, heads sunk RING_REAR_SINK into its underside."""
+    return [F.seat((x, y, Z_RING_LOW + RING_REAR_SINK), (0, 0, -1)) for x, y in REAR_XY]
 
 
 def _ring_side_seats():
@@ -129,7 +132,7 @@ def ring():
     part = K._cyl_z(R_OUT, Z_RING_LOW, Z_TOP) + _pad(1) + _pad(-1)
     part = part - K._cyl_z(R_RING_IN, Z_RING_LOW - 1, Z_TOP + 1)
     for st in _ring_rear_seats():  # 4 x M3 up through the wall into the gripper motor's rear cap, heads sunk underneath
-        part = part - st * F.clearance(F.M3, Z_TOP + 1 - Z_RING_LOW - F.M3.sink) - st * F.counterbore(F.M3)
+        part = part - st * F.clearance(F.M3, Z_TOP + 1 - Z_RING_LOW - RING_REAR_SINK) - st * F.counterbore(F.M3, sink=RING_REAR_SINK)
     for st in _ring_side_seats():  # side screws through the wall, heads sunk; at 0 deg the head bore runs out through the +X pad
         part = part - st * F.clearance(F.M3, R_OUT - F.M3.sink - R_RING_IN + 1) - st * F.counterbore(F.M3, above=P.PAD_FACE_X + 1 - R_OUT)
     for mouth in pad_insert_mouths():
@@ -147,7 +150,7 @@ def j6_joints() -> list:
     side = _ring_side_seats()
     nut_grip = math.hypot(side[0].position.X, side[0].position.Y) - (NUT_R + NUT_T)  # head's seat to the nut, held against the outer face of its slot
     return [
-        F.Joint(name="j6_disc_rotor", size=F.M4, length=8, seats=tuple(_disc_rotor_seats()), into="thread:el05 rotor", head_part="grip_j6_disc"),
-        F.Joint(name="ring_rear", size=F.M3, length=12, seats=tuple(_ring_rear_seats()), into="thread:el05 stator_rear", head_part="grip_ring"),
+        F.Joint(name="j6_disc_rotor", size=F.M4, length=6, seats=tuple(_disc_rotor_seats()), into="thread:el05 rotor", head_part="grip_j6_disc"),
+        F.Joint(name="ring_rear", size=F.M3, length=8, seats=tuple(_ring_rear_seats()), into="thread:el05 stator_rear", head_part="grip_ring"),
         F.Joint(name="ring_side", size=F.M3, length=16, seats=tuple(side), into="nut", head_part="grip_ring", grip=nut_grip, gap=P.GRIP_FIT, nut_part="grip_j6_disc"),  # the screw crosses the ring-to-disc fit
     ]

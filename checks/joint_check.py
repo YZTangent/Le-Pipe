@@ -19,7 +19,7 @@ from lib.robstride_rs00 import robstride_rs00  # noqa: F401
 
 out = []
 disc, ring = G.j6_disc(), G.ring()
-z_head_top = G.Z_RING_LOW + F.M3.sink
+z_head_top = G.Z_RING_LOW + G.RING_REAR_SINK
 for i, (x, y) in enumerate(G.REAR_XY):
     head = Pos(x, y, z_head_top - F.M3.head_h / 2) * Cylinder(F.M3.head_d / 2, F.M3.head_h)
     ov = disc & head

@@ -642,6 +642,7 @@ for mod, const, why in (
     (d405_mount, "DRIVER_R", "room for a driver over a cap head"),
     (shoulder, "ROTOR_HEAD_SINK", "depth, not F.M3.sink"),
     (wrist, "J5_WALL_SINK", "depth, not F.M3.sink"),
+    (gripper, "RING_REAR_SINK", "depth, not F.M3.sink"),
     (gripper_mech, "CARRIAGE_HEAD_SINK", "depth, not F.M2.sink (crank-slider gripper, not in the arm)"),
     (gripper_rack, "FINGER_M2_SEAT", "finger under the M2 heads, on the pocket's floor"),
     (gripper_rack, "Z_FLANGE", "pinion's flange under the M4 button heads"),

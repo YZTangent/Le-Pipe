@@ -1093,6 +1093,25 @@ commit 60eb749.
   J5 pivot M3x8, 4.30 in. BOM: 27 x M3 x 5, no other insert. fastener_check 0 failures, body_check 0 failures,
   joint_check and j5_fit_check run. arm.py and the other checks not rerun (material only added inside the bosses).
 
+- 2026-12-07, J6-to-gripper joint thinned, its M4x8 folded into M4x6 (owner: "fold the x8 into x6 ... thin the joint to
+  maybe about 8.5mm thick down from the current 11"; branch fasteners):
+  - Disc 8.5 mm tall (11), params.GRIP_GAP_TO_J6 9.0 (11.5): the gripper motor and everything on it sit 2.5 mm nearer
+    the wrist; GRIP_FACE_Z 53.0. Ring's body 7.5 tall (10). The pads are where they were from the J6 face, so they
+    reach 2.5 mm further along the gripper motor; the D405 mount now ends 4.5 mm past the motor's face (2.0).
+  - j6_disc_rotor: M4x6 (M4x8), 3.5 mm of disc under the heads (5.5): 2.5 mm in the 2.8 mm thread, as before, margin 0.
+  - ring_rear: M3x8 (M3x12), heads sunk 5.0 mm into the ring's underside (gripper.RING_REAR_SINK; 3.2 before), 2.5 mm
+    of ring under them: 3.5 mm in thread, 2.0 to the limit. With 3.2 no allowed length fits the 7.5 mm ring (M3x12
+    goes 7.7 past the face, limit 7.5). 5.0 is not the owner's figure.
+  - ring_side: unchanged, M3x16.
+  - Lengths in use: M3 6 / 8 / 12 / 16, M4 6 / 16, M2 10.
+  - Thin places, by arithmetic, not judged by any check: 0.85 mm of ring above and below each side screw's 5.8 mm
+    head bore (2.1 before); 1.95 mm of disc under the nut slots; 3.5 mm of disc under the M4 heads that carry the
+    gripper.
+  - Checked on this code: fastener_check 0 failures; joint_check; d405_check; roll_check (q6 = 90 overlap 99.0 mm3,
+    the known pin artefact); loads (moving mass 3128 g, payload at reach 0.81 kg); rest_contact; assembly_check;
+    arm.py 0 clashes; j6_sweep_check 0 clashes. Not rerun: body, dovetail, j4_elbow, j5_fit, elbow_housing_mass
+    (they do not build the gripper joint). No review pass. exports/stl, renders/, README not regenerated.
+
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
   rectangular one): J2's and J3's body-facing plugs point at the body's end wall, outside its cable opening (2026-12-02: the body's ends now stand 12.5 mm off the barrels, the plug sits in that gap);
