@@ -100,6 +100,7 @@ JAW_CORNER_R = 3.5
 
 # Fasteners: hole, head and counterbore sizes from fasteners.py (2026-12-06: M3 holes 3.1 and counterbores 5.8, were 3.4 and
 # 5.9; M4 holes 4.1, were 4.5; M2 as it was). The pinion's M4x6 are button / low heads: F.M4_BUTTON.
+RAIL_INSERT_L = 5  # M2 heat-set inserts under the rail, pressed in from the rail seat (owner, 2026-12-08: 3.0 outside, bore 2.9, 5 long; sizes in fasteners.py)
 M4_USED = (1, 3, 5)
 # Finger bolts directly to carriage through block with 4 x M2x8 SHCS:
 # 2.8 mm finger seat + 3.0 mm block web + 2.2 mm into carriage (2.5 mm depth) = 8.0 mm.
@@ -164,9 +165,14 @@ def _carrier_seats():
 
 
 def _rail_seats():
-    """Rail screws (M2) into the carrier's two arms: heads in the rail's own counterbores. The rail's holes over the ring's bore stay empty."""
+    """Rail screws (M2x10) into the inserts in the carrier's two arms: heads in the rail's own counterbores. The rail's holes over the ring's bore stay empty."""
     z = Z_SEAT + G.RAIL_H - G.RAIL_CBORE_H
     return [F.seat((x, 0, z), (0, 0, 1)) for x in G.rail_hole_xs(RAIL_L) if abs(x) > X_ARM_UP + 2.0]
+
+
+def _rail_insert_mouths():
+    """Mouths of the rail's eight insert bores: on the rail seat, under each rail screw, +Z out of the bore."""
+    return [F.seat((st.position.X, 0, Z_SEAT), (0, 0, 1)) for st in _rail_seats()]
 
 
 def _pinion_seats():
@@ -202,9 +208,10 @@ def carrier():
     for st in _carrier_seats():  # hole to 1 mm below the ring; counterbore up to 1 mm above the rail seat, through whatever stands over it
         part = part - st * F.clearance(F.M3, Z_RING - F.M3.sink + 1) - st * F.counterbore(F.M3, above=Z_SEAT + 1 - Z_RING)
 
-    # MGN7 rail mounting pilot holes: the M2 screws cut their own thread
-    for st in _rail_seats():
-        part = part - _cyl(F.M2_PILOT_D / 2, -1, Z_SEAT + 1, st.position.X, 0)
+    # MGN7 rail: an M2 heat-set insert under each screw, pressed in from the rail seat; below it a relief hole of the
+    # screw's clearance size through to the underside (the M2x10's tip runs 2 mm past the bore's bottom)
+    for mouth in _rail_insert_mouths():
+        part = part - mouth * F.insert_bore(RAIL_INSERT_L, size=F.M2) - mouth * F.clearance(F.M2, Z_SEAT + 1)
 
     # TPU end cover snap grooves
     for sx in (-1, 1):
@@ -392,10 +399,11 @@ def parts(opening: float = P.GRIP_DEFAULT_OPEN) -> list:
 
 
 def joints(opening: float = P.GRIP_DEFAULT_OPEN) -> list:
-    """Every screw of parts(opening), in its frame. The rail's M2 screws are 'free:': the file gives no length for them."""
+    """Every screw of parts(opening), in its frame."""
     fixed = [
         F.Joint(name="carrier_stator", size=F.M3, length=6, seats=tuple(_carrier_seats()), into="thread:el05 stator_front", head_part="grip_carrier"),
-        F.Joint(name="rail", size=F.M2, length=None, seats=tuple(_rail_seats()), into="free:thread the screw cuts in the carrier arm's 2.0 mm hole; length not in the code", head_part="mgn7_rail"),
+        # 2.5 mm of rail under each head (its height less its counterbore), then the insert's mouth on the rail seat
+        F.Joint(name="rail", size=F.M2, length=10, seats=tuple(_rail_seats()), into=f"insert:{RAIL_INSERT_L}", head_part="mgn7_rail", grip=G.RAIL_H - G.RAIL_CBORE_H),
     ]
     return fixed + moving_joints(opening)
 
