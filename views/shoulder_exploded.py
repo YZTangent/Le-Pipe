@@ -16,8 +16,7 @@ offsets = {
     "as3552_j1_upper": Pos(0, 0, 44),
     "turret_fork": Pos(0, 0, 60),
     "j2_spacer": Pos(0, -62, 130),
-    "upper_arm_sleeve_j2": Pos(0, 60, 60),
-    "upper_arm_ring_j2": Pos(0, 30, 60),
+    "upper_arm_sleeve_j2": Pos(0, -20, 60),  # inside the fork: it goes into the 608 from inside
 }
 arm_up = Pos(0, 0, 130)
 parts = []

@@ -110,20 +110,20 @@ MOTOR_CUP_DEPTH = -P.RS10P_STATOR_Y - UA_SEAT  # 2.05: each plate cups the 59.1 
 PIVOT_IN = UA_SEAT + UA_PLATE_T + P.RUN_CLEAR  # 37.0, inner face of whatever straddles the upper arm (fork walls, elbow plates)
 
 # --- Off-side pivot at J2 and J3 (owner, 2026-11-21: same as the J5 coupling). A 608 bearing
-# (8 x 22 x 7) sits in the straddling part, pressed in from inside against a lip. The upper
-# arm's off-side plate has a short boss up to the bearing's inner ring; a sleeve goes in from
-# outside and one M3 screw holds it in. Owner, 2026-12-07: no washer under the head; nothing clamps the inner ring
-# from outside: the 608 is held by its outer ring's press fit against the lip, and by the stand-off ring inside.
+# (8 x 22 x 7) sits in the straddling part, pressed in from inside against a lip. A sleeve with a collar
+# goes into its inner ring from inside, before the arm drops in; one M3 screw from outside holds it on the
+# upper arm's off-side plate. Owner, 2026-12-07: no washer under the head; nothing clamps the inner ring
+# from outside: the 608 is held by its outer ring's press fit against the lip, and by the sleeve's collar inside.
 B608_BORE_R = 11.1  # pocket for the 22 mm outer ring
 B608_LIP_R = 9.0  # opening left by the 0.9 mm lip
 B608_W = 7.1
-PIVOT_BOSS_R = 6.0  # 12 mm stand-off ring against the inner ring
+PIVOT_BOSS_R = 6.0  # 12 mm collar on the sleeve, against the inner ring
 # Owner, 2026-11-26: the pivot plate's outside face stays flat so it prints face down (2026-12-08: flat inside the
-# 2 mm chamfer round its outline, as the motor plate's). The 1.5 mm stand-off to
-# the 608's inner ring is a separate 12 mm ring at the bottom of the sleeve (it goes on before the arm drops into
-# the fork: a ring on the sleeve itself could not pass the 8 mm bore). Owner, 2026-12-06: no recess for it in the
-# plate ("harder to print for 0 benefit"; it was 0.6 deep, a light press): the ring lies loose on the plate's flat
-# face, 1.5 mm long (was 2.1), until the clamp screw is in.
+# 2 mm chamfer round its outline, as the motor plate's); the 1.5 mm stand-off to
+# the 608's inner ring is not on the plate. Owner, 2026-12-08: it is a collar on the sleeve (a loose 12 mm ring
+# before, 2026-11-26 to 12-08; no recess for it in the plate since 2026-12-06). The collar cannot pass the 608's
+# 8 mm bore, so the sleeve goes into the bearing from inside and the arm drops in past it: the collar fills the
+# whole P.RUN_CLEAR between the plate and the part that straddles it.
 MOTOR_PLATE_CHAMFER = 2.0  # owner, 2026-11-26: 2 mm x 45 deg round the motor plates' outside face; 2026-12-08: the pivot plates' too
 PIVOT_SLEEVE_R = 3.95  # 8 mm sleeve in the inner ring
 # RS10P rotor screws at J2 (turret fork's wall) and J3 (elbow housing's cheek): 6 x M4x16 through an 8 mm wall and the spacer.
@@ -131,7 +131,6 @@ PIVOT_SLEEVE_R = 3.95  # 8 mm sleeve in the inner ring
 # stack 11.75, 4.25 mm in thread (limit 4.8). The 4 mm heads stand 1.8 mm proud of the wall's outside face. Not the owner's figure.
 RS10P_ROTOR_HEAD_SINK = 2.2
 PIVOT_SLEEVE_OUT = 6.7  # the sleeve's outer end, from PIVOT_IN: the clamp screw's head bears on it
-PIVOT_SLEEVE_GAP = 0.2  # the sleeve is drawn this far off the stand-off ring; the clamp screw closes it
 # M3 heat-set insert for the clamp screw, pressed in from the plate's outside face, in a bore right through the plate
 # (as before 2026-12-04, now 3.8 mm). 5.95 mm of plate from there to the motor cup's floor (5.35 under the ring's recess,
 # gone 2026-12-06): 5 mm is the longest insert that is no longer.
@@ -480,26 +479,25 @@ def _far_end(length):
     return Pos(0, 0, length) * Rot(0, 180, 0)
 
 
-def pivot_ring(x=0.0, z=0.0):
-    """12 mm stand-off ring between the pivot plate and the 608's inner ring, at the bottom of the sleeve; the clamp screw passes through it."""
-    y0 = UA_SEAT + UA_PLATE_T  # the plate's outside face
-    return _cyl_y(PIVOT_BOSS_R, y0, PIVOT_IN, x, z) - _cyl_y(F.M3.clear_d / 2, y0 - 1, PIVOT_IN + 1, x, z)
-
-
 def _pivot_seat(x=0.0, z=0.0):
     """Seat of the clamp screw's head on the sleeve's outer end (no washer: owner, 2026-12-07)."""
     return _seat_y(x, PIVOT_IN + PIVOT_SLEEVE_OUT, z, 1)
 
 
 def _pivot_insert_mouth():
-    """Mouth of the clamp screw's insert in a pivot plate: its outside face, under the stand-off ring."""
+    """Mouth of the clamp screw's insert in a pivot plate: its outside face, under the sleeve's collar."""
     return _seat_y(0.0, UA_SEAT + UA_PLATE_T, 0.0, 1)
 
 
 def pivot_sleeve(x=0.0, z=0.0):
-    """8 mm sleeve slipped into a 608's inner ring from outside (+Y), held by an M3 screw (no washer)."""
-    part = _cyl_y(PIVOT_SLEEVE_R, PIVOT_IN + PIVOT_SLEEVE_GAP, _pivot_seat(x, z).position.Y, x, z)
-    return part - _cyl_y(F.M3.clear_d / 2, PIVOT_IN - 1, PIVOT_IN + 8, x, z)
+    """One part: a 12 mm collar between the pivot plate and a 608's inner ring, and an 8 mm sleeve in that ring.
+
+    Goes into the bearing from inside before the arm drops in (the collar cannot pass the bore); an M3 screw from
+    outside, head on the sleeve's outer end (no washer), holds it on the plate.
+    """
+    y0 = UA_SEAT + UA_PLATE_T  # the plate's outside face
+    part = _cyl_y(PIVOT_BOSS_R, y0, PIVOT_IN, x, z) + _cyl_y(PIVOT_SLEEVE_R, PIVOT_IN, _pivot_seat(x, z).position.Y, x, z)
+    return part - _cyl_y(F.M3.clear_d / 2, y0 - 1, PIVOT_IN + 8, x, z)
 
 
 def b608_seat(part, x=0.0, z=0.0, y_out=None):
@@ -538,7 +536,7 @@ def upper_arm_parts(explode: float = 0.0) -> list:
     """J2 axis at z = 0, J3 axis at z = UPPER_ARM_L. Returns [(label, solid, colour)].
 
     Symmetric end to end (owner, 2026-11-21): each end holds an RS10P between two flat plates,
-    rotor through the -Y plate, pivot boss on the +Y plate. The same two plates serve both ends.
+    rotor through the -Y plate, pivot sleeve on the +Y plate. The same two plates serve both ends.
     """
     L = P.UPPER_ARM_L
     body, lid = _body(*_ua_body_z(), [st for _, _, seats in _ua_plate_groups() for st in seats])
@@ -555,7 +553,6 @@ def upper_arm_parts(explode: float = 0.0) -> list:
     for st in _ua_rear_seats():
         pivot = pivot - _cbore_y(F.M3, st)
     sleeve = pivot_sleeve()
-    ring = pivot_ring()
 
     # Exploded: the plates slide off their dovetails along the link; the sleeves also move out along Y.
     off2, off3 = Pos(0, 0, -explode), Pos(0, 0, explode)
@@ -570,8 +567,6 @@ def upper_arm_parts(explode: float = 0.0) -> list:
         ("upper_arm_plate_j3_pivot", off3 * far * pivot, "Goldenrod"),
         ("upper_arm_sleeve_j2", off2 * side * sleeve, "Peru"),
         ("upper_arm_sleeve_j3", off3 * side * far * sleeve, "Peru"),
-        ("upper_arm_ring_j2", off2 * side * ring, "Peru"),
-        ("upper_arm_ring_j3", off3 * side * far * ring, "Peru"),
     ]
 
 
@@ -586,8 +581,8 @@ def upper_arm_joints() -> list:
         out.append(F.Joint(name=f"ua_stator_{end}", size=F.M4, length=6, seats=tuple(at * st for st in _ua_stator_seats()), into="thread:rs10p stator_front", head_part=f"upper_arm_plate_{end}_motor"))
         out.append(F.Joint(name=f"ua_rear_{end}", size=F.M3, length=6, seats=tuple(at * st for st in _ua_rear_seats()), into="thread:rs10p stator_rear", head_part=f"upper_arm_plate_{end}_pivot"))
         head, mouth = _pivot_seat(), _pivot_insert_mouth()
-        # Clamp screw: sleeve, the gap the screw closes, stand-off ring, insert. M3x12 is the longest allowed length that stays clear of the motor.
-        out.append(F.Joint(name=f"ua_pivot_{end}", size=F.M3, length=12, seats=(at * head,), into=f"insert:{PIVOT_INSERT_L}", head_part=f"upper_arm_sleeve_{end}", grip=head.position.Y - mouth.position.Y, pull_in=PIVOT_SLEEVE_GAP))
+        # Clamp screw: through the sleeve and its collar into the plate's insert. M3x12 is the longest allowed length that stays clear of the motor.
+        out.append(F.Joint(name=f"ua_pivot_{end}", size=F.M3, length=12, seats=(at * head,), into=f"insert:{PIVOT_INSERT_L}", head_part=f"upper_arm_sleeve_{end}", grip=head.position.Y - mouth.position.Y))
     out.append(_lid_joint("ua_lid", "upper_arm_lid", *_ua_body_z()))
     return out
 

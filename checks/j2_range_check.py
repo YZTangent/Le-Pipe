@@ -30,7 +30,7 @@ import lib.robstride_rs10p  # noqa: F401
 STEP = 10  # deg, J2 and J3
 NEAR_BOX = 250.0  # mm: the tool reaches 238 mm from the J5 axis, so a turned wrist can arrive from that far
 FIXED = ("base_", "as3552_j1", "axk3552_j1", "rs00_j1", "turret_", "j1_spacer", "j2_spacer", "upper_arm_", "rs10p_j2", "rs10p_j3")
-J3_JOINT = (("forearm_j3_spacer", "forearm_elbow_housing"), ("rs10p_j3", "upper_arm_sleeve_j3", "upper_arm_ring_j3"))  # touch by design; the motor model does not turn its rotor
+J3_JOINT = (("forearm_j3_spacer", "forearm_elbow_housing"), ("rs10p_j3", "upper_arm_sleeve_j3"))  # touch by design; the motor model does not turn its rotor
 WRISTS = [w for w in itertools.product((-90, 0, 90), (-90, 0, 90), (0, 90)) if w != (0, 0, 0)]  # J6 = -90 is J6 = 90 with the jaws swapped
 
 at_j2 = Pos(0, 0, P.J2_AXIS_Z)

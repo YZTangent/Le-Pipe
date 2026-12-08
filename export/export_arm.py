@@ -30,8 +30,6 @@ SAME = {
     "upper_arm_plate_j3_pivot": "upper_arm_plate_pivot",
     "upper_arm_sleeve_j2": "upper_arm_sleeve",
     "upper_arm_sleeve_j3": "upper_arm_sleeve",
-    "upper_arm_ring_j2": "upper_arm_ring",
-    "upper_arm_ring_j3": "upper_arm_ring",
 }
 SAME["j2_spacer"] = SAME["forearm_j3_spacer"] = "rs10p_spacer"  # links.rs10p_spacer, placed at J2 and at J3
 SAME["j1_spacer"] = SAME["forearm_roll_spacer"] = "rs00_thrust_spacer"  # links.rs00_thrust_spacer, placed at J1 and at J4
