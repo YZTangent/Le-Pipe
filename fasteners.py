@@ -1,6 +1,7 @@
 """Fastener table for the whole arm: one size per hole, the cutters that make them, and the record of each screw.
 Owner, 2026-12-04: M3 clearance 3.1, M4 clearance 4.1, M3 cap-head counterbore 5.8, M4 7.2; M3 heat-set inserts are
 4.0 mm outside, bore 3.8; inserts 3 / 5 / 8 mm long. Owner, 2026-12-06: screws 6 / 8 / 12 / 16 mm long (were 6 / 8 / 10 / 12 / 18).
+Owner, 2026-12-08: M2 heat-set inserts (the gripper rail's) are 3.0 mm outside, bore 2.9, 5 mm long.
 No part file may define a screw, head, insert or nut dimension of its own. checks/fastener_check.py has a grep for
 it (rule 8): a lint for the common forms, not a proof. It catches a constant whose name contains SCREW, HEAD, INSERT,
 NUT or CLEAR and ends in _R, _D, _AF, _W, _H, _T, _BORE or _DIA (or is M<n>_R / _D), and a size of this table passed
@@ -16,8 +17,9 @@ import math
 from build123d import Cone, Cylinder, Location, Plane, Pos, RegularPolygon, extrude
 
 SCREW_LENGTHS = (6, 8, 12, 16)  # owner, 2026-12-06, for M3 and M4 ("we should only need x6 x8 x12 and x16"; not a hard rule: a site that cannot meet it is reported). Before: 6 / 8 / 10 / 12 / 18
-M2_LENGTHS = (8,)  # the fingers' screws on the rack gripper (parts/gripper_rack.py states M2x8); the owner's lengths are for M3 and M4
-INSERT_LENGTHS = (3, 5, 8)  # owner
+M2_LENGTHS = (8,)  # the rack gripper's finger and rail screws (parts/gripper_rack.py states M2x8); the owner's lengths are for M3 and M4
+INSERT_LENGTHS = (3, 5, 8)  # owner: M3 inserts
+M2_INSERT_LENGTHS = (5,)  # owner, 2026-12-08: the rail's inserts on the rack gripper ("5mm long if it fits the current rail carrier, else 3mm long": it fits)
 JOINT_KINDS = ("insert", "nut", "thread", "free")  # what a screw goes into: the part of Joint.into before the colon
 
 
@@ -91,11 +93,36 @@ def allowed_lengths(size: Size) -> tuple:
 NUT_M3_AF, NUT_M3_H = 5.5, 2.4  # the M3 hex nut itself, as bought: across flats, thickness
 WASHER_M3_T = 0.5  # plain M3 washer's thickness: from memory, not the owner's figure and not measured. No joint uses one since 2026-12-07 (the upper-arm pivot screws lost theirs)
 NUT_M3_AC = 6.4  # the same nut across corners: 5.5 / cos 30 deg = 6.35, taken as 6.4 (gripper_mech's open stop keeps clear of it)
-M2_PILOT_D = 2.0  # hole an M2 screw cuts its own thread in (the rail's screws into the carrier's arms): the thread's nominal diameter, as parts/gripper_mech.py had it
+M2_PILOT_D = 2.0  # hole an M2 screw cuts its own thread in: the thread's nominal diameter. Only parts/gripper_mech.py (not in the arm) uses it since 2026-12-08: the rack gripper's rail screws go into inserts
 
-INSERT_M3_BORE_D = 3.8  # owner (the insert is 4.0 outside)
-INSERT_EXTRA = 0.5  # a blind bore is this much deeper than the insert
-INSERT_LEAD = 0.5  # 45 deg lead-in at the mouth
+INSERT_M3_OD, INSERT_M3_BORE_D = 4.0, 3.8  # owner: the insert outside, and its bore
+INSERT_M2_OD, INSERT_M2_BORE_D = 3.0, 2.9  # owner, 2026-12-08 (the rail's inserts, parts/gripper_rack.py)
+INSERT_EXTRA = 0.5  # a blind bore is this much deeper than the insert (not the owner's; the M2 inserts reuse it)
+INSERT_LEAD = 0.5  # 45 deg lead-in at the mouth (not the owner's; the M2 inserts reuse it)
+
+
+def _insert_row(size: Size) -> tuple:
+    """(outside diameter, bore, allowed lengths) of the heat-set insert for this screw size."""
+    if size is M3:
+        return INSERT_M3_OD, INSERT_M3_BORE_D, INSERT_LENGTHS
+    if size is M2:
+        return INSERT_M2_OD, INSERT_M2_BORE_D, M2_INSERT_LENGTHS
+    raise ValueError(f"no {size.name} heat-set insert in the table (M3 and M2 only)")
+
+
+def insert_od(size: Size) -> float:
+    """The insert's outside diameter, as bought."""
+    return _insert_row(size)[0]
+
+
+def insert_bore_d(size: Size) -> float:
+    """The bore the insert is pressed into."""
+    return _insert_row(size)[1]
+
+
+def insert_lengths(size: Size) -> tuple:
+    """The insert lengths a joint of this size may declare."""
+    return _insert_row(size)[2]
 
 
 def seat(point, out) -> Location:
@@ -117,13 +144,14 @@ def counterbore(size: Size, above: float = 1.0, sink: float | None = None):
     return Pos(0, 0, h / 2) * Cylinder(size.cbore_d / 2, h)
 
 
-def insert_bore(length: int, open_to: float = 0.0):
-    """Bore for an M3 heat-set insert `length` long, pressed in along -Z from a face at z = 0: blind, INSERT_EXTRA
-    deeper than the insert. `open_to` > 0 makes it a through bore: full width down to z = -open_to (give a depth past
-    the far face, so no skin is left there)."""
-    if length not in INSERT_LENGTHS:
-        raise ValueError(f"insert length {length} is not one of {INSERT_LENGTHS}")
-    r, depth, lead = INSERT_M3_BORE_D / 2, max(length + INSERT_EXTRA, open_to), INSERT_LEAD
+def insert_bore(length: int, open_to: float = 0.0, size: Size = M3):
+    """Bore for a heat-set insert of `size` (M3 unless given), `length` long, pressed in along -Z from a face at
+    z = 0: blind, INSERT_EXTRA deeper than the insert. `open_to` > 0 makes it a through bore: full width down to
+    z = -open_to (give a depth past the far face, so no skin is left there). A narrower relief hole below a blind
+    bore is the caller's: clearance(size, depth) at the same mouth."""
+    if length not in insert_lengths(size):
+        raise ValueError(f"{size.name} insert length {length} is not one of {insert_lengths(size)}")
+    r, depth, lead = insert_bore_d(size) / 2, max(length + INSERT_EXTRA, open_to), INSERT_LEAD
     tool = Pos(0, 0, -depth / 2) * Cylinder(r, depth)
     return tool + Pos(0, 0, -lead / 2) * Cone(r, r + lead, lead) + Pos(0, 0, 0.5) * Cylinder(r + lead, 1.0)
 
@@ -167,8 +195,11 @@ class Joint:
     def __post_init__(self):
         if self.kind not in JOINT_KINDS:
             raise ValueError(f"{self.name}: into = {self.into!r}: its kind must be one of {JOINT_KINDS}")
-        if self.kind == "insert" and (not self.target.isdigit() or int(self.target) not in INSERT_LENGTHS):
-            raise ValueError(f"{self.name}: into = {self.into!r}: insert length must be one of {INSERT_LENGTHS}")
+        if self.kind == "insert":
+            if self.size not in (M3, M2):
+                raise ValueError(f"{self.name}: into = {self.into!r}: no {self.size.name} insert in the table (M3 and M2 only)")
+            if not self.target.isdigit() or int(self.target) not in insert_lengths(self.size):
+                raise ValueError(f"{self.name}: into = {self.into!r}: {self.size.name} insert length must be one of {insert_lengths(self.size)}")
         if self.kind in ("thread", "free") and not self.target:
             raise ValueError(f"{self.name}: into = {self.into!r}: say which thread, or why it is free, after the colon")
         if self.kind == "nut" and (self.target or not self.nut_part):
