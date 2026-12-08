@@ -13,7 +13,7 @@ inserts
 nuts
   M3 hex     qty 35   ua_plate_j2_motor (4), ua_plate_j2_pivot (4), ua_plate_j3_motor (4), ua_plate_j3_pivot (4), roll_end_legs (8), j5_bracket_legs (8), ring_side (3)
 not checked (length not declared; only the head is tested)
-  M5, length not declared   qty 4    base_to_board: board (the owner's; its thickness and thread are not in the model)
+  M4, length not declared   qty 12   base_to_profile: T-nuts in the slots of the 20 mm profile the foot sits on (profile and nuts not drawn); 4.8 mm of foot under the head, length not in the code
   M2, length not declared   qty 8    rail: thread the screw cuts in the carrier arm's 2.0 mm hole; length not in the code
 accessories, not counted (owner, 2026-12-06: outside the totals above and the allowed lengths)
   M3 x 10   qty 4    d405_to_pad: into insert:5

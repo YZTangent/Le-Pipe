@@ -1,4 +1,4 @@
-turret_fork: solids=1 valid=True size 78.0 x 90.0 x 75.7 volume 124.3 cm3
+turret_fork: solids=1 valid=True size 78.0 x 90.0 x 75.7 volume 124.7 cm3
 ear: x 22.0 .. 39.00, |y| 27.5 .. 45.0, flank 12.82 deg, tangent point (7.21, -31.69), neck fillet from x = 39.36
 J2 plates against the fork (gap mm / overlap mm3):
   q2  -91: upper_arm_plate_j2_motor 0.000 / 38.25; upper_arm_plate_j2_pivot 0.000 / 49.30

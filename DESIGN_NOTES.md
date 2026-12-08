@@ -1120,6 +1120,33 @@ commit 60eb749.
   fastener_check 0 failures; no geometry changed. Not changed: the sleeve is 7.9 mm, a slip fit in the 8 mm bore
   (J5's is 8.2, a press fit).
 
+- 2026-12-08, rebased branch `fasteners` onto `main` (`a6f2579`: J2 end stops, bell-outline fork walls, 80 mm base
+  for 20 mm slot profiles; backup branch `backup/fasteners-pre-rebase-2` at pre-rebase head `a2616c1`):
+  - `parts/shoulder.py`: kept `main`'s fork (J2 stops, bell walls) and 80 mm base as drawn; re-applied `fasteners.py`
+    sizes, holes cut at seats, `base_joints()` / `turret_joints()`, `ROTOR_HEAD_SINK = 4.4` (J1 rotor M3x16), and
+    `links.RS10P_ROTOR_HEAD_SINK = 2.2` (J2 rotor M4x16, 1.8 mm proud). The foot's twelve M4 profile screws use
+    `F.M4` hole/counterbore (4.1 / 7.2, were 4.4 / 7.6; sink 3.2 unchanged) and are declared as `base_to_profile`
+    (free: profile and T-nuts not drawn), replacing `base_to_board`; M5 and its washer leave `fasteners.py`.
+  - All 60 parts built: `is_valid=True`, 1 solid each. Against `main`: `base_sleeve` +346.0 mm3, `turret_fork`
+    +480.5 mm3 (holes and counterbores only). Against pre-rebase `a2616c1`: only `base_sleeve` and `turret_fork`
+    differ (`main`'s shapes).
+  - Checked on the final tree: `arm.py` 0 clashes (7 poses); all 15 `checks/*.py` exited 0 — `fastener_check` 353 ok,
+    0 failures (R2 grep gate 0 violations, 30/30 self-test); `body_check` 146 ok, 0 failures; `dovetail_check` 64 ok,
+    0 failures; `j4_elbow_check` 0 overlapping pairs; `j6_sweep_check` 0 clashes; `j2_stop_check` both plates 0.000 mm
+    / 0.00 mm3 at q2 = ±90, 0.260 mm at ±89, 38.25 / 49.30 mm3 at ±91; `j2_range_check` 360 positions < 1.5 mm to the
+    ears (354 blocked by base/old fork/upper arm, 3 table only, 3 ears alone; was 368 on `main`, shift from the
+    2.5 mm shorter J6-to-gripper joint); `loads` moving mass 3161 g, payload at reach 0.81 kg; `rest_contact` 5.50 mm;
+    `assembly_check`, `d405_check`, `elbow_housing_mass`, `j5_fit_check`, `joint_check`, `roll_check` exit 0.
+  - Fork/base head-clearance probe (9622 positions: J2 0..180 x J3 0..270 in 10 deg steps x 18 wrists, `params.POSES`,
+    J1 0..180 in 15 deg steps): every approach < 1.5 mm to `j2_rotor`, `j1_rotor`, `ua_pivot_j2`, or `base_to_profile`
+    heads occurs only in positions already stopped by another part/motor or z < 0. Nearest unobstructed approaches:
+    `j2_rotor` 1.54 mm to `grip_rack_block_a` (6.10 mm `j2_spacer`, 7.89 mm `upper_arm_plate_j2_motor`, 12.20 mm
+    `wrist_j6_carrier`); `ua_pivot_j2` 4.71 mm `grip_carrier` (6.25 mm `turret_fork`); `j1_rotor` 4.60 mm `j1_spacer`
+    (8.89 mm `base_sleeve`, 18.45 mm J2 plates); `base_to_profile` 2.08 mm `grip_ring`.
+  - BOM regenerated (`exports/bom_fasteners.txt`): lengths in use M2: 10; M3: 6, 8, 12, 16; M4: 6, 16; 27 x M3x5
+    inserts; 35 x M3 hex nuts; plus 12 x M4 `base_to_profile` (free, length undeclared) and 8 x M2 `rail` (free).
+  - Not done: `exports/stl/`, `exports/step/`, `renders/`, and `README.md` not regenerated.
+
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
   rectangular one): J2's and J3's body-facing plugs point at the body's end wall, outside its cable opening (2026-12-02: the body's ends now stand 12.5 mm off the barrels, the plug sits in that gap);
