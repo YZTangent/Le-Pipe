@@ -19,7 +19,7 @@ WALL = 4.0  # structural wall between two motors (10 perimeters at 0.4 mm)
 SADDLE = 3.0  # thin cradle wall under a motor barrel
 RUN_CLEAR = 1.5  # air gap between parts that move past each other
 RS_HUB_WEB = 6.0  # printed web bolted to an RS00 / RS10P rotor
-EL05_HUB_WEB = 7.0  # printed web bolted to an EL05 rotor (M4x10, thread limit 2.7 mm)
+EL05_HUB_WEB = 7.0  # printed web bolted to an EL05 rotor (declared screws there now: M4x8 through 5.5 mm, parts/gripper.py and gripper_mech.py; tip limit 2.7 mm, thread 2.8 / 3.0)
 EL05_REAR_CLEAR = 1.0  # air behind an EL05 rear cap
 
 # --- Link lengths (owner-specified)
@@ -123,13 +123,13 @@ J6_FACE_Z = RS00_R + J6_GAP_TO_J5 + EL05_BODY_L  # 82.0 along the tool axis from
 GRIP_BOSS_H = 1.0  # boss on the J6 rotor; keeps the disc off J6's fixed front face
 GRIP_DISC_R = 16.5  # disc radius; the ring's wall (16.65 .. 23) then carries the gripper motor's rear screws
 GRIP_FIT = 0.15  # air between the disc and the ring
-GRIP_GAP_TO_J6 = 11.5  # J6 output face to the gripper motor's rear cap = top of the ring
+GRIP_GAP_TO_J6 = 9.0  # J6 output face to the gripper motor's rear cap = top of the ring. Owner, 2026-12-07: joint thinned ("maybe about 8.5 mm thick down from the current 11": the disc is 8.5, was 11; this was 11.5)
 GRIP_MOTOR_CLOCK = 8.0  # deg: gripper motor turned about its axis so its rear screws fall at 45/135/225/315
-GRIP_FACE_Z = GRIP_GAP_TO_J6 + EL05_BODY_L  # 55.5 from the J6 output face
+GRIP_FACE_Z = GRIP_GAP_TO_J6 + EL05_BODY_L  # 53.0 from the J6 output face (55.5 before 2026-12-07)
 # Accessory pads on the gripper motor's ring (owner, 2026-11-22): one tongue on +X and one on -X of
 # grip_ring, running forward along the gripper motor's barrel, each with six M3 heat-set inserts.
 PAD_HALF_W = 17.0  # 34 mm wide, as the arm's plate tongues
-PAD_FACE_X = 29.0  # mounting face, from the tool axis: 6 mm outside the motors' barrel (leaves 1.7 mm under the insert bores)
+PAD_FACE_X = 29.0  # mounting face, from the tool axis: 6 mm outside the motors' barrel (leaves 2.5 mm under the 5.5 mm insert bores, at their edge nearest the barrel; 1.7 under the 6.2 mm bores before 2026-12-04)
 PAD_LEN = 30.0  # along the tool axis, from the ring's lower edge
 PAD_BARREL_AIR = 0.3  # between a tongue and the gripper motor's barrel
 PAD_INSERT_Y = 12.0  # inserts at y = +/-12 ...

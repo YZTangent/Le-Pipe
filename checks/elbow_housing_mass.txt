@@ -1,13 +1,13 @@
 housing (prototype)
-  forearm_elbow_housing: 169.6 cm3, 151 g
+  forearm_elbow_housing: 170.1 cm3, 151 g
   forearm_j3_spacer: 4.9 cm3, 4 g
-  total: 174.4 cm3, 155 g
+  total: 175.1 cm3, 156 g
 cup + plates (main)
-  forearm_j4_mount: 44.8 cm3, 40 g
-  forearm_plate_j3_drive: 32.2 cm3, 29 g
+  forearm_j4_mount: 44.9 cm3, 40 g
+  forearm_plate_j3_drive: 32.4 cm3, 29 g
   forearm_plate_j3_bearing: 24.2 cm3, 22 g
   forearm_j4_cap: 7.7 cm3, 7 g
-  total: 108.8 cm3, 97 g
+  total: 109.3 cm3, 97 g
 housing bounding box: 131.5 x 90.0 x 65.0 mm
 width at the J3 axis: 90.0 mm
 width at the end of the fork: 90.0 mm

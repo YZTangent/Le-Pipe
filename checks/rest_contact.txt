@@ -6,4 +6,4 @@ pose rest: 27 far parts x 10 shoulder parts, pairs closer than 15 mm:
      9.50 mm  rs00_j5 ~ rs10p_j2
      9.50 mm  wrist_j5_bracket ~ rs10p_j2
     12.00 mm  wrist_j6_carrier ~ upper_arm_plate_j2_pivot
-    12.05 mm  wrist_j6_carrier ~ upper_arm_plate_j2_motor
+    12.01 mm  wrist_j6_carrier ~ upper_arm_plate_j2_motor

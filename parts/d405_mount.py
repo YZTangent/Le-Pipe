@@ -32,6 +32,7 @@ import math
 
 from build123d import Axis, Cylinder, Plane, Polygon, Pos, RectangleRounded, Rot, extrude, fillet
 
+import fasteners as F
 import params as P
 from parts import gripper as G
 
@@ -52,7 +53,6 @@ ELEV = 4.0  # (agent's reading of "slightly elevated"): the cup's lowest corner 
 PLATE_T = 6.0  # owner (third round): thicker than the first 4 mm
 PLATE_EDGE_R = 3.0  # plan corners at the plate's rear
 SIDE_FILLET_R = 3.0  # owner (third round): the plate's front lower corner, and the corner where the wedge rises from the plate
-SCREW_CLEAR_R = 1.7
 DRIVER_R, DRIVER_AIR = 3.0, 1.0  # room for a driver over a cap head, and air between it and the cup
 SCREW_ROWS = P.PAD_INSERT_Z[:2]  # the pad's two rear rows; the forward row is not used
 SCREWS = [(y, z) for s, y, z in G.PAD_INSERTS if s == SIDE and z in SCREW_ROWS]
@@ -97,8 +97,18 @@ def cup_cavity():
     return fillet(body.edges().group_by(Axis.Z)[0], CUP_EDGE_IN)
 
 
+def _camera_seats():
+    """The two camera screws, from behind: heads on the underside of the cup's floor (the cup's frame)."""
+    return [F.seat((sx * CUP_HOLE_X, 0, CUP_Z0), (0, 0, -1)) for sx in (-1, 1)]
+
+
+def _plate_seats():
+    """The plate's four M3 screws into the pad's inserts: heads on the plate's outer face."""
+    return [F.seat((SIDE * X_PLATE1, y, z), (SIDE, 0, 0)) for y, z in SCREWS]
+
+
 def cup_holes():
-    return [Pos(sx * CUP_HOLE_X, 0, CUP_Z0 + CUP_FLOOR / 2) * Cylinder(CUP_HOLE_R, CUP_FLOOR + 2) for sx in (-1, 1)]
+    return [Pos(st.position.X, st.position.Y, CUP_Z0 + CUP_FLOOR / 2) * Cylinder(CUP_HOLE_R, CUP_FLOOR + 2) for st in _camera_seats()]
 
 
 def cup():
@@ -129,8 +139,8 @@ def mount():
     part = part - AT_CUP * cup_cavity()
     for h in cup_holes():
         part = part - AT_CUP * h
-    for y, z in SCREWS:  # 4 x M3 into the pad's inserts
-        part = part - Pos(SIDE * (X_PLATE0 + X_PLATE1) / 2, y, z) * Rot(0, 90, 0) * Cylinder(SCREW_CLEAR_R, PLATE_T + 2)
+    for st in _plate_seats():  # 4 x M3 into the pad's inserts: through the plate, 1 mm past each face
+        part = part - st * F.clearance(F.M3, PLATE_T + 1)
     return part
 
 
@@ -143,3 +153,11 @@ def camera_stand_in():
 def parts() -> list:
     """In the J6 output frame."""
     return [("d405_mount", mount(), "MediumSeaGreen"), ("d405_camera_stand_in", camera_stand_in(), "Gainsboro")]
+
+
+def joints() -> list:
+    """Every screw of parts(), in its frame."""
+    return [
+        F.Joint(name="d405_to_pad", size=F.M3, length=10, seats=tuple(_plate_seats()), into=f"insert:{G.PAD_INSERT_L}", head_part="d405_mount", grip=PLATE_T, counted=False),  # owner, 2026-12-06: the mount's screws are not counted
+        F.Joint(name="d405_camera", size=F.M3, length=None, seats=tuple(AT_CUP * st for st in _camera_seats()), into="free:camera's two rear threads (depth not measured; the code says length to suit)", head_part="d405_mount", counted=False),
+    ]

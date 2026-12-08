@@ -36,6 +36,7 @@ from build123d import (
     fillet,
 )
 
+import fasteners as F
 import lib.mgn7c_linear_guide as G
 import params as P
 from lib import robstride_el05 as E
@@ -84,7 +85,6 @@ FINGER_L = P.JAW_L  # 70.0 mm
 R_MOTOR = E.STATOR_HOUSING_RADIUS  # 23.0 mm
 R_RING = R_MOTOR + 2.0  # 25.0 mm
 R_BORE = 16.5  # 1.5 mm radial clearance around pinion rotor flange (R=15.0)
-CARRIER_HEAD_R, CARRIER_HEAD_SINK = 2.95, 3.2
 ARM_HALF_W = 5.0  # 10 mm wide rail arms (MGN7 rail is 7 mm wide; clears rack tips at 6.25 mm)
 X_ARM_UP = R_BORE  # 16.5 mm: rail arms step up right at the carrier ring bore
 X_STOP = RAIL_L / 2.0  # 80.0 mm
@@ -98,8 +98,8 @@ CAR_LIP_H = 2.0  # downward locating lip depth on +Y side (Z = 18.4..20.4)
 CAR_LIP_T = 2.5  # +Y lip width
 JAW_CORNER_R = 3.5
 
-# Fasteners
-M2_R, M3_R, M4_R = 1.2, 1.7, 2.25
+# Fasteners: hole, head and counterbore sizes from fasteners.py (2026-12-06: M3 holes 3.1 and counterbores 5.8, were 3.4 and
+# 5.9; M4 holes 4.1, were 4.5; M2 as it was). The pinion's M4x6 are button / low heads: F.M4_BUTTON.
 M4_USED = (1, 3, 5)
 # Finger bolts directly to carriage through block with 4 x M2x10 SHCS:
 # 4.8 mm finger seat + 3.0 mm block web + 2.2 mm into carriage (2.5 mm depth) = 10.0 mm.
@@ -157,6 +157,28 @@ def _rounded_box(x0, x1, y0, y1, z0, z1, r):
     return extrude(plan, z1 - z0, dir=(0, 0, 1))
 
 
+def _carrier_seats():
+    """Motor front face: 8 x M3x6 cap screws (the motor is clocked by MOTOR_ANGLE), heads sunk F.M3.sink below the ring's top."""
+    c, sn = math.cos(math.radians(MOTOR_ANGLE)), math.sin(math.radians(MOTOR_ANGLE))
+    return [F.seat((c * mx - sn * my, sn * mx + c * my, Z_RING - F.M3.sink), (0, 0, 1)) for mx, my in E.STATOR_FRONT_MOUNT_HOLES_XY]
+
+
+def _rail_seats():
+    """Rail screws (M2) into the carrier's two arms: heads in the rail's own counterbores. The rail's holes over the ring's bore stay empty."""
+    z = Z_SEAT + G.RAIL_H - G.RAIL_CBORE_H
+    return [F.seat((x, 0, z), (0, 0, 1)) for x in G.rail_hole_xs(RAIL_L) if abs(x) > X_ARM_UP + 2.0]
+
+
+def _pinion_seats():
+    """Rotor: 3 x M4x6 button-head screws into 3 of its 6 holes, heads on the flange's shelf (pinion's own frame)."""
+    return [F.seat((*E.ROTOR_MOUNT_HOLES_XY[k], Z_FLANGE), (0, 0, 1)) for k in M4_USED]
+
+
+def _finger_seats():
+    """Finger through the rack block into the carriage: 4 x M2x10, heads on the floor of the finger's pocket (jaw's frame)."""
+    return [F.seat((x, y, Z_BLOCK1 + FINGER_M2_SEAT), (0, 0, 1)) for x, y in G.CAR_HOLES_XY]
+
+
 def carrier():
     """Low-profile ring on motor front face + slender rail arms + end stops."""
     x_fair = 45.0
@@ -177,16 +199,12 @@ def carrier():
     part = part - _cyl(R_BORE, -1, Z_RING + 1)
 
     # 8 x M3 stator front mounting holes (clocked by MOTOR_ANGLE; full tool access from above)
-    c, sn = math.cos(math.radians(MOTOR_ANGLE)), math.sin(math.radians(MOTOR_ANGLE))
-    for mx, my in E.STATOR_FRONT_MOUNT_HOLES_XY:
-        x, y = c * mx - sn * my, sn * mx + c * my
-        part = part - _cyl(M3_R, -1, Z_SEAT + 1, x, y)
-        part = part - _cyl(CARRIER_HEAD_R, Z_RING - CARRIER_HEAD_SINK, Z_SEAT + 1, x, y)
+    for st in _carrier_seats():  # hole to 1 mm below the ring; counterbore up to 1 mm above the rail seat, through whatever stands over it
+        part = part - st * F.clearance(F.M3, Z_RING - F.M3.sink + 1) - st * F.counterbore(F.M3, above=Z_SEAT + 1 - Z_RING)
 
-    # MGN7 rail mounting pilot holes
-    for x in G.rail_hole_xs(RAIL_L):
-        if abs(x) > X_ARM_UP + 2.0:
-            part = part - _cyl(M2_R - 0.2, -1, Z_SEAT + 1, x, 0)
+    # MGN7 rail mounting pilot holes: the M2 screws cut their own thread
+    for st in _rail_seats():
+        part = part - _cyl(F.M2_PILOT_D / 2, -1, Z_SEAT + 1, st.position.X, 0)
 
     # TPU end cover snap grooves
     for sx in (-1, 1):
@@ -211,9 +229,8 @@ def pinion():
         mode=Mode.PRIVATE,
     )
     part = flange + stem + gear
-    for k in M4_USED:
-        x, y = E.ROTOR_MOUNT_HOLES_XY[k]
-        part = part - _cyl(M4_R, -1.0, Z_FLANGE + 1.0, x, y)
+    for st in _pinion_seats():  # through the flange, 1 mm past each face; no counterbore: the low heads stand on the shelf
+        part = part - st * F.clearance(F.M4_BUTTON, Z_FLANGE + 1.0)
     for x, y in E.ROTOR_DOWEL_PINS_XY:
         part = part - _cyl(E.ROTOR_DOWEL_SLIP_BORE_D / 2.0, -1.0, Z_FLANGE + 1.0, x, y)
     return part
@@ -264,8 +281,8 @@ def rack_block():
     part = body + rack
 
     # ONLY 4 x M2 clearance through-holes connecting carriage threads to gripper finger
-    for x, y in G.CAR_HOLES_XY:
-        part = part - _cyl(M2_R, Z_CAR_TOP - CAR_LIP_H - 1.0, Z_BLOCK1 + 1.0, x, y)
+    for st in _finger_seats():
+        part = part - _cyl(F.M2.clear_d / 2, Z_CAR_TOP - CAR_LIP_H - 1.0, Z_BLOCK1 + 1.0, st.position.X, st.position.Y)
 
     return part
 
@@ -304,8 +321,8 @@ def finger(length: float = FINGER_L):
     part = part - pocket
 
     # 4 x M2x10 SHCS clearance holes through the flat floor into rack_block and MGN7C carriage
-    for x, y in G.CAR_HOLES_XY:
-        part = part - _cyl(M2_R, z0 - 1.0, z0 + FINGER_M2_SEAT + 1.0, x, y)
+    for st in _finger_seats():  # through the pocket's floor, 1 mm past each face
+        part = part - st * F.clearance(F.M2, FINGER_M2_SEAT + 1.0)
 
     # Flush rubber pad step at the tip
     part = part - _box(x_in - 1, x_in + PAD_SINK, -hw - 1, hw + 1, top - PAD_H - PAD_FIT, top + 1)
@@ -342,23 +359,52 @@ def end_cover():
     return part
 
 
+def _placements(opening):
+    """Where parts() puts the moving parts at a given opening: the pinion's placement, and per jaw (name, turn, jaw's placement)."""
+    jaw_at = Pos(CAR_X0 + opening / 2.0, 0, 0)
+    turns = (("a", Rot(0, 0, 0)), ("b", Rot(0, 0, 180)))
+    return Rot(0, 0, pinion_angle_deg(opening)), [(name, turn, turn * jaw_at) for name, turn in turns]
+
+
+def carriage_placements(opening: float = P.GRIP_DEFAULT_OPEN) -> list:
+    """[(label, placement)] of the two MGN7C carriages (lib.mgn7c_linear_guide's frame) at a given opening."""
+    return [(f"mgn7c_carriage_{name}", jaw_at * Pos(0, 0, Z_SEAT)) for name, _, jaw_at in _placements(opening)[1]]
+
+
 def parts(opening: float = P.GRIP_DEFAULT_OPEN) -> list:
     """All parts for a given opening between gripping faces, as (label, solid, colour)."""
-    s = opening / 2.0
-    theta = pinion_angle_deg(opening)
+    pinion_at, jaws = _placements(opening)
     rail_at = Pos(0, 0, Z_SEAT)
-    jaw_at = Pos(CAR_X0 + s, 0, 0)
     out = [
         ("grip_carrier", carrier(), "SteelBlue"),
-        ("grip_pinion", Rot(0, 0, theta) * pinion(), "Tomato"),
+        ("grip_pinion", pinion_at * pinion(), "Tomato"),
         ("mgn7_rail", rail_at * G.mgn7_rail(RAIL_L), "Silver"),
     ]
-    for name, turn in (("a", Rot(0, 0, 0)), ("b", Rot(0, 0, 180))):
+    for name, turn, jaw_at in jaws:
         out += [
-            (f"mgn7c_carriage_{name}", turn * jaw_at * rail_at * G.mgn7c_carriage(), "DarkGray"),
-            (f"grip_rack_block_{name}", turn * jaw_at * rack_block(), "SeaGreen"),
-            (f"grip_finger_{name}", turn * jaw_at * finger(), "MediumPurple"),
-            (f"grip_pad_{name}", turn * jaw_at * pad(), "FireBrick"),
+            (f"mgn7c_carriage_{name}", jaw_at * rail_at * G.mgn7c_carriage(), "DarkGray"),
+            (f"grip_rack_block_{name}", jaw_at * rack_block(), "SeaGreen"),
+            (f"grip_finger_{name}", jaw_at * finger(), "MediumPurple"),
+            (f"grip_pad_{name}", jaw_at * pad(), "FireBrick"),
             (f"grip_end_cover_{name}", turn * end_cover(), "Orange"),
         ]
+    return out
+
+
+def joints(opening: float = P.GRIP_DEFAULT_OPEN) -> list:
+    """Every screw of parts(opening), in its frame. The rail's M2 screws are 'free:': the file gives no length for them."""
+    fixed = [
+        F.Joint(name="carrier_stator", size=F.M3, length=6, seats=tuple(_carrier_seats()), into="thread:el05 stator_front", head_part="grip_carrier"),
+        F.Joint(name="rail", size=F.M2, length=None, seats=tuple(_rail_seats()), into="free:thread the screw cuts in the carrier arm's 2.0 mm hole; length not in the code", head_part="mgn7_rail"),
+    ]
+    return fixed + moving_joints(opening)
+
+
+def moving_joints(opening: float = P.GRIP_DEFAULT_OPEN) -> list:
+    """The screws of joints(opening) that move with the jaws: on the pinion and through the two fingers. Checks test these at both ends of the travel."""
+    pinion_at, jaws = _placements(opening)
+    out = [F.Joint(name="pinion_rotor", size=F.M4_BUTTON, length=6, seats=tuple(pinion_at * st for st in _pinion_seats()), into="thread:el05 rotor", head_part="grip_pinion")]
+    for name, _, jaw_at in jaws:
+        # through the finger's pocket floor and the block's web into the carriage's four M2 threads
+        out.append(F.Joint(name=f"finger_{name}", size=F.M2, length=10, seats=tuple(jaw_at * st for st in _finger_seats()), into="thread:mgn7c carriage", head_part=f"grip_finger_{name}"))
     return out

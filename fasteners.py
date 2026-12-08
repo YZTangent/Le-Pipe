@@ -1,0 +1,228 @@
+"""Fastener table for the whole arm: one size per hole, the cutters that make them, and the record of each screw.
+Owner, 2026-12-04: M3 clearance 3.1, M4 clearance 4.1, M3 cap-head counterbore 5.8, M4 7.2; M3 heat-set inserts are
+4.0 mm outside, bore 3.8; inserts 3 / 5 / 8 mm long. Owner, 2026-12-06: screws 6 / 8 / 12 / 16 mm long (were 6 / 8 / 10 / 12 / 18).
+No part file may define a screw, head, insert or nut dimension of its own. checks/fastener_check.py has a grep for
+it (rule 8): a lint for the common forms, not a proof. It catches a constant whose name contains SCREW, HEAD, INSERT,
+NUT or CLEAR and ends in _R, _D, _AF, _W, _H, _T, _BORE or _DIA (or is M<n>_R / _D), and a size of this table passed
+as a bare number, '<number> / 2' or radius=<number> to Cylinder, Circle, RegularPolygon, _cyl, _cyl_x/y/z, _hole or
+_radial. It does not catch a size under another name, a size computed from other numbers, or a size passed to any
+other call; rule 9 of the check (every screw-sized hole in the printed parts lies on a declared screw's axis) is the
+net under it.
+"""
+import dataclasses
+from dataclasses import dataclass
+import math
+
+from build123d import Cone, Cylinder, Location, Plane, Pos, RegularPolygon, extrude
+
+SCREW_LENGTHS = (6, 8, 12, 16)  # owner, 2026-12-06, for M3 and M4 ("we should only need x6 x8 x12 and x16"; not a hard rule: a site that cannot meet it is reported). Before: 6 / 8 / 10 / 12 / 18
+M2_LENGTHS = (10,)  # the fingers' screws on the rack gripper (parts/gripper_rack.py states M2x10); the owner's lengths are for M3 and M4
+INSERT_LENGTHS = (3, 5, 8)  # owner
+JOINT_KINDS = ("insert", "nut", "thread", "free")  # what a screw goes into: the part of Joint.into before the colon
+
+
+@dataclass(frozen=True)
+class Size:
+    name: str
+    d: float  # thread, nominal: the shank
+    clear_d: float  # through hole
+    head_d: float  # cap head, as bought
+    head_h: float  # cap head's height, as bought
+    head: str  # head style, for the BOM: 'cap' (socket head cap screw) or 'button' (button / low head)
+    cbore_d: float | None  # counterbore for that head; None: no counterbored head of this size in the arm
+    sink: float | None  # counterbore depth: head_h + 0.2, head just below the face
+    nut_pocket_af: float | None  # POCKET for a hex nut, across flats (the nut itself: NUT_M3_AF); None: no pocket of this size
+    nut_pocket_h: float | None  # that pocket's depth (the nut itself: NUT_M3_H)
+    min_engage: float  # thread a screw must be in (not the owner's; nothing calculated)
+
+
+M3 = Size(
+    name="M3",
+    head="cap",
+    d=3.0,
+    clear_d=3.1,  # owner
+    head_d=5.5,
+    head_h=3.0,
+    cbore_d=5.8,  # owner
+    sink=3.2,
+    nut_pocket_af=5.7,  # as parts/links.py had it before the table
+    nut_pocket_h=3.0,
+    min_engage=3.0,
+)
+M4 = Size(
+    name="M4",
+    head="cap",
+    d=4.0,
+    clear_d=4.1,  # owner
+    head_d=7.0,
+    head_h=4.0,
+    cbore_d=7.2,  # owner
+    sink=4.2,
+    nut_pocket_af=None,  # no M4 nut in the arm
+    nut_pocket_h=None,
+    min_engage=4.0,
+)
+# M2 (rail and carriage screws): figures moved from parts/gripper_mech.py unchanged; the owner named M3 and M4 only.
+M2 = Size(
+    name="M2",
+    head="cap",
+    d=2.0,
+    clear_d=2.4,
+    head_d=3.8,
+    head_h=2.0,
+    cbore_d=4.4,
+    sink=2.2,
+    nut_pocket_af=None,
+    nut_pocket_h=None,
+    min_engage=2.0,
+)
+# M4 button / low head (the rack gripper's three pinion screws, parts/gripper_rack.py): M4 with a lower, wider head and no
+# counterbore. Height 2.2 is that file's figure (flange 3.5, "head top 5.7 mm"); diameter 7.6 is ISO 7380's from memory,
+# the file states none. Neither is the owner's.
+M4_BUTTON = dataclasses.replace(M4, name="M4 button", head="button", head_d=7.6, head_h=2.2, cbore_d=None, sink=None)
+
+SIZES = (M2, M3, M4, M4_BUTTON)
+
+
+def allowed_lengths(size: Size) -> tuple:
+    """The screw lengths a joint of this size may declare: the owner's for M3 and M4, M2's own."""
+    return M2_LENGTHS if size is M2 else SCREW_LENGTHS
+
+NUT_M3_AF, NUT_M3_H = 5.5, 2.4  # the M3 hex nut itself, as bought: across flats, thickness
+WASHER_M3_T = 0.5  # plain M3 washer's thickness: from memory, not the owner's figure and not measured. No joint uses one since 2026-12-07 (the upper-arm pivot screws lost theirs)
+NUT_M3_AC = 6.4  # the same nut across corners: 5.5 / cos 30 deg = 6.35, taken as 6.4 (gripper_mech's open stop keeps clear of it)
+M2_PILOT_D = 2.0  # hole an M2 screw cuts its own thread in (the rail's screws into the carrier's arms): the thread's nominal diameter, as parts/gripper_mech.py had it
+
+INSERT_M3_BORE_D = 3.8  # owner (the insert is 4.0 outside)
+INSERT_EXTRA = 0.5  # a blind bore is this much deeper than the insert
+INSERT_LEAD = 0.5  # 45 deg lead-in at the mouth
+
+
+def seat(point, out) -> Location:
+    """A screw's seat: origin at `point` on the face the head's underside bears on, +Z along `out` (out through the
+    head). Also used for an insert's mouth: origin on the face it is pressed in from, +Z out of the bore."""
+    return Location(Plane(origin=point, z_dir=out))
+
+
+def clearance(size: Size, depth: float):
+    """Through hole from the seat (z = 0) down to z = -depth, and 1 mm above the seat."""
+    return Pos(0, 0, (1 - depth) / 2) * Cylinder(size.clear_d / 2, depth + 1)
+
+
+def counterbore(size: Size, above: float = 1.0, sink: float | None = None):
+    """Room for the cap head: from the seat (z = 0) up `sink` (the face the head is sunk from) and `above` beyond it."""
+    if size.cbore_d is None:
+        raise ValueError(f"{size.name} has no counterbore in the table")
+    h = (size.sink if sink is None else sink) + above
+    return Pos(0, 0, h / 2) * Cylinder(size.cbore_d / 2, h)
+
+
+def insert_bore(length: int, open_to: float = 0.0):
+    """Bore for an M3 heat-set insert `length` long, pressed in along -Z from a face at z = 0: blind, INSERT_EXTRA
+    deeper than the insert. `open_to` > 0 makes it a through bore: full width down to z = -open_to (give a depth past
+    the far face, so no skin is left there)."""
+    if length not in INSERT_LENGTHS:
+        raise ValueError(f"insert length {length} is not one of {INSERT_LENGTHS}")
+    r, depth, lead = INSERT_M3_BORE_D / 2, max(length + INSERT_EXTRA, open_to), INSERT_LEAD
+    tool = Pos(0, 0, -depth / 2) * Cylinder(r, depth)
+    return tool + Pos(0, 0, -lead / 2) * Cone(r, r + lead, lead) + Pos(0, 0, 0.5) * Cylinder(r + lead, 1.0)
+
+
+def nut_pocket(size: Size, depth: float | None = None, above: float = 0.0):
+    """Hex pocket, two corners on the X axis, from z = 0 down `depth` (default size.nut_pocket_h) and `above` over the face."""
+    if size.nut_pocket_af is None:
+        raise ValueError(f"{size.name} has no nut pocket in the table")
+    depth = size.nut_pocket_h if depth is None else depth
+    return Pos(0, 0, -depth) * extrude(RegularPolygon(size.nut_pocket_af / math.sqrt(3), 6), depth + above)
+
+
+@dataclass(frozen=True)
+class Joint:
+    """One group of identical screws. seats: Locations in the frame of the part list that owns the head; origin on
+    the face the head (or its washer) bears on, +Z out through the head (the screw runs along -Z).
+    into: 'insert:<length>' | 'nut' | 'thread:<motor or carriage> <hole group>' | 'free:<reason>' (not checked for engagement, reason shown in the BOM).
+    counted: False for an accessory's screws the owner leaves out of the BOM's totals and of the allowed lengths; they are still tested.
+    washer: thickness of what sits between head and seat; the shank below the seat is length - washer.
+    grip: 'insert' and 'nut' joints: from the seat along the screw to the insert's mouth, or to the face of the nut
+    nearer the head. 'thread' joints leave it 0: checks/fastener_check.py measures it to the motor's hole.
+    The stack between seat and thread, as drawn, may hold air; all of it must be declared here, as one of:
+    pull_in: air that the screw closes when tightened (a spacer or sleeve drawn short);
+    gap: air that stays (a running fit between two parts the screw crosses);
+    undrawn: thickness of bought parts in the stack that are not drawn.
+    nut_part: 'nut' joints: label of the part the nut bears on; 'bought:<what>' if that part is not drawn."""
+    name: str
+    size: Size
+    length: int | None  # one of SCREW_LENGTHS; None (not declared) only with 'free:'
+    seats: tuple
+    into: str
+    head_part: str  # label of the part the head sits in; 'bought:<what>' if it bears on a part that is not drawn
+    grip: float = 0.0
+    washer: float = 0.0
+    pull_in: float = 0.0
+    gap: float = 0.0
+    undrawn: float = 0.0
+    nut_part: str = ""
+    counted: bool = True
+
+    def __post_init__(self):
+        if self.kind not in JOINT_KINDS:
+            raise ValueError(f"{self.name}: into = {self.into!r}: its kind must be one of {JOINT_KINDS}")
+        if self.kind == "insert" and (not self.target.isdigit() or int(self.target) not in INSERT_LENGTHS):
+            raise ValueError(f"{self.name}: into = {self.into!r}: insert length must be one of {INSERT_LENGTHS}")
+        if self.kind in ("thread", "free") and not self.target:
+            raise ValueError(f"{self.name}: into = {self.into!r}: say which thread, or why it is free, after the colon")
+        if self.kind == "nut" and (self.target or not self.nut_part):
+            raise ValueError(f"{self.name}: a 'nut' joint is into = 'nut' and names nut_part")
+        if self.kind != "nut" and self.nut_part:
+            raise ValueError(f"{self.name}: nut_part is for 'nut' joints only")
+        if self.kind in ("insert", "nut") and not self.grip > 0:
+            raise ValueError(f"{self.name}: an '{self.kind}' joint declares its grip (seat to the insert's mouth or the nut), more than 0")
+        if self.kind in ("thread", "free") and self.grip:
+            raise ValueError(f"{self.name}: grip is for 'insert' and 'nut' joints; a thread's is measured to the motor's hole")
+        if self.kind == "free" and (self.pull_in or self.gap or self.undrawn):
+            raise ValueError(f"{self.name}: pull_in, gap and undrawn describe a tested stack; a 'free:' joint has none")
+        if min(self.washer, self.pull_in, self.gap, self.undrawn) < 0:
+            raise ValueError(f"{self.name}: washer, pull_in, gap and undrawn cannot be negative")
+        if self.length is None and self.kind != "free":
+            raise ValueError(f"{self.name}: only a 'free:' joint may leave its length undeclared")
+        if not self.seats:
+            raise ValueError(f"{self.name}: no seats")
+
+    @property
+    def kind(self) -> str:
+        return self.into.split(":", 1)[0]
+
+    @property
+    def target(self) -> str:
+        """What follows the colon of `into`: the insert's length, the motor and hole group, or the reason."""
+        return self.into.split(":", 1)[1] if ":" in self.into else ""
+
+    @property
+    def insert_length(self) -> int:
+        if self.kind != "insert":
+            raise ValueError(f"{self.name} is not into an insert")
+        return int(self.target)
+
+    @property
+    def head_bought(self) -> str | None:
+        """What the head bears on, if that is a bought part that is not drawn; else None."""
+        return self.head_part.split(":", 1)[1] if self.head_part.startswith("bought:") else None
+
+    @property
+    def nut_bought(self) -> str | None:
+        """What the nut bears on, if that is a bought part that is not drawn; else None."""
+        return self.nut_part.split(":", 1)[1] if self.nut_part.startswith("bought:") else None
+
+    def at(self, frame: Location) -> "Joint":
+        return dataclasses.replace(self, seats=tuple(frame * s for s in self.seats))
+
+    def head(self):
+        """The head and whatever is under it (the washer, drawn as wide as the head), standing on the seat."""
+        h = self.washer + self.size.head_h
+        return Pos(0, 0, h / 2) * Cylinder(self.size.head_d / 2, h)
+
+    def shank(self):
+        """The shank: from under the head (washer above the seat) down its whole length."""
+        if self.length is None:
+            raise ValueError(f"{self.name}: length not declared, no shank")
+        return Pos(0, 0, self.washer - self.length / 2) * Cylinder(self.size.d / 2, self.length)
