@@ -291,7 +291,7 @@ ok   rail: shank 2.0 x 10 tightened, overlaps: none (nothing wanted; tested agai
 ok   rail: stack under the head: seat to the insert's mouth 2.50 mm; air in it 0.00 .. 0.00 mm; declared: 0.00 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.00 (the air must equal it)
 ok   rail: 8 bore(s) for a 5 mm insert (8 blind with a relief hole below): pin 2.8 wide, 5.3 long in a blind bore and 5.0 in a through bore, overlaps: none (nothing wanted); sleeve round the bore 100.00 % one part (at least 99.9)
 ok   rail: as drawn, screw 10 less the grip 2.50: 5.00 mm in the 5 mm insert (the screw runs 7.50 mm past the mouth: the insert's whole length is engaged): at least 2.00 wanted; margin +3.00
-ok   rail: tightened, tip 7.50 mm past the mouth; 8 blind bore(s), 5.5 deep, with a relief hole below: all 5 mm of the insert engaged, tip 2.50 mm past the insert; a pin 2.3 wide from the bore's bottom to 0.3 past the tip (2.30 long) overlaps: none (nothing wanted: the relief hole is at least the screw's clearance size that far)
+ok   rail: tightened, tip 7.50 mm past the mouth; 8 blind bore(s), 5.5 deep, with a relief hole below: all 5 mm of the insert engaged, tip 2.50 mm past the insert; a pin 2.3 wide from the bore's bottom to 0.3 past the tip (2.30 long) overlaps: none (nothing wanted: the relief hole is at least 2.3 mm wide that far)
 ok   pinion_rotor: head 7.6 x 2.2 on its seat (3 off) overlaps: none (nothing wanted)
 ok   pinion_rotor: ring under the head (4.1 to 7.6 mm) in grip_pinion: 91.0 % (at least 90)
 ok   pinion_rotor: shank 4.0 x 6 tightened, overlaps: none (nothing wanted; tested against every part and motor but el05_grip, whose thread it enters)

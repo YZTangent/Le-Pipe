@@ -107,7 +107,10 @@ def _insert_row(size: Size) -> tuple:
         return INSERT_M3_OD, INSERT_M3_BORE_D, INSERT_LENGTHS
     if size is M2:
         return INSERT_M2_OD, INSERT_M2_BORE_D, M2_INSERT_LENGTHS
-    raise ValueError(f"no {size.name} heat-set insert in the table (M3 and M2 only)")
+    raise ValueError(f"no {size.name} heat-set insert in the table ({' and '.join(s.name for s in INSERT_SIZES)} only)")
+
+
+INSERT_SIZES = (M3, M2)  # the screw sizes _insert_row has an insert for: the one list of them (Joint and checks/fastener_check.py read it)
 
 
 def insert_od(size: Size) -> float:
@@ -196,8 +199,8 @@ class Joint:
         if self.kind not in JOINT_KINDS:
             raise ValueError(f"{self.name}: into = {self.into!r}: its kind must be one of {JOINT_KINDS}")
         if self.kind == "insert":
-            if self.size not in (M3, M2):
-                raise ValueError(f"{self.name}: into = {self.into!r}: no {self.size.name} insert in the table (M3 and M2 only)")
+            if self.size not in INSERT_SIZES:
+                raise ValueError(f"{self.name}: into = {self.into!r}: no {self.size.name} insert in the table ({' and '.join(s.name for s in INSERT_SIZES)} only)")
             if not self.target.isdigit() or int(self.target) not in insert_lengths(self.size):
                 raise ValueError(f"{self.name}: into = {self.into!r}: {self.size.name} insert length must be one of {insert_lengths(self.size)}")
         if self.kind in ("thread", "free") and not self.target:
