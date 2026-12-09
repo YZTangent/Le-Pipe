@@ -19,6 +19,7 @@ python sim/pick_place.py --viewer                   # watch the pick and place (
 python sim/pick_place.py                            # same, no window; prints PASS / FAIL
 python sim/pick_place.py --video out.mp4            # same, to a video (needs ffmpeg)
 python sim/showcase.py --viewer                     # every joint through its range, then all six together
+python sim/tcp_6dof.py --viewer                     # all 6 TCP DOFs about a neutral pose (just the arm)
 python sim/verify.py                                # the checks behind checks.txt
 ```
 
@@ -44,6 +45,7 @@ the collision pieces (group 3), 2 to hide the visual meshes.
 | `verify.py` -> `checks.txt` | Model against the CAD. |
 | `pick_place.py` -> `pick_place.txt` | Pick and place. Video: `renders/pick_place.mp4`. |
 | `showcase.py` -> `showcase.txt` | All six joints. Video: `renders/showcase.mp4`. |
+| `tcp_6dof.py` -> `tcp_6dof.txt` | All 6 Cartesian TCP DOFs about a neutral pose. Video: `renders/tcp_6dof.mp4`. |
 | `render_views.py` -> `renders/` | The stills. |
 | `build_model.txt`, `model_info.json` | Part list with masses and piece counts; tool centre point. |
 
@@ -118,3 +120,14 @@ It checks itself as it runs (`showcase.txt`): every joint within 1 deg of both e
 no contact with itself or the floor, worst torque 26 % of peak (J2), joints at most 0.5 deg behind
 their commands. J4 stops at +/-89.76: the gravity feed-forward is clipped at the end of the
 control range, so the servo droops a quarter of a degree there.
+
+## TCP 6-DOF demo
+
+`tcp_6dof.py` (32 s, starts and ends at one neutral pose so it loops; same options as `showcase.py`, plus `--no-marker`):
+
+- Neutral pose: `[0, 80, 75, 0, 50, 0]` deg (TCP at x 316, y 0, z 197 mm, jaws 40 mm apart).
+- Translations with orientation fixed: X +/-100 mm, Y +/-130 mm, Z +/-90 mm (orientation held within 0.18 deg).
+- Rotations with TCP pinned: Roll +/-75 deg (tool Z), Pitch +/-25 deg (world Y), Yaw +/-40 deg (world Z) (TCP held within 1.2 mm).
+- Combined 6-DOF finale: TCP pinned while the tool orbits a 20 deg cone twice and rolls +/-25 deg (all six joints swing 38 .. 91 deg; TCP held within 2.5 mm).
+
+Results in `tcp_6dof.txt`: zero contacts, worst torque 17 % of peak (J2).
