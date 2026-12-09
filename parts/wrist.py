@@ -53,7 +53,7 @@ CA_Y_POS = Y_POS + WALL_POS_T + CA_GAP  # +35.05, inner face of the bearing leg
 # Screw holes, cap-head recesses and the insert bore take their sizes from fasteners.py (owner, 2026-12-04: M3 holes 3.1, heads 5.8, insert bore 3.8).
 J5_WALL_SINK = 3.0  # J5's stator and rear-cap screws' heads are sunk this deep (flush), not F.M3.sink (3.2): 4.5 mm of wall under them; it sets how far the screws reach
 
-# --- J5 pivot: the common sleeve, links.pivot_sleeve (owner, 2026-12-09; its 8.2 mm OD, 6.7 mm and 0.4 mm lead-in were this
+# --- J5 pivot: the common sleeve, links.pivot_sleeve (owner, 2026-12-09; its 8.2 mm OD, 6.7 mm in the bearing and 0.4 mm lead-in were this
 # file's, printed and tested). It sits on the +Y wall's outside face; its collar stands where the bracket's 12 mm boss did.
 # M3 heat-set insert for the sleeve's screw, pressed into that face, in a bore right through the 7.5 mm wall.
 J5_PIVOT_INSERT_L = 5  # owner, 2026-12-07: all inserts 5 mm
@@ -90,7 +90,7 @@ def _j5_pivot_mouth(z):
 
 def _j5_pivot_seat():
     """Seat of the sleeve screw's head (J5 output frame)."""
-    return K.pivot_sleeve_seat(Y_POS + WALL_POS_T)
+    return K.pivot_sleeve_seat(_j5_pivot_mouth(0.0).position.Y)
 
 
 def _j5_rotor_seats():
@@ -187,7 +187,7 @@ def j5_bracket():
         part = part - st * F.clearance(F.M3, WALL_T - J5_WALL_SINK + 1) - st * F.counterbore(F.M3, sink=J5_WALL_SINK)
     for st in _j5_rear_seats():
         part = part - st * F.clearance(F.M3, WALL_POS_T - J5_WALL_SINK + 1) - st * F.counterbore(F.M3, sink=J5_WALL_SINK)
-    # M3 heat-set insert for the 608 inner-race clamp screw: through bore, to 1 mm past the wall's inside face
+    # M3 heat-set insert for the pivot sleeve's screw: through bore, to 1 mm past the wall's inside face
     part = part - _j5_pivot_mouth(a) * F.insert_bore(J5_PIVOT_INSERT_L, open_to=WALL_POS_T + 1)
     return part
 
@@ -233,7 +233,7 @@ def j5_spacer():
 
 def j5_pivot_sleeve():
     """The common pivot sleeve (links.pivot_sleeve) on the bracket's +Y wall, in the J5 output frame."""
-    return K.pivot_sleeve(Y_POS + WALL_POS_T)
+    return K.pivot_sleeve(_j5_pivot_mouth(0.0).position.Y)  # on the wall's outside face, over the insert's mouth
 
 
 def j5_bracket_parts() -> list:

@@ -37,7 +37,8 @@ SAME["j2_spacer"] = SAME["forearm_j3_spacer"] = "rs10p_spacer"  # links.rs10p_sp
 SAME["j1_spacer"] = SAME["forearm_roll_spacer"] = "rs00_thrust_spacer"  # links.rs00_thrust_spacer, placed at J1 and at J4
 for name in ("grip_rack_block", "grip_finger", "grip_pad", "grip_end_cover"):
     SAME[name + "_a"] = SAME[name + "_b"] = name
-# Print orientation the owner has settled: lid face (+X) up; the pivot sleeve collar down. Everything else is written as it is drawn.
+# Print orientation the owner has settled: lid face (+X) up. The pivot sleeve is written collar down (not the owner's: axis
+# vertical, head recess up, as export_wrist.py wrote J5's sleeve). Everything else is written as it is drawn.
 LID_UP = ("upper_arm_body", "upper_arm_lid", "forearm_body", "forearm_lid", "forearm_roll_end_j4")
 TURN_LID_UP = Rot(0, -90, 0)  # +X -> +Z
 # Rotor spacers: flat face on the bed, lugs / boss and nubs up (as wrist_j5_spacer in export_wrist.py; not the owner's choice).
@@ -79,6 +80,6 @@ for name in sorted(shape_of):
         f"stl/{name + '.stl':32s} ok={ok} valid={s.is_valid} solids={len(s.solids())} x{count[name]}  "
         f"{bb.size.X:6.1f} x {bb.size.Y:6.1f} x {bb.size.Z:6.1f}  {how}  bytes={os.path.getsize(path)}"
     )
-out.append(f"{len(shape_of)} STLs; the wrist's are written by export/export_wrist.py")
+out.append(f"{len(shape_of)} STLs; the wrist's, but for the pivot sleeve, are written by export/export_wrist.py")
 print("\n".join(out))
 open(os.path.join(ROOT, "exports", "export_arm.txt"), "w").write("\n".join(out) + "\n")

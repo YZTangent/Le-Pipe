@@ -32,5 +32,11 @@ for dz in (0, 2, 5, 10, 20, 30, 40, 50, 60):
     row = "  ".join(f"{n}={ov(s, Pos(0, 0, dz) * carrier):8.2f}" for n, s in fixed)
     out.append(f"dz={dz:5.1f}  {row}")
 
+sleeve = wrist.j5_pivot_sleeve()  # pressed into the carrier's 608 from inside before the carrier goes on: it travels with it
+out.append("-- the pivot sleeve, in the carrier's 608, lowered with it past bracket + motor (its collar fills the gap to the +Y wall: 0 wanted)")
+for dz in (0, 2, 5, 10, 20, 30, 40, 50, 60):
+    row = "  ".join(f"{n}={ov(s, Pos(0, 0, dz) * sleeve):8.2f}" for n, s in fixed[:2])
+    out.append(f"dz={dz:5.1f}  {row}")
+
 path = "checks/assembly_check.txt"
 open(path, "w").write("\n".join(out) + "\n")

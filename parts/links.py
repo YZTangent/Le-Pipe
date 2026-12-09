@@ -563,7 +563,7 @@ def upper_arm_parts(explode: float = 0.0) -> list:
     pivot = pivot - mouth * F.insert_bore(PIVOT_INSERT_L, open_to=mouth.position.Y - (UA_SEAT + MOTOR_CUP_DEPTH) + 1)
     for st in _ua_rear_seats():
         pivot = pivot - _cbore_y(F.M3, st)
-    sleeve = pivot_sleeve(PIVOT_IN - P.RUN_CLEAR)
+    sleeve = pivot_sleeve(_pivot_insert_mouth().position.Y)  # on the plate's outside face, over the insert's mouth
 
     # Exploded: the plates slide off their dovetails along the link; the sleeves also move out along Y.
     off2, off3 = Pos(0, 0, -explode), Pos(0, 0, explode)
@@ -591,7 +591,8 @@ def upper_arm_joints() -> list:
     for end, at in _ua_ends():
         out.append(F.Joint(name=f"ua_stator_{end}", size=F.M4, length=6, seats=tuple(at * st for st in _ua_stator_seats()), into="thread:rs10p stator_front", head_part=f"upper_arm_plate_{end}_motor"))
         out.append(F.Joint(name=f"ua_rear_{end}", size=F.M3, length=6, seats=tuple(at * st for st in _ua_rear_seats()), into="thread:rs10p stator_rear", head_part=f"upper_arm_plate_{end}_pivot"))
-        head, mouth = pivot_sleeve_seat(PIVOT_IN - P.RUN_CLEAR), _pivot_insert_mouth()
+        mouth = _pivot_insert_mouth()
+        head = pivot_sleeve_seat(mouth.position.Y)
         # Clamp screw: head sunk in the sleeve, through its collar into the plate's insert. M3x8: 3.0 mm in the insert (owner, 2026-12-09; M3x12 with its head on the sleeve's end before).
         out.append(F.Joint(name=f"ua_pivot_{end}", size=F.M3, length=8, seats=(at * head,), into=f"insert:{PIVOT_INSERT_L}", head_part=f"upper_arm_sleeve_{end}", grip=head.position.Y - mouth.position.Y))
     out.append(_lid_joint("ua_lid", "upper_arm_lid", *_ua_body_z()))
