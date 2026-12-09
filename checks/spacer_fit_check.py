@@ -7,6 +7,7 @@ pilot bore and three nubs in its dowel holes) against its own motor as the libra
 - the features (all of the spacer past the rotor's face): how many, smallest gap to the motor;
 - the rest of the spacer touches the rotor's face;
 - a 1 mm pin down each of the rotor's six tapped holes passes through the spacer without touching it or the motor.
+J1 and J4, and J2 and J3, must each be one and the same solid (one print, two off).
 J1 to J4: the motor stands where params.motor_mounts puts it with every joint at 0. J5: without its quarter turn
 (params.J5_CLOCK); the model does not turn its rotor, and the rotor is turned to where the lugs meet its pockets.
 Sleeve: size, hole and recess radii, overlap with the bracket's boss and the carrier.
@@ -53,9 +54,10 @@ CASES = (
     ("J4", part(links.forearm_roll_parts(), "forearm_roll_spacer"), link_at["fr"].inverse() * mounts["rs00_j4"], "rs00", 3, links.LUG_CLEAR),
     ("J5", wrist.j5_spacer(), Pos(0, P.J5_STATOR_Y, 0) * Rot(90, 0, 0), "rs00", 3, links.LUG_CLEAR),
 )
+in_motor = {}
 for joint, spacer, motor_at, kind, n_features, clear in CASES:
     lib, motor = motors[kind]
-    s = motor_at.inverse() * spacer  # in the motor's own frame: rotor face at z = lib.ROTOR_FACE_Z, +Z out of the motor
+    s = in_motor[joint] = motor_at.inverse() * spacer  # in the motor's own frame: rotor face at z = lib.ROTOR_FACE_Z, +Z out of the motor
     z = lib.ROTOR_FACE_Z
     bb = s.bounding_box()
     expect(s.is_valid and len(s.solids()) == 1, f"{joint} spacer: valid={s.is_valid} solids={len(s.solids())} volume {s.volume:.2f} mm3, z {bb.min.Z:.2f} .. {bb.max.Z:.2f} in the motor's frame (rotor face at {z:.2f})")
@@ -72,6 +74,14 @@ for joint, spacer, motor_at, kind, n_features, clear in CASES:
     pins = [Pos(x, y, z + 3.0) * Cylinder(1.0, 12.0) for x, y in lib.ROTOR_MOUNT_HOLES_XY]  # 3 mm into the tapped holes, out through the spacer
     worst_s, worst_m = max(ov(p, s) for p in pins), max(ov(p, motor) for p in pins)
     expect(worst_s < TOL and worst_m < TOL, f"{joint} screws: 6 pins down the rotor's tapped holes, worst overlap with the spacer {worst_s:.3f}, with the motor {worst_m:.3f} mm3")
+
+# One print for J1 and J4 (links.rs00_thrust_spacer) and one for J2 and J3 (links.rs10p_spacer): in their motors'
+# own frames the two of each pair must be the same solid.
+for a, b in (("J1", "J4"), ("J2", "J3")):
+    sa, sb = in_motor[a], in_motor[b]
+    unshared = sum(0.0 if d is None else d.volume for d in (sa - sb, sb - sa))
+    bb = sa.bounding_box()
+    expect(unshared < TOL and abs(sa.volume - sb.volume) < TOL, f"{a} and {b} spacers are one part: volume not shared {unshared:.3f} mm3; {bb.size.X:.1f} dia, {bb.size.Z:.2f} tall with its features")
 
 sleeve = wrist.j5_pivot_sleeve()
 bb = sleeve.bounding_box()

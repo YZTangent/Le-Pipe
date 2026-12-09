@@ -1207,6 +1207,33 @@ commit 60eb749.
   - Not done: nothing printed, so no clearance is tested; lugs, boss and nubs are not sized for load (the screws carry
     the torque); `renders/` and `README.md` not regenerated.
 
+- 2026-12-09, branch `spacer-locating`: three rotor spacers instead of five (owner).
+  - Found: `j2_spacer` was 5.7 mm (drawn 0.3 short, as J5's, so the screws pulled the wall in) and
+    `forearm_j3_spacer` 6.0 mm, in the same 6.0 mm gap (fork walls and elbow cheeks are both at `links.PIVOT_IN`).
+    No reason on record: the J3 one was cut loose from a hub on the old drive plate (`95d70a5`) and kept its size.
+  - J2 = J3: `links.rs10p_spacer(x)`, 34 dia x 6.0, centre boss and three nubs; no pull-in (owner). STL
+    `rs10p_spacer.stl`, two off. `j2_rotor` no longer declares a pull-in.
+  - J1 = J4: `links.rs00_thrust_spacer()`, J1's stepped shape (34 mm through the seat and the still lower washer,
+    34.9 mm in the cage and upper washer), three lugs. J4's was 34.8 straight through. 7.9 mm in the 8.0 mm stack
+    (owner: 0.1 short, `links.THRUST_SPACER_SHORT`), so the fork floor / the roll end piece lands on the thrust
+    bearing first and the six screws close the 0.1: the drawing errs to preload, not play. `j1_rotor` and
+    `roll_end_rotor` declare that 0.1. STL `rs00_thrust_spacer.stl`, two off. The steel shims once meant for J4
+    (between rotor and spacer) no longer fit as plain rings: the lugs are there.
+  - J5: its own spacer, plain 34 dia with lugs, 8.0 mm (was 7.7): no pull-in (owner). `wrist.SPACER_SHORT` is gone.
+  - Told apart by shape: stepped with lugs (J1, J4), boss and nubs (J2, J3), plain with lugs (J5).
+  - `checks/spacer_fit_check.py`: 32 ok, 0 fail; J1 and J4 share all their volume (0.000 mm3 apart), J2 and J3 too;
+    the lines of 2026-12-08 hold for all five. `checks/fastener_check.py`: 353 ok, 0 failures; in the rotor's thread
+    as drawn / tightened: `j1_rotor` 3.40 / 3.50 (limit 5.0), `roll_end_rotor` 3.20 / 3.30, `j5_rotor` 3.20 / 3.20
+    (was 3.20 / 3.50), `j2_rotor` and `elbow_j3_rotor` 4.25 / 4.25 (limit 4.8; J2 was 4.25 / 4.55).
+    `checks/j4_elbow_check.py`: 0 overlapping pairs; spacer to the J4 bearing's bore 0.05 mm (was 0.10), to the
+    housing 1.45 mm (was 1.10).
+  - Exports written again: 23 STLs from `export_arm.py` (was 25), `exports/step/arm_home.step`, `export_arm.txt`,
+    the wrist's four.
+  - Not run on this change (owner did not want the full set again): `arm.py`'s clash check and the other twelve
+    checks. `loads.txt`, `skeleton_check.txt` and the other records are those of 2026-12-08.
+  - Open: the preload at J1 and J4 pulls on the RS00's rotor along its axis; what its bearing allows was not looked
+    up, and no stiffness is sized. Only the 7.9 mm spacer is exported.
+
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
   rectangular one): J2's and J3's body-facing plugs point at the body's end wall, outside its cable opening (2026-12-02: the body's ends now stand 12.5 mm off the barrels, the plug sits in that gap);

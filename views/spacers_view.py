@@ -1,19 +1,15 @@
-"""Render helper: the five rotor spacers side by side, rotor side up (as printed): J1, J2, J3, J4, J5."""
+"""Render helper: the three different rotor spacers side by side, rotor side up (as printed): J1 = J4, J2 = J3, J5."""
 from build123d import Color, Compound, Pos, Rot
 
-from parts import links, shoulder, wrist
+from parts import links, wrist
 import lib.robstride_rs00  # noqa: F401  (makes the sandbox ship lib/)
 import lib.robstride_rs10p  # noqa: F401
 
 PITCH = 45.0
-j3 = next(s for n, s, _ in links.forearm_parts() if n == "forearm_j3_spacer")
-j4 = next(s for n, s, _ in links.forearm_roll_parts() if n == "forearm_roll_spacer")
 # (label, solid, turn that brings its rotor side to +Z): as export/export_arm.py and export/export_wrist.py
 ROW = (
-    ("j1_spacer", shoulder.j1_spacer(), Rot(180, 0, 0)),
-    ("j2_spacer", shoulder.j2_spacer(), Rot(90, 0, 0)),
-    ("forearm_j3_spacer", j3, Rot(90, 0, 0)),
-    ("forearm_roll_spacer", j4, Rot(180, 0, 0)),
+    ("rs00_thrust_spacer", links.rs00_thrust_spacer(), Rot(180, 0, 0)),  # J1 and J4
+    ("rs10p_spacer", links.rs10p_spacer(), Rot(90, 0, 0)),  # J2 and J3
     ("wrist_j5_spacer", wrist.j5_spacer(), Rot(90, 0, 0)),
 )
 parts = []

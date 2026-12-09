@@ -49,6 +49,27 @@ screws that pass through them.
 | C1 | `checks/spacer_fit_check.py` (replaces `j5_fit_check.py`, keeps its J5 sleeve lines): R1 to R5. |
 | C2 | `arm.py` and all of `checks/*.py`: R6, R7. |
 
+## Added 2026-12-09: which spacers are one part
+
+Owner, on finding the J2 and J3 discs 0.3 mm apart in thickness and the J4 and J5 ones hard to tell apart:
+
+| # | Decision |
+|---|---|
+| D5 | J2 and J3: one spacer. The fork walls and the elbow cheeks are the same 74 mm apart (`links.PIVOT_IN`), so the gap is 6.0 mm at both. 6.0 mm thick at both, no pull-in. |
+| D6 | J1 and J4: one spacer, J1's stepped shape (34 / 34.9 mm). 7.9 mm in the 8.0 mm stack: 0.1 mm short, so the part bolted on lands on the thrust bearing first and the screws close the 0.1 (errs to preload, not play). |
+| D7 | J5: its own spacer, plain 34 mm with lugs; no pull-in (8.0 mm, was 7.7). |
+
+| # | Requirement |
+|---|---|
+| R9 | `j1_spacer` and `forearm_roll_spacer` are the same solid, as are `j2_spacer` and `forearm_j3_spacer`; each pair is written as one STL (`rs00_thrust_spacer`, `rs10p_spacer`). |
+| R10 | Screw joints declare what the screws close: 0.1 mm at `j1_rotor` and `roll_end_rotor`, nothing at `j2_rotor`, `elbow_j3_rotor`, `j5_rotor`; `fastener_check` 0 failures. |
+
+Run on this change: `spacer_fit_check`, `fastener_check`, `j4_elbow_check`, the exports and a render; the owner did not
+want the full set of checks run again, so `arm.py` and the other twelve were not.
+
+Not decided: how much axial load the RS00's own bearing allows (the preload pulls on the rotor); whether to print the
+J1 / J4 spacer in other thicknesses.
+
 ## Out of scope
 
 - Strength of lugs, boss and nubs; nothing is sized for load. The screws carry the torque.

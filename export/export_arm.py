@@ -33,6 +33,8 @@ SAME = {
     "upper_arm_ring_j2": "upper_arm_ring",
     "upper_arm_ring_j3": "upper_arm_ring",
 }
+SAME["j2_spacer"] = SAME["forearm_j3_spacer"] = "rs10p_spacer"  # links.rs10p_spacer, placed at J2 and at J3
+SAME["j1_spacer"] = SAME["forearm_roll_spacer"] = "rs00_thrust_spacer"  # links.rs00_thrust_spacer, placed at J1 and at J4
 for name in ("grip_rack_block", "grip_finger", "grip_pad", "grip_end_cover"):
     SAME[name + "_a"] = SAME[name + "_b"] = name
 # Print orientation the owner has settled: lid face (+X) up. Everything else is written as it is drawn.
@@ -40,10 +42,8 @@ LID_UP = ("upper_arm_body", "upper_arm_lid", "forearm_body", "forearm_lid", "for
 TURN_LID_UP = Rot(0, -90, 0)  # +X -> +Z
 # Rotor spacers: flat face on the bed, lugs / boss and nubs up (as wrist_j5_spacer in export_wrist.py; not the owner's choice).
 ROTOR_SIDE_UP = {
-    "j1_spacer": Rot(180, 0, 0),  # lugs are drawn on -Z
-    "forearm_roll_spacer": Rot(180, 0, 0),
-    "j2_spacer": Rot(90, 0, 0),  # boss and nubs are drawn on +Y
-    "forearm_j3_spacer": Rot(90, 0, 0),
+    "rs00_thrust_spacer": Rot(180, 0, 0),  # lugs are drawn on -Z
+    "rs10p_spacer": Rot(90, 0, 0),  # boss and nubs are drawn on +Y
 }
 
 out = []

@@ -50,7 +50,6 @@ CA_GAP = P.RUN_CLEAR
 J6_SEAT_R = 23.0  # EL05 body radius (46 mm OD)
 CA_Y_NEG = Y_NEG - WALL_T - CA_GAP  # -34.05, inner face of the drive leg
 CA_Y_POS = Y_POS + WALL_POS_T + CA_GAP  # +35.05, inner face of the bearing leg
-SPACER_SHORT = 0.3  # the screws pull the drive leg in by this much
 # Screw holes, cap-head recesses and the insert bore take their sizes from fasteners.py (owner, 2026-12-04: M3 holes 3.1, heads 5.8, insert bore 3.8).
 J5_WALL_SINK = 3.0  # J5's stator and rear-cap screws' heads are sunk this deep (flush), not F.M3.sink (3.2): 4.5 mm of wall under them; it sets how far the screws reach
 
@@ -229,7 +228,7 @@ def j5_spacer():
     the disc is centred and clocked before the screws go in. It fits in 3 of the 6 screw positions.
     """
     y_rotor = Y_NEG - P.RS00_ROTOR_H
-    y_end = CA_Y_NEG + SPACER_SHORT
+    y_end = CA_Y_NEG  # fills the gap to the drive leg (owner, 2026-12-09: no pull-in; it was drawn 0.3 short)
     part = K._cyl_y(17.0, y_rotor, y_end, 0, 0)
     part = K.rs00_rotor_lugs(part, Pos(0, y_rotor, 0) * Rot(90, 0, 0))  # motor +Z -> -Y: its X and Y are this frame's X and Z
     for st in _j5_rotor_seats():
@@ -280,7 +279,7 @@ def j6_carrier_joints() -> list:
     """Every screw of j6_carrier_parts(), in its frame. The sleeve's screw goes into the insert in the bracket's boss."""
     head, mouth = _j5_pivot_seat(), _j5_pivot_mouth(0.0)
     return [
-        F.Joint(name="j5_rotor", size=F.M3, length=16, seats=tuple(_j5_rotor_seats()), into="thread:rs00 rotor", head_part="wrist_j6_carrier", pull_in=SPACER_SHORT),  # j5_spacer is drawn SPACER_SHORT short of the leg
+        F.Joint(name="j5_rotor", size=F.M3, length=16, seats=tuple(_j5_rotor_seats()), into="thread:rs00 rotor", head_part="wrist_j6_carrier"),  # j5_spacer fills the gap: nothing for the screws to close (owner, 2026-12-09)
         F.Joint(name="j5_pivot", size=F.M3, length=8, seats=(head,), into=f"insert:{J5_PIVOT_INSERT_L}", head_part="wrist_j5_pivot_sleeve", grip=head.position.Y - mouth.position.Y),
         F.Joint(name="j6_rear", size=F.M3, length=8, seats=tuple(_j6_rear_seats()), into="thread:el05 stator_rear", head_part="wrist_j6_carrier"),
     ]

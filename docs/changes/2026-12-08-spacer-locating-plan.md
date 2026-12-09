@@ -43,3 +43,12 @@ project's top folder with `PYTHONPATH=.`.
       sweeps J3 with its own uncut RS10P (nubs read as a 38.8 mm3 overlap); it now takes `arm._rs10p_dowel_ring()`.
 - [x] 9. Run `export/export_arm.py` and `export/export_wrist.py`; `views/spacers_view.py` (new) for a look at the five.
 - [x] 10. `DESIGN_NOTES.md` entry; commit.
+
+## Added 2026-12-09 (requirement D5 to D7)
+
+- [x] 11. `links.rs10p_spacer(x)`: J2 and J3 place it; 6.0 mm; `j2_rotor` loses its pull-in.
+- [x] 12. `links.rs00_thrust_spacer()`: J1 and J4 place it; 7.9 mm; `j1_rotor` and `roll_end_rotor` declare 0.1 pull-in.
+- [x] 13. `wrist.j5_spacer` 8.0 mm; `j5_rotor` loses its pull-in; `SPACER_SHORT` goes.
+- [x] 14. `checks/spacer_fit_check.py`: each pair is one solid. `export/export_arm.py`: one STL per pair.
+- [x] 15. Run `spacer_fit_check`, `fastener_check`, `j4_elbow_check`; exports; render. `arm.py` and the other twelve checks
+      were not run on this change (owner).
