@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A 6-DOF TCP motion of just the arm about a neutral pose in MuJoCo.
+"""A 6-DOF TCP motion of just the arm about a neutral pose in MuJoCo, using quintic splines.
 
     python sim/tcp_6dof.py                     no window; prints the result (exit code 1 if it failed)
     python sim/tcp_6dof.py --viewer            interactive window, real time (add --loop to repeat)
@@ -15,8 +15,9 @@ jaws 40 mm apart so roll and yaw show clearly), so the animation loops cleanly:
   6. TCP yaw            (+/-40 deg about world Z, position fixed)
   7. Combined 6-DOF     (position fixed at the neutral TCP while the tool orbits a 20 deg cone and rolls +/-25 deg)
 
-Checked while it runs: zero contacts of the arm with itself or the floor, no motor above 90 % of peak
-torque, TCP position/orientation errors stay tight on every DOF, and all six joints move in the finale.
+Every segment is fitted in joint space with a clamped C^4 quintic B-spline (zero velocity and zero
+acceleration at both ends) and evaluated analytically for both q(t) and qd(t), so the servos track
+without discrete-waypoint kinks or velocity-feedforward spikes.
 """
 
 import argparse
@@ -27,13 +28,14 @@ import time
 
 import mujoco
 import numpy as np
+from scipy.interpolate import make_interp_spline
 from scipy.spatial.transform import Rotation
 
 SIM = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, SIM)
 
 from conventions import MM, pinion_turn  # noqa: E402
-from pick_place import DEG, Arm, Video, along, blend  # noqa: E402
+from pick_place import DEG, Arm, Video, blend  # noqa: E402
 
 # Neutral pose: arm upright and balanced, TCP ~200 mm above the floor, J5 = 50 deg cleanly away
 # from both the J5 = 0 wrist singularity and the +90 deg limit.
@@ -45,94 +47,121 @@ TX_AMP, TY_AMP, TZ_AMP = 0.10, 0.13, 0.09  # m
 ROLL_AMP, PITCH_AMP, YAW_AMP = 75.0 * DEG, 25.0 * DEG, 40.0 * DEG
 CONE_AMP, CONE_ROLL_AMP = 20.0 * DEG, 25.0 * DEG
 
-POS_TOL = 0.003  # m: max allowed TCP position error (translation off-axis or pinned-rotation drift)
+POS_TOL = 0.003  # m: max allowed TCP position error (pinned-rotation drift)
 ROT_TOL = 2.0 * DEG  # rad: max allowed TCP orientation error during pure translation
 
 
-def _sym_profile(amp, n=24):
-    """0 -> +amp -> -amp -> 0 using smooth cosine steps."""
-    # Sinusoidal parameter s in [0, 1] -> sin(2*pi*s) hits +1 at 0.25, -1 at 0.75, 0 at 0 and 1,
-    # with zero velocity at the turnarounds and continuous derivatives.
-    u = np.linspace(0.0, 1.0, 4 * n + 1)
-    return amp * np.sin(2.0 * math.pi * u)
+def _quintic_sym(amp, seconds, n=96):
+    """Smooth 0 -> +amp -> -amp -> 0 profile over [0, seconds], composed of three minimum-jerk
+    quintic segments (zero velocity & acceleration at 0, +amp, -amp, and 0)."""
+    # Segment durations: 1/4 out to +amp, 1/2 across to -amp, 1/4 back to 0 (equal peak speed)
+    ts = np.linspace(0.0, seconds, n + 1)
+    u = ts / seconds
+    vals = np.empty_like(u)
+    for i, s in enumerate(u):
+        if s <= 0.25:
+            vals[i] = amp * blend(s / 0.25)
+        elif s <= 0.75:
+            vals[i] = amp * (1.0 - 2.0 * blend((s - 0.25) / 0.5))
+        else:
+            vals[i] = amp * (-1.0 + blend((s - 0.75) / 0.25))
+    return ts, vals
 
 
-def _solve_path(arm, q0, poses):
-    """Solve continuous IK along [(pos, rot), ...] starting from q0."""
+def _fit_quintic_spline(arm, q0, ts, poses):
+    """Solve continuous IK along [(pos, rot), ...] and fit a clamped quintic B-spline (k=5)
+    with zero velocity and zero acceleration at both endpoints."""
     q = q0.copy()
     qs = [q.copy()]
     for pos, rot in poses[1:]:
         q = arm.ik(pos, rot, q)
         qs.append(q.copy())
-    jump = np.abs(np.diff(np.array(qs), axis=0)).max()
+    qs = np.array(qs)
+    jump = np.abs(np.diff(qs, axis=0)).max()
     if jump > 10.0 * DEG:
         raise RuntimeError(f"IK jumped {jump / DEG:.1f} deg between neighbouring way points")
-    return qs
+    z = np.zeros(6)
+    spl = make_interp_spline(ts, qs, k=5, bc_type=([(1, z), (2, z)], [(1, z), (2, z)]))
+    return spl, spl.derivative(1)
 
 
 def plan(arm):
-    """Return list of (label, seconds, joint_points, kind, target_poses, pin_marker).
-
-    kind:
-      'hold'  : stationary at neutral
-      'trans' : pure translation (target_poses = [(p, r0), ...], check orientation stays r0 and pos matches)
-      'rot'   : pure rotation about p0 (check pos stays at p0 and rot matches)
-      'cone'  : combined 6-DOF cone + roll about p0 (check pos stays at p0 and all 6 joints swing)
-    """
+    """Return (p0, r0, steps) where each step is (label, seconds, spl, dspl, kind, pin_marker)."""
     p0, r0 = arm.fk(NEUTRAL)
     steps = []
 
-    def add_sym(label, seconds, kind, fn, amp, n=24, pin=False):
-        vals = _sym_profile(amp, n)
-        poses = [fn(v) for v in vals]
-        qs = _solve_path(arm, NEUTRAL, poses)
-        steps.append((label, seconds, qs, kind, poses, pin))
+    def add_hold(label, seconds):
+        steps.append((label, seconds, None, None, "hold", False))
 
-    steps.append(("neutral TCP pose", 1.0, [NEUTRAL.copy()], "hold", [(p0, r0)], False))
+    def add_sym(label, seconds, kind, fn, amp, pin=False):
+        ts, vals = _quintic_sym(amp, seconds, n=96)
+        poses = [fn(v) for v in vals]
+        spl, dspl = _fit_quintic_spline(arm, NEUTRAL, ts, poses)
+        steps.append((label, seconds, spl, dspl, kind, pin))
+
+    add_hold("neutral TCP pose", 1.0)
 
     add_sym(
         f"1/6  TCP X translation  (+/-{TX_AMP * 1e3:.0f} mm, orientation fixed)",
-        3.6, "trans", lambda v: (p0 + np.array([v, 0.0, 0.0]), r0), TX_AMP, pin=False,
+        4.4, "trans", lambda v: (p0 + np.array([v, 0.0, 0.0]), r0), TX_AMP, pin=False,
     )
     add_sym(
         f"2/6  TCP Y translation  (+/-{TY_AMP * 1e3:.0f} mm, orientation fixed)",
-        3.8, "trans", lambda v: (p0 + np.array([0.0, v, 0.0]), r0), TY_AMP, pin=False,
+        4.6, "trans", lambda v: (p0 + np.array([0.0, v, 0.0]), r0), TY_AMP, pin=False,
     )
     add_sym(
         f"3/6  TCP Z translation  (+/-{TZ_AMP * 1e3:.0f} mm, orientation fixed)",
-        3.6, "trans", lambda v: (p0 + np.array([0.0, 0.0, v]), r0), TZ_AMP, pin=False,
+        4.4, "trans", lambda v: (p0 + np.array([0.0, 0.0, v]), r0), TZ_AMP, pin=False,
     )
     add_sym(
         f"4/6  TCP roll  (+/-{ROLL_AMP / DEG:.0f} deg, position fixed)",
-        3.2, "rot", lambda v: (p0, r0 @ Rotation.from_euler("z", v).as_matrix()), ROLL_AMP, pin=True,
+        5.0, "rot", lambda v: (p0, r0 @ Rotation.from_euler("z", v).as_matrix()), ROLL_AMP, pin=True,
     )
     add_sym(
         f"5/6  TCP pitch  (+/-{PITCH_AMP / DEG:.0f} deg, position fixed)",
-        3.6, "rot", lambda v: (p0, Rotation.from_euler("y", v).as_matrix() @ r0), PITCH_AMP, pin=True,
+        4.6, "rot", lambda v: (p0, Rotation.from_euler("y", v).as_matrix() @ r0), PITCH_AMP, pin=True,
     )
     add_sym(
         f"6/6  TCP yaw  (+/-{YAW_AMP / DEG:.0f} deg, position fixed)",
-        3.8, "rot", lambda v: (p0, Rotation.from_euler("z", v).as_matrix() @ r0), YAW_AMP, pin=True,
+        5.4, "rot", lambda v: (p0, Rotation.from_euler("z", v).as_matrix() @ r0), YAW_AMP, pin=True,
     )
 
-    # Combined 6-DOF finale: ramp out to cone edge, orbit twice while rolling +/-CONE_ROLL_AMP, ramp back to neutral
+    # Combined 6-DOF finale: smooth quintic envelope for cone tilt + steady phase with quintic ease-in/out
+    cone_s = 11.0
+    ts = np.linspace(0.0, cone_s, 401)
+    ramp = 1.8  # s to ramp tilt and phase speed smoothly from/to rest
+    # Quintic-eased linear phase: integral of smoothstep(0->1->0) gives C^2 phase with constant cruise speed
+    def ease_linear(t, total, edge):
+        # Smooth velocity profile v(t) in [0, 1]: blend(t/edge) on [0, edge], 1 on [edge, total-edge], blend((total-t)/edge) on [total-edge, total]
+        # Integral of blend(u) = 2.5*u^4 - 3*u^5 + u^6 (equals 0.5 at u=1)
+        def iblend(u):
+            return u**4 * (2.5 - 3.0 * u + u * u)
+        area = total - edge  # total integral: 0.5*edge + (total - 2*edge) + 0.5*edge
+        if t < edge:
+            return edge * iblend(t / edge) / area
+        if t <= total - edge:
+            return (0.5 * edge + (t - edge)) / area
+        return (area - edge * iblend((total - t) / edge)) / area
+
     cone_poses = []
-    for f in np.linspace(0.0, 1.0, 19):
-        ang = blend(f) * CONE_AMP
-        cone_poses.append((p0, r0 @ Rotation.from_rotvec(ang * np.array([1.0, 0.0, 0.0])).as_matrix()))
-    for ph in np.linspace(0.0, 4.0 * math.pi, 361)[1:]:
-        tilt = Rotation.from_rotvec(CONE_AMP * np.array([math.cos(ph), math.sin(ph), 0.0])).as_matrix()
-        roll = Rotation.from_euler("z", CONE_ROLL_AMP * math.sin(ph)).as_matrix()
+    for t in ts:
+        if t < ramp:
+            env = blend(t / ramp)
+        elif t > cone_s - ramp:
+            env = blend((cone_s - t) / ramp)
+        else:
+            env = 1.0
+        ph = 4.0 * math.pi * ease_linear(t, cone_s, ramp)
+        ang = env * CONE_AMP
+        tilt = Rotation.from_rotvec(ang * np.array([math.cos(ph), math.sin(ph), 0.0])).as_matrix()
+        roll = Rotation.from_euler("z", env * CONE_ROLL_AMP * math.sin(ph)).as_matrix()
         cone_poses.append((p0, r0 @ tilt @ roll))
-    for f in np.linspace(0.0, 1.0, 19)[1:]:
-        ang = (1.0 - blend(f)) * CONE_AMP
-        cone_poses.append((p0, r0 @ Rotation.from_rotvec(ang * np.array([1.0, 0.0, 0.0])).as_matrix()))
-    cone_qs = _solve_path(arm, NEUTRAL, cone_poses)
+    spl, dspl = _fit_quintic_spline(arm, NEUTRAL, ts, cone_poses)
     steps.append((
         f"all 6 DOF: TCP pinned, {CONE_AMP / DEG:.0f} deg cone + roll",
-        8.5, cone_qs, "cone", cone_poses, True,
+        cone_s, spl, dspl, "cone", True,
     ))
-    steps.append(("neutral TCP pose", 1.0, [NEUTRAL.copy()], "hold", [(p0, r0)], False))
+    add_hold("neutral TCP pose", 1.0)
     return p0, r0, steps
 
 
@@ -157,7 +186,7 @@ def run(model, data, arm, p0, r0, steps, on_step=None, log=print, video=None, sh
     dt = model.opt.timestep
     limit = model.actuator_forcerange[arm.act, 1]
     rec = dict(share=np.zeros(6), lag=np.zeros(6), hits=set(), parts=[])
-    for label, seconds, points, kind, poses, pin in steps:
+    for label, seconds, spl, dspl, kind, pin in steps:
         n = int(round(seconds / dt))
         if video is not None:
             video.label = label
@@ -168,17 +197,14 @@ def run(model, data, arm, p0, r0, steps, on_step=None, log=print, video=None, sh
                 video.markers = []
         part = dict(label=label, kind=kind, lo=np.full(6, np.inf), hi=np.full(6, -np.inf),
                     max_pos_err=0.0, max_rot_err=0.0)
-        last = points[0]
         for k in range(n):
-            u = (k + 1) / n
+            t = (k + 1) * dt
             if kind == "hold":
-                want = points[0]
+                want, want_d = NEUTRAL, np.zeros(6)
             else:
-                # Smoothly ease velocity at the start and end of each segment
-                u_s = blend(u) if kind in ("trans", "rot") else u
-                want = along(points, u_s)
-            arm.command(want, JAW_OPEN, (want - last) / dt)
-            last = want
+                t_c = min(seconds, t)
+                want, want_d = spl(t_c), dspl(t_c)
+            arm.command(want, JAW_OPEN, want_d)
             mujoco.mj_step(model, data)
             q = data.qpos[arm.qadr]
             part["lo"], part["hi"] = np.minimum(part["lo"], q), np.maximum(part["hi"], q)
@@ -262,7 +288,7 @@ def main():
 
     model, data, arm = setup()
     p0, r0, steps = plan(arm)
-    log(f"tcp_6dof: neutral pose {np.round(NEUTRAL / DEG, 1).tolist()} deg -> TCP at x {p0[0] * 1e3:.1f}, y {p0[1] * 1e3:.1f}, z {p0[2] * 1e3:.1f} mm; jaws {JAW_OPEN * 2e3:.0f} mm apart")
+    log(f"tcp_6dof: neutral pose {np.round(NEUTRAL / DEG, 1).tolist()} deg -> TCP at x {p0[0] * 1e3:.1f}, y {p0[1] * 1e3:.1f}, z {p0[2] * 1e3:.1f} mm; jaws {JAW_OPEN * 2e3:.0f} mm apart (quintic splines)")
 
     if args.viewer:
         from mujoco import viewer as mj_viewer  # here, not at the top: it needs a display

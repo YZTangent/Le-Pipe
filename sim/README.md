@@ -123,11 +123,11 @@ control range, so the servo droops a quarter of a degree there.
 
 ## TCP 6-DOF demo
 
-`tcp_6dof.py` (32 s, starts and ends at one neutral pose so it loops; same options as `showcase.py`, plus `--no-marker`):
+`tcp_6dof.py` (41 s, clamped quintic B-splines with analytical `q(t)`/`qd(t)`, starts and ends at one neutral pose so it loops; same options as `showcase.py`, plus `--no-marker`):
 
 - Neutral pose: `[0, 80, 75, 0, 50, 0]` deg (TCP at x 316, y 0, z 197 mm, jaws 40 mm apart).
-- Translations with orientation fixed: X +/-100 mm, Y +/-130 mm, Z +/-90 mm (orientation held within 0.18 deg).
-- Rotations with TCP pinned: Roll +/-75 deg (tool Z), Pitch +/-25 deg (world Y), Yaw +/-40 deg (world Z) (TCP held within 1.2 mm).
-- Combined 6-DOF finale: TCP pinned while the tool orbits a 20 deg cone twice and rolls +/-25 deg (all six joints swing 38 .. 91 deg; TCP held within 2.5 mm).
+- Translations with orientation fixed: X +/-100 mm, Y +/-130 mm, Z +/-90 mm (orientation held within 0.10 deg).
+- Rotations with TCP pinned: Roll +/-75 deg (tool Z), Pitch +/-25 deg (world Y), Yaw +/-40 deg (world Z) (TCP held within 0.32 mm).
+- Combined 6-DOF finale: TCP pinned while the tool orbits a 20 deg cone twice and rolls +/-25 deg (all six joints swing 38 .. 91 deg; TCP held within 0.40 mm).
 
-Results in `tcp_6dof.txt`: zero contacts, worst torque 17 % of peak (J2).
+Results in `tcp_6dof.txt`: zero contacts, worst torque 12 % of peak (J2).

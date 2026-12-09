@@ -1162,10 +1162,11 @@ commit 60eb749.
     Both videos, the stills and the viewer screenshot redone.
 - 2026-12-09, TCP 6-DOF animation (branch mujoco-sim; docs/changes/2026-12-09-tcp-6dof-requirement.md). Owner:
   "an animtion of JUST the arm showing off its 6 dof using the tcp at a fairly neutral pose". `sim/tcp_6dof.py` on
-  `sim/scene.xml` (32.1 s, loops at neutral `[0, 80, 75, 0, 50, 0]` deg, TCP x 316 y 0 z 197 mm, jaws 40 mm apart):
-  Tx +/-100, Ty +/-130, Tz +/-90 mm (orientation held <= 0.18 deg), Roll +/-75, Pitch +/-25, Yaw +/-40 deg (TCP
-  pinned <= 1.2 mm), then 20 deg cone + +/-25 deg roll with TCP pinned (all six joints swing 38 .. 91 deg, TCP
-  within 2.5 mm). sim/tcp_6dof.txt: all checks pass, zero contacts, worst torque 17 % of peak. Video
+  `sim/scene.xml` (41.4 s, clamped C^4 quintic B-splines with analytical q/qd, loops at neutral `[0, 80, 75, 0, 50, 0]`
+  deg, TCP x 316 y 0 z 197 mm, jaws 40 mm apart): Tx +/-100, Ty +/-130, Tz +/-90 mm (orientation held <= 0.10 deg),
+  Roll +/-75, Pitch +/-25, Yaw +/-40 deg (TCP pinned <= 0.32 mm), then 20 deg cone + +/-25 deg roll with TCP pinned
+  (all six joints swing 38 .. 91 deg, TCP within 0.40 mm). sim/tcp_6dof.txt: all checks pass, zero contacts, worst
+  torque 12 % of peak. Video
   sim/renders/tcp_6dof.mp4. Model unchanged; J5 = 50 deg chosen to stay clear of the J5 = 0 wrist singularity and
   leave room for symmetric pitch/cone.
 
