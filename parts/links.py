@@ -17,7 +17,7 @@ counterbore; no countersunk screws (owner, 2026-11-24).
 
 import math
 
-from build123d import Axis, Box, Circle, Cylinder, Edge, Kind, Location, Plane, Polygon, Pos, Rectangle, RectangleRounded, RegularPolygon, Rot, Solid, Wire, chamfer, extrude, fillet, offset
+from build123d import Axis, Box, Circle, Cone, Cylinder, Edge, Kind, Location, Plane, Polygon, Pos, Rectangle, RectangleRounded, RegularPolygon, Rot, Solid, Wire, chamfer, extrude, fillet, offset
 
 import fasteners as F
 import params as P
@@ -111,26 +111,28 @@ PIVOT_IN = UA_SEAT + UA_PLATE_T + P.RUN_CLEAR  # 37.0, inner face of whatever st
 
 # --- Off-side pivot at J2 and J3 (owner, 2026-11-21: same as the J5 coupling). A 608 bearing
 # (8 x 22 x 7) sits in the straddling part, pressed in from inside against a lip. A sleeve with a collar
-# goes into its inner ring from inside, before the arm drops in; one M3 screw from outside holds it on the
-# upper arm's off-side plate. Owner, 2026-12-07: no washer under the head; nothing clamps the inner ring
+# goes into its inner ring from inside, before the arm drops in; one M3x8 from outside, its head sunk in the sleeve's end,
+# holds it on the upper arm's off-side plate. Owner, 2026-12-07: no washer under the head; nothing clamps the inner ring
 # from outside: the 608 is held by its outer ring's press fit against the lip, and by the sleeve's collar inside.
 B608_BORE_R = 11.1  # pocket for the 22 mm outer ring
 B608_LIP_R = 9.0  # opening left by the 0.9 mm lip
 B608_W = 7.1
-PIVOT_BOSS_R = 6.0  # 12 mm collar on the sleeve, against the inner ring
+PIVOT_COLLAR_R = 6.0  # 12 mm collar on the sleeve, against the inner ring
 # Owner, 2026-11-26: the pivot plate's outside face stays flat so it prints face down (2026-12-08: flat inside the
 # 2 mm chamfer round its outline, as the motor plate's); the 1.5 mm stand-off to
 # the 608's inner ring is not on the plate. Owner, 2026-12-08: it is a collar on the sleeve (a loose 12 mm ring
 # before, 2026-11-26 to 12-08; no recess for it in the plate since 2026-12-06). The collar cannot pass the 608's
 # 8 mm bore, so the sleeve goes into the bearing from inside and the arm drops in past it: the collar fills the
-# whole P.RUN_CLEAR between the plate and the part that straddles it.
+# whole P.RUN_CLEAR between the plate and the part that straddles it. Owner, 2026-12-09: the same sleeve at J5, whose
+# bracket loses its boss; the sleeve takes J5's printed and tested measurements.
 MOTOR_PLATE_CHAMFER = 2.0  # owner, 2026-11-26: 2 mm x 45 deg round the motor plates' outside face; 2026-12-08: the pivot plates' too
-PIVOT_SLEEVE_R = 3.95  # 8 mm sleeve in the inner ring
+PIVOT_SLEEVE_R = 4.1  # 8.2 mm OD (owner; printed and tested at J5): press fit in the 608's 8.0 bore (7.9, a slip fit, until 2026-12-09)
 # RS10P rotor screws at J2 (turret fork's wall) and J3 (elbow housing's cheek): 6 x M4x16 through an 8 mm wall and the spacer.
 # 2026-12-06: heads sunk 2.2 (was F.M4.sink, 4.2, with M4x12 that reached 2.25 mm of thread): 5.8 mm of wall under the head,
 # stack 11.75, 4.25 mm in thread (limit 4.8). The 4 mm heads stand 1.8 mm proud of the wall's outside face. Not the owner's figure.
 RS10P_ROTOR_HEAD_SINK = 2.2
-PIVOT_SLEEVE_OUT = 6.7  # the sleeve's outer end, from PIVOT_IN: the clamp screw's head bears on it
+PIVOT_SLEEVE_OUT = 6.7  # the pin's free end, from the collar: 0.3 short of the bearing's outer face
+PIVOT_LEAD_IN = 0.4  # 45 deg, on the pin's free end: the end that enters the bearing
 # M3 heat-set insert for the clamp screw, pressed in from the plate's outside face, in a bore right through the plate
 # (as before 2026-12-04, now 3.8 mm). 5.95 mm of plate from there to the motor cup's floor (5.35 under the ring's recess,
 # gone 2026-12-06): 5 mm is the longest insert that is no longer.
@@ -479,25 +481,34 @@ def _far_end(length):
     return Pos(0, 0, length) * Rot(0, 180, 0)
 
 
-def _pivot_seat(x=0.0, z=0.0):
-    """Seat of the clamp screw's head on the sleeve's outer end (no washer: owner, 2026-12-07)."""
-    return _seat_y(x, PIVOT_IN + PIVOT_SLEEVE_OUT, z, 1)
-
-
 def _pivot_insert_mouth():
     """Mouth of the clamp screw's insert in a pivot plate: its outside face, under the sleeve's collar."""
     return _seat_y(0.0, UA_SEAT + UA_PLATE_T, 0.0, 1)
 
 
-def pivot_sleeve(x=0.0, z=0.0):
-    """One part: a 12 mm collar between the pivot plate and a 608's inner ring, and an 8 mm pin in that ring.
+def pivot_sleeve_seat(y0, x=0.0, z=0.0):
+    """Seat of the clamp screw's head in a pivot sleeve that sits on a flat face at y = y0.
 
-    Goes into the bearing from inside before the arm drops in (the collar cannot pass the bore); an M3 screw from
-    outside, head on the pin's outer end (no washer), holds it on the plate.
+    Sunk F.M3.sink below the pin's free end: 5.0 mm of sleeve under the head, so an M3x8 has 3.0 mm in the insert
+    whose mouth is in that face (owner, 2026-12-09). No washer (owner, 2026-12-07).
     """
-    y0 = UA_SEAT + UA_PLATE_T  # the plate's outside face
-    part = _cyl_y(PIVOT_BOSS_R, y0, PIVOT_IN, x, z) + _cyl_y(PIVOT_SLEEVE_R, PIVOT_IN, _pivot_seat(x, z).position.Y, x, z)
-    return part - _cyl_y(F.M3.clear_d / 2, y0 - 1, PIVOT_IN + 8, x, z)
+    return _seat_y(x, y0 + P.RUN_CLEAR + PIVOT_SLEEVE_OUT - F.M3.sink, z, 1)
+
+
+def pivot_sleeve(y0, x=0.0, z=0.0):
+    """The pivot sleeve of J2, J3 and J5, one part: a 12 mm collar and an 8.2 mm pin, drawn toward +Y from the flat face at y = y0 it sits on.
+
+    The collar fills P.RUN_CLEAR between that face and a 608's inner ring; the pin is a press fit in the ring.
+    It goes into the bearing from inside before the two halves of the joint come together (the collar cannot pass
+    the bore); an M3x8 from outside, head sunk in the pin's end, holds it on the face.
+    """
+    y1 = y0 + P.RUN_CLEAR  # collar's far face = the inner ring's near face
+    y2 = y1 + PIVOT_SLEEVE_OUT  # the pin's free end
+    c = PIVOT_LEAD_IN
+    part = _cyl_y(PIVOT_COLLAR_R, y0, y1, x, z) + _cyl_y(PIVOT_SLEEVE_R, y1, y2 - c, x, z)
+    part = part + Pos(x, y2 - c / 2, z) * Rot(90, 0, 0) * Cone(PIVOT_SLEEVE_R - c, PIVOT_SLEEVE_R, c)  # lead-in, narrow at the free end
+    st = pivot_sleeve_seat(y0, x, z)  # through the sleeve to 1 mm past the collar's face, head recess to 1 mm past the free end
+    return part - st * F.clearance(F.M3, st.position.Y - y0 + 1) - st * F.counterbore(F.M3)
 
 
 def b608_seat(part, x=0.0, z=0.0, y_out=None):
@@ -552,7 +563,7 @@ def upper_arm_parts(explode: float = 0.0) -> list:
     pivot = pivot - mouth * F.insert_bore(PIVOT_INSERT_L, open_to=mouth.position.Y - (UA_SEAT + MOTOR_CUP_DEPTH) + 1)
     for st in _ua_rear_seats():
         pivot = pivot - _cbore_y(F.M3, st)
-    sleeve = pivot_sleeve()
+    sleeve = pivot_sleeve(PIVOT_IN - P.RUN_CLEAR)
 
     # Exploded: the plates slide off their dovetails along the link; the sleeves also move out along Y.
     off2, off3 = Pos(0, 0, -explode), Pos(0, 0, explode)
@@ -580,9 +591,9 @@ def upper_arm_joints() -> list:
     for end, at in _ua_ends():
         out.append(F.Joint(name=f"ua_stator_{end}", size=F.M4, length=6, seats=tuple(at * st for st in _ua_stator_seats()), into="thread:rs10p stator_front", head_part=f"upper_arm_plate_{end}_motor"))
         out.append(F.Joint(name=f"ua_rear_{end}", size=F.M3, length=6, seats=tuple(at * st for st in _ua_rear_seats()), into="thread:rs10p stator_rear", head_part=f"upper_arm_plate_{end}_pivot"))
-        head, mouth = _pivot_seat(), _pivot_insert_mouth()
-        # Clamp screw: through the sleeve and its collar into the plate's insert. M3x12 is the longest allowed length that stays clear of the motor.
-        out.append(F.Joint(name=f"ua_pivot_{end}", size=F.M3, length=12, seats=(at * head,), into=f"insert:{PIVOT_INSERT_L}", head_part=f"upper_arm_sleeve_{end}", grip=head.position.Y - mouth.position.Y))
+        head, mouth = pivot_sleeve_seat(PIVOT_IN - P.RUN_CLEAR), _pivot_insert_mouth()
+        # Clamp screw: head sunk in the sleeve, through its collar into the plate's insert. M3x8: 3.0 mm in the insert (owner, 2026-12-09; M3x12 with its head on the sleeve's end before).
+        out.append(F.Joint(name=f"ua_pivot_{end}", size=F.M3, length=8, seats=(at * head,), into=f"insert:{PIVOT_INSERT_L}", head_part=f"upper_arm_sleeve_{end}", grip=head.position.Y - mouth.position.Y))
     out.append(_lid_joint("ua_lid", "upper_arm_lid", *_ua_body_z()))
     return out
 

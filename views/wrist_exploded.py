@@ -12,7 +12,7 @@ offsets = {
     "wrist_j5_bracket": Pos(0, 0, -45),
     "wrist_j6_carrier": Pos(0, 0, 52),
     "wrist_j5_spacer": Pos(0, -35, 0),
-    "wrist_j5_pivot_sleeve": Pos(0, 62, 0),
+    "wrist_j5_pivot_sleeve": Pos(0, 10, 0),  # between the bracket's wall and the 608 it goes into from inside
 }
 
 parts = []

@@ -501,7 +501,6 @@ ALLOWED_NAMES = {  # (file, name): why it may stay
     ("parts/gripper.py", "NUT_W"): "the nut slot's width: reads F.M3.nut_pocket_af",
     ("parts/gripper.py", "NUT_T"): "the nut slot's thickness, 2.7 for a 2.4 nut: a slot, not the table's pocket",
     ("parts/gripper.py", "NUT_HALF_H"): "the nut slot's half height: the nut rests on its lower corner",
-    ("parts/wrist.py", "SLEEVE_HEAD_H"): "depth of the head recess in the J5 pivot sleeve, 3.0: sets the screw's reach",
 }
 ASSIGN = re.compile(r"^\s*((?:[A-Z][A-Z0-9_]*\s*,\s*)*[A-Z][A-Z0-9_]*)\s*=(?!=)")
 NUMBER = r"(\d+(?:\.\d+)?)"
