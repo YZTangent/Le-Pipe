@@ -1169,6 +1169,7 @@ commit 60eb749.
   - Not done: `renders/` and `README.md` (the whole-arm renders already predate the fastener and J2-stop work);
     `export/export_wrist.py` not rerun (no wrist part changed). Not checked: the chamfer's first layers when the plate
     is printed outside face down (45 deg, as the motor plate's).
+
 - 2026-12-08, branch `spacer-locating` (base `main` `4da116b`): locating features on the J1 to J4 rotor spacers
   (owner: as the J5 spacer; requirement `docs/changes/2026-12-08-spacer-locating-requirement.md`).
   - J1 (`j1_spacer`) and J4 (`forearm_roll_spacer`), RS00: the J5 spacer's three lugs (pocket outline 0.2 mm smaller
@@ -1233,6 +1234,12 @@ commit 60eb749.
     checks. `loads.txt`, `skeleton_check.txt` and the other records are those of 2026-12-08.
   - Open: the preload at J1 and J4 pulls on the RS00's rotor along its axis; what its bearing allows was not looked
     up, and no stiffness is sized. Only the 7.9 mm spacer is exported.
+  - Same day, rebased onto `main` `8d755db` (upper-arm pivot plates chamfered; backup branch
+    `backup/spacer-locating-pre-rebase`). Conflicts: this file (both entries kept) and three written files, which
+    were written again on the rebased tree: `checks/loads.txt` (moving mass 3162 g; J2 in 'reach' 8.71 N.m
+    unloaded, payload 0.81 kg), `exports/export_arm.txt`, `exports/step/arm_home.step`. `arm.py` on
+    the rebased tree: 0 clashes (7 poses), `checks/skeleton_check.txt` written again. The other checks were not run
+    on the rebased tree; `spacer_fit_check`, `fastener_check` and `j4_elbow_check` were last run before the rebase.
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
