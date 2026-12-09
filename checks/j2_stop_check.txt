@@ -11,17 +11,17 @@ J2 plates against the fork (gap mm / overlap mm3):
   q2   91: upper_arm_plate_j2_motor 0.000 / 38.25; upper_arm_plate_j2_pivot 0.000 / 38.25
 q2 sweep, fork against everything but the two J2 plates (nearest part, gap mm; largest overlap mm3):
   q2  -90:   3.83 upper_arm_body; overlap 0.00 
-  q2  -75:   5.07 upper_arm_sleeve_j2; overlap 0.00 
-  q2  -60:   5.07 upper_arm_sleeve_j2; overlap 0.00 
-  q2  -45:   5.07 upper_arm_sleeve_j2; overlap 0.00 
-  q2  -30:   5.07 upper_arm_sleeve_j2; overlap 0.00 
-  q2  -15:   5.07 upper_arm_sleeve_j2; overlap 0.00 
-  q2    0:   5.07 upper_arm_sleeve_j2; overlap 0.00 
-  q2   15:   5.07 upper_arm_sleeve_j2; overlap 0.00 
-  q2   30:   5.07 upper_arm_sleeve_j2; overlap 0.00 
-  q2   45:   5.07 upper_arm_sleeve_j2; overlap 0.00 
-  q2   60:   5.07 upper_arm_sleeve_j2; overlap 0.00 
-  q2   75:   5.07 upper_arm_sleeve_j2; overlap 0.00 
+  q2  -75:   4.96 upper_arm_sleeve_j2; overlap 0.00 
+  q2  -60:   4.96 upper_arm_sleeve_j2; overlap 0.00 
+  q2  -45:   4.96 upper_arm_sleeve_j2; overlap 0.00 
+  q2  -30:   4.96 upper_arm_sleeve_j2; overlap 0.00 
+  q2  -15:   4.96 upper_arm_sleeve_j2; overlap 0.00 
+  q2    0:   4.96 upper_arm_sleeve_j2; overlap 0.00 
+  q2   15:   4.96 upper_arm_sleeve_j2; overlap 0.00 
+  q2   30:   4.96 upper_arm_sleeve_j2; overlap 0.00 
+  q2   45:   4.96 upper_arm_sleeve_j2; overlap 0.00 
+  q2   60:   4.96 upper_arm_sleeve_j2; overlap 0.00 
+  q2   75:   4.96 upper_arm_sleeve_j2; overlap 0.00 
   q2   90:   3.83 upper_arm_body; overlap 0.00 
 poses, fork against everything (nearest part, gap mm; largest overlap mm3):
   home      :   1.50 upper_arm_plate_j2_pivot; overlap 0.00 
@@ -33,10 +33,10 @@ poses, fork against everything (nearest part, gap mm; largest overlap mm3):
   rest      :   0.00 upper_arm_plate_j2_pivot; overlap 0.00 
 folded forearm (q3 = 180), fork against everything but the two J2 plates:
   q2  -90:   3.83 upper_arm_body; overlap 0.00 
-  q2  -60:   5.07 upper_arm_sleeve_j2; overlap 0.00 
-  q2  -30:   5.07 upper_arm_sleeve_j2; overlap 0.00 
-  q2  -15:   5.07 upper_arm_sleeve_j2; overlap 0.00 
-  q2   -5:   5.07 upper_arm_sleeve_j2; overlap 0.00 
+  q2  -60:   4.96 upper_arm_sleeve_j2; overlap 0.00 
+  q2  -30:   4.96 upper_arm_sleeve_j2; overlap 0.00 
+  q2  -15:   4.96 upper_arm_sleeve_j2; overlap 0.00 
+  q2   -5:   4.96 upper_arm_sleeve_j2; overlap 0.00 
   q2    0:   4.50 el05_j6; overlap 0.00 
 fork against the base parts:
   q1   0: rs00_j1 8.00; base_sleeve 1.50; as3552_j1_lower 3.00; axk3552_j1 1.00

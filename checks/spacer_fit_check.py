@@ -10,7 +10,7 @@ pilot bore and three nubs in its dowel holes) against its own motor as the libra
 J1 and J4, and J2 and J3, must each be one and the same solid (one print, two off).
 J1 to J4: the motor stands where params.motor_mounts puts it with every joint at 0. J5: without its quarter turn
 (params.J5_CLOCK); the model does not turn its rotor, and the rotor is turned to where the lugs meet its pockets.
-Sleeve: size, hole and recess radii, overlap with the bracket's boss and the carrier.
+Sleeve: size, hole and recess radii, overlap with the bracket and the carrier.
 """
 import sys
 

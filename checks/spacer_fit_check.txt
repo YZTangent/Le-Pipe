@@ -30,8 +30,8 @@ ok   J5 disc to the rotor's face: 0.000 mm (seated: the features do not bottom)
 ok   J5 screws: 6 pins down the rotor's tapped holes, worst overlap with the spacer 0.000, with the motor 0.000 mm3
 ok   J1 and J4 spacers are one part: volume not shared 0.000 mm3; 34.9 dia, 9.90 tall with its features
 ok   J2 and J3 spacers are one part: volume not shared 0.000 mm3; 34.0 dia, 8.95 tall with its features
-sleeve: valid=True solids=1 OD 8.20 length 6.70 Y 35.05 .. 41.75
-sleeve cylinder radii (mm): [1.55, 2.9, 4.1]
+sleeve: valid=True solids=1 OD 12.00 length 8.20 Y 33.55 .. 41.75
+sleeve cylinder radii (mm): [1.55, 2.9, 4.1, 6.0]
 sleeve vs bracket: overlap 0.000 mm3, gap 0.000 mm
-sleeve vs carrier: overlap 0.000 mm3, gap 4.916 mm
+sleeve vs carrier: overlap 0.000 mm3, gap 4.965 mm
 J5 spacer vs bracket: overlap 0.000 mm3; spacer vs carrier: overlap 0.000 mm3

@@ -6,14 +6,14 @@ Assembly order (Option A: U-bracket J4-J5 + U-bracket J5-J6 with 608 bearing):
 2. Spring the bracket walls ~1 mm and seat the J5 motor (its rotor stands 1 mm proud; owner: no entry channel);
    bolt -Y stator (6 x M3) and +Y rear cap (4 x M3).
 3. Sit j5_spacer (loose, no screws of its own) on the J5 output, inside the -Y wall's hole; its three lugs drop into the rotor's three pockets.
-4. Press 608 bearing (8x22x7) into j6_carrier's +Y leg bore (against outer 0.9 mm lip); bolt J6 motor onto bridge.
-5. Slide j6_carrier straight down (+Z -> -Z) over spacer (-Y) and +Y standoff boss.
-6. Press the 8.2 mm sleeve into the 608 inner race from +Y outside, up to the boss, and fix it with one M3 cap screw (head flush in the sleeve, no washer); 6 long M3 screws (heads sunk in the leg's outside face) through -Y leg + spacer into J5 output.
+4. Press 608 bearing (8x22x7) into j6_carrier's +Y leg bore (against outer 0.9 mm lip), then the pivot sleeve into the 608 from inside, collar against the inner race; bolt J6 motor onto bridge.
+5. Slide j6_carrier straight down (+Z -> -Z) over spacer (-Y); the sleeve's collar passes the +Y wall's flat outside face.
+6. One M3x8 cap screw from +Y outside through the sleeve into the wall's insert (head sunk in the sleeve, no washer); 6 long M3 screws (heads sunk in the leg's outside face) through -Y leg + spacer into J5 output.
 """
 
 import math
 
-from build123d import Box, Circle, Cone, Plane, Polygon, Pos, Rot, extrude, fillet, loft, offset
+from build123d import Box, Circle, Plane, Polygon, Pos, Rot, extrude, fillet, loft, offset
 
 import fasteners as F
 from parts import links as K
@@ -53,14 +53,10 @@ CA_Y_POS = Y_POS + WALL_POS_T + CA_GAP  # +35.05, inner face of the bearing leg
 # Screw holes, cap-head recesses and the insert bore take their sizes from fasteners.py (owner, 2026-12-04: M3 holes 3.1, heads 5.8, insert bore 3.8).
 J5_WALL_SINK = 3.0  # J5's stator and rear-cap screws' heads are sunk this deep (flush), not F.M3.sink (3.2): 4.5 mm of wall under them; it sets how far the screws reach
 
-# --- J5 pivot sleeve (608 inner race: 8.0 bore, 7 wide)
-SLEEVE_R = 4.1  # 8.2 mm OD (owner): press fit in the inner race
-SLEEVE_L = 6.7  # from the boss to 0.3 short of the bearing's outer face
-SLEEVE_LEAD_IN = 0.4  # 45 deg, at the boss end
-# M3 heat-set insert for the sleeve's screw, pressed into the boss's end, in a bore right through boss and wall (as before
-# 2026-12-04, now 3.8 mm). 8.5 mm of plastic along it (an 8 mm insert would fit; see below).
-J5_PIVOT_INSERT_L = 5  # owner, 2026-12-07: all inserts 5 mm (8 before); the bore still runs right through the 8.5 mm of boss and wall
-SLEEVE_HEAD_H = 3.0  # recess for the M3 cap head (5.5 dia x 3): head flush, not F.M3.sink (3.2); it sets how far the screw reaches
+# --- J5 pivot: the common sleeve, links.pivot_sleeve (owner, 2026-12-09; its 8.2 mm OD, 6.7 mm in the bearing and 0.4 mm lead-in were this
+# file's, printed and tested). It sits on the +Y wall's outside face; its collar stands where the bracket's 12 mm boss did.
+# M3 heat-set insert for the sleeve's screw, pressed into that face, in a bore right through the 7.5 mm wall.
+J5_PIVOT_INSERT_L = 5  # owner, 2026-12-07: all inserts 5 mm
 
 
 def _arc(cx, cy, r):
@@ -88,13 +84,13 @@ def _j5_rear_seats():
 
 
 def _j5_pivot_mouth(z):
-    """Mouth of the insert for the pivot sleeve's screw: the end of the bracket's boss, on the J5 axis (z = J4_TO_J5 in the bracket's frame, 0 in the J5 output frame)."""
-    return K._seat_y(0, CA_Y_POS, z, 1)
+    """Mouth of the insert for the pivot sleeve's screw: the +Y wall's outside face, on the J5 axis (z = J4_TO_J5 in the bracket's frame, 0 in the J5 output frame)."""
+    return K._seat_y(0, Y_POS + WALL_POS_T, z, 1)
 
 
 def _j5_pivot_seat():
-    """Seat of the sleeve screw's head, SLEEVE_HEAD_H below the sleeve's outer end (J5 output frame)."""
-    return K._seat_y(0, CA_Y_POS + SLEEVE_L - SLEEVE_HEAD_H, 0, 1)
+    """Seat of the sleeve screw's head (J5 output frame)."""
+    return K.pivot_sleeve_seat(_j5_pivot_mouth(0.0).position.Y)
 
 
 def _j5_rotor_seats():
@@ -181,7 +177,6 @@ def j5_bracket():
             pts_f = [(sx * x, z) for x, z in [(w, zc)] + arc]
             fill = Polygon(*(pts_f if sx > 0 else pts_f[::-1]), align=None)  # same winding both sides: it decides which way the prism goes
             part = part + K._prism(fill, math.copysign(K.FA_BODY_W / 2, wall), wall)
-    part = part + K._cyl_y(6.0, yp_out - 0.5, CA_Y_POS, 0, a)  # 12 mm OD standoff boss for 608 inner race
     # Slot through the floor for the plug that points down. The plug sits y_a .. y_b along J5's axis;
     # the slot is centred on the floor and long enough to reach PLUG_SLOT_END past it.
     y_b = Y_NEG - RS00.CONNECTOR_SHROUD_Z_MIN  # 22.9: far edge of the plug's shroud (y_a = 16.6)
@@ -192,8 +187,8 @@ def j5_bracket():
         part = part - st * F.clearance(F.M3, WALL_T - J5_WALL_SINK + 1) - st * F.counterbore(F.M3, sink=J5_WALL_SINK)
     for st in _j5_rear_seats():
         part = part - st * F.clearance(F.M3, WALL_POS_T - J5_WALL_SINK + 1) - st * F.counterbore(F.M3, sink=J5_WALL_SINK)
-    # M3 heat-set insert for the 608 inner-race clamp screw: through bore, to 1 mm past the wall's inside face
-    part = part - _j5_pivot_mouth(a) * F.insert_bore(J5_PIVOT_INSERT_L, open_to=CA_Y_POS - yp_in + 1)
+    # M3 heat-set insert for the pivot sleeve's screw: through bore, to 1 mm past the wall's inside face
+    part = part - _j5_pivot_mouth(a) * F.insert_bore(J5_PIVOT_INSERT_L, open_to=WALL_POS_T + 1)
     return part
 
 
@@ -237,19 +232,8 @@ def j5_spacer():
 
 
 def j5_pivot_sleeve():
-    """8.2 mm OD sleeve pressed into the 608 inner race (8.0 bore) from +Y outside, up against the boss.
-
-    One M3 cap screw through it into the boss's insert; the hole is a close fit on the screw and
-    the head sits flush in a recess in the outer end. No washer: the press fit alone holds the
-    inner race (owner, 2026-11-21).
-    """
-    y0, y1 = CA_Y_POS, CA_Y_POS + SLEEVE_L
-    c = SLEEVE_LEAD_IN
-    part = K._cyl_y(SLEEVE_R, y0 + c, y1, 0, 0)
-    part = part + Pos(0, y0 + c / 2, 0) * Rot(90, 0, 0) * Cone(SLEEVE_R, SLEEVE_R - c, c)  # lead-in at the boss end
-    st = _j5_pivot_seat()  # through the sleeve to 1 mm past its boss end, head recess to 1 mm past its outer end
-    part = part - st * F.clearance(F.M3, SLEEVE_L - SLEEVE_HEAD_H + 1) - st * F.counterbore(F.M3, sink=SLEEVE_HEAD_H)
-    return part
+    """The common pivot sleeve (links.pivot_sleeve) on the bracket's +Y wall, in the J5 output frame."""
+    return K.pivot_sleeve(_j5_pivot_mouth(0.0).position.Y)  # on the wall's outside face, over the insert's mouth
 
 
 def j5_bracket_parts() -> list:
@@ -276,7 +260,7 @@ def j5_bracket_joints() -> list:
 
 
 def j6_carrier_joints() -> list:
-    """Every screw of j6_carrier_parts(), in its frame. The sleeve's screw goes into the insert in the bracket's boss."""
+    """Every screw of j6_carrier_parts(), in its frame. The sleeve's screw goes into the insert in the bracket's +Y wall."""
     head, mouth = _j5_pivot_seat(), _j5_pivot_mouth(0.0)
     return [
         F.Joint(name="j5_rotor", size=F.M3, length=16, seats=tuple(_j5_rotor_seats()), into="thread:rs00 rotor", head_part="wrist_j6_carrier"),  # j5_spacer fills the gap: nothing for the screws to close (owner, 2026-12-09)

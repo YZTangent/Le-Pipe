@@ -19,3 +19,13 @@ dz= 30.0  bracket=    0.00  motor=    0.00  spacer=    0.00
 dz= 40.0  bracket=    0.00  motor=    0.00  spacer=    0.00
 dz= 50.0  bracket=    0.00  motor=    0.00  spacer=    0.00
 dz= 60.0  bracket=    0.00  motor=    0.00  spacer=    0.00
+-- the pivot sleeve, in the carrier's 608, lowered with it past bracket + motor (its collar fills the gap to the +Y wall: 0 wanted)
+dz=  0.0  bracket=    0.00  motor=    0.00
+dz=  2.0  bracket=    0.00  motor=    0.00
+dz=  5.0  bracket=    0.00  motor=    0.00
+dz= 10.0  bracket=    0.00  motor=    0.00
+dz= 20.0  bracket=    0.00  motor=    0.00
+dz= 30.0  bracket=    0.00  motor=    0.00
+dz= 40.0  bracket=    0.00  motor=    0.00
+dz= 50.0  bracket=    0.00  motor=    0.00
+dz= 60.0  bracket=    0.00  motor=    0.00

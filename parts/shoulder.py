@@ -12,7 +12,7 @@ j1_spacer   : on the J1 rotor (three lugs in its pockets), up through the flange
               cage and the upper washer. links.rs00_thrust_spacer: one print for J1 and J4, 0.1 mm short of the stack.
 turret_fork : one piece, floor on the spacer and on the upper washer, a wall on each side of the
               upper arm. Same coupling as J5: -Y wall bolts through a loose disc to the J2 rotor
-              with 6 long M4 screws; +Y wall holds a 608 that runs on the upper arm's pivot boss and sleeve.
+              with 6 long M4 screws; +Y wall holds a 608 that runs on the upper arm's pivot sleeve.
 j2_spacer   : that loose disc (links.rs10p_spacer: one print for J2 and J3; it fills the gap, no pull-in).
 
 The J2 motor's body is on the upper arm (links.upper_arm_parts), its rotor on the fork.
@@ -23,9 +23,11 @@ Assembly order:
 2. Sleeve onto the board; plugs in through the windows.
 3. Lower washer and needle cage into the pocket; j1_spacer on the rotor; upper washer over the spacer.
 4. Fork: 6 x M3x18 down through the fork floor and the spacer into the J1 rotor.
-5. Press a 608 into the fork's +Y wall from inside. Sit j2_spacer on the J2 rotor, inside the arm plate's hole.
-6. Lower the upper arm (J2 motor already between its plates) straight into the fork.
-7. 6 long M4 through the -Y wall and j2_spacer into the J2 rotor; sleeve and M3 from outside on +Y (no washer).
+5. Press a 608 into the fork's +Y wall from inside, then the pivot sleeve into the 608 from inside, collar against
+   the inner ring. Sit j2_spacer on the J2 rotor, inside the arm plate's hole.
+6. Lower the upper arm (J2 motor already between its plates) straight into the fork, past the sleeve's collar.
+7. 6 long M4 through the -Y wall and j2_spacer into the J2 rotor; M3 from outside on +Y through the sleeve into the
+   pivot plate's insert (no washer).
 """
 
 import math

@@ -1,7 +1,8 @@
 """Export the whole arm. Writes into exports/:
 - step/arm_home.step: the assembly in the home pose, printed parts and motors (no axis markers, no table);
-- stl/<part>.stl: one STL per different printed part that export_wrist.py does not already write, sat on z = 0;
-- export_arm.txt: what was written, how many of each the arm needs, and how each STL is turned (lids: lid face up; rotor spacers: rotor side up).
+- stl/<part>.stl: one STL per different printed part that export_wrist.py does not already write, sat on z = 0
+  (pivot_sleeve.stl, one print for J2, J3 and J5, is written here);
+- export_arm.txt: what was written, how many of each the arm needs, and how each STL is turned (lids: lid face up; rotor spacers: rotor side up; pivot sleeve: collar down).
 Bought parts (motors, rail, carriages, thrust bearing) get no STL.
 """
 import os
@@ -28,16 +29,16 @@ SAME = {
     "upper_arm_plate_j3_motor": "upper_arm_plate_motor",
     "upper_arm_plate_j2_pivot": "upper_arm_plate_pivot",
     "upper_arm_plate_j3_pivot": "upper_arm_plate_pivot",
-    "upper_arm_sleeve_j2": "upper_arm_sleeve",
-    "upper_arm_sleeve_j3": "upper_arm_sleeve",
-    "upper_arm_ring_j2": "upper_arm_ring",
-    "upper_arm_ring_j3": "upper_arm_ring",
+    "upper_arm_sleeve_j2": "pivot_sleeve",
+    "upper_arm_sleeve_j3": "pivot_sleeve",
+    "wrist_j5_pivot_sleeve": "pivot_sleeve",  # the same print; the wrist's other parts are export_wrist.py's
 }
 SAME["j2_spacer"] = SAME["forearm_j3_spacer"] = "rs10p_spacer"  # links.rs10p_spacer, placed at J2 and at J3
 SAME["j1_spacer"] = SAME["forearm_roll_spacer"] = "rs00_thrust_spacer"  # links.rs00_thrust_spacer, placed at J1 and at J4
 for name in ("grip_rack_block", "grip_finger", "grip_pad", "grip_end_cover"):
     SAME[name + "_a"] = SAME[name + "_b"] = name
-# Print orientation the owner has settled: lid face (+X) up. Everything else is written as it is drawn.
+# Print orientation the owner has settled: lid face (+X) up. The pivot sleeve is written collar down (not the owner's: axis
+# vertical, head recess up, as export_wrist.py wrote J5's sleeve). Everything else is written as it is drawn.
 LID_UP = ("upper_arm_body", "upper_arm_lid", "forearm_body", "forearm_lid", "forearm_roll_end_j4")
 TURN_LID_UP = Rot(0, -90, 0)  # +X -> +Z
 # Rotor spacers: flat face on the bed, lugs / boss and nubs up (as wrist_j5_spacer in export_wrist.py; not the owner's choice).
@@ -45,6 +46,8 @@ ROTOR_SIDE_UP = {
     "rs00_thrust_spacer": Rot(180, 0, 0),  # lugs are drawn on -Z
     "rs10p_spacer": Rot(90, 0, 0),  # boss and nubs are drawn on +Y
 }
+COLLAR_DOWN = ("pivot_sleeve",)
+TURN_COLLAR_DOWN = Rot(90, 0, 0)  # +Y -> +Z: collar on the bed, head recess up
 
 out = []
 path = os.path.join(STEP, "arm_home.step")
@@ -54,7 +57,7 @@ out.append(f"step/arm_home.step  ok={ok} bytes={os.path.getsize(path)}  ({len(cl
 count, shape_of = {}, {}
 for group in arm._link_stock():
     for label, shape, _ in group:
-        if label.startswith(BOUGHT) or label.startswith(BY_EXPORT_WRIST):
+        if label.startswith(BOUGHT) or (label not in SAME and label.startswith(BY_EXPORT_WRIST)):
             continue
         name = SAME.get(label, label)
         count[name] = count.get(name, 0) + 1
@@ -64,6 +67,8 @@ for name in sorted(shape_of):
         s, how = TURN_LID_UP * shape_of[name], "lid face up"
     elif name in ROTOR_SIDE_UP:
         s, how = ROTOR_SIDE_UP[name] * shape_of[name], "flat face down, rotor side up"
+    elif name in COLLAR_DOWN:
+        s, how = TURN_COLLAR_DOWN * shape_of[name], "collar down"
     else:
         s, how = shape_of[name], "as drawn (print orientation not chosen)"
     bb = s.bounding_box()
@@ -75,6 +80,6 @@ for name in sorted(shape_of):
         f"stl/{name + '.stl':32s} ok={ok} valid={s.is_valid} solids={len(s.solids())} x{count[name]}  "
         f"{bb.size.X:6.1f} x {bb.size.Y:6.1f} x {bb.size.Z:6.1f}  {how}  bytes={os.path.getsize(path)}"
     )
-out.append(f"{len(shape_of)} STLs; the wrist's are written by export/export_wrist.py")
+out.append(f"{len(shape_of)} STLs; the wrist's, but for the pivot sleeve, are written by export/export_wrist.py")
 print("\n".join(out))
 open(os.path.join(ROOT, "exports", "export_arm.txt"), "w").write("\n".join(out) + "\n")

@@ -1146,6 +1146,61 @@ commit 60eb749.
   - BOM regenerated (`exports/bom_fasteners.txt`): lengths in use M2: 10; M3: 6, 8, 12, 16; M4: 6, 16; 27 x M3x5
     inserts; 35 x M3 hex nuts; plus 12 x M4 `base_to_profile` (free, length undeclared) and 8 x M2 `rail` (free).
   - Not done: `exports/stl/`, `exports/step/`, `renders/`, and `README.md` not regenerated.
+- 2026-12-08, J2 / J3 pivot sleeve with collar (branch `sleeve-collar`, base `main` 4da116b; owner: the stand-off
+  ring and the sleeve are one stepped part, an 8 mm pin with a 12 mm x 1.5 mm collar at one end; it goes into the
+  608 from inside, then the arm drops in past it).
+  - `links.pivot_sleeve` draws collar and pin as one solid, from the pivot plate's outside face to the clamp
+    screw's seat: 12.0 x 8.2 x 12.0 (`upper_arm_sleeve_j2` / `_j3`, one print twice). Removed: `links.pivot_ring`,
+    `upper_arm_ring_j2` / `_j3`, `exports/stl/upper_arm_ring.stl`, `links.PIVOT_SLEEVE_GAP`, `pull_in` at
+    `ua_pivot_*`. Assembly order in `parts/shoulder.py` steps 5 to 7. J5 not touched.
+  - Not the owner's figures: collar 12 x 1.5 and pin 7.9, ending 6.7 past `PIVOT_IN`, as ring and sleeve were; the
+    collar fills the whole 1.5 mm between the plate and the fork wall / elbow cheek, so the arm slides in with 0 mm
+    to spare there (as at J5's boss; owner told, chose 1.5 over a thinner collar); J3 assembled as J2; printed
+    collar down (the STL is still written as drawn).
+  - Clamp screw still M3x12, no washer. The part is 8.2 mm under the head where ring + sleeve tightened were 8.0
+    (the 0.2 mm gap the screw closed is now solid): 3.80 mm in the 5 mm insert (4.00 before; at least 3.00 wanted).
+  - Checked: `arm.py` 0 clashes (7 poses); all 15 `checks/*.py` exited 0: `fastener_check` 353 ok, 0 failures
+    (`ua_pivot_j2` / `_j3` air 0.00 = declared 0.00); `body_check` 0 failures; `dovetail_check` 0 failures;
+    `rest_contact` 5.50 mm. Records that changed: `fastener_check.txt`, `loads.txt`, `rest_contact.txt`,
+    `skeleton_check.txt` (part list only; link 2 still 1189.8 g); the other checks wrote the same text as before.
+  - Exports rerun (`export_arm.py`, `export_wrist.py`, both exit 0): 28 STLs (24 + the wrist's 4; 29 before), only
+    `upper_arm_sleeve.stl` differs; `exports/step/arm_home.step` 50 solids (52 before).
+  - `views/shoulder_exploded.py`: sleeve and the reference 608 drawn inside the fork, in the order they go in
+    (sleeve y 15.5 .. 23.7, bearing 29.0 .. 36.0, wall from 37); the script builds, no render made.
+  - Not done: `renders/` not regenerated.
+- 2026-12-09, one pivot sleeve for J2, J3 and J5 (branch `sleeve-collar`; owner: the collared sleeve at all three 608s,
+  with the J5 sleeve's measurements, "more accurate since I've printed and tested that"; M3x8 with enough recess that
+  the screw has 3 mm in the heat-set insert). Supersedes the sleeve's sizes and screw in the 2026-12-08 entry above.
+  - `links.pivot_sleeve(y0)` draws the one part from the flat face it sits on: collar 12 x 1.5, pin 8.2 mm OD (press
+    fit; 7.9 at J2 / J3 before) ending 6.7 past the collar, 0.4 mm lead-in on the free end (the end that enters the
+    bearing; J5's was on its boss end), 12.0 x 8.2 x 12.0, 399.2 mm3. `links.pivot_sleeve_seat(y0)` is the head's
+    seat. `wrist.j5_pivot_sleeve` returns the same solid; `parts/wrist.py` keeps no sleeve sizes (SLEEVE_R, SLEEVE_L,
+    SLEEVE_LEAD_IN, SLEEVE_HEAD_H gone, with the last one's allowance in fastener_check's grep gate).
+  - `wrist_j5_bracket`: the 12 mm boss on the +Y wall is gone (nothing stands proud of that face; 83.0 cm3, was 83.2);
+    the insert's mouth is in the wall's outside face, bore through the 7.5 mm wall. J5 goes together as J2 / J3 do:
+    608 into the carrier's leg, sleeve into the 608 from inside, carrier down past the wall, M3x8 from outside.
+  - Head recess `F.M3.sink` (3.2; J5's was 3.0, J2 / J3 had none): 5.0 mm of sleeve under the head, M3x8, 3.00 mm in
+    the 5 mm insert at all three, which is fastener_check's minimum: margin +0.00 (3.80 at J2 / J3 and 4.30 at J5
+    before). Not the owner's figure: the owner gave the 3 mm. The head lies 0.2 below the sleeve's end. Owner
+    considered M3x10 (not an allowed length) and M3x12 with a 1.5 mm recess first.
+  - Screws: M3x8 19 -> 21, M3x12 18 -> 16 (the leg screws); lengths in use unchanged, M3: 6, 8, 12, 16.
+    Looked at and not done (owner asked whether M3x8 or M3x12 could move to M3x10): M3x10 bottoms in the RS00's
+    threads at `j5_stator` (0.5 past the limit) and `j5_rear` (1.6), and stops 1.25 short of the nut's far face at
+    `roll_end_legs` / `j5_bracket_legs`. Those 16 leg screws do fit as M3x16 (fastener_check on a scratch copy: 0
+    failures, tip 4.75 past the nut), which would take M3x12 out of the arm; not built.
+  - One STL, `exports/stl/pivot_sleeve.stl`, x3, written collar down (not the owner's: axis vertical, head recess up);
+    `upper_arm_sleeve.stl` and `wrist_j5_pivot_sleeve.stl` removed; 27 STLs (24 by `export_arm.py`, 3 by
+    `export_wrist.py`; 28 before). `wrist_j5_bracket.stl` and `exports/step/arm_home.step` (50 solids) rewritten.
+  - Checked on c8beb76: `arm.py` 0 clashes (7 poses); all 15 `checks/*.py` exited 0: `fastener_check` 353 ok, 0
+    failures; `body_check` 0 failures; `dovetail_check` 0 failures; `j5_fit_check` sleeve to bracket 0.000 mm, 0
+    overlap, to carrier 4.965 mm; `j2_stop_check` sleeve to fork 4.96 mm (5.07); `rest_contact` 5.50 mm; `loads`
+    moving mass 3161 g. Both exports exited 0.
+  - After that run (review): the sleeve's face is taken from the insert's mouth in both files (same solids: 399.1954
+    mm3 each, bracket 83028.792 mm3, before and after); `checks/assembly_check.py` also lowers the sleeve with the
+    carrier past bracket and motor (0.00 at every step); `views/wrist_exploded.py` draws sleeve and reference 608
+    with the lifted carrier, inside its leg. Rerun on that tree: `fastener_check` (353 ok, 0 failures, exit 0),
+    `j5_fit_check`, `assembly_check` (exit 0). `arm.py` and the other twelve checks were not rerun.
+  - Not done: `renders/` not regenerated.
 
 - 2026-12-08, upper-arm pivot plates chamfered like the motor plates (owner: "chamfer the J2/J3 pivot plate just like
   the J2/J3 motor plate"; branch `pivot-plate-chamfer` on `main` `4da116b`):
@@ -1240,6 +1295,18 @@ commit 60eb749.
     unloaded, payload 0.81 kg), `exports/export_arm.txt`, `exports/step/arm_home.step`. `arm.py` on
     the rebased tree: 0 clashes (7 poses), `checks/skeleton_check.txt` written again. The other checks were not run
     on the rebased tree; `spacer_fit_check`, `fastener_check` and `j4_elbow_check` were last run before the rebase.
+- 2026-12-09, branch `sleeve-collar` rebased onto `main` 4bd6150 (pivot plates chamfered; rotor spacers locating on
+  the rotor's face, three prints instead of five). Conflicts: comments in `parts/links.py` and `parts/shoulder.py`;
+  the sleeve block in `parts/wrist.py`; the print-orientation code in `export/export_arm.py` (main's rotor-spacer
+  turns kept, the sleeve's collar-down case added to them). `checks/j5_fit_check.py` is `main`'s
+  `checks/spacer_fit_check.py` now: the sleeve lines the two entries above quote from j5_fit_check are written by it.
+  - Rerun on the rebased tree: `arm.py` 0 clashes (7 poses); all 15 `checks/*.py` exited 0: `fastener_check` 353 ok,
+    0 failures (`ua_pivot_j2`, `ua_pivot_j3`, `j5_pivot` M3x8, 3.00 mm in the insert); `body_check` 0 failures;
+    `dovetail_check` 0 failures; `spacer_fit_check` sleeve to bracket 0.000 mm, 0 overlap, to carrier 4.965 mm;
+    `j2_stop_check` sleeve to fork 4.96 mm; `rest_contact` 5.50 mm; `loads` moving mass 3162 g. Both exports exited
+    0: 25 STLs (22 by `export_arm.py`, 3 by `export_wrist.py`), `pivot_sleeve.stl` x3 collar down; `arm_home.step`
+    50 solids. M3x8 21, M3x12 16; lengths in use M3: 6, 8, 12, 16.
+  - Not done: `renders/` not regenerated.
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
