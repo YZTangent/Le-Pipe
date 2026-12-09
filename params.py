@@ -45,7 +45,7 @@ J1_SEAT_T = 5.0  # flange between J1's front face and the lower washer (owner, 2
 J1_SEAT_Z = J1_STATOR_Z + J1_SEAT_T  # 59.1, floor of the bearing pocket
 # On the J1 rotor: a spacer up through the flange and the bearing, then the turret fork's floor,
 # which rests on the upper washer.
-J1_SPACER_T = J1_SEAT_T + THRUST_STACK - RS00_ROTOR_H  # 8.0 (print 7.9 / 8.0 / 8.1 and pick the fit)
+J1_SPACER_T = J1_SEAT_T + THRUST_STACK - RS00_ROTOR_H  # 8.0: the stack on the rotor at J1 and at J4; the spacer is drawn 0.1 short of it (links.THRUST_SPACER_SHORT)
 # 9 mm (was 6). Chosen when the trough for J2's plug still cut into this floor; the trough is gone
 # (below), so the 3 mm could come back out. Kept: M3x18 rotor screws sit sunk in it.
 TURRET_FLOOR_T = 9.0

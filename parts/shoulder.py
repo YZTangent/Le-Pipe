@@ -8,12 +8,12 @@ base_sleeve : sleeve round the J1 motor, square outside with rounded vertical ed
               washer and needle cage. Windows on +/-X for the plugs, open to the bottom edge. The
               sleeve is 80 x 80 outside; its foot, 80 x 160, bolts to an 80 x 20 profile (12 x M4).
 AXK3552 + 2 x AS3552 : bought parts, drawn as plain rings.
-j1_spacer   : on the J1 rotor, up through the flange and the bearing; its upper part centres the
-              cage and the upper washer.
+j1_spacer   : on the J1 rotor (three lugs in its pockets), up through the flange and the bearing; its upper part centres the
+              cage and the upper washer. links.rs00_thrust_spacer: one print for J1 and J4, 0.1 mm short of the stack.
 turret_fork : one piece, floor on the spacer and on the upper washer, a wall on each side of the
               upper arm. Same coupling as J5: -Y wall bolts through a loose disc to the J2 rotor
               with 6 long M4 screws; +Y wall holds a 608 that runs on the upper arm's pivot boss and sleeve.
-j2_spacer   : that loose disc.
+j2_spacer   : that loose disc (links.rs10p_spacer: one print for J2 and J3; it fills the gap, no pull-in).
 
 The J2 motor's body is on the upper arm (links.upper_arm_parts), its rotor on the fork.
 
@@ -89,9 +89,6 @@ Z_ROTOR = -(P.J2_AXIS_Z - P.J1_ROTOR_Z)  # -61.2, J1 rotor face
 Z_FLOOR0 = Z_ROTOR + P.J1_SPACER_T  # -54.7, underside of the fork = top of the upper washer
 Z_FLOOR1 = Z_FLOOR0 + P.TURRET_FLOOR_T  # -45.7: J2's plug swings clear of it (no trough)
 ROTOR_HEAD_SINK = 4.4  # J1 rotor screws: 4.6 mm of floor under the head + 8 mm spacer, M3x16 goes 3.4 mm into the rotor (limit 5). 2026-12-06: was 3.5 with M3x18 (4.5 in); 4.0 would give exactly the 3.0 wanted. 4.4 is not the owner's figure
-SPACER_SHORT = W.SPACER_SHORT  # 0.3: the screws pull the drive wall in by this much
-SPACER_R = 17.0  # as the other rotor spacers
-SPACER_GUIDE_R = 17.45  # 34.9 mm: centres the cage and the upper washer (35 mm bores)
 
 
 def _ring(n, radius, start):
@@ -145,12 +142,8 @@ def base_sleeve():
 
 
 def j1_spacer():
-    """Stepped: 34 mm through the flange and the lower washer (which stands still), 34.9 mm in the cage and the upper washer."""
-    z_step = Z_FLOOR0 - (P.THRUST_STACK - P.AS3552_T)  # top of the lower washer
-    part = K._cyl_z(SPACER_R, Z_ROTOR, z_step) + K._cyl_z(SPACER_GUIDE_R, z_step, Z_FLOOR0)
-    for st in _j1_rotor_seats():
-        part = part - Pos(st.position.X, st.position.Y, (Z_ROTOR + Z_FLOOR0) / 2) * Cylinder(F.M3.clear_d / 2, P.J1_SPACER_T + 2)
-    return part
+    """The spacer on the J1 rotor, up through the flange and the bearing: links.rs00_thrust_spacer, the same print as J4's."""
+    return Pos(0, 0, Z_ROTOR) * K.rs00_thrust_spacer()  # motor +Z up, as drawn
 
 
 # --- J2 end stops (owner, 2026-12-06; PROTOTYPE, branch explore/j2-stops; nothing sized for load).
@@ -281,13 +274,8 @@ def turret_fork(stops: bool = True, arch: str = None):
 
 
 def j2_spacer():
-    """Loose pass-through disc clamped between the J2 rotor and the fork's -Y wall (no screws of its own)."""
-    y_rotor = P.RS10P_STATOR_Y - P.RS10P_ROTOR_H
-    y_end = -FORK_IN + SPACER_SHORT
-    part = K._cyl_y(17.0, y_rotor, y_end)
-    for st in _j2_rotor_seats():
-        part = part - K._cyl_y(F.M4.clear_d / 2, y_rotor + 1, y_end - 1, st.position.X, st.position.Z)
-    return part
+    """The loose disc between the J2 rotor and the fork's -Y wall: links.rs10p_spacer, the same print as the J3 one."""
+    return K.rs10p_spacer()
 
 
 def base_parts() -> list:
@@ -321,6 +309,6 @@ def base_joints() -> list:
 def turret_joints() -> list:
     """Every screw of turret_parts(), in its frame. (The +Y wall's 608 runs on the upper arm's sleeve: links.upper_arm_joints.)"""
     return [
-        F.Joint(name="j1_rotor", size=F.M3, length=16, seats=tuple(_j1_rotor_seats()), into="thread:rs00 rotor", head_part="turret_fork"),
-        F.Joint(name="j2_rotor", size=F.M4, length=16, seats=tuple(_j2_rotor_seats()), into="thread:rs10p rotor", head_part="turret_fork", pull_in=SPACER_SHORT),  # j2_spacer is drawn SPACER_SHORT short of the wall
+        F.Joint(name="j1_rotor", size=F.M3, length=16, seats=tuple(_j1_rotor_seats()), into="thread:rs00 rotor", head_part="turret_fork", pull_in=K.THRUST_SPACER_SHORT),  # j1_spacer is drawn THRUST_SPACER_SHORT short of the fork floor
+        F.Joint(name="j2_rotor", size=F.M4, length=16, seats=tuple(_j2_rotor_seats()), into="thread:rs10p rotor", head_part="turret_fork"),  # j2_spacer fills the gap: nothing for the screws to close
     ]

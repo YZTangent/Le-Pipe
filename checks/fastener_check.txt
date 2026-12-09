@@ -60,17 +60,17 @@ ok   j1_rotor: ring under the head (3.1 to 5.5 mm) in turret_fork: 100.0 % (at l
 ok   j1_rotor: shank 3.0 x 16 tightened, overlaps: none (nothing wanted; tested against every part and motor but rs00_j1, whose thread it enters)
 ok   j1_rotor: 6 of 6 screws each on its own 'rs00 rotor' hole of rs00_j1, within 0.05 mm; across the axis and along the arc at the hole's radius, all screws at one turn of the rotor
      j1_rotor: thread starts 0.0 below the hole's face [at the face: tap drill from the face]; maker's limit 5.0 [5.0 (lib/robstride_rs00.py ROTOR_MOUNT_MAX_ENGAGEMENT_MM), 5.0 (spec max_screw_engagement_mm)]; floor in the STEP 5.8 [6.0 (lib/robstride_rs00.py ROTOR_MOUNT_STEP_BORE_DEPTH), 5.8 (spec mounting_holes depth_mm)]; limit used 5.0; maker's advice: thickness + 3.5 to 5.0
-ok   j1_rotor: stack under the head: seat to hole face 12.60 .. 12.60 mm (0 or more wanted: a seat inside the motor fails); air in it 0.00 .. 0.00 mm; declared: 0.00 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.00 (the air must equal it)
+ok   j1_rotor: stack under the head: seat to hole face 12.60 .. 12.60 mm (0 or more wanted: a seat inside the motor fails); air in it 0.10 .. 0.10 mm; declared: 0.10 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.10 (the air must equal it)
 ok   j1_rotor: as drawn, tip 3.40 mm past the hole's face, 3.40 mm in thread: at least 3.00 wanted; margin +0.40
-ok   j1_rotor: tightened, tip 3.40 mm past the hole's face: at most 5.00 allowed; margin +1.60
+ok   j1_rotor: tightened, tip 3.50 mm past the hole's face: at most 5.00 allowed; margin +1.50
 ok   j2_rotor: head 7.0 x 4.0 on its seat (6 off) overlaps: none (nothing wanted)
 ok   j2_rotor: ring under the head (4.1 to 7.0 mm) in turret_fork: 100.0 % (at least 90)
 ok   j2_rotor: shank 4.0 x 16 tightened, overlaps: none (nothing wanted; tested against every part and motor but rs10p_j2, whose thread it enters)
 ok   j2_rotor: 6 of 6 screws each on its own 'rs10p rotor' hole of rs10p_j2, within 0.05 mm; across the axis and along the arc at the hole's radius, all screws at one turn of the rotor
      j2_rotor: thread starts 0.0 below the hole's face [at the face: tap drill from the face]; maker's limit 5.0 [5.0 (lib/robstride_rs10p.py ROTOR_MOUNT_MIN_THREAD_DEPTH)]; floor in the STEP 4.8 [5.0 (lib/robstride_rs10p.py ROTOR_MOUNT_STEP_BORE_DEPTH), 4.8 (spec mounting_holes depth_mm)]; limit used 4.8; maker's advice: thickness + 4.0 to 4.8
-ok   j2_rotor: stack under the head: seat to hole face 11.75 .. 11.75 mm (0 or more wanted: a seat inside the motor fails); air in it 0.30 .. 0.30 mm; declared: 0.30 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.30 (the air must equal it)
+ok   j2_rotor: stack under the head: seat to hole face 11.75 .. 11.75 mm (0 or more wanted: a seat inside the motor fails); air in it 0.00 .. 0.00 mm; declared: 0.00 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.00 (the air must equal it)
 ok   j2_rotor: as drawn, tip 4.25 mm past the hole's face, 4.25 mm in thread: at least 4.00 wanted; margin +0.25
-ok   j2_rotor: tightened, tip 4.55 mm past the hole's face: at most 4.80 allowed; margin +0.25
+ok   j2_rotor: tightened, tip 4.25 mm past the hole's face: at most 4.80 allowed; margin +0.55
 ok   ua_plate_j2_motor: head 5.5 x 3.0 on its seat (4 off) overlaps: none (nothing wanted)
 ok   ua_plate_j2_motor: ring under the head (3.1 to 5.5 mm) in upper_arm_plate_j2_motor: 100.0 % (at least 90)
 ok   ua_plate_j2_motor: shank 3.0 x 16 tightened, overlaps: none (nothing wanted; tested against parts and motors)
@@ -180,9 +180,9 @@ ok   roll_end_rotor: ring under the head (3.1 to 5.5 mm) in forearm_roll_end_j4:
 ok   roll_end_rotor: shank 3.0 x 16 tightened, overlaps: none (nothing wanted; tested against every part and motor but rs00_j4, whose thread it enters)
 ok   roll_end_rotor: 6 of 6 screws each on its own 'rs00 rotor' hole of rs00_j4, within 0.05 mm; across the axis and along the arc at the hole's radius, all screws at one turn of the rotor
      roll_end_rotor: thread starts 0.0 below the hole's face [at the face: tap drill from the face]; maker's limit 5.0 [5.0 (lib/robstride_rs00.py ROTOR_MOUNT_MAX_ENGAGEMENT_MM), 5.0 (spec max_screw_engagement_mm)]; floor in the STEP 5.8 [6.0 (lib/robstride_rs00.py ROTOR_MOUNT_STEP_BORE_DEPTH), 5.8 (spec mounting_holes depth_mm)]; limit used 5.0; maker's advice: thickness + 3.5 to 5.0
-ok   roll_end_rotor: stack under the head: seat to hole face 12.80 .. 12.80 mm (0 or more wanted: a seat inside the motor fails); air in it 0.00 .. 0.00 mm; declared: 0.00 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.00 (the air must equal it)
+ok   roll_end_rotor: stack under the head: seat to hole face 12.80 .. 12.80 mm (0 or more wanted: a seat inside the motor fails); air in it 0.10 .. 0.10 mm; declared: 0.10 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.10 (the air must equal it)
 ok   roll_end_rotor: as drawn, tip 3.20 mm past the hole's face, 3.20 mm in thread: at least 3.00 wanted; margin +0.20
-ok   roll_end_rotor: tightened, tip 3.20 mm past the hole's face: at most 5.00 allowed; margin +1.80
+ok   roll_end_rotor: tightened, tip 3.30 mm past the hole's face: at most 5.00 allowed; margin +1.70
 ok   roll_end_legs: head 5.5 x 3.0 on its seat (8 off) overlaps: none (nothing wanted)
 ok   roll_end_legs: ring under the head (3.1 to 5.5 mm) in forearm_roll_end_j4: 100.0 % (at least 90)
 ok   roll_end_legs: shank 3.0 x 12 tightened, overlaps: none (nothing wanted; tested against parts and motors)
@@ -228,9 +228,9 @@ ok   j5_rotor: ring under the head (3.1 to 5.5 mm) in wrist_j6_carrier: 100.0 % 
 ok   j5_rotor: shank 3.0 x 16 tightened, overlaps: none (nothing wanted; tested against every part and motor but rs00_j5, whose thread it enters)
 ok   j5_rotor: 6 of 6 screws each on its own 'rs00 rotor' hole of rs00_j5, within 0.05 mm; across the axis and along the arc at the hole's radius, all screws at one turn of the rotor, the rotor's holes turned -30.00 deg from the model's
      j5_rotor: thread starts 0.0 below the hole's face [at the face: tap drill from the face]; maker's limit 5.0 [5.0 (lib/robstride_rs00.py ROTOR_MOUNT_MAX_ENGAGEMENT_MM), 5.0 (spec max_screw_engagement_mm)]; floor in the STEP 5.8 [6.0 (lib/robstride_rs00.py ROTOR_MOUNT_STEP_BORE_DEPTH), 5.8 (spec mounting_holes depth_mm)]; limit used 5.0; maker's advice: thickness + 3.5 to 5.0
-ok   j5_rotor: stack under the head: seat to hole face 12.80 .. 12.80 mm (0 or more wanted: a seat inside the motor fails); air in it 0.30 .. 0.30 mm; declared: 0.30 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.30 (the air must equal it)
+ok   j5_rotor: stack under the head: seat to hole face 12.80 .. 12.80 mm (0 or more wanted: a seat inside the motor fails); air in it 0.00 .. 0.00 mm; declared: 0.00 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.00 (the air must equal it)
 ok   j5_rotor: as drawn, tip 3.20 mm past the hole's face, 3.20 mm in thread: at least 3.00 wanted; margin +0.20
-ok   j5_rotor: tightened, tip 3.50 mm past the hole's face: at most 5.00 allowed; margin +1.50
+ok   j5_rotor: tightened, tip 3.20 mm past the hole's face: at most 5.00 allowed; margin +1.80
 ok   j5_pivot: head 5.5 x 3.0 on its seat (1 off) overlaps: none (nothing wanted)
 ok   j5_pivot: ring under the head (3.1 to 5.5 mm) in wrist_j5_pivot_sleeve: 100.0 % (at least 90)
 ok   j5_pivot: shank 3.0 x 8 tightened, overlaps: none (nothing wanted; tested against parts and motors)
@@ -422,8 +422,8 @@ ok   pads without a screw: 8 of 8 declared 5 mm inserts have a 3.8 mm bore under
      name                 screw       qty  into                         grip   air    tip engaged   room  result
      j1_stator            M3x6          6  thread:rs00 stator_front     1.80  0.00   4.20    4.20   0.80  ok
      base_to_profile      M4x?         12  free:T-nuts in the slots o      -     -      -       -      -  not tested
-     j1_rotor             M3x16         6  thread:rs00 rotor           12.60  0.00   3.40    3.40   1.60  ok
-     j2_rotor             M4x16         6  thread:rs10p rotor          11.75  0.30   4.55    4.25   0.25  ok
+     j1_rotor             M3x16         6  thread:rs00 rotor           12.60  0.10   3.50    3.40   1.50  ok
+     j2_rotor             M4x16         6  thread:rs10p rotor          11.75  0.00   4.25    4.25   0.55  ok
      ua_plate_j2_motor    M3x16         4  nut                         11.30  0.00   4.70    2.40   2.30  ok
      ua_plate_j2_pivot    M3x16         4  nut                         11.30  0.00   4.70    2.40   2.30  ok
      ua_plate_j3_motor    M3x16         4  nut                         11.30  0.00   4.70    2.40   2.30  ok
@@ -437,13 +437,13 @@ ok   pads without a screw: 8 of 8 declared 5 mm inserts have a 3.8 mm bore under
      ua_lid               M3x6          6  insert:5                     1.80  0.00   4.20    4.20   1.00  ok
      elbow_j4_stator      M3x6          6  thread:rs00 stator_front     1.80  0.00   4.20    4.20   0.80  ok
      elbow_j3_rotor       M4x16         6  thread:rs10p rotor          11.75  0.00   4.25    4.25   0.55  ok
-     roll_end_rotor       M3x16         6  thread:rs00 rotor           12.80  0.00   3.20    3.20   1.80  ok
+     roll_end_rotor       M3x16         6  thread:rs00 rotor           12.80  0.10   3.30    3.20   1.70  ok
      roll_end_legs        M3x12         8  nut                          8.85  0.00   3.15    2.40   0.75  ok
      fa_lid               M3x6          6  insert:5                     1.80  0.00   4.20    4.20   1.00  ok
      j5_bracket_legs      M3x12         8  nut                          8.85  0.00   3.15    2.40   0.75  ok
      j5_stator            M3x8          6  thread:rs00 stator_front     4.50  0.00   3.50    3.50   1.50  ok
      j5_rear              M3x8          4  thread:rs00 stator_rear      4.50  0.00   3.50    3.50   0.40  ok
-     j5_rotor             M3x16         6  thread:rs00 rotor           12.80  0.30   3.50    3.20   1.50  ok
+     j5_rotor             M3x16         6  thread:rs00 rotor           12.80  0.00   3.20    3.20   1.80  ok
      j5_pivot             M3x8          1  insert:5                     3.70  0.00   4.30    4.30      -  ok
      j6_rear              M3x8          4  thread:el05 stator_rear      2.80  0.00   5.20    3.20   2.30  ok
      j6_disc_rotor        M4x6          3  thread:el05 rotor            3.50  0.00   2.50    2.50   0.20  ok

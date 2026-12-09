@@ -21,6 +21,8 @@ from build123d import Axis, Box, Circle, Cylinder, Edge, Kind, Location, Plane, 
 
 import fasteners as F
 import params as P
+import lib.robstride_rs00 as RS00
+import lib.robstride_rs10p as RS10P
 
 # --- Section
 BODY_T = 46.0  # (historic) 46 mm section: still sets HW, the 34 mm feet of the elbow plates on the J4 cup
@@ -209,6 +211,65 @@ def _ring(n, radius, start):
 
 def _cyl_z(radius, za, zb):
     return Pos(0, 0, (za + zb) / 2) * Cylinder(radius, zb - za)
+
+
+# --- Locating features on the loose rotor spacers (owner, 2026-12-08: J1 to J4 as J5). They centre and clock the disc
+# on the rotor before the screws go in; the disc's face seats on the rotor, the features do not bottom. Sizes other
+# than J5's lugs are the agent's, approved by the owner as a set. Nothing sized for load: the screws carry the torque.
+LUG_CLEAR = 0.2  # all round: lugs against the RS00 pocket's outline, boss and nubs against the RS10P's bores
+LUG_H = 2.0  # RS00 pocket is 3.3 deep
+BOSS_H = 3.0  # RS10P pilot bore is 18.0 x 5.0, 0.3 chamfer at its mouth
+BOSS_CHAMFER = 0.4
+NUB_H = 2.5  # RS10P dowel holes are 3.0 x 3.5
+NUB_CHAMFER = 0.3
+
+
+def _stud(radius, height, cham):
+    """Round stud hanging from z = 0 down to -height, its lower end chamfered."""
+    cyl = Pos(0, 0, -height / 2) * Cylinder(radius, height)
+    return chamfer(cyl.edges().sort_by(Axis.Z)[0], cham)
+
+
+def rs00_rotor_lugs(part, face_at):
+    """`part` plus three lugs for the RS00 rotor's three relief pockets (wedge-shaped, r 6.5 to 16, at 60/180/300 deg):
+    the pocket's outline LUG_CLEAR smaller all round, LUG_H tall. `face_at` places the motor's own axes with the origin
+    at the centre of the rotor's face (+Z out of the motor) in the part's frame. Fits in 3 of the 6 screw positions."""
+    lug = offset(RS00.robstride_rs00_rotor_pocket_outline(), amount=-LUG_CLEAR)
+    for ang in RS00.ROTOR_POCKET_ANGLES_DEG:
+        part = part + face_at * Pos(0, 0, -LUG_H) * extrude(Rot(0, 0, ang) * lug, LUG_H)
+    return part
+
+
+def rs10p_rotor_boss(part, face_at):
+    """`part` plus a centre boss for the RS10P rotor's pilot bore and three nubs for its three dowel holes (27.3 mm
+    circle, 0/120/240 deg, 30 deg from the screws), each LUG_CLEAR smaller in radius. `face_at` as in rs00_rotor_lugs.
+    The boss centres; the nubs clock roughly (0.4 mm play), the screws finally. Fits in 3 of the 6 screw positions."""
+    part = part + face_at * _stud(RS10P.ROTOR_PILOT_BORE_RADIUS - LUG_CLEAR, BOSS_H, BOSS_CHAMFER)
+    for x, y in RS10P.ROTOR_DOWEL_HOLES_XY:
+        part = part + face_at * Pos(x, y, 0) * _stud(RS10P.ROTOR_DOWEL_HOLE_D / 2 - LUG_CLEAR, NUB_H, NUB_CHAMFER)
+    return part
+
+
+# --- Spacer on an RS00 rotor under a thrust bearing: one part, printed twice, for J1 and J4 (owner, 2026-12-09).
+THRUST_SPACER_R = 17.0  # 34 mm through the seat and the lower washer, which stands still
+THRUST_SPACER_GUIDE_R = 17.45  # 34.9 mm: centres the cage and the upper washer (35 mm bores)
+# Owner, 2026-12-09: the spacer is 0.1 mm shorter than the stack (7.9 in 8.0), so the part bolted on lands on the
+# bearing first and the six screws close the 0.1: the drawing errs to preload, not play. Too tall and the bearing runs
+# loose. The pull is also an axial load on the motor's own bearing; nothing here is sized for it.
+THRUST_SPACER_SHORT = 0.1
+
+
+def rs00_thrust_spacer():
+    """Drawn on the rotor's face (z = 0, +Z out of the motor, to the part bolted on): stepped, 34 mm up to the top of
+    the lower washer, 34.9 mm in the cage and the upper washer; three lugs under it in the rotor's pockets
+    (rs00_rotor_lugs); six M3 holes. Its top is THRUST_SPACER_SHORT below the top of the upper washer."""
+    top = P.J1_SPACER_T - THRUST_SPACER_SHORT  # 7.9
+    z_step = P.J1_SPACER_T - (P.THRUST_STACK - P.AS3552_T)  # 5.0, top of the lower washer
+    part = _cyl_z(THRUST_SPACER_R, 0.0, z_step) + _cyl_z(THRUST_SPACER_GUIDE_R, z_step, top)
+    part = rs00_rotor_lugs(part, Pos(0, 0, 0))
+    for x, y in _ring(6, 13.5, 30):  # the rotor's six M3 holes
+        part = part - Pos(x, y, top / 2) * Cylinder(F.M3.clear_d / 2, top + 2)
+    return part
 
 
 def _cyl_x(radius, xa, xb, y, z):
@@ -608,7 +669,6 @@ def _elbow_plate(s, lobe_r, seat=None):
 
 CAP_BORE_R = 18.5  # hole in the bearing cap round the J4 rotor (35 mm)
 CAP_RIM_R, CAP_RIM_H = P.THRUST_POCKET_D / 2, P.J4_RIM_H  # rim round the bearing's lower washer and half the needles; bore as J1's pocket (owner: 52.1)
-ROLL_SPACER_R = 17.4  # spacer on the J4 rotor; the bearing's 35 mm bore runs on it
 
 
 CUP_SEAT = ELBOW_IN  # 37.0: the elbow plates lie flat on the cup's two seats, no pad under them
@@ -760,14 +820,18 @@ def _elbow_housing():
     return part
 
 
-def _j3_spacer():
-    """Loose disc between the drive cheek and the J3 rotor (was a hub on the drive plate): it goes on the rotor
-    before the upper arm slides into the housing, as j2_spacer in the turret fork."""
-    e = P.ELBOW_OFFSET
+def rs10p_spacer(x=0.0):
+    """Loose pass-through disc clamped between an RS10P rotor and the wall that drives or is driven by it (no screws of
+    its own): one part, printed twice, for J2 (turret fork's -Y wall) and J3 (elbow housing's -Y cheek). Both walls'
+    inner faces are at PIVOT_IN and both motors sit alike on the upper arm, so the gap is the same 6.0 mm, and the
+    disc fills it (owner, 2026-12-09: 6.0 at both, no pull-in; J2's was drawn 0.3 short, J3's was once a hub on the
+    drive plate). Joint axis along Y through (x, 0). A centre boss and three nubs on its rotor side (rs10p_rotor_boss).
+    It goes on the rotor before the upper arm is lowered into the fork / slid into the housing."""
     rotor_y = P.RS10P_STATOR_Y - P.RS10P_ROTOR_H
-    part = _cyl_y(17.0, -ELBOW_IN, rotor_y, e, 0.0)
-    for st in _j3_rotor_seats():
-        part = part - _cyl_y(F.M4.clear_d / 2, -ELBOW_IN - 1, rotor_y + 1, st.position.X, st.position.Z)
+    part = _cyl_y(17.0, -PIVOT_IN, rotor_y, x, 0.0)
+    part = rs10p_rotor_boss(part, Pos(x, rotor_y, 0) * Rot(90, 0, 0))  # motor +Z -> -Y: its X and Y are this frame's X and Z
+    for hx, hz in _ring(6, 13.5, 30):  # the rotor's six M4 holes
+        part = part - _cyl_y(F.M4.clear_d / 2, -PIVOT_IN - 1, rotor_y + 1, x + hx, hz)
     return part
 
 
@@ -903,7 +967,7 @@ def forearm_parts(explode: float = 0.0) -> list:
     if ELBOW_HOUSING:  # PROTOTYPE: one housing in place of the cup and the two plates
         return [
             ("forearm_elbow_housing", _elbow_housing(), "DarkOrange"),
-            ("forearm_j3_spacer", Pos(0, -explode, 0) * _j3_spacer(), "Peru"),
+            ("forearm_j3_spacer", Pos(0, -explode, 0) * rs10p_spacer(P.ELBOW_OFFSET), "Peru"),  # the same print as j2_spacer
             ("axk3552_j4", axk, "Silver"),  # sits on the housing itself
         ]
     off = Pos(0, 0, -explode)  # exploded: the elbow plates slide off their dovetails along the link
@@ -924,10 +988,8 @@ def forearm_roll_parts() -> list:
     Returns [(label, solid, colour)]."""
     body, lid = _body(*_fa_body_z(), _fa_body_seats())
     end = _roll_end(J4_JOINT_OV)
-    spacer = _cyl_z(ROLL_SPACER_R, P.J4_ROTOR_Z, P.J4_HUB_Z)
-    for st in _roll_end_rotor_seats():
-        at = (_roll_end_at() * st).position
-        spacer = spacer - Pos(at.X, at.Y, (P.J4_ROTOR_Z + P.J4_HUB_Z) / 2) * Cylinder(F.M3.clear_d / 2, P.J4_HUB_Z - P.J4_ROTOR_Z + 2)
+    assert abs((P.J4_HUB_Z - P.J4_ROTOR_Z) - P.J1_SPACER_T) < 1e-9, "J4's stack on the rotor is no longer J1's: rs00_thrust_spacer does not fit both"
+    spacer = Pos(0, 0, P.J4_ROTOR_Z) * rs00_thrust_spacer()  # the same print as j1_spacer; motor +Z up, as drawn
     return [
         ("forearm_roll_spacer", spacer, "Peru"),
         ("forearm_roll_end_j4", _roll_end_at() * end, "DarkOrange"),
@@ -951,7 +1013,7 @@ def forearm_roll_joints() -> list:
     """Every screw of forearm_roll_parts(), in its frame. (The J5 bracket's leg screws into this body: wrist.j5_bracket_joints.)"""
     at = _roll_end_at()
     return [
-        F.Joint(name="roll_end_rotor", size=F.M3, length=16, seats=tuple(at * st for st in _roll_end_rotor_seats()), into="thread:rs00 rotor", head_part="forearm_roll_end_j4"),
+        F.Joint(name="roll_end_rotor", size=F.M3, length=16, seats=tuple(at * st for st in _roll_end_rotor_seats()), into="thread:rs00 rotor", head_part="forearm_roll_end_j4", pull_in=THRUST_SPACER_SHORT),  # the spacer is drawn THRUST_SPACER_SHORT short of the end piece
         roll_leg_joint("roll_end_legs", "forearm_roll_end_j4", J4_JOINT_OV, at),
         _lid_joint("fa_lid", "forearm_lid", *_fa_body_z()),
     ]

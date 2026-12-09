@@ -64,12 +64,14 @@ out.append(f"J4 rear cap {P.J4_STATOR_Z - P.RS00_BODY_L:.1f}, stator face {P.J4_
 # (2 x PLUG_HALF_W wide, as long as the shroud, standing J5_PLUG_H = 10 or L_PLUG_H = 15 mm off the barrel; both
 # heights are the owner's assumptions, not measured; no cable beyond the plug).
 from build123d import Rot  # noqa: E402
-from lib.robstride_rs10p import robstride_rs10p  # noqa: E402
+import arm  # noqa: E402
 import lib.robstride_rs10p  # noqa: E402,F401
 
 E = P.ELBOW_OFFSET
 ua = [(n, sh) for n, sh, _ in links.upper_arm_parts() if "j2" not in n]
-ua.append(("rs10p_j3", Pos(0, P.RS10P_STATOR_Y, P.UPPER_ARM_L) * Rot(90, 0, 0) * robstride_rs10p()))
+# The J3 motor as arm.py draws it, without the ring its rotor's dowel holes sweep: the model does not turn its rotor,
+# and the J3 spacer's nubs turn with it (spacer_fit_check.py holds the spacer against the real holes).
+ua.append(("rs10p_j3", Pos(0, P.RS10P_STATOR_Y, P.UPPER_ARM_L) * Rot(90, 0, 0) * arm._rs10p_dowel_ring()))
 fixed = [(n, parts[n]) for n, _, _ in links.forearm_parts()] + [("rs00_j4", parts["rs00_j4"])]
 z_a, z_b = P.J4_STATOR_Z + RS00.CONNECTOR_SHROUD_Z_MIN, P.J4_STATOR_Z + RS00.CONNECTOR_SHROUD_Z_MAX
 for sx, side in ((1, "J3 side"), (-1, "far side")):
