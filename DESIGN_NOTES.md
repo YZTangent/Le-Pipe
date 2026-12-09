@@ -1147,6 +1147,29 @@ commit 60eb749.
     inserts; 35 x M3 hex nuts; plus 12 x M4 `base_to_profile` (free, length undeclared) and 8 x M2 `rail` (free).
   - Not done: `exports/stl/`, `exports/step/`, `renders/`, and `README.md` not regenerated.
 
+- 2026-12-08, upper-arm pivot plates chamfered like the motor plates (owner: "chamfer the J2/J3 pivot plate just like
+  the J2/J3 motor plate"; branch `pivot-plate-chamfer` on `main` `4da116b`):
+  - `parts/links.py`: the pivot plate (one print, at J2 and J3) gets the motor plate's 2 mm x 45 deg chamfer round the
+    outline of its outside face (`links.MOTOR_PLATE_CHAMFER`, both plates through `links._ua_plate_chamfer`; holes not
+    chamfered). The face inside the chamfer stays flat (2026-11-26: prints face down); the stand-off ring, insert bore
+    and rear-cap counterbores are untouched. Motor plate unchanged.
+  - Measured on the built parts: pivot plate 43687.09 -> 43077.93 mm3 (-609.16), valid, 1 solid, 65.0 x 12.3 x 113.5;
+    the outline of its flat outside face is now the motor plate's (x -30.5 .. 30.5, z -30.5 .. 79.0, length 296.206 mm;
+    was 2 mm larger all round, 308.772). Motor plate 34926.60 mm3 as before. Inspection sheet of the pivot plate
+    looked at (6 views; not kept in `renders/`).
+  - Checked on the final tree: `arm.py` 0 clashes (7 poses); all 15 `checks/*.py` exit 0. Changed: `j2_stop_check`
+    both plates 0.000 mm / 0.00 mm3 at q2 = ±90 and 0.260 mm at ±89 as before, pivot plate at ±91 now 38.25 mm3 (was
+    49.30; same as the motor plate); `loads` pivot plates 38 g each (39), moving mass 3160 g (3161);
+    `rest_contact` `wrist_j6_carrier` to the J2 pivot plate 12.10 mm (12.00), nearest pair still 5.50 mm. Output
+    unchanged: `fastener_check` 353 ok / 0 failures, `body_check` 146 / 0, `dovetail_check` 64 / 0, `j4_elbow_check`,
+    `j6_sweep_check` 0 clashes, `j2_range_check`, `assembly_check`, `d405_check`, `elbow_housing_mass`, `j5_fit_check`,
+    `joint_check`, `roll_check`, `skeleton_check.txt`.
+  - `export/export_arm.py` rerun: of the 25 STLs only `upper_arm_plate_pivot.stl` differs; `exports/step/arm_home.step`
+    and `exports/export_arm.txt` rewritten.
+  - Not done: `renders/` and `README.md` (the whole-arm renders already predate the fastener and J2-stop work);
+    `export/export_wrist.py` not rerun (no wrist part changed). Not checked: the chamfer's first layers when the plate
+    is printed outside face down (45 deg, as the motor plate's).
+
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
   rectangular one): J2's and J3's body-facing plugs point at the body's end wall, outside its cable opening (2026-12-02: the body's ends now stand 12.5 mm off the barrels, the plug sits in that gap);

@@ -116,12 +116,13 @@ B608_BORE_R = 11.1  # pocket for the 22 mm outer ring
 B608_LIP_R = 9.0  # opening left by the 0.9 mm lip
 B608_W = 7.1
 PIVOT_BOSS_R = 6.0  # 12 mm stand-off ring against the inner ring
-# Owner, 2026-11-26: the pivot plate's outside face stays flat so it prints face down. The 1.5 mm stand-off to
+# Owner, 2026-11-26: the pivot plate's outside face stays flat so it prints face down (2026-12-08: flat inside the
+# 2 mm chamfer round its outline, as the motor plate's). The 1.5 mm stand-off to
 # the 608's inner ring is a separate 12 mm ring at the bottom of the sleeve (it goes on before the arm drops into
 # the fork: a ring on the sleeve itself could not pass the 8 mm bore). Owner, 2026-12-06: no recess for it in the
 # plate ("harder to print for 0 benefit"; it was 0.6 deep, a light press): the ring lies loose on the plate's flat
 # face, 1.5 mm long (was 2.1), until the clamp screw is in.
-MOTOR_PLATE_CHAMFER = 2.0  # owner, 2026-11-26: 2 mm x 45 deg round the motor plates' outside face
+MOTOR_PLATE_CHAMFER = 2.0  # owner, 2026-11-26: 2 mm x 45 deg round the motor plates' outside face; 2026-12-08: the pivot plates' too
 PIVOT_SLEEVE_R = 3.95  # 8 mm sleeve in the inner ring
 # RS10P rotor screws at J2 (turret fork's wall) and J3 (elbow housing's cheek): 6 x M4x16 through an 8 mm wall and the spacer.
 # 2026-12-06: heads sunk 2.2 (was F.M4.sink, 4.2, with M4x12 that reached 2.25 mm of thread): 5.8 mm of wall under the head,
@@ -450,6 +451,13 @@ def b608_seat(part, x=0.0, z=0.0, y_out=None):
 _UA_PLATE = dict(a=MOTOR_GAP, ov=UA_OVERLAP, seat=UA_SEAT, inner=UA_SEAT, t=UA_PLATE_T, hw=UA_HW)  # the four upper-arm plates: _side_plate and _plate_seats
 
 
+def _ua_plate_chamfer(plate, s):
+    """MOTOR_PLATE_CHAMFER x 45 deg round the outline of an upper-arm plate's outside face (side s, away from the motor); holes not chamfered."""
+    y_face = s * (UA_SEAT + UA_PLATE_T)
+    face = max((f for f in plate.faces() if abs(f.center().Y - y_face) < 1e-6 and abs(abs(f.normal_at().Y) - 1) < 1e-6), key=lambda f: f.area)
+    return chamfer(face.outer_wire().edges(), MOTOR_PLATE_CHAMFER)
+
+
 def _ua_body_z():
     """Upper-arm body: its two ends along the link."""
     return MOTOR_GAP, P.UPPER_ARM_L - MOTOR_GAP
@@ -474,15 +482,12 @@ def upper_arm_parts(explode: float = 0.0) -> list:
     L = P.UPPER_ARM_L
     body, lid = _body(*_ua_body_z(), [st for _, _, seats in _ua_plate_groups() for st in seats])
 
-    motor = _side_plate(-1, **_UA_PLATE)
-    y_face = -UA_SEAT - UA_PLATE_T  # outside face, away from the motor
-    face = max((f for f in motor.faces() if abs(f.center().Y - y_face) < 1e-6 and abs(abs(f.normal_at().Y) - 1) < 1e-6), key=lambda f: f.area)
-    motor = chamfer(face.outer_wire().edges(), MOTOR_PLATE_CHAMFER)
+    motor = _ua_plate_chamfer(_side_plate(-1, **_UA_PLATE), -1)
     motor = motor - _cyl_y(MOTOR_CUP_R, -UA_SEAT + 1, P.RS10P_STATOR_Y)  # 2.05 mm cup round the motor's front end
     motor = motor - _cyl_y(20.0, -UA_SEAT + 1, -UA_SEAT - UA_PLATE_T - 1)  # rotor (and the loose disc on it) passes through
     for st in _ua_stator_seats():
         motor = motor - _cbore_y(F.M4, st)
-    pivot = _side_plate(1, **_UA_PLATE)
+    pivot = _ua_plate_chamfer(_side_plate(1, **_UA_PLATE), 1)  # owner, 2026-12-08: chamfered just like the motor plate
     pivot = pivot - _cyl_y(MOTOR_CUP_R, UA_SEAT - 1, UA_SEAT + MOTOR_CUP_DEPTH)  # 2.05 mm cup: the motor's rear cap seats on its floor
     mouth = _pivot_insert_mouth()  # insert for the clamp screw: through bore, to 1 mm past the motor cup's floor
     pivot = pivot - mouth * F.insert_bore(PIVOT_INSERT_L, open_to=mouth.position.Y - (UA_SEAT + MOTOR_CUP_DEPTH) + 1)
