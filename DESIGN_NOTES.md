@@ -1165,7 +1165,9 @@ commit 60eb749.
     `skeleton_check.txt` (part list only; link 2 still 1189.8 g); the other checks wrote the same text as before.
   - Exports rerun (`export_arm.py`, `export_wrist.py`, both exit 0): 28 STLs (24 + the wrist's 4; 29 before), only
     `upper_arm_sleeve.stl` differs; `exports/step/arm_home.step` 50 solids (52 before).
-  - Not done: `renders/` not regenerated; `views/shoulder_exploded.py` (sleeve now drawn inside the fork) not run.
+  - `views/shoulder_exploded.py`: sleeve and the reference 608 drawn inside the fork, in the order they go in
+    (sleeve y 15.5 .. 23.7, bearing 29.0 .. 36.0, wall from 37); the script builds, no render made.
+  - Not done: `renders/` not regenerated.
 
 - 2026-12-08, upper-arm pivot plates chamfered like the motor plates (owner: "chamfer the J2/J3 pivot plate just like
   the J2/J3 motor plate"; branch `pivot-plate-chamfer` on `main` `4da116b`):

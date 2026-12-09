@@ -490,10 +490,10 @@ def _pivot_insert_mouth():
 
 
 def pivot_sleeve(x=0.0, z=0.0):
-    """One part: a 12 mm collar between the pivot plate and a 608's inner ring, and an 8 mm sleeve in that ring.
+    """One part: a 12 mm collar between the pivot plate and a 608's inner ring, and an 8 mm pin in that ring.
 
     Goes into the bearing from inside before the arm drops in (the collar cannot pass the bore); an M3 screw from
-    outside, head on the sleeve's outer end (no washer), holds it on the plate.
+    outside, head on the pin's outer end (no washer), holds it on the plate.
     """
     y0 = UA_SEAT + UA_PLATE_T  # the plate's outside face
     part = _cyl_y(PIVOT_BOSS_R, y0, PIVOT_IN, x, z) + _cyl_y(PIVOT_SLEEVE_R, PIVOT_IN, _pivot_seat(x, z).position.Y, x, z)
