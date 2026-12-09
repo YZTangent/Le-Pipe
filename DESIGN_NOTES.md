@@ -1357,6 +1357,45 @@ commit 60eb749.
     longer describes end cuts; `assembly_check`'s total reads `FAILURES (outer skin probe only; the overlap rows above
     are not judged)`. Rerun on these files: `assembly_check` 0 failures, `body_check` 0 failures. `arm.py` and the
     other thirteen checks were not rerun after these edits.
+- 2026-12-08 / 09, gripper rail on M2 heat-set inserts (owner: the rail's screws "need to be using heat sets"; branch
+  `rail-inserts`, begun on `main` `4da116b`, rebased onto `main` `4bd6150`; requirement and plan in `docs/changes/`).
+  - Owner's figures: insert M2, 3.0 mm outside, 5 mm long ("if it fits the current rail carrier, else 3mm long": it
+    fits), bore 2.9 mm (2.8 was proposed, by the M3 rule of outside less 0.2); screw M2x10, kept as the only M2
+    length, with a relief hole below the insert for its tip. Not the owner's: the bore is `INSERT_EXTRA` 0.5 deeper
+    than the insert and has the 0.5 mm lead-in, both the M3 inserts' figures; the inserts go in from the rail seat.
+  - `grip_carrier`: under each of the rail's 8 screws (x = +/-30, 45, 60, 75) the 2.0 mm pilot hole is now a
+    2.9 x 5.5 mm insert bore from the rail seat (z = 12.4) over a 2.4 mm (`F.M2.clear_d`) relief hole through to the
+    underside. Outside unchanged; valid, one solid; volume 22167.032 -> 21928.172 mm3 (-238.86). Walls from the
+    constants, not measured on the part by a check: 3.55 mm to the arm's sides, about 3.6 mm to the snap grooves and
+    to the end stops (3.05 / 3.1 at the lead-in's mouth). The rail (2.4 mm holes) covers the inserts (3.0).
+  - `fasteners.py`: inserts per screw size (`INSERT_SIZES` = M3, M2; `insert_od`, `insert_bore_d`,
+    `insert_lengths`; `insert_bore(size=)`, M3 by default, so every M3 bore is cut as before). `M2_PILOT_D` stays
+    for `parts/gripper_mech.py` (not in the arm, still on pilots); no joint of the arm can claim a 2.0 mm hole now.
+  - Joint `rail`: M2x10 into `insert:5`, grip 2.5 (rail 4.8 less its 2.3 counterbore); it was `free:`, untested.
+    `checks/fastener_check.py` (355 ok, 0 failures; 353 on `main`): head and shank overlap nothing; air in the stack
+    0.00; 8 bores "blind with a relief hole below", pin 2.8 x 5.3 overlaps nothing, sleeve round the bore 100.00 %
+    one part; 5.00 mm in the insert (all of it; 2.00 wanted), tip 7.50 past the mouth = 2.50 past the insert = 2.00
+    past the bore's bottom; a 2.3 mm pin from the bore's bottom to 0.3 past the tip overlaps nothing.
+  - The check, new: insert widths from the joint's size; a third kind of bore, 'relieved' (blind, with a narrower
+    hole below: the tip may pass the bottom, the relief hole is tried with a pin); engagement is counted up to the
+    insert's length; rule 9 looks for stray bores of each insert size; BOM inserts by size. The M3 inserts' lines
+    read as before but for the size's name (the three through bores are still 'through').
+  - Short of the requirement's R4 ("a hole of at least the size's clearance"): the relief hole is shown to be at
+    least 2.3 mm wide (clearance less `PIN_SLACK` 0.1, as the bore's own pin), not 2.4. It is cut with
+    `F.clearance(F.M2, ...)`. Rule 9's "8 of 8 screws have a hole of their size" is met by the bought rail's own
+    2.4 mm holes and says nothing about the carrier (as before this change).
+  - BOM: M2 x 10 qty 16 (rail 8, fingers 8; was 8), inserts M2 x 5 qty 8 (new), M3 x 5 qty 27 (unchanged); `rail`
+    gone from "not checked".
+  - On the rebased tree (`4bd6150` + this branch): `arm.py` 0 clashes (7 poses); all 15 `checks/*.py` exit 0.
+    Changed records besides the fastener files: `loads.txt` (`grip_carrier` 20 -> 19 g, link 6 490.6 -> 490.3 g,
+    moving mass still 3162 g, torques in the last digit) and `j2_range_check.txt` (overlap volumes in positions
+    already blocked; one position names `grip_rack_block_a` instead of `grip_carrier`; no count changed).
+    `export_arm.py`: `grip_carrier.stl`, `arm_home.step`, `export_arm.txt` written again; no other STL changed.
+  - Reviews (regression, sanitation, security) on the three source files; fixed from them: the hint on a failing
+    relieved bore, the relief line's wording, one list of insert sizes, stale comments. Left: a through bore that
+    another part closes right behind it, but for a narrower hole, would be judged 'relieved' (none in the arm).
+  - Not done: `renders/`, `README.md`; the wrist's STLs (untouched); M2 insert pull-out strength, torque; the M2
+    bore's depth allowance and lead-in were not asked of the owner. Not merged into `main`.
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
