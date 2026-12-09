@@ -21,6 +21,8 @@ from build123d import Axis, Box, Circle, Cylinder, Edge, Kind, Location, Plane, 
 
 import fasteners as F
 import params as P
+import lib.robstride_rs00 as RS00
+import lib.robstride_rs10p as RS10P
 
 # --- Section
 BODY_T = 46.0  # (historic) 46 mm section: still sets HW, the 34 mm feet of the elbow plates on the J4 cup
@@ -209,6 +211,43 @@ def _ring(n, radius, start):
 
 def _cyl_z(radius, za, zb):
     return Pos(0, 0, (za + zb) / 2) * Cylinder(radius, zb - za)
+
+
+# --- Locating features on the loose rotor spacers (owner, 2026-12-08: J1 to J4 as J5). They centre and clock the disc
+# on the rotor before the screws go in; the disc's face seats on the rotor, the features do not bottom. Sizes other
+# than J5's lugs are the agent's, approved by the owner as a set. Nothing sized for load: the screws carry the torque.
+LUG_CLEAR = 0.2  # all round: lugs against the RS00 pocket's outline, boss and nubs against the RS10P's bores
+LUG_H = 2.0  # RS00 pocket is 3.3 deep
+BOSS_H = 3.0  # RS10P pilot bore is 18.0 x 5.0, 0.3 chamfer at its mouth
+BOSS_CHAMFER = 0.4
+NUB_H = 2.5  # RS10P dowel holes are 3.0 x 3.5
+NUB_CHAMFER = 0.3
+
+
+def _stud(radius, height, cham):
+    """Round stud hanging from z = 0 down to -height, its lower end chamfered."""
+    cyl = Pos(0, 0, -height / 2) * Cylinder(radius, height)
+    return chamfer(cyl.edges().sort_by(Axis.Z)[0], cham)
+
+
+def rs00_rotor_lugs(part, face_at):
+    """`part` plus three lugs for the RS00 rotor's three relief pockets (wedge-shaped, r 6.5 to 16, at 60/180/300 deg):
+    the pocket's outline LUG_CLEAR smaller all round, LUG_H tall. `face_at` places the motor's own axes with the origin
+    at the centre of the rotor's face (+Z out of the motor) in the part's frame. Fits in 3 of the 6 screw positions."""
+    lug = offset(RS00.robstride_rs00_rotor_pocket_outline(), amount=-LUG_CLEAR)
+    for ang in RS00.ROTOR_POCKET_ANGLES_DEG:
+        part = part + face_at * Pos(0, 0, -LUG_H) * extrude(Rot(0, 0, ang) * lug, LUG_H)
+    return part
+
+
+def rs10p_rotor_boss(part, face_at):
+    """`part` plus a centre boss for the RS10P rotor's pilot bore and three nubs for its three dowel holes (27.3 mm
+    circle, 0/120/240 deg, 30 deg from the screws), each LUG_CLEAR smaller in radius. `face_at` as in rs00_rotor_lugs.
+    The boss centres; the nubs clock roughly (0.4 mm play), the screws finally. Fits in 3 of the 6 screw positions."""
+    part = part + face_at * _stud(RS10P.ROTOR_PILOT_BORE_RADIUS - LUG_CLEAR, BOSS_H, BOSS_CHAMFER)
+    for x, y in RS10P.ROTOR_DOWEL_HOLES_XY:
+        part = part + face_at * Pos(x, y, 0) * _stud(RS10P.ROTOR_DOWEL_HOLE_D / 2 - LUG_CLEAR, NUB_H, NUB_CHAMFER)
+    return part
 
 
 def _cyl_x(radius, xa, xb, y, z):
@@ -762,10 +801,12 @@ def _elbow_housing():
 
 def _j3_spacer():
     """Loose disc between the drive cheek and the J3 rotor (was a hub on the drive plate): it goes on the rotor
-    before the upper arm slides into the housing, as j2_spacer in the turret fork."""
+    before the upper arm slides into the housing, as j2_spacer in the turret fork. As that one, a centre boss and
+    three nubs on its rotor side (rs10p_rotor_boss)."""
     e = P.ELBOW_OFFSET
     rotor_y = P.RS10P_STATOR_Y - P.RS10P_ROTOR_H
     part = _cyl_y(17.0, -ELBOW_IN, rotor_y, e, 0.0)
+    part = rs10p_rotor_boss(part, Pos(e, rotor_y, 0) * Rot(90, 0, 0))  # motor +Z -> -Y: its X and Y are this frame's X and Z
     for st in _j3_rotor_seats():
         part = part - _cyl_y(F.M4.clear_d / 2, -ELBOW_IN - 1, rotor_y + 1, st.position.X, st.position.Z)
     return part
@@ -925,6 +966,7 @@ def forearm_roll_parts() -> list:
     body, lid = _body(*_fa_body_z(), _fa_body_seats())
     end = _roll_end(J4_JOINT_OV)
     spacer = _cyl_z(ROLL_SPACER_R, P.J4_ROTOR_Z, P.J4_HUB_Z)
+    spacer = rs00_rotor_lugs(spacer, Pos(0, 0, P.J4_ROTOR_Z))  # three lugs in the J4 rotor's pockets, as the J5 spacer's; motor +Z up, as drawn
     for st in _roll_end_rotor_seats():
         at = (_roll_end_at() * st).position
         spacer = spacer - Pos(at.X, at.Y, (P.J4_ROTOR_Z + P.J4_HUB_Z) / 2) * Cylinder(F.M3.clear_d / 2, P.J4_HUB_Z - P.J4_ROTOR_Z + 2)

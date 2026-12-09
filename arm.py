@@ -18,6 +18,7 @@ from parts import gripper_rack
 import lib.mgn7c_linear_guide  # noqa: F401  (named here so the sandbox bundler ships it)
 import params as P
 import lib.robstride_rs00 as RS00
+import lib.robstride_rs10p as RS10P
 from lib.robstride_el05 import robstride_el05
 from lib.robstride_rs00 import robstride_rs00
 from lib.robstride_rs10p import robstride_rs10p
@@ -43,15 +44,30 @@ def _el05_no_pins():
 
 
 def _rs00_pocket_ring():
-    """RS00 with the ring its three rotor pockets sweep (r 6.5 .. 16, 3.3 mm deep) cut away. For
-    J5 only: the spacer's lugs sit in those pockets and turn with the rotor, but the motor model
-    does not turn its rotor, so at any J5 angle other than 0 the lugs would falsely cut into the
-    rotor between the pockets. j5_fit_check.py checks the lugs against the real pockets at q5 = 0."""
+    """RS00 with the ring its three rotor pockets sweep (r 6.5 .. 16, 3.3 mm deep) cut away. The
+    J1, J4 and J5 spacers' lugs sit in those pockets and turn with the rotor, but the motor model
+    does not turn its rotor, so at any joint angle other than 0 the lugs would falsely cut into the
+    rotor between the pockets. spacer_fit_check.py checks the lugs against the real pockets."""
     if "rs00_pocket_ring" not in _STOCK:
         d = RS00.ROTOR_POCKET_DEPTH
         ring = Cylinder(RS00.ROTOR_POCKET_R_OUT, d) - Cylinder(RS00.ROTOR_POCKET_R_IN, d)
         _STOCK["rs00_pocket_ring"] = _stock("rs00") - Pos(0, 0, RS00.ROTOR_FACE_Z - d / 2) * ring
     return _STOCK["rs00_pocket_ring"]
+
+
+def _rs10p_dowel_ring():
+    """RS10P with the ring its three rotor dowel holes sweep (3 mm wide on the 27.3 mm circle, 3.5 mm
+    deep) cut away, for the same reason: the J2 and J3 spacers' nubs sit in those holes and turn with
+    the rotor. (Their centre boss is round and needs nothing.) spacer_fit_check.py checks the real holes."""
+    if "rs10p_dowel_ring" not in _STOCK:
+        d, r, w = RS10P.ROTOR_DOWEL_HOLE_DEPTH, RS10P.ROTOR_DOWEL_RADIUS, RS10P.ROTOR_DOWEL_HOLE_D / 2
+        ring = Cylinder(r + w, d) - Cylinder(r - w, d)
+        _STOCK["rs10p_dowel_ring"] = _stock("rs10p") - Pos(0, 0, RS10P.ROTOR_FACE_Z - d / 2) * ring
+    return _STOCK["rs10p_dowel_ring"]
+
+
+# Every rotor carries a part with something in or on the rotor's face that turns with it; the models do not turn their rotors.
+_TURNING_STOCK = {"el05": _el05_no_pins, "rs00": _rs00_pocket_ring, "rs10p": _rs10p_dowel_ring}
 
 
 def _w6_parts() -> list:
@@ -107,10 +123,7 @@ def build_motors(pose: str) -> list:
     out = []
     for label, loc in mounts.items():
         kind = label.split("_")[0]
-        shape = _el05_no_pins() if kind == "el05" else _stock(kind)  # J6 and gripper: both rotors carry a part that turns
-        if label == "rs00_j5":
-            shape = _rs00_pocket_ring()  # the J5 spacer's lugs turn with the rotor
-        out.append(_labelled(loc * shape, label, MOTOR_COLOR[kind]))
+        out.append(_labelled(loc * _TURNING_STOCK[kind](), label, MOTOR_COLOR[kind]))
     return out
 
 

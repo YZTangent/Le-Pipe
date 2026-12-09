@@ -1169,6 +1169,43 @@ commit 60eb749.
   - Not done: `renders/` and `README.md` (the whole-arm renders already predate the fastener and J2-stop work);
     `export/export_wrist.py` not rerun (no wrist part changed). Not checked: the chamfer's first layers when the plate
     is printed outside face down (45 deg, as the motor plate's).
+- 2026-12-08, branch `spacer-locating` (base `main` `4da116b`): locating features on the J1 to J4 rotor spacers
+  (owner: as the J5 spacer; requirement `docs/changes/2026-12-08-spacer-locating-requirement.md`).
+  - J1 (`j1_spacer`) and J4 (`forearm_roll_spacer`), RS00: the J5 spacer's three lugs (pocket outline 0.2 mm smaller
+    all round, 2.0 mm tall, pockets 3.3 deep). The lug code moved from `parts/wrist.py` to `links.rs00_rotor_lugs`;
+    `wrist_j5_spacer` is the same solid (6978.61 mm3 before and after).
+  - J2 (`j2_spacer`) and J3 (`forearm_j3_spacer`), RS10P (owner: printed, centre and three nubs):
+    `links.rs10p_rotor_boss`. Centre boss 17.6 dia x 3.0 in the 18.0 x 5.0 pilot bore, 0.4 chamfer; three nubs
+    2.6 dia x 2.5 in the 3.0 dowel holes on the 27.3 circle, 0.3 chamfer. Sizes are the agent's, approved by the owner
+    as a set; 0.2 mm per side as the lugs, so the nubs have 0.4 mm of play and only clock roughly.
+  - Every one of the five fits in 3 of the 6 screw positions. Screw holes, lengths and the BOM are unchanged.
+  - `lib/robstride_rs10p.py`: the solid had no rotor dowel holes (only the constants); they are now cut. Read again
+    on the vendor's `RS10P-20261030.stp`: three 3.0 bores on R 13.65, midway between the M4 holes, 3.3 mm deep from
+    the rotor's face (the 2D drawing and `ROTOR_DOWEL_HOLE_DEPTH` say 3.5; the nubs reach 2.5); pilot bore 18.0 x 5.0.
+  - `arm.py`: the motor models do not turn their rotors, so the J1 and J4 motors now have the ring their pockets
+    sweep cut away (as J5's), and the J2 and J3 motors the ring their dowel holes sweep (`_rs10p_dowel_ring`). This
+    is also what `exports/step/arm_home.step` shows. `checks/j4_elbow_check.py` swept J3 with its own uncut RS10P
+    and reported the nubs as a 38.8 mm3 overlap at q3 = 50; it now takes `arm._rs10p_dowel_ring()`.
+  - `checks/spacer_fit_check.py` replaces `j5_fit_check.py` (its J5 sleeve lines kept): each spacer against its motor
+    as the library draws it. All five: one valid solid; 0.000 mm3 overlap as designed; overlap when turned 60 deg
+    (336.33 mm3 lugs, 38.80 mm3 nubs); smallest gap of the features to the motor 0.200 mm; disc on the rotor's face
+    0.000 mm; pins down the six tapped holes touch neither spacer nor motor. Exit 0.
+  - Volumes (mm3, before -> after): `j1_spacer` 7047.2 -> 7383.5, `j2_spacer` 4682.2 -> 5446.5, `forearm_j3_spacer`
+    4930.8 -> 5695.1, `forearm_roll_spacer` 7246.9 -> 7583.2.
+  - Checked on the final tree: `arm.py` 0 clashes (7 poses); all 15 `checks/*.py` exit 0: `fastener_check`,
+    `body_check`, `dovetail_check` 0 failures; `j4_elbow_check` 0 overlapping pairs, J3 spacer 0.00 mm to its motor
+    over the sweep; `j6_sweep_check` 0 clashes; `j2_stop_check`, `rest_contact`, `roll_check`, `joint_check`,
+    `d405_check`, `assembly_check` records unchanged; `loads` moving mass 3163 g (was 3161), payload 0.81 kg.
+    `j2_range_check`: counts unchanged; the volumes other parts cut into `rs00_j1` are smaller (its ring is gone), and
+    section 4 (ears against the base) reads 1.50 mm `base_sleeve` at every J1 angle (on `main` three angles read
+    0.00 `rs00_j1`; the ears were not changed).
+  - `export/export_arm.py` writes the four spacers rotor side up, flat face on the bed (as `wrist_j5_spacer`; the
+    agent's choice, for `j1_spacer` the 34.9 mm end is down). STLs, `exports/step/arm_home.step` and
+    `exports/export_arm.txt` written again; `exports/stl/wrist_j5_spacer.stl` too (same solid, the file's bytes
+    differ). `views/spacers_view.py` (new) shows the five in a row, rotor side up.
+  - Run with `PYTHONPATH=. fluentcad-py <script>` (Python 3.13, build123d 0.12, `~/.fluentcad/venv`).
+  - Not done: nothing printed, so no clearance is tested; lugs, boss and nubs are not sized for load (the screws carry
+    the torque); `renders/` and `README.md` not regenerated.
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the

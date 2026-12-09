@@ -398,6 +398,20 @@ def build_robstride_rs10p() -> bd.Solid:
             )
         )
 
+    # 3x Ø3.0 output rotor dowel holes (3.5 mm deep at Z = +1.5 on Ø27.3 BCD). Cut since 2026-12-08: the J2 and J3
+    # spacers' nubs sit in them. Read again that day on RS10P-20261030.stp: three Ø3.0 bores on R 13.65, midway
+    # between the M4 holes, 3.3 mm deep from the rotor's face (the 2D drawing says 3.5).
+    for dx, dy in ROTOR_DOWEL_HOLES_XY:
+        hole_cuts.append(
+            _zcyl(
+                dx,
+                dy,
+                ROTOR_DOWEL_HOLE_D,
+                ROTOR_FACE_Z - ROTOR_DOWEL_HOLE_DEPTH,
+                ROTOR_FACE_Z + 0.1,
+            )
+        )
+
     # 6x M4 front stator tapped holes (Ø3.3 x 5.5 mm at Z = 0.0 on Ø51.0 BCD)
     for sx, sy in STATOR_MOUNT_HOLES_XY:
         hole_cuts.append(

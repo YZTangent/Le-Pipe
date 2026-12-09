@@ -8,9 +8,9 @@ base_sleeve                  solids=1 valid=True size=80.0 x 160.0 x 61.6
 as3552_j1_lower              solids=1 valid=True size=52.0 x 52.0 x 1.0
 axk3552_j1                   solids=1 valid=True size=52.0 x 52.0 x 2.0
 turret_fork                  solids=1 valid=True size=78.0 x 90.0 x 75.7
-j1_spacer                    solids=1 valid=True size=34.9 x 34.9 x 8.0
+j1_spacer                    solids=1 valid=True size=34.9 x 34.9 x 10.0
 as3552_j1_upper              solids=1 valid=True size=52.0 x 52.0 x 1.0
-j2_spacer                    solids=1 valid=True size=34.0 x 5.7 x 34.0
+j2_spacer                    solids=1 valid=True size=34.0 x 8.7 x 34.0
 upper_arm_body               solids=1 valid=True size=48.0 x 55.0 x 138.0
 upper_arm_lid                solids=1 valid=True size=12.0 x 41.0 x 138.0
 upper_arm_plate_j2_motor     solids=1 valid=True size=65.0 x 12.3 x 113.5
@@ -22,9 +22,9 @@ upper_arm_sleeve_j3          solids=1 valid=True size=7.9 x 6.5 x 7.9
 upper_arm_ring_j2            solids=1 valid=True size=12.0 x 1.5 x 12.0
 upper_arm_ring_j3            solids=1 valid=True size=12.0 x 1.5 x 12.0
 forearm_elbow_housing        solids=1 valid=True size=131.5 x 90.0 x 65.0
-forearm_j3_spacer            solids=1 valid=True size=34.0 x 6.0 x 34.0
+forearm_j3_spacer            solids=1 valid=True size=34.0 x 9.0 x 34.0
 axk3552_j4                   solids=1 valid=True size=52.0 x 52.0 x 4.0
-forearm_roll_spacer          solids=1 valid=True size=34.8 x 34.8 x 8.0
+forearm_roll_spacer          solids=1 valid=True size=34.8 x 34.8 x 10.0
 forearm_roll_end_j4          solids=1 valid=True size=48.0 x 66.1 x 48.0
 forearm_body                 solids=1 valid=True size=48.0 x 55.0 x 138.5
 forearm_lid                  solids=1 valid=True size=12.0 x 41.0 x 138.5

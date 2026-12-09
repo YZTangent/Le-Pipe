@@ -8,7 +8,7 @@ base_sleeve : sleeve round the J1 motor, square outside with rounded vertical ed
               washer and needle cage. Windows on +/-X for the plugs, open to the bottom edge. The
               sleeve is 80 x 80 outside; its foot, 80 x 160, bolts to an 80 x 20 profile (12 x M4).
 AXK3552 + 2 x AS3552 : bought parts, drawn as plain rings.
-j1_spacer   : on the J1 rotor, up through the flange and the bearing; its upper part centres the
+j1_spacer   : on the J1 rotor (three lugs in its pockets), up through the flange and the bearing; its upper part centres the
               cage and the upper washer.
 turret_fork : one piece, floor on the spacer and on the upper washer, a wall on each side of the
               upper arm. Same coupling as J5: -Y wall bolts through a loose disc to the J2 rotor
@@ -145,9 +145,11 @@ def base_sleeve():
 
 
 def j1_spacer():
-    """Stepped: 34 mm through the flange and the lower washer (which stands still), 34.9 mm in the cage and the upper washer."""
+    """Stepped: 34 mm through the flange and the lower washer (which stands still), 34.9 mm in the cage and the upper washer.
+    Three lugs on its underside drop into the J1 rotor's three relief pockets, as the J5 spacer's (links.rs00_rotor_lugs)."""
     z_step = Z_FLOOR0 - (P.THRUST_STACK - P.AS3552_T)  # top of the lower washer
     part = K._cyl_z(SPACER_R, Z_ROTOR, z_step) + K._cyl_z(SPACER_GUIDE_R, z_step, Z_FLOOR0)
+    part = K.rs00_rotor_lugs(part, Pos(0, 0, Z_ROTOR))  # motor +Z up, as drawn
     for st in _j1_rotor_seats():
         part = part - Pos(st.position.X, st.position.Y, (Z_ROTOR + Z_FLOOR0) / 2) * Cylinder(F.M3.clear_d / 2, P.J1_SPACER_T + 2)
     return part
@@ -281,10 +283,12 @@ def turret_fork(stops: bool = True, arch: str = None):
 
 
 def j2_spacer():
-    """Loose pass-through disc clamped between the J2 rotor and the fork's -Y wall (no screws of its own)."""
+    """Loose pass-through disc clamped between the J2 rotor and the fork's -Y wall (no screws of its own).
+    On its rotor side a centre boss sits in the rotor's pilot bore and three nubs in its dowel holes (links.rs10p_rotor_boss)."""
     y_rotor = P.RS10P_STATOR_Y - P.RS10P_ROTOR_H
     y_end = -FORK_IN + SPACER_SHORT
     part = K._cyl_y(17.0, y_rotor, y_end)
+    part = K.rs10p_rotor_boss(part, Pos(0, y_rotor, 0) * Rot(90, 0, 0))  # motor +Z -> -Y: its X and Y are this frame's X and Z
     for st in _j2_rotor_seats():
         part = part - K._cyl_y(F.M4.clear_d / 2, y_rotor + 1, y_end - 1, st.position.X, st.position.Z)
     return part

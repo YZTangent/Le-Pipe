@@ -54,10 +54,6 @@ SPACER_SHORT = 0.3  # the screws pull the drive leg in by this much
 # Screw holes, cap-head recesses and the insert bore take their sizes from fasteners.py (owner, 2026-12-04: M3 holes 3.1, heads 5.8, insert bore 3.8).
 J5_WALL_SINK = 3.0  # J5's stator and rear-cap screws' heads are sunk this deep (flush), not F.M3.sink (3.2): 4.5 mm of wall under them; it sets how far the screws reach
 
-# --- J5 spacer lugs, in the RS00 rotor's three relief pockets (outline and depth: lib/robstride_rs00.py)
-LUG_CLEAR = 0.2  # all round, against the pocket's outline
-LUG_H = 2.0  # pocket is 3.3 deep: the disc's face seats on the rotor, not the lugs
-
 # --- J5 pivot sleeve (608 inner race: 8.0 bore, 7 wide)
 SLEEVE_R = 4.1  # 8.2 mm OD (owner): press fit in the inner race
 SLEEVE_L = 6.7  # from the boss to 0.3 short of the bearing's outer face
@@ -229,19 +225,15 @@ def j6_carrier():
 def j5_spacer():
     """Loose pass-through disc clamped between the J5 rotor and the carrier's drive leg (no screws of its own).
 
-    Three lugs on its rotor side drop into the RS00 rotor's three relief pockets (at 60/180/300
-    deg; wedge-shaped, r 6.5 to 16, 3.3 mm deep), so the disc is centred and clocked before the
-    screws go in. It fits in 3 of the 6 screw positions.
+    Three lugs on its rotor side drop into the RS00 rotor's three relief pockets (links.rs00_rotor_lugs), so
+    the disc is centred and clocked before the screws go in. It fits in 3 of the 6 screw positions.
     """
     y_rotor = Y_NEG - P.RS00_ROTOR_H
     y_end = CA_Y_NEG + SPACER_SHORT
     part = K._cyl_y(17.0, y_rotor, y_end, 0, 0)
-    # One lug in the (x, z) plane, on +X: the pocket's outline, LUG_CLEAR smaller all round.
-    lug = offset(RS00.robstride_rs00_rotor_pocket_outline(), amount=-LUG_CLEAR)
-    for ang in RS00.ROTOR_POCKET_ANGLES_DEG:  # same angles as the motor's own frame: its X and Y are this frame's X and Z
-        part = part + K._prism(Rot(0, 0, ang) * lug, y_rotor, y_rotor + LUG_H)
+    part = K.rs00_rotor_lugs(part, Pos(0, y_rotor, 0) * Rot(90, 0, 0))  # motor +Z -> -Y: its X and Y are this frame's X and Z
     for st in _j5_rotor_seats():
-        part = part - K._cyl_y(F.M3.clear_d / 2, y_rotor + LUG_H + 1, y_end - 1, st.position.X, st.position.Z)
+        part = part - K._cyl_y(F.M3.clear_d / 2, y_rotor + K.LUG_H + 1, y_end - 1, st.position.X, st.position.Z)
     return part
 
 
