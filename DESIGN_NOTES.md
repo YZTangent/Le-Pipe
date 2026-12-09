@@ -1146,6 +1146,26 @@ commit 60eb749.
   - BOM regenerated (`exports/bom_fasteners.txt`): lengths in use M2: 10; M3: 6, 8, 12, 16; M4: 6, 16; 27 x M3x5
     inserts; 35 x M3 hex nuts; plus 12 x M4 `base_to_profile` (free, length undeclared) and 8 x M2 `rail` (free).
   - Not done: `exports/stl/`, `exports/step/`, `renders/`, and `README.md` not regenerated.
+- 2026-12-08, J2 / J3 pivot sleeve with collar (branch `sleeve-collar`, base `main` 4da116b; owner: the stand-off
+  ring and the sleeve are one stepped part, an 8 mm pin with a 12 mm x 1.5 mm collar at one end; it goes into the
+  608 from inside, then the arm drops in past it).
+  - `links.pivot_sleeve` draws collar and pin as one solid, from the pivot plate's outside face to the clamp
+    screw's seat: 12.0 x 8.2 x 12.0 (`upper_arm_sleeve_j2` / `_j3`, one print twice). Removed: `links.pivot_ring`,
+    `upper_arm_ring_j2` / `_j3`, `exports/stl/upper_arm_ring.stl`, `links.PIVOT_SLEEVE_GAP`, `pull_in` at
+    `ua_pivot_*`. Assembly order in `parts/shoulder.py` steps 5 to 7. J5 not touched.
+  - Not the owner's figures: collar 12 x 1.5 and pin 7.9, ending 6.7 past `PIVOT_IN`, as ring and sleeve were; the
+    collar fills the whole 1.5 mm between the plate and the fork wall / elbow cheek, so the arm slides in with 0 mm
+    to spare there (as at J5's boss; owner told, chose 1.5 over a thinner collar); J3 assembled as J2; printed
+    collar down (the STL is still written as drawn).
+  - Clamp screw still M3x12, no washer. The part is 8.2 mm under the head where ring + sleeve tightened were 8.0
+    (the 0.2 mm gap the screw closed is now solid): 3.80 mm in the 5 mm insert (4.00 before; at least 3.00 wanted).
+  - Checked: `arm.py` 0 clashes (7 poses); all 15 `checks/*.py` exited 0: `fastener_check` 353 ok, 0 failures
+    (`ua_pivot_j2` / `_j3` air 0.00 = declared 0.00); `body_check` 0 failures; `dovetail_check` 0 failures;
+    `rest_contact` 5.50 mm. Records that changed: `fastener_check.txt`, `loads.txt`, `rest_contact.txt`,
+    `skeleton_check.txt` (part list only; link 2 still 1189.8 g); the other checks wrote the same text as before.
+  - Exports rerun (`export_arm.py`, `export_wrist.py`, both exit 0): 28 STLs (24 + the wrist's 4; 29 before), only
+    `upper_arm_sleeve.stl` differs; `exports/step/arm_home.step` 50 solids (52 before).
+  - Not done: `renders/` not regenerated; `views/shoulder_exploded.py` (sleeve now drawn inside the fork) not run.
 
 - 2026-12-08, upper-arm pivot plates chamfered like the motor plates (owner: "chamfer the J2/J3 pivot plate just like
   the J2/J3 motor plate"; branch `pivot-plate-chamfer` on `main` `4da116b`):
