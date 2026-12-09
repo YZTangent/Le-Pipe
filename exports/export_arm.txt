@@ -1,4 +1,4 @@
-step/arm_home.step  ok=True bytes=13628744  (52 solids, home pose)
+step/arm_home.step  ok=True bytes=13661467  (52 solids, home pose)
 stl/base_sleeve.stl                  ok=True valid=True solids=1 x1    80.0 x  160.0 x   61.6  as drawn (print orientation not chosen)  bytes=1099584
 stl/d405_mount.stl                   ok=True valid=True solids=1 x1    59.6 x   45.5 x   56.0  as drawn (print orientation not chosen)  bytes=1074484
 stl/forearm_body.stl                 ok=True valid=True solids=1 x1   138.5 x   55.0 x   48.0  lid face up  bytes=1706084
@@ -21,7 +21,7 @@ stl/turret_fork.stl                  ok=True valid=True solids=1 x1    78.0 x   
 stl/upper_arm_body.stl               ok=True valid=True solids=1 x1   138.0 x   55.0 x   48.0  lid face up  bytes=1705684
 stl/upper_arm_lid.stl                ok=True valid=True solids=1 x1   138.0 x   41.0 x   12.0  lid face up  bytes=339484
 stl/upper_arm_plate_motor.stl        ok=True valid=True solids=1 x2    65.0 x   12.3 x  113.5  as drawn (print orientation not chosen)  bytes=611984
-stl/upper_arm_plate_pivot.stl        ok=True valid=True solids=1 x2    65.0 x   12.3 x  113.5  as drawn (print orientation not chosen)  bytes=511484
+stl/upper_arm_plate_pivot.stl        ok=True valid=True solids=1 x2    65.0 x   12.3 x  113.5  as drawn (print orientation not chosen)  bytes=535984
 stl/upper_arm_ring.stl               ok=True valid=True solids=1 x2    12.0 x    1.5 x   12.0  as drawn (print orientation not chosen)  bytes=50484
 stl/upper_arm_sleeve.stl             ok=True valid=True solids=1 x2     7.9 x    6.5 x    7.9  as drawn (print orientation not chosen)  bytes=50484
 25 STLs; the wrist's are written by export/export_wrist.py
