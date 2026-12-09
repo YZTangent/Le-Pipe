@@ -1,4 +1,4 @@
-step/arm_home.step  ok=True bytes=13711354  (52 solids, home pose)
+step/arm_home.step  ok=True bytes=13710286  (50 solids, home pose)
 stl/base_sleeve.stl                  ok=True valid=True solids=1 x1    80.0 x  160.0 x   61.6  as drawn (print orientation not chosen)  bytes=1099584
 stl/d405_mount.stl                   ok=True valid=True solids=1 x1    59.6 x   45.5 x   56.0  as drawn (print orientation not chosen)  bytes=1074484
 stl/forearm_body.stl                 ok=True valid=True solids=1 x1   138.5 x   55.0 x   48.0  lid face up  bytes=1706084
@@ -13,6 +13,7 @@ stl/grip_pad.stl                     ok=True valid=True solids=1 x2     2.0 x   
 stl/grip_pinion.stl                  ok=True valid=True solids=1 x1    30.0 x   30.0 x   11.6  as drawn (print orientation not chosen)  bytes=416884
 stl/grip_rack_block.stl              ok=True valid=True solids=1 x2    87.8 x   32.0 x   17.4  as drawn (print orientation not chosen)  bytes=137084
 stl/grip_ring.stl                    ok=True valid=True solids=1 x1    58.0 x   46.0 x   30.0  as drawn (print orientation not chosen)  bytes=1043684
+stl/pivot_sleeve.stl                 ok=True valid=True solids=1 x3    12.0 x   12.0 x    8.2  collar down  bytes=119784
 stl/rs00_thrust_spacer.stl           ok=True valid=True solids=1 x2    34.9 x   34.9 x    9.9  flat face down, rotor side up  bytes=284884
 stl/rs10p_spacer.stl                 ok=True valid=True solids=1 x2    34.0 x   34.0 x    9.0  flat face down, rotor side up  bytes=366484
 stl/turret_fork.stl                  ok=True valid=True solids=1 x1    78.0 x   90.0 x   75.7  as drawn (print orientation not chosen)  bytes=1941284
@@ -20,6 +21,4 @@ stl/upper_arm_body.stl               ok=True valid=True solids=1 x1   138.0 x   
 stl/upper_arm_lid.stl                ok=True valid=True solids=1 x1   138.0 x   41.0 x   12.0  lid face up  bytes=339484
 stl/upper_arm_plate_motor.stl        ok=True valid=True solids=1 x2    65.0 x   12.3 x  113.5  as drawn (print orientation not chosen)  bytes=611984
 stl/upper_arm_plate_pivot.stl        ok=True valid=True solids=1 x2    65.0 x   12.3 x  113.5  as drawn (print orientation not chosen)  bytes=535984
-stl/upper_arm_ring.stl               ok=True valid=True solids=1 x2    12.0 x    1.5 x   12.0  as drawn (print orientation not chosen)  bytes=50484
-stl/upper_arm_sleeve.stl             ok=True valid=True solids=1 x2     7.9 x    6.5 x    7.9  as drawn (print orientation not chosen)  bytes=50484
-23 STLs; the wrist's are written by export/export_wrist.py
+22 STLs; the wrist's, but for the pivot sleeve, are written by export/export_wrist.py

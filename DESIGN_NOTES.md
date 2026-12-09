@@ -1295,6 +1295,18 @@ commit 60eb749.
     unloaded, payload 0.81 kg), `exports/export_arm.txt`, `exports/step/arm_home.step`. `arm.py` on
     the rebased tree: 0 clashes (7 poses), `checks/skeleton_check.txt` written again. The other checks were not run
     on the rebased tree; `spacer_fit_check`, `fastener_check` and `j4_elbow_check` were last run before the rebase.
+- 2026-12-09, branch `sleeve-collar` rebased onto `main` 4bd6150 (pivot plates chamfered; rotor spacers locating on
+  the rotor's face, three prints instead of five). Conflicts: comments in `parts/links.py` and `parts/shoulder.py`;
+  the sleeve block in `parts/wrist.py`; the print-orientation code in `export/export_arm.py` (main's rotor-spacer
+  turns kept, the sleeve's collar-down case added to them). `checks/j5_fit_check.py` is `main`'s
+  `checks/spacer_fit_check.py` now: the sleeve lines the two entries above quote from j5_fit_check are written by it.
+  - Rerun on the rebased tree: `arm.py` 0 clashes (7 poses); all 15 `checks/*.py` exited 0: `fastener_check` 353 ok,
+    0 failures (`ua_pivot_j2`, `ua_pivot_j3`, `j5_pivot` M3x8, 3.00 mm in the insert); `body_check` 0 failures;
+    `dovetail_check` 0 failures; `spacer_fit_check` sleeve to bracket 0.000 mm, 0 overlap, to carrier 4.965 mm;
+    `j2_stop_check` sleeve to fork 4.96 mm; `rest_contact` 5.50 mm; `loads` moving mass 3162 g. Both exports exited
+    0: 25 STLs (22 by `export_arm.py`, 3 by `export_wrist.py`), `pivot_sleeve.stl` x3 collar down; `arm_home.step`
+    50 solids. M3x8 21, M3x12 16; lengths in use M3: 6, 8, 12, 16.
+  - Not done: `renders/` not regenerated.
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
