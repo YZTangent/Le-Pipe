@@ -1,4 +1,4 @@
-J5 motor Y extent -26.05 .. 26.05; bracket inner faces -25.05 .. 26.05
+J5 motor Y extent -26.55 .. 25.55; bracket inner faces -25.55 .. 25.55
 -- J5 motor lowered along Z into wrist_j5_bracket (dz = height above seat)
 dz=  0.0  overlap=    0.00 mm3
 dz=  2.0  overlap=    8.70 mm3
@@ -29,3 +29,21 @@ dz= 30.0  bracket=    0.00  motor=    0.00
 dz= 40.0  bracket=    0.00  motor=    0.00
 dz= 50.0  bracket=    0.00  motor=    0.00
 dz= 60.0  bracket=    0.00  motor=    0.00
+-- wrist_j5_bracket outer skin over the legs' width, wanted |y| = 33.050
+ok   -Y x=   0.0 z=-2.00: solid 0.02 inside the plane=True, air 0.02 outside it=True
+ok   -Y x=   0.0 z= 0.25: solid 0.02 inside the plane=True, air 0.02 outside it=True
+ok   -Y x=   0.0 z= 0.75: solid 0.02 inside the plane=True, air 0.02 outside it=True
+ok   -Y x=  20.0 z= 0.75: solid 0.02 inside the plane=True, air 0.02 outside it=True
+ok   -Y x=  23.9 z= 1.15: solid 0.02 inside the plane=True, air 0.02 outside it=True
+ok   -Y x= -23.9 z= 1.15: solid 0.02 inside the plane=True, air 0.02 outside it=True
+ok   -Y x=  23.9 z= 3.00: solid 0.02 inside the plane=True, air 0.02 outside it=True
+ok   -Y x=   0.0 z= 6.00: solid 0.02 inside the plane=True, air 0.02 outside it=True
+ok   +Y x=   0.0 z=-2.00: solid 0.02 inside the plane=True, air 0.02 outside it=True
+ok   +Y x=   0.0 z= 0.25: solid 0.02 inside the plane=True, air 0.02 outside it=True
+ok   +Y x=   0.0 z= 0.75: solid 0.02 inside the plane=True, air 0.02 outside it=True
+ok   +Y x=  20.0 z= 0.75: solid 0.02 inside the plane=True, air 0.02 outside it=True
+ok   +Y x=  23.9 z= 1.15: solid 0.02 inside the plane=True, air 0.02 outside it=True
+ok   +Y x= -23.9 z= 1.15: solid 0.02 inside the plane=True, air 0.02 outside it=True
+ok   +Y x=  23.9 z= 3.00: solid 0.02 inside the plane=True, air 0.02 outside it=True
+ok   +Y x=   0.0 z= 6.00: solid 0.02 inside the plane=True, air 0.02 outside it=True
+FAILURES (outer skin probe only; the overlap rows above are not judged): 0

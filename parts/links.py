@@ -9,7 +9,7 @@ Link frame: long direction +Z, joint (pitch) axis along Y, thickness along X.
 Each body is a hollow box, ribbed inside. Its +X face (the one tucked between the two
 links when the arm is folded) has a flat lid set inside the rounded edges, end to end, screwed into inserts.
 Cable openings, the same at every end: one in the end wall, one in the lid, one in the floor, all one size.
-The two bodies are the same thing at two lengths (owner, 2026-11-30).
+The two bodies are one print (owner, 2026-12-11: both 41 .. 179 along their link; one builder at two lengths from 2026-11-30).
 Screws: M3 through the body's wall into hex nuts in pockets inside it, for the plate screws; M4 cap screws into each RS10P's stator
 (motor plates), M3 cap screws into its rear cap (pivot plates), M4 into the J3 rotor (elbow). Every head sits in a round
 counterbore; no countersunk screws (owner, 2026-11-24).
@@ -139,7 +139,7 @@ PIVOT_LEAD_IN = 0.4  # 45 deg, on the pin's free end: the end that enters the be
 PIVOT_INSERT_L = 5
 
 # --- Forearm, Y stations
-FA_SEAT = -P.J5_STATOR_Y  # 25.05, plate seat on the body = J5 stator face
+FA_SEAT = -P.J5_STATOR_Y  # 25.55, plate seat on the body = J5 stator face
 FA_BASE_OV = 36.0  # overlap of the J4 cup's tongues on the forearm body
 
 # --- J4 bearing (6812: 60 x 78 x 10) around the J4 motor body. z = 0 is the J4 rotor face.
@@ -376,7 +376,7 @@ def _body(z0, z1, plate_seats):
     """Hollow 48 (X) x 55 (Y) box z0..z1 with a lid inset in its +X face. Returns (body, lid).
     plate_seats: the seats, in the body's frame, of every screw of the plates and legs it carries (16): each gets its
     hole through the side wall and its nut pocket on that screw's axis.
-    Both link bodies are this, at two lengths (owner, 2026-11-30); the two ends are alike.
+    Both link bodies are this, at the same length (owner, 2026-12-11; two lengths before); the two ends are alike.
 
     Outside: square corners over each SEAT_L long seat, where the plate's tongue covers the side face edge to edge;
     BEVEL on the four long edges between the seats, fading out along the tongue's end corner (_edge_cutters).
@@ -619,9 +619,9 @@ def _lid_joint(name, lid_label, z0, z1):
 # --- Forearm (fixed to the J3 output). Frame: forearm axis = Z, J3 axis at x = +ELBOW_OFFSET.
 ELBOW_IN = PIVOT_IN  # 37.0, inner face of the elbow plates
 ELBOW_OV = 36.0  # as long as the J4 joint's legs (owner: 45 looked far too big next to them)
-J4_JOINT_T = 8.0  # plate of the turning body's J4 end piece (owner, 2026-12-02: 8, was 6: 4.8 mm under the six rotor screws' heads, was 2.8; the body is 2 mm shorter)
+J4_JOINT_T = 7.0  # plate of the turning body's J4 end piece (owner, 2026-12-11: 7, so the body starts 41 mm from J3 as the upper arm's does from J2; 3.8 mm under the six rotor screws' heads. 8 from 2026-12-02 (4.8 under), 6 before (2.8))
 J4_JOINT_OV = SEAT_L  # 40: how far their two legs run along the body
-J4_JOINT_X = UA_HW  # 21.5, half width of the two legs: the flat part of the 55 mm body's side face
+J4_JOINT_X = UA_HW  # 24.0, half width of the two legs: the body's whole side face (21.5 before 2026-12-02)
 ELBOW_LOBE_DRIVE = 23.0  # elbow drive plate: round end, 46 mm (the six M4 heads on the J3 rotor need 35; owner: a little bigger than 42)
 ELBOW_LOBE_BEARING = 19.0  # elbow bearing plate: round end, 38 mm, round the 608 bearing (22 mm); was 34
 ELBOW_BEARING_T = 8.0  # thickness round the 608 (7 mm bearing + lip); the rest of the plate stays PLATE_T
@@ -924,7 +924,7 @@ def _roll_end_at():
 
 
 def _fa_body_z():
-    """Forearm body: its lower end (42.0, on the J4 end piece's plate) and its upper end (180.5: the J5 bracket's floor sits on it)."""
+    """Forearm body: its lower end (41.0, on the J4 end piece's plate) and its upper end (179.0: the J5 bracket's floor sits on it). The upper arm's body is 41 .. 179 too: one print."""
     return P.J4_HUB_Z + J4_JOINT_T, P.WRIST_BASE_Z
 
 
@@ -991,7 +991,7 @@ def forearm_roll_parts() -> list:
     """Turning half of the forearm (on the J4 rotor), drawn in the same frame as forearm_parts at
     q4 = 0. A spacer on the rotor; an end piece (plate + two legs, dovetail + 4 screws each side)
     bolted through the spacer to the rotor, riding on the thrust bearing; the same 55 x 55 body
-    with lid as the upper arm's, shorter. The body's upper end takes the J5 bracket's own two legs (parts/wrist.py).
+    with lid as the upper arm's, the same print. The body's upper end takes the J5 bracket's own two legs (parts/wrist.py).
     Returns [(label, solid, colour)]."""
     body, lid = _body(*_fa_body_z(), _fa_body_seats())
     end = _roll_end(J4_JOINT_OV)

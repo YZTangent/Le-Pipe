@@ -1,7 +1,8 @@
 """Assembly-path check: can each wrist part actually travel to its seat? Writes assembly_check.txt."""
 import os
+import sys
 
-from build123d import Pos, Rot
+from build123d import Pos, Rot, Vector
 
 import params as P
 from parts import wrist
@@ -38,5 +39,19 @@ for dz in (0, 2, 5, 10, 20, 30, 40, 50, 60):
     row = "  ".join(f"{n}={ov(s, Pos(0, 0, dz) * sleeve):8.2f}" for n, s in fixed[:2])
     out.append(f"dz={dz:5.1f}  {row}")
 
+# Legs and walls level (owner, 2026-12-09): over the legs' width the bracket's outer skin is one plane at |y| = BR_LEG_OUT
+# from the legs up into the walls: no step or chamfer at z = 0, no pocket at the legs' top corners.
+fails = 0
+out.append("-- wrist_j5_bracket outer skin over the legs' width, wanted |y| = %.3f" % wrist.BR_LEG_OUT)
+for s, side in ((-1, "-Y"), (1, "+Y")):
+    for x, z in ((0.0, -2.0), (0.0, 0.25), (0.0, 0.75), (20.0, 0.75), (23.9, 1.15), (-23.9, 1.15), (23.9, 3.0), (0.0, 6.0)):
+        inside = bracket.is_inside(Vector(x, s * (wrist.BR_LEG_OUT - 0.02), z))
+        outside = not bracket.is_inside(Vector(x, s * (wrist.BR_LEG_OUT + 0.02), z))
+        ok = inside and outside
+        fails += 0 if ok else 1
+        out.append(f"{'ok  ' if ok else 'FAIL'} {side} x={x:6.1f} z={z:5.2f}: solid 0.02 inside the plane={inside}, air 0.02 outside it={outside}")
+out.append(f"FAILURES (outer skin probe only; the overlap rows above are not judged): {fails}")
+
 path = "checks/assembly_check.txt"
 open(path, "w").write("\n".join(out) + "\n")
+sys.exit(1 if fails else 0)

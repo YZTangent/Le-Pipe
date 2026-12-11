@@ -74,13 +74,13 @@ RS10P_STATOR_Y = -RS10P_BODY_L / 2.0  # -29.55
 # Its floor sits straight on the body's end; the frame L4 is the floor's underside. J5 is turned a
 # quarter turn about its own axis, so one of its two plugs points down into a slot through the floor:
 # a bent XT30 head sits in the slot and its cable drops through the middle into the forearm body.
-# The floor is as thick as that plug needs: J5_PLUG_H less the SADDLE gap under the barrel, plus 1 mm,
+# The floor is as thick as that plug needs: J5_PLUG_H less the SADDLE gap under the barrel, plus 2.5 mm,
 # so the plug's head stops short of the body's end.
 J5_CLOCK = 90.0  # deg about J5's own axis: its -X plug points down (-Z of the wrist frame), its +X plug up
 J5_PLUG_H = 10.0  # owner, 2026-11-22: the bent plug under J5 stands 10 mm off the barrel (J2's swing clearance keeps L_PLUG_H = 15)
-WRIST_FLOOR_T = J5_PLUG_H - SADDLE + 1.0  # 8.0
-J4_TO_J5 = WRIST_FLOOR_T + SADDLE + RS00_R  # 39.5, wrist frame L4 (the body's end) -> J5 axis
-WRIST_BASE_Z = FOREARM_L - J4_TO_J5  # 180.5 along the forearm from J3: origin of L4, and the turning body's upper end
+WRIST_FLOOR_T = J5_PLUG_H - SADDLE + 2.5  # 9.5 (owner, 2026-12-11; 8.0 before: + 1.0). The plug's head stops 2.5 mm short of the body's end
+J4_TO_J5 = WRIST_FLOOR_T + SADDLE + RS00_R  # 41.0, wrist frame L4 (the body's end) -> J5 axis
+WRIST_BASE_Z = FOREARM_L - J4_TO_J5  # 179.0 along the forearm from J3: origin of L4, and the turning body's upper end
 # Owner, 2026-12-02: the housing's top (the rim round the bearing) is level with the cheeks' round ends about the J3 axis
 # (links.R_LOBE = RS10P_R + WALL), so the face that looks along the forearm is flat from the rim to the round ends,
 # square to the forearm. Was 36.0, the face leaning 5 deg; J4 is 3.5 mm further back and the turning body that much longer.
@@ -105,8 +105,8 @@ J4_HUB_Z = J4_STATOR_Z + J4_CAP_T + AXK_STACK  # 34.0: underside of the part tha
 # room for a motor-sized lobe on each link (J5 lies over J2 when folded) plus air.
 ELBOW_OFFSET = (RS10P_R + WALL) + RUN_CLEAR + (RS00_R + WALL)  # 66.5
 
-# --- J5: RS00 wrist pitch, across the forearm, overall length centred on Y = 0, rotor on -Y
-J5_STATOR_Y = -((RS00_BODY_L + RS00_ROTOR_H) / 2.0 - RS00_ROTOR_H)  # -25.05
+# --- J5: RS00 wrist pitch, across the forearm, 51.1 mm body centred on Y = 0 as J2 / J3 (owner, 2026-12-09; was overall length with the rotor centred, -25.05), rotor on -Y
+J5_STATOR_Y = -RS00_BODY_L / 2.0  # -25.55
 WRIST_BRACKET_HX = RS00_R  # 28.5: the wrist bracket is 57 mm wide, walls and floor alike (owner), the motors' diameter
 
 # --- J6: EL05 tool roll, in line, right after the J5 barrel.
