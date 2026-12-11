@@ -173,6 +173,19 @@ for joint, ko, axis_z, sgn in (("J2", "xt30_pos_y_plug", 0.0, 1), ("J3", "xt30_n
         need = 1.5 if "body" in label or "lid" in label else 0.5
         expect(vol < 0.01 and dist >= need - 1e-6, f"{joint}: plug against {label}: overlap {vol:.1f} mm3, clearance {dist:.2f} mm (at least {need})")
 
+# The two bodies are one print, as are the two lids (owner, 2026-12-11): each is drawn at 41 .. 179 along its own link.
+def _vol(shape):
+    return 0.0 if shape is None else sum(s.volume for s in shape.solids())
+
+
+for kind in ("body", "lid"):
+    ua_s, fa_s = ua_parts[f"upper_arm_{kind}"], fa_parts[f"forearm_{kind}"]
+    apart = _vol(ua_s - fa_s) + _vol(fa_s - ua_s)
+    expect(
+        abs(ua_s.volume - fa_s.volume) < 0.01 and apart < 0.01,
+        f"upper_arm_{kind} and forearm_{kind} are the same solid: volumes {ua_s.volume:.2f} / {fa_s.volume:.2f}, not shared {apart:.3f} mm3 (under 0.01)",
+    )
+
 out.append(f"FAILURES: {fails}")
 open("checks/body_check.txt", "w").write("\n".join(out) + "\n")
 print("\n".join(out))
