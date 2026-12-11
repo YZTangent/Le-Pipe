@@ -1352,6 +1352,11 @@ commit 60eb749.
     are where they were to 0.0001 mm; the file's bytes differ). 23 STLs in all (25).
   - Not done: `renders/` and README not regenerated; nothing printed. The cost of the 7 mm plate (3.8 mm under six
     M3 heads on J4's rotor) is not load-checked.
+  - Review fixes, same day (comments and one label; no geometry): `parts/links.py` and `checks/body_check.py` no longer
+    say the bodies are two lengths; `J4_JOINT_X`'s comment says 24.0 (said 21.5); `wrist.j5_bracket`'s docstring no
+    longer describes end cuts; `assembly_check`'s total reads `FAILURES (outer skin probe only; the overlap rows above
+    are not judged)`. Rerun on these files: `assembly_check` 0 failures, `body_check` 0 failures. `arm.py` and the
+    other thirteen checks were not rerun after these edits.
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the

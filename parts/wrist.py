@@ -117,8 +117,8 @@ def j5_bracket():
 
     Built as two crossed extrusions so every edge is a clean line or arc:
     the U seen along X (inside fillets) and the outline seen along Y (round lobe about the
-    J5 axis, straight 57 mm sides, the two lower corners rounded in to the legs' width). The ends are
-    cut at 45 deg down to the legs' outer faces.
+    J5 axis, straight 57 mm sides, the two lower corners chamfered in to the body's width). The walls' outer
+    faces are level with the legs' (owner, 2026-12-09), so the ends are not cut.
     """
     a, top = P.J4_TO_J5, P.WRIST_FLOOR_T
     y_in, y_out = Y_NEG, Y_NEG - WALL_T
@@ -156,11 +156,10 @@ def j5_bracket():
     column = part & (Pos(0, 0, h / 2) * Box(2 * K.J4_JOINT_X, 200, h))  # above each leg: kept as it was
     part = part - (slab - loft([body, wide])) + column
     part = K.add_roll_legs(part, K.J4_JOINT_OV, foot=False)
-    # The walls' 1 mm edge bevel also ran along their lower edge, which left a V groove across the top of each leg:
-    # filled over the legs' width, so wall and leg are one flat face (owner, 2026-11-29: level).
-    # Over the legs' width the walls' outer layer is the unbevelled outline up to 2c: that fills the lower bevel (the V groove
-    # across the top of each leg) and the end of the slanted foot edge's bevel, which reached 0.41 mm inside the legs' width
-    # above it and left a pocket at each leg's top corner (owner, 2026-12-09).
+    # The walls' 1 mm edge bevel also runs along their lower edge, which would leave a V groove across the top of each leg
+    # (owner, 2026-11-29: wall and leg one flat face). Over the legs' width the walls' outer layer is the unbevelled outline
+    # up to 2c: that fills the groove and the end of the slanted foot edge's bevel, which reaches 0.41 mm inside the legs'
+    # width up to z = c * sqrt(2) and left a pocket at each leg's top corner (owner, 2026-12-09).
     for wall in (y_out, yp_out):
         sgn = 1 if wall > 0 else -1
         part = part + (K._prism(outline, wall - sgn * c, wall) & (Pos(0, wall - sgn * c / 2, z0 + c) * Box(2 * K.J4_JOINT_X, c, 2 * c)))

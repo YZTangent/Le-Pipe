@@ -46,4 +46,4 @@ ok   +Y x=  23.9 z= 1.15: solid 0.02 inside the plane=True, air 0.02 outside it=
 ok   +Y x= -23.9 z= 1.15: solid 0.02 inside the plane=True, air 0.02 outside it=True
 ok   +Y x=  23.9 z= 3.00: solid 0.02 inside the plane=True, air 0.02 outside it=True
 ok   +Y x=   0.0 z= 6.00: solid 0.02 inside the plane=True, air 0.02 outside it=True
-FAILURES: 0
+FAILURES (outer skin probe only; the overlap rows above are not judged): 0

@@ -50,7 +50,7 @@ for s, side in ((-1, "-Y"), (1, "+Y")):
         ok = inside and outside
         fails += 0 if ok else 1
         out.append(f"{'ok  ' if ok else 'FAIL'} {side} x={x:6.1f} z={z:5.2f}: solid 0.02 inside the plane={inside}, air 0.02 outside it={outside}")
-out.append(f"FAILURES: {fails}")
+out.append(f"FAILURES (outer skin probe only; the overlap rows above are not judged): {fails}")
 
 path = "checks/assembly_check.txt"
 open(path, "w").write("\n".join(out) + "\n")

@@ -1,5 +1,5 @@
 """Check for the two link bodies. Writes body_check.txt.
-Both bodies are one builder at two lengths (owner, 2026-11-30); 48 x 55 since 2026-12-02:
+Both bodies are one builder (owner, 2026-11-30) and one print (owner, 2026-12-11); 48 x 55 since 2026-12-02:
 - each is one valid solid, 48 (X) x 55 (Y) all along, nothing proud of that section;
 - over each seat the four corners are square; between the seats the long edges are R6 fillets; over the last 6 mm
   of a seat the radius is 6 - sqrt(36 - t^2), t mm into that stretch (the tongue's end corner);
@@ -10,7 +10,8 @@ Both bodies are one builder at two lengths (owner, 2026-11-30); 48 x 55 since 20
 - three lengthwise ribs, 7 mm tall; the centre one stops at the floor openings; the side ones have a gap at each lower nut
   and so start 11.5 mm from each end, not at the end wall;
 - lid screws: head counterbore whole, 1.8 mm of lid under it, boss under it;
-- a bent XT30 plug, 10 mm off the barrel, on the body-facing socket of J2 and of J3 clears the body, lid and plates.
+- a bent XT30 plug, 10 mm off the barrel, on the body-facing socket of J2 and of J3 clears the body, lid and plates;
+- the upper arm's body and the forearm's are the same solid, and so are the two lids.
 """
 import math
 import sys
