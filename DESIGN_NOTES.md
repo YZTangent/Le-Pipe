@@ -1307,6 +1307,51 @@ commit 60eb749.
     0: 25 STLs (22 by `export_arm.py`, 3 by `export_wrist.py`), `pivot_sleeve.stl` x3 collar down; `arm_home.step`
     50 solids. M3x8 21, M3x12 16; lengths in use M3: 6, 8, 12, 16.
   - Not done: `renders/` not regenerated.
+- 2026-12-11, branch `link-body-same` (base `main` 111e32e): one link body for the upper arm and the forearm; J5
+  bracket walls level with its legs (owner, 2026-12-09 and 2026-12-11; requirement
+  `docs/changes/2026-12-09-link-body-same-requirement.md`).
+  - Owner: (D1) the forearm body and lid are the upper arm's, drawn 41 .. 179 along the link from J3 as the upper
+    arm's are from J2 (were 42.0 .. 180.5, 138.5 mm long); (D2) J5's 51.1 mm body is centred on Y = 0 (before, its
+    length with the rotor was), so both bracket walls' outer faces are at 33.05, the legs' outer faces; (D3) the
+    pocket at each leg's top corner on `wrist_j5_bracket` is filled.
+  - Parameters: `links.J4_JOINT_T` 8.0 -> 7.0; `params.WRIST_FLOOR_T` 8.0 -> 9.5 (`J4_TO_J5` 39.5 -> 41.0,
+    `WRIST_BASE_Z` 180.5 -> 179.0; J3 to J5 stays 220); `params.J5_STATOR_Y` -25.05 -> -25.55. In
+    `wrist.j5_bracket()` the fill of the walls' lower bevel over the legs' width is the unbevelled outline up to 2 mm
+    (was a 1 x 1 mm bar), and a chamfer length under 1e-6 is taken as 0.
+  - Built volumes, mm3, before -> after: `forearm_body` 127225.18 -> 126904.26 and `forearm_lid` 18576.11 -> 18498.11
+    (the upper arm's figures); `forearm_roll_end_j4` 50566.14 -> 47438.63; `wrist_j5_bracket` 83028.79 -> 87395.25;
+    `wrist_j6_carrier` 50862.42 -> 50862.42 (its legs are 0.5 mm further toward -Y against the bridge's holes; the
+    volume is the same). The other 38 labels of `arm.build_links("home")` keep their volume to 0.01 mm3.
+  - `checks/body_check.py` (new lines): body against body and lid against lid, volume not shared 0.000 mm3 each;
+    0 failures. On the unchanged tree these two lines failed (not shared 20671.448 and 2052.227 mm3).
+  - `checks/assembly_check.py` (new lines, and it now exits 1 on a failure): 16 probes of the bracket's outer skin
+    0.02 mm either side of |y| = 33.05 over the legs' width, 0 failures; 14 failed on the unchanged tree. With J5
+    centred and the old 1 x 1 mm fill the four corner probes (x = +/-23.9, z = 1.15) failed (scratch run, no record).
+    J5 motor Y -26.55 .. 25.55; bracket valid, 1 solid, 171 faces (188), 57.0 x 66.1 x 109.5.
+  - `roll_end_rotor` stays M3x16: seat to the rotor's face 11.80 mm (12.80), as drawn 4.20 mm in thread (3.20),
+    tightened 4.30 mm past the face (3.30), limit 5.0, margin 0.70 (1.70); ring under the head 100 %. Plate under
+    the heads 3.8 mm by arithmetic (7.0 less the 3.2 sink), not a line of the record. No other line of
+    `fastener_check.txt` moved: 353 ok, 0 failures, BOM unchanged.
+  - J5's plug: shroud y 16.1 .. 22.4 (16.6 .. 22.9), slot in the floor 48.79 mm long (49.79); in
+    `j4_elbow_check.txt` plug to `forearm_body` 2.50 mm (1.00), to the bracket 1.59 (1.05), to the lid 7.82 (7.90);
+    0 overlapping pairs.
+  - `arm.py`: 0 clashes (7 poses); skeleton lengths unchanged but `Wrist frame -> J5 axis` 41.0 (39.5). All 15
+    `checks/*.py` exited 0: `body_check`, `assembly_check`, `dovetail_check`, `fastener_check` FAILURES: 0;
+    `j6_sweep_check` CLASHES: 0. `loads`: link 4 565.6 g (564.9), moving mass 3163 g (3162), J2 in 'reach' 8.71 N.m
+    unloaded, payload 0.81 kg; J3's worst pose is printed as 'home' (was 'reach'): both are 3.45 N.m.
+    `rest_contact`: bracket to the J2 plates 5.50 mm as before; `rs00_j5` 5.84 / 5.84 (5.69 / 6.02), carrier
+    12.05 / 12.05 (12.01 / 12.10). `spacer_fit_check`: sleeve Y 33.05 .. 41.25 (33.55 .. 41.75), to bracket 0.000,
+    to carrier 4.965 mm. `j2_range_check`: positions under 1.5 mm from the ears 362 (360), both new ones at J2 130,
+    J3 10, J4 90 with the carrier 1.01 mm from an ear, where `el05_j6` also cuts 1 mm3 into `rs00_j1`; "the ears
+    alone" 3 as before; overlap volumes of the wrist parts moved in its list, and in some rows another part of the
+    same overlap is named.
+  - Exports: `export_arm.py` 20 STLs (22): `link_body.stl` and `link_lid.stl`, x2 each, replace
+    `upper_arm_body.stl`, `upper_arm_lid.stl`, `forearm_body.stl`, `forearm_lid.stl` (deleted; the two new files are
+    byte for byte the old upper-arm ones); `forearm_roll_end_j4.stl` 47.0 x 66.1 x 48.0; `arm_home.step` 50 solids.
+    `export_wrist.py`: `wrist_j5_bracket.stl`, `wrist_j6_carrier.stl`, `wrist_j5_spacer.stl` (the spacer's vertices
+    are where they were to 0.0001 mm; the file's bytes differ). 23 STLs in all (25).
+  - Not done: `renders/` and README not regenerated; nothing printed. The cost of the 7 mm plate (3.8 mm under six
+    M3 heads on J4's rotor) is not load-checked.
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the

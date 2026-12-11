@@ -2,7 +2,7 @@ ears: 2 solids, 37.8 cm3 added to the fork
 grid: J2 0..180 and J3 0..270 in 10 deg steps (sim angles), J1 = 0; clearance wanted 1.5 mm
 self-test: seven parts placed here against arm.py's 'rolled' pose, largest volume not shared 0.000 mm3 (0 = same place)
 1. wrist straight: 532 positions. 2. wrist turned (J4 and J5 each -90 / 0 / 90, J6 0 / 90): 532 positions x 17 = 9044.
-   positions with a moving part within 15 mm (box) of the ears, so measured exactly: 612 of 9576
+   positions with a moving part within 15 mm (box) of the ears, so measured exactly: 610 of 9576
    ten smallest gaps to the ears (mm, J2, J3, part):
        0.00  J2   0  J3   0  grip_ring wrist (0, 90, 0)
        0.00  J2   0  J3  10  d405_mount wrist (0, 90, 90)
@@ -14,21 +14,21 @@ self-test: seven parts placed here against arm.py's 'rolled' pose, largest volum
        0.00  J2  10  J3  10  d405_mount wrist (0, 90, 90)
        0.00  J2  10  J3  20  grip_finger_a wrist (0, 90, 0)
        0.00  J2  10  J3  20  grip_finger_a wrist (0, 90, 90)
-3. positions with less than 1.5 mm to the ears: 360; a moving part also cuts into the base, the fork without ears or the upper arm: 354; only the table (z < 0) also in the way: 3; the ears alone: 3
+3. positions with less than 1.5 mm to the ears: 362; a moving part also cuts into the base, the fork without ears or the upper arm: 356; only the table (z < 0) also in the way: 3; the ears alone: 3
    J3 values among them: [0, 10, 20, 30, 40]
-     J2 100  J3   0  wrist (0, 0, 0): gap 0.00, overlap 654.4 mm3, el05_j6; also el05_j6 cuts 7116 mm3 into base_sleeve
-     J2 110  J3   0  wrist (0, 0, 0): gap 0.00, overlap 6643.0 mm3, el05_j6; also el05_j6 cuts 7258 mm3 into rs00_j1
-     J2 120  J3   0  wrist (0, 0, 0): gap 0.00, overlap 8335.4 mm3, rs00_j5; also el05_j6 cuts 29016 mm3 into rs00_j1
-     J2 130  J3   0  wrist (0, 0, 0): gap 0.00, overlap 13324.8 mm3, rs00_j5; also rs00_j5 cuts 5149 mm3 into base_sleeve
-     J2 140  J3   0  wrist (0, 0, 0): gap 0.00, overlap 13150.0 mm3, rs00_j5; also rs00_j5 cuts 2059 mm3 into rs00_j1
-     J2 150  J3   0  wrist (0, 0, 0): gap 0.00, overlap 12196.7 mm3, rs00_j5; also rs00_j5 cuts 12320 mm3 into rs00_j1
-     J2 160  J3   0  wrist (0, 0, 0): gap 0.00, overlap 10752.4 mm3, rs00_j5; also rs00_j5 cuts 30325 mm3 into rs00_j1
-     J2 170  J3   0  wrist (0, 0, 0): gap 0.00, overlap 7805.8 mm3, rs00_j5; also rs00_j5 cuts 26094 mm3 into base_sleeve
-     J2 180  J3   0  wrist (0, 0, 0): gap 0.00, overlap 11135.6 mm3, el05_j6; also rs00_j5 cuts 62588 mm3 into rs00_j1
+     J2 100  J3   0  wrist (0, 0, 0): gap 0.00, overlap 654.6 mm3, el05_j6; also el05_j6 cuts 7116 mm3 into base_sleeve
+     J2 110  J3   0  wrist (0, 0, 0): gap 0.00, overlap 6641.6 mm3, el05_j6; also el05_j6 cuts 7258 mm3 into rs00_j1
+     J2 120  J3   0  wrist (0, 0, 0): gap 0.00, overlap 8336.0 mm3, rs00_j5; also el05_j6 cuts 29016 mm3 into rs00_j1
+     J2 130  J3   0  wrist (0, 0, 0): gap 0.00, overlap 13306.7 mm3, rs00_j5; also rs00_j5 cuts 5149 mm3 into base_sleeve
+     J2 140  J3   0  wrist (0, 0, 0): gap 0.00, overlap 13126.4 mm3, rs00_j5; also rs00_j5 cuts 2044 mm3 into rs00_j1
+     J2 150  J3   0  wrist (0, 0, 0): gap 0.00, overlap 12169.1 mm3, rs00_j5; also rs00_j5 cuts 12317 mm3 into rs00_j1
+     J2 160  J3   0  wrist (0, 0, 0): gap 0.00, overlap 10746.0 mm3, rs00_j5; also rs00_j5 cuts 30375 mm3 into rs00_j1
+     J2 170  J3   0  wrist (0, 0, 0): gap 0.00, overlap 7806.1 mm3, rs00_j5; also rs00_j5 cuts 26029 mm3 into base_sleeve
+     J2 180  J3   0  wrist (0, 0, 0): gap 0.00, overlap 11206.1 mm3, el05_j6; also rs00_j5 cuts 62603 mm3 into rs00_j1
      J2   0  J3   0  wrist (0, 90, 0): gap 0.00, overlap 3102.2 mm3, grip_ring; also el05_j6 cuts 67666 mm3 into rs10p_j2
      J2   0  J3  10  wrist (0, 90, 0): gap 0.00, overlap 292.2 mm3, grip_carrier; also el05_j6 cuts 5182 mm3 into rs10p_j2
      J2   0  J3  10  wrist (0, 90, 90): gap 0.00, overlap 3610.4 mm3, d405_mount; also el05_j6 cuts 5182 mm3 into rs10p_j2
-     J2   0  J3  20  wrist (0, 90, 0): gap 0.00, overlap 1653.8 mm3, grip_finger_a; also el05_grip cuts 24259 mm3 into rs10p_j2
+     J2   0  J3  20  wrist (0, 90, 0): gap 0.00, overlap 1653.8 mm3, grip_finger_a; also el05_grip cuts 24260 mm3 into rs10p_j2
      J2   0  J3  20  wrist (0, 90, 90): gap 0.00, overlap 2860.5 mm3, grip_finger_a; also el05_grip cuts 24260 mm3 into rs10p_j2
      J2  10  J3   0  wrist (0, 90, 0): gap 0.00, overlap 3594.3 mm3, el05_grip; also el05_j6 cuts 67666 mm3 into rs10p_j2
      J2  10  J3   0  wrist (0, 90, 90): gap 0.00, overlap 882.3 mm3, el05_grip; also el05_j6 cuts 67666 mm3 into rs10p_j2
@@ -45,7 +45,7 @@ self-test: seven parts placed here against arm.py's 'rolled' pose, largest volum
      J2  30  J3   0  wrist (0, 90, 0): gap 0.00, overlap 4225.8 mm3, el05_grip; also el05_j6 cuts 67666 mm3 into rs10p_j2
      J2  30  J3   0  wrist (0, 90, 90): gap 0.00, overlap 9323.0 mm3, el05_grip; also el05_j6 cuts 67666 mm3 into rs10p_j2
      J2  30  J3  10  wrist (0, 90, 0): gap 0.00, overlap 1667.7 mm3, grip_rack_block_a; also el05_j6 cuts 5182 mm3 into rs10p_j2
-     J2  30  J3  10  wrist (0, 90, 90): gap 0.00, overlap 3323.5 mm3, d405_mount; also el05_j6 cuts 5182 mm3 into rs10p_j2
+     J2  30  J3  10  wrist (0, 90, 90): gap 0.00, overlap 3323.5 mm3, grip_carrier; also el05_j6 cuts 5182 mm3 into rs10p_j2
      J2  30  J3  20  wrist (0, 90, 0): gap 0.28, overlap 0.0 mm3, grip_finger_a; also el05_grip cuts 24260 mm3 into rs10p_j2
      J2  30  J3  20  wrist (0, 90, 90): gap 1.44, overlap 0.0 mm3, grip_finger_a; also el05_grip cuts 24260 mm3 into rs10p_j2
      J2  30  J3  30  wrist (0, 90, 0): gap 0.00, overlap 666.0 mm3, grip_finger_a; also grip_rack_block_a cuts 746 mm3 into rs10p_j2
@@ -86,16 +86,16 @@ self-test: seven parts placed here against arm.py's 'rolled' pose, largest volum
      J2  80  J3  30  wrist (0, 90, 0): gap 0.04, overlap 0.0 mm3, grip_finger_a; also grip_rack_block_a cuts 746 mm3 into rs10p_j2
      J2  80  J3  40  wrist (0, 90, 0): gap 0.00, overlap 853.7 mm3, grip_finger_a; also grip_finger_a cuts 36 mm3 into turret_fork
      J2  80  J3  40  wrist (0, 90, 90): gap 0.00, overlap 693.9 mm3, grip_finger_a; also grip_finger_a cuts 10 mm3 into turret_fork
-     J2  90  J3   0  wrist (-90, -90, 0): gap 0.78, overlap 0.0 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3963 mm3 into rs10p_j2
-     J2  90  J3   0  wrist (-90, -90, 90): gap 0.78, overlap 0.0 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3963 mm3 into rs10p_j2
-     J2  90  J3   0  wrist (-90, 90, 0): gap 0.78, overlap 0.0 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3959 mm3 into rs10p_j2
-     J2  90  J3   0  wrist (-90, 90, 90): gap 0.78, overlap 0.0 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3959 mm3 into rs10p_j2
+     J2  90  J3   0  wrist (-90, -90, 0): gap 0.95, overlap 0.0 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3373 mm3 into rs10p_j2
+     J2  90  J3   0  wrist (-90, -90, 90): gap 0.95, overlap 0.0 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3373 mm3 into rs10p_j2
+     J2  90  J3   0  wrist (-90, 90, 0): gap 0.95, overlap 0.0 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3373 mm3 into rs10p_j2
+     J2  90  J3   0  wrist (-90, 90, 90): gap 0.95, overlap 0.0 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3373 mm3 into rs10p_j2
      J2  90  J3   0  wrist (0, 90, 0): gap 0.00, overlap 192.9 mm3, d405_mount; also el05_j6 cuts 67666 mm3 into rs10p_j2
      J2  90  J3   0  wrist (0, 90, 90): gap 1.49, overlap 0.0 mm3, wrist_j6_carrier; also el05_j6 cuts 67666 mm3 into rs10p_j2
-     J2  90  J3   0  wrist (90, -90, 0): gap 1.13, overlap 0.0 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3715 mm3 into rs10p_j2
-     J2  90  J3   0  wrist (90, -90, 90): gap 1.13, overlap 0.0 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3715 mm3 into rs10p_j2
-     J2  90  J3   0  wrist (90, 90, 0): gap 1.13, overlap 0.0 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3715 mm3 into rs10p_j2
-     J2  90  J3   0  wrist (90, 90, 90): gap 1.13, overlap 0.0 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3715 mm3 into rs10p_j2
+     J2  90  J3   0  wrist (90, -90, 0): gap 0.95, overlap 0.0 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 4402 mm3 into rs10p_j2
+     J2  90  J3   0  wrist (90, -90, 90): gap 0.95, overlap 0.0 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 4402 mm3 into rs10p_j2
+     J2  90  J3   0  wrist (90, 90, 0): gap 0.95, overlap 0.0 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 4402 mm3 into rs10p_j2
+     J2  90  J3   0  wrist (90, 90, 90): gap 0.95, overlap 0.0 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 4402 mm3 into rs10p_j2
      J2  90  J3  10  wrist (0, 90, 0): gap 0.00, overlap 77.5 mm3, grip_rack_block_b; also el05_j6 cuts 5182 mm3 into rs10p_j2
      J2  90  J3  10  wrist (0, 90, 90): gap 0.00, overlap 1191.4 mm3, grip_carrier; also el05_j6 cuts 5182 mm3 into rs10p_j2
      J2  90  J3  20  wrist (0, 90, 0): gap 0.00, overlap 2693.6 mm3, d405_mount; also el05_grip cuts 24259 mm3 into rs10p_j2
@@ -104,21 +104,21 @@ self-test: seven parts placed here against arm.py's 'rolled' pose, largest volum
      J2  90  J3  30  wrist (0, 90, 90): gap 0.00, overlap 374.8 mm3, grip_finger_a; also grip_carrier cuts 425 mm3 into upper_arm_lid
      J2  90  J3  40  wrist (0, 90, 0): gap 0.00, overlap 1509.7 mm3, grip_finger_a; also grip_finger_a cuts 29 mm3 into base_sleeve
      J2  90  J3  40  wrist (0, 90, 90): gap 0.00, overlap 1171.4 mm3, grip_finger_a; also grip_finger_a cuts 900 mm3 into turret_fork
-     J2 100  J3   0  wrist (-90, -90, 0): gap 0.00, overlap 102.0 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3963 mm3 into rs10p_j2
-     J2 100  J3   0  wrist (-90, -90, 90): gap 0.00, overlap 102.0 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3963 mm3 into rs10p_j2
+     J2 100  J3   0  wrist (-90, -90, 0): gap 0.00, overlap 101.1 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3373 mm3 into rs10p_j2
+     J2 100  J3   0  wrist (-90, -90, 90): gap 0.00, overlap 101.1 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3373 mm3 into rs10p_j2
      J2 100  J3   0  wrist (-90, 0, 0): gap 0.00, overlap 560.7 mm3, el05_j6; also el05_j6 cuts 7104 mm3 into base_sleeve
      J2 100  J3   0  wrist (-90, 0, 90): gap 0.00, overlap 560.7 mm3, el05_j6; also el05_j6 cuts 7104 mm3 into base_sleeve
-     J2 100  J3   0  wrist (-90, 90, 0): gap 0.00, overlap 102.0 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3959 mm3 into rs10p_j2
-     J2 100  J3   0  wrist (-90, 90, 90): gap 0.00, overlap 102.0 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3959 mm3 into rs10p_j2
-     J2 100  J3   0  wrist (0, 0, 90): gap 0.00, overlap 654.4 mm3, el05_j6; also el05_j6 cuts 7116 mm3 into base_sleeve
-     J2 100  J3   0  wrist (0, 90, 0): gap 0.00, overlap 685.6 mm3, wrist_j6_carrier; also el05_j6 cuts 67666 mm3 into rs10p_j2
-     J2 100  J3   0  wrist (0, 90, 90): gap 0.00, overlap 685.6 mm3, wrist_j6_carrier; also el05_j6 cuts 67666 mm3 into rs10p_j2
-     J2 100  J3   0  wrist (90, -90, 0): gap 0.00, overlap 98.3 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3715 mm3 into rs10p_j2
-     J2 100  J3   0  wrist (90, -90, 90): gap 0.00, overlap 98.3 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3715 mm3 into rs10p_j2
+     J2 100  J3   0  wrist (-90, 90, 0): gap 0.00, overlap 101.1 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3373 mm3 into rs10p_j2
+     J2 100  J3   0  wrist (-90, 90, 90): gap 0.00, overlap 101.1 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3373 mm3 into rs10p_j2
+     J2 100  J3   0  wrist (0, 0, 90): gap 0.00, overlap 654.6 mm3, el05_j6; also el05_j6 cuts 7116 mm3 into base_sleeve
+     J2 100  J3   0  wrist (0, 90, 0): gap 0.00, overlap 685.2 mm3, wrist_j6_carrier; also el05_j6 cuts 67666 mm3 into rs10p_j2
+     J2 100  J3   0  wrist (0, 90, 90): gap 0.00, overlap 685.2 mm3, wrist_j6_carrier; also el05_j6 cuts 67666 mm3 into rs10p_j2
+     J2 100  J3   0  wrist (90, -90, 0): gap 0.00, overlap 99.3 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 4402 mm3 into rs10p_j2
+     J2 100  J3   0  wrist (90, -90, 90): gap 0.00, overlap 99.3 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 4402 mm3 into rs10p_j2
      J2 100  J3   0  wrist (90, 0, 0): gap 0.00, overlap 354.4 mm3, el05_j6; also el05_j6 cuts 7102 mm3 into base_sleeve
      J2 100  J3   0  wrist (90, 0, 90): gap 0.00, overlap 354.4 mm3, el05_j6; also el05_j6 cuts 7102 mm3 into base_sleeve
-     J2 100  J3   0  wrist (90, 90, 0): gap 0.00, overlap 98.3 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3715 mm3 into rs10p_j2
-     J2 100  J3   0  wrist (90, 90, 90): gap 0.00, overlap 98.3 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3715 mm3 into rs10p_j2
+     J2 100  J3   0  wrist (90, 90, 0): gap 0.00, overlap 99.3 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 4402 mm3 into rs10p_j2
+     J2 100  J3   0  wrist (90, 90, 90): gap 0.00, overlap 99.3 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 4402 mm3 into rs10p_j2
      J2 100  J3  10  wrist (0, 90, 90): gap 0.00, overlap 981.5 mm3, grip_rack_block_b; also el05_j6 cuts 5182 mm3 into rs10p_j2
      J2 100  J3  20  wrist (0, 90, 0): gap 0.00, overlap 3384.3 mm3, d405_mount; also el05_grip cuts 24259 mm3 into rs10p_j2
      J2 100  J3  20  wrist (0, 90, 90): gap 0.00, overlap 335.5 mm3, d405_mount; also el05_grip cuts 24260 mm3 into rs10p_j2
@@ -126,23 +126,23 @@ self-test: seven parts placed here against arm.py's 'rolled' pose, largest volum
      J2 100  J3  30  wrist (0, 90, 90): gap 0.00, overlap 1314.3 mm3, grip_rack_block_a; also grip_carrier cuts 425 mm3 into upper_arm_lid
      J2 100  J3  40  wrist (0, 90, 0): gap 0.00, overlap 2015.6 mm3, grip_finger_a; also grip_finger_a cuts 159 mm3 into base_sleeve
      J2 100  J3  40  wrist (0, 90, 90): gap 0.00, overlap 1773.9 mm3, grip_finger_a; also grip_finger_a cuts 148 mm3 into axk3552_j1
-     J2 110  J3   0  wrist (-90, -90, 0): gap 0.00, overlap 738.1 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3963 mm3 into rs10p_j2
-     J2 110  J3   0  wrist (-90, -90, 90): gap 0.00, overlap 738.1 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3963 mm3 into rs10p_j2
+     J2 110  J3   0  wrist (-90, -90, 0): gap 0.00, overlap 747.0 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3373 mm3 into rs10p_j2
+     J2 110  J3   0  wrist (-90, -90, 90): gap 0.00, overlap 747.0 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3373 mm3 into rs10p_j2
      J2 110  J3   0  wrist (-90, 0, 0): gap 0.00, overlap 3119.5 mm3, el05_j6; also el05_j6 cuts 7282 mm3 into rs00_j1
      J2 110  J3   0  wrist (-90, 0, 90): gap 0.00, overlap 3119.5 mm3, el05_j6; also el05_j6 cuts 7282 mm3 into rs00_j1
-     J2 110  J3   0  wrist (-90, 90, 0): gap 0.00, overlap 738.1 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3959 mm3 into rs10p_j2
-     J2 110  J3   0  wrist (-90, 90, 90): gap 0.00, overlap 738.1 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3959 mm3 into rs10p_j2
-     J2 110  J3   0  wrist (0, -90, 0): gap 0.00, overlap 374.3 mm3, wrist_j5_bracket; NOTHING ELSE IN THE WAY
-     J2 110  J3   0  wrist (0, -90, 90): gap 0.00, overlap 374.3 mm3, wrist_j5_bracket; also under the table only: grip_carrier
-     J2 110  J3   0  wrist (0, 0, 90): gap 0.00, overlap 6643.0 mm3, el05_j6; also el05_j6 cuts 7258 mm3 into rs00_j1
-     J2 110  J3   0  wrist (0, 90, 0): gap 0.00, overlap 3011.7 mm3, wrist_j5_bracket; also el05_j6 cuts 67666 mm3 into rs10p_j2
-     J2 110  J3   0  wrist (0, 90, 90): gap 0.00, overlap 3011.7 mm3, wrist_j5_bracket; also el05_j6 cuts 67666 mm3 into rs10p_j2
-     J2 110  J3   0  wrist (90, -90, 0): gap 0.00, overlap 742.0 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3715 mm3 into rs10p_j2
-     J2 110  J3   0  wrist (90, -90, 90): gap 0.00, overlap 742.0 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3715 mm3 into rs10p_j2
+     J2 110  J3   0  wrist (-90, 90, 0): gap 0.00, overlap 747.0 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3373 mm3 into rs10p_j2
+     J2 110  J3   0  wrist (-90, 90, 90): gap 0.00, overlap 747.0 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3373 mm3 into rs10p_j2
+     J2 110  J3   0  wrist (0, -90, 0): gap 0.00, overlap 371.8 mm3, wrist_j5_bracket; NOTHING ELSE IN THE WAY
+     J2 110  J3   0  wrist (0, -90, 90): gap 0.00, overlap 371.8 mm3, wrist_j5_bracket; also under the table only: grip_carrier
+     J2 110  J3   0  wrist (0, 0, 90): gap 0.00, overlap 6641.6 mm3, el05_j6; also el05_j6 cuts 7258 mm3 into rs00_j1
+     J2 110  J3   0  wrist (0, 90, 0): gap 0.00, overlap 3010.0 mm3, wrist_j5_bracket; also el05_j6 cuts 67666 mm3 into rs10p_j2
+     J2 110  J3   0  wrist (0, 90, 90): gap 0.00, overlap 3010.0 mm3, wrist_j5_bracket; also el05_j6 cuts 67666 mm3 into rs10p_j2
+     J2 110  J3   0  wrist (90, -90, 0): gap 0.00, overlap 733.6 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 4402 mm3 into rs10p_j2
+     J2 110  J3   0  wrist (90, -90, 90): gap 0.00, overlap 733.6 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 4402 mm3 into rs10p_j2
      J2 110  J3   0  wrist (90, 0, 0): gap 0.00, overlap 3119.5 mm3, el05_j6; also el05_j6 cuts 7282 mm3 into rs00_j1
      J2 110  J3   0  wrist (90, 0, 90): gap 0.00, overlap 3119.5 mm3, el05_j6; also el05_j6 cuts 7282 mm3 into rs00_j1
-     J2 110  J3   0  wrist (90, 90, 0): gap 0.00, overlap 742.0 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3715 mm3 into rs10p_j2
-     J2 110  J3   0  wrist (90, 90, 90): gap 0.00, overlap 742.0 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 3715 mm3 into rs10p_j2
+     J2 110  J3   0  wrist (90, 90, 0): gap 0.00, overlap 733.6 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 4402 mm3 into rs10p_j2
+     J2 110  J3   0  wrist (90, 90, 90): gap 0.00, overlap 733.6 mm3, wrist_j6_carrier; also wrist_j6_carrier cuts 4402 mm3 into rs10p_j2
      J2 110  J3  10  wrist (0, 90, 0): gap 0.00, overlap 2758.6 mm3, d405_mount; also el05_j6 cuts 5182 mm3 into rs10p_j2
      J2 110  J3  10  wrist (0, 90, 90): gap 0.00, overlap 11.5 mm3, d405_mount; also el05_j6 cuts 5182 mm3 into rs10p_j2
      J2 110  J3  20  wrist (0, 90, 0): gap 0.00, overlap 2605.2 mm3, d405_mount; also el05_grip cuts 24261 mm3 into rs10p_j2
@@ -151,23 +151,23 @@ self-test: seven parts placed here against arm.py's 'rolled' pose, largest volum
      J2 110  J3  30  wrist (0, 90, 90): gap 0.00, overlap 1648.3 mm3, grip_carrier; also grip_carrier cuts 8 mm3 into base_sleeve
      J2 110  J3  40  wrist (0, 90, 0): gap 0.00, overlap 2045.9 mm3, grip_finger_a; also grip_finger_a cuts 10 mm3 into rs00_j1
      J2 110  J3  40  wrist (0, 90, 90): gap 0.00, overlap 2446.3 mm3, grip_finger_a; also grip_finger_a cuts 641 mm3 into base_sleeve
-     J2 120  J3   0  wrist (-90, -90, 0): gap 0.00, overlap 3527.4 mm3, rs00_j5; also rs00_j5 cuts 32 mm3 into turret_fork
-     J2 120  J3   0  wrist (-90, -90, 90): gap 0.00, overlap 3527.4 mm3, rs00_j5; also rs00_j5 cuts 32 mm3 into turret_fork
-     J2 120  J3   0  wrist (-90, 0, 0): gap 0.00, overlap 1618.9 mm3, rs00_j5; also rs00_j5 cuts 32 mm3 into turret_fork
-     J2 120  J3   0  wrist (-90, 0, 90): gap 0.00, overlap 1618.9 mm3, rs00_j5; also rs00_j5 cuts 32 mm3 into turret_fork
-     J2 120  J3   0  wrist (-90, 90, 0): gap 0.00, overlap 3490.4 mm3, rs00_j5; also rs00_j5 cuts 32 mm3 into turret_fork
-     J2 120  J3   0  wrist (-90, 90, 90): gap 0.00, overlap 3490.4 mm3, rs00_j5; also rs00_j5 cuts 32 mm3 into turret_fork
-     J2 120  J3   0  wrist (0, -90, 0): gap 0.00, overlap 4993.8 mm3, rs00_j5; also under the table only: el05_grip
-     J2 120  J3   0  wrist (0, -90, 90): gap 0.00, overlap 4993.8 mm3, rs00_j5; also under the table only: el05_grip
-     J2 120  J3   0  wrist (0, 0, 90): gap 0.00, overlap 8335.4 mm3, rs00_j5; also el05_j6 cuts 29016 mm3 into rs00_j1
-     J2 120  J3   0  wrist (0, 90, 0): gap 0.00, overlap 8646.4 mm3, rs00_j5; also el05_j6 cuts 67666 mm3 into rs10p_j2
-     J2 120  J3   0  wrist (0, 90, 90): gap 0.00, overlap 8646.4 mm3, rs00_j5; also el05_j6 cuts 67666 mm3 into rs10p_j2
-     J2 120  J3   0  wrist (90, -90, 0): gap 0.00, overlap 3604.9 mm3, rs00_j5; also rs00_j5 cuts 161 mm3 into turret_fork
-     J2 120  J3   0  wrist (90, -90, 90): gap 0.00, overlap 3604.9 mm3, rs00_j5; also rs00_j5 cuts 161 mm3 into turret_fork
+     J2 120  J3   0  wrist (-90, -90, 0): gap 0.00, overlap 3497.1 mm3, rs00_j5; also rs00_j5 cuts 37 mm3 into turret_fork
+     J2 120  J3   0  wrist (-90, -90, 90): gap 0.00, overlap 3497.1 mm3, rs00_j5; also rs00_j5 cuts 37 mm3 into turret_fork
+     J2 120  J3   0  wrist (-90, 0, 0): gap 0.00, overlap 1587.8 mm3, rs00_j5; also rs00_j5 cuts 37 mm3 into turret_fork
+     J2 120  J3   0  wrist (-90, 0, 90): gap 0.00, overlap 1587.8 mm3, rs00_j5; also rs00_j5 cuts 37 mm3 into turret_fork
+     J2 120  J3   0  wrist (-90, 90, 0): gap 0.00, overlap 3460.1 mm3, rs00_j5; also rs00_j5 cuts 37 mm3 into turret_fork
+     J2 120  J3   0  wrist (-90, 90, 90): gap 0.00, overlap 3460.1 mm3, rs00_j5; also rs00_j5 cuts 37 mm3 into turret_fork
+     J2 120  J3   0  wrist (0, -90, 0): gap 0.00, overlap 4991.4 mm3, rs00_j5; also under the table only: el05_grip
+     J2 120  J3   0  wrist (0, -90, 90): gap 0.00, overlap 4991.4 mm3, rs00_j5; also under the table only: el05_grip
+     J2 120  J3   0  wrist (0, 0, 90): gap 0.00, overlap 8336.0 mm3, rs00_j5; also el05_j6 cuts 29016 mm3 into rs00_j1
+     J2 120  J3   0  wrist (0, 90, 0): gap 0.00, overlap 8644.7 mm3, rs00_j5; also el05_j6 cuts 67666 mm3 into rs10p_j2
+     J2 120  J3   0  wrist (0, 90, 90): gap 0.00, overlap 8644.7 mm3, rs00_j5; also el05_j6 cuts 67666 mm3 into rs10p_j2
+     J2 120  J3   0  wrist (90, -90, 0): gap 0.00, overlap 3605.2 mm3, rs00_j5; also rs00_j5 cuts 161 mm3 into turret_fork
+     J2 120  J3   0  wrist (90, -90, 90): gap 0.00, overlap 3605.2 mm3, rs00_j5; also rs00_j5 cuts 161 mm3 into turret_fork
      J2 120  J3   0  wrist (90, 0, 0): gap 0.00, overlap 1747.2 mm3, rs00_j5; also rs00_j5 cuts 161 mm3 into turret_fork
      J2 120  J3   0  wrist (90, 0, 90): gap 0.00, overlap 1747.2 mm3, rs00_j5; also rs00_j5 cuts 161 mm3 into turret_fork
-     J2 120  J3   0  wrist (90, 90, 0): gap 0.00, overlap 3640.0 mm3, rs00_j5; also rs00_j5 cuts 161 mm3 into turret_fork
-     J2 120  J3   0  wrist (90, 90, 90): gap 0.00, overlap 3640.0 mm3, rs00_j5; also rs00_j5 cuts 161 mm3 into turret_fork
+     J2 120  J3   0  wrist (90, 90, 0): gap 0.00, overlap 3640.2 mm3, rs00_j5; also rs00_j5 cuts 161 mm3 into turret_fork
+     J2 120  J3   0  wrist (90, 90, 90): gap 0.00, overlap 3640.2 mm3, rs00_j5; also rs00_j5 cuts 161 mm3 into turret_fork
      J2 120  J3  10  wrist (0, 90, 0): gap 0.00, overlap 4252.4 mm3, d405_mount; also el05_j6 cuts 5182 mm3 into rs10p_j2
      J2 120  J3  10  wrist (0, 90, 90): gap 0.53, overlap 0.0 mm3, d405_mount; also el05_j6 cuts 5182 mm3 into rs10p_j2
      J2 120  J3  20  wrist (0, 90, 0): gap 0.00, overlap 3005.5 mm3, grip_ring; also el05_grip cuts 24259 mm3 into rs10p_j2
@@ -176,200 +176,202 @@ self-test: seven parts placed here against arm.py's 'rolled' pose, largest volum
      J2 120  J3  30  wrist (0, 90, 90): gap 0.00, overlap 2070.5 mm3, grip_carrier; also grip_carrier cuts 63 mm3 into rs00_j1
      J2 120  J3  40  wrist (0, 90, 0): gap 0.00, overlap 1656.0 mm3, grip_finger_a; also grip_finger_a cuts 146 mm3 into rs00_j1
      J2 120  J3  40  wrist (0, 90, 90): gap 0.00, overlap 3014.3 mm3, grip_finger_a; also grip_finger_a cuts 35 mm3 into rs00_j1
-     J2 130  J3   0  wrist (-90, -90, 0): gap 0.00, overlap 8574.2 mm3, rs00_j5; also rs00_j5 cuts 3160 mm3 into base_sleeve
-     J2 130  J3   0  wrist (-90, -90, 90): gap 0.00, overlap 8574.2 mm3, rs00_j5; also rs00_j5 cuts 3160 mm3 into base_sleeve
-     J2 130  J3   0  wrist (-90, 0, 0): gap 0.00, overlap 4501.2 mm3, rs00_j5; also rs00_j5 cuts 3160 mm3 into base_sleeve
-     J2 130  J3   0  wrist (-90, 0, 90): gap 0.00, overlap 4501.2 mm3, rs00_j5; also rs00_j5 cuts 3160 mm3 into base_sleeve
-     J2 130  J3   0  wrist (-90, 90, 0): gap 0.00, overlap 8574.2 mm3, rs00_j5; also rs00_j5 cuts 3160 mm3 into base_sleeve
-     J2 130  J3   0  wrist (-90, 90, 90): gap 0.00, overlap 8574.2 mm3, rs00_j5; also rs00_j5 cuts 3160 mm3 into base_sleeve
-     J2 130  J3   0  wrist (0, -90, 0): gap 0.00, overlap 12560.4 mm3, rs00_j5; also rs00_j5 cuts 5149 mm3 into base_sleeve
-     J2 130  J3   0  wrist (0, -90, 90): gap 0.00, overlap 12560.4 mm3, rs00_j5; also rs00_j5 cuts 5149 mm3 into base_sleeve
-     J2 130  J3   0  wrist (0, 0, 90): gap 0.00, overlap 13324.8 mm3, rs00_j5; also rs00_j5 cuts 5149 mm3 into base_sleeve
-     J2 130  J3   0  wrist (0, 90, 0): gap 0.00, overlap 14975.3 mm3, rs00_j5; also rs00_j5 cuts 5149 mm3 into base_sleeve
-     J2 130  J3   0  wrist (0, 90, 90): gap 0.00, overlap 14975.3 mm3, rs00_j5; also rs00_j5 cuts 5149 mm3 into base_sleeve
-     J2 130  J3   0  wrist (90, -90, 0): gap 0.00, overlap 8479.2 mm3, rs00_j5; also rs00_j5 cuts 3160 mm3 into base_sleeve
-     J2 130  J3   0  wrist (90, -90, 90): gap 0.00, overlap 8479.2 mm3, rs00_j5; also rs00_j5 cuts 3160 mm3 into base_sleeve
+     J2 130  J3   0  wrist (-90, -90, 0): gap 0.00, overlap 8572.4 mm3, rs00_j5; also rs00_j5 cuts 3160 mm3 into base_sleeve
+     J2 130  J3   0  wrist (-90, -90, 90): gap 0.00, overlap 8572.4 mm3, rs00_j5; also rs00_j5 cuts 3160 mm3 into base_sleeve
+     J2 130  J3   0  wrist (-90, 0, 0): gap 0.00, overlap 4499.5 mm3, rs00_j5; also rs00_j5 cuts 3160 mm3 into base_sleeve
+     J2 130  J3   0  wrist (-90, 0, 90): gap 0.00, overlap 4499.5 mm3, rs00_j5; also rs00_j5 cuts 3160 mm3 into base_sleeve
+     J2 130  J3   0  wrist (-90, 90, 0): gap 0.00, overlap 8572.4 mm3, rs00_j5; also rs00_j5 cuts 3160 mm3 into base_sleeve
+     J2 130  J3   0  wrist (-90, 90, 90): gap 0.00, overlap 8572.4 mm3, rs00_j5; also rs00_j5 cuts 3160 mm3 into base_sleeve
+     J2 130  J3   0  wrist (0, -90, 0): gap 0.00, overlap 12545.4 mm3, rs00_j5; also rs00_j5 cuts 5149 mm3 into base_sleeve
+     J2 130  J3   0  wrist (0, -90, 90): gap 0.00, overlap 12545.4 mm3, rs00_j5; also rs00_j5 cuts 5149 mm3 into base_sleeve
+     J2 130  J3   0  wrist (0, 0, 90): gap 0.00, overlap 13306.7 mm3, rs00_j5; also rs00_j5 cuts 5149 mm3 into base_sleeve
+     J2 130  J3   0  wrist (0, 90, 0): gap 0.00, overlap 14961.4 mm3, rs00_j5; also rs00_j5 cuts 5149 mm3 into base_sleeve
+     J2 130  J3   0  wrist (0, 90, 90): gap 0.00, overlap 14961.4 mm3, rs00_j5; also rs00_j5 cuts 5149 mm3 into base_sleeve
+     J2 130  J3   0  wrist (90, -90, 0): gap 0.00, overlap 8479.5 mm3, rs00_j5; also rs00_j5 cuts 3160 mm3 into base_sleeve
+     J2 130  J3   0  wrist (90, -90, 90): gap 0.00, overlap 8479.5 mm3, rs00_j5; also rs00_j5 cuts 3160 mm3 into base_sleeve
      J2 130  J3   0  wrist (90, 0, 0): gap 0.00, overlap 4501.2 mm3, rs00_j5; also rs00_j5 cuts 3160 mm3 into base_sleeve
      J2 130  J3   0  wrist (90, 0, 90): gap 0.00, overlap 4501.2 mm3, rs00_j5; also rs00_j5 cuts 3160 mm3 into base_sleeve
-     J2 130  J3   0  wrist (90, 90, 0): gap 0.00, overlap 8469.9 mm3, rs00_j5; also rs00_j5 cuts 3160 mm3 into base_sleeve
-     J2 130  J3   0  wrist (90, 90, 90): gap 0.00, overlap 8469.9 mm3, rs00_j5; also rs00_j5 cuts 3160 mm3 into base_sleeve
-     J2 130  J3  10  wrist (-90, 0, 0): gap 0.51, overlap 0.0 mm3, wrist_j6_carrier; also el05_j6 cuts 1 mm3 into rs00_j1
-     J2 130  J3  10  wrist (-90, 0, 90): gap 0.51, overlap 0.0 mm3, wrist_j6_carrier; also el05_j6 cuts 1 mm3 into rs00_j1
+     J2 130  J3   0  wrist (90, 90, 0): gap 0.00, overlap 8470.1 mm3, rs00_j5; also rs00_j5 cuts 3160 mm3 into base_sleeve
+     J2 130  J3   0  wrist (90, 90, 90): gap 0.00, overlap 8470.1 mm3, rs00_j5; also rs00_j5 cuts 3160 mm3 into base_sleeve
+     J2 130  J3  10  wrist (-90, 0, 0): gap 1.01, overlap 0.0 mm3, wrist_j6_carrier; also el05_j6 cuts 1 mm3 into rs00_j1
+     J2 130  J3  10  wrist (-90, 0, 90): gap 1.01, overlap 0.0 mm3, wrist_j6_carrier; also el05_j6 cuts 1 mm3 into rs00_j1
      J2 130  J3  10  wrist (0, 90, 0): gap 0.00, overlap 3951.9 mm3, el05_j6; also el05_j6 cuts 5182 mm3 into rs10p_j2
      J2 130  J3  10  wrist (0, 90, 90): gap 0.00, overlap 780.2 mm3, el05_j6; also el05_j6 cuts 5182 mm3 into rs10p_j2
+     J2 130  J3  10  wrist (90, 0, 0): gap 1.01, overlap 0.0 mm3, wrist_j6_carrier; also el05_j6 cuts 1 mm3 into rs00_j1
+     J2 130  J3  10  wrist (90, 0, 90): gap 1.01, overlap 0.0 mm3, wrist_j6_carrier; also el05_j6 cuts 1 mm3 into rs00_j1
      J2 130  J3  20  wrist (0, 90, 0): gap 0.00, overlap 3083.4 mm3, el05_grip; also el05_grip cuts 24259 mm3 into rs10p_j2
      J2 130  J3  20  wrist (0, 90, 90): gap 0.00, overlap 3937.9 mm3, el05_grip; also el05_grip cuts 24260 mm3 into rs10p_j2
      J2 130  J3  30  wrist (0, 90, 0): gap 0.00, overlap 8832.3 mm3, el05_grip; also el05_grip cuts 426 mm3 into base_sleeve
      J2 130  J3  30  wrist (0, 90, 90): gap 0.00, overlap 2906.8 mm3, el05_grip; also el05_grip cuts 426 mm3 into base_sleeve
      J2 130  J3  40  wrist (0, 90, 0): gap 0.00, overlap 1653.7 mm3, grip_finger_a; also grip_finger_a cuts 1159 mm3 into rs00_j1
      J2 130  J3  40  wrist (0, 90, 90): gap 0.00, overlap 3024.0 mm3, grip_finger_a; also grip_finger_a cuts 1202 mm3 into rs00_j1
-     J2 140  J3   0  wrist (-90, -90, 0): gap 0.00, overlap 9844.2 mm3, rs00_j5; also rs00_j5 cuts 1602 mm3 into rs00_j1
-     J2 140  J3   0  wrist (-90, -90, 90): gap 0.00, overlap 9844.2 mm3, rs00_j5; also rs00_j5 cuts 1602 mm3 into rs00_j1
-     J2 140  J3   0  wrist (-90, 0, 0): gap 0.00, overlap 5611.0 mm3, rs00_j5; also rs00_j5 cuts 1602 mm3 into rs00_j1
-     J2 140  J3   0  wrist (-90, 0, 90): gap 0.00, overlap 5611.0 mm3, rs00_j5; also rs00_j5 cuts 1602 mm3 into rs00_j1
-     J2 140  J3   0  wrist (-90, 90, 0): gap 0.00, overlap 9820.2 mm3, rs00_j5; also rs00_j5 cuts 1602 mm3 into rs00_j1
-     J2 140  J3   0  wrist (-90, 90, 90): gap 0.00, overlap 9820.2 mm3, rs00_j5; also rs00_j5 cuts 1602 mm3 into rs00_j1
-     J2 140  J3   0  wrist (0, -90, 0): gap 0.00, overlap 12996.6 mm3, rs00_j5; also rs00_j5 cuts 2059 mm3 into rs00_j1
-     J2 140  J3   0  wrist (0, -90, 90): gap 0.00, overlap 12996.6 mm3, rs00_j5; also rs00_j5 cuts 2059 mm3 into rs00_j1
-     J2 140  J3   0  wrist (0, 0, 90): gap 0.00, overlap 13150.0 mm3, rs00_j5; also rs00_j5 cuts 2059 mm3 into rs00_j1
-     J2 140  J3   0  wrist (0, 90, 0): gap 0.00, overlap 14828.3 mm3, rs00_j5; also rs00_j5 cuts 2059 mm3 into rs00_j1
-     J2 140  J3   0  wrist (0, 90, 90): gap 0.00, overlap 14828.3 mm3, rs00_j5; also rs00_j5 cuts 2059 mm3 into rs00_j1
-     J2 140  J3   0  wrist (90, -90, 0): gap 0.00, overlap 9705.7 mm3, rs00_j5; also rs00_j5 cuts 1602 mm3 into rs00_j1
-     J2 140  J3   0  wrist (90, -90, 90): gap 0.00, overlap 9705.7 mm3, rs00_j5; also rs00_j5 cuts 1602 mm3 into rs00_j1
-     J2 140  J3   0  wrist (90, 0, 0): gap 0.00, overlap 5618.2 mm3, rs00_j5; also rs00_j5 cuts 1602 mm3 into rs00_j1
-     J2 140  J3   0  wrist (90, 0, 90): gap 0.00, overlap 5618.2 mm3, rs00_j5; also rs00_j5 cuts 1602 mm3 into rs00_j1
-     J2 140  J3   0  wrist (90, 90, 0): gap 0.00, overlap 9736.4 mm3, rs00_j5; also rs00_j5 cuts 1602 mm3 into rs00_j1
-     J2 140  J3   0  wrist (90, 90, 90): gap 0.00, overlap 9736.4 mm3, rs00_j5; also rs00_j5 cuts 1602 mm3 into rs00_j1
-     J2 140  J3  10  wrist (-90, -90, 0): gap 0.00, overlap 595.6 mm3, wrist_j6_carrier; also wrist_j5_bracket cuts 831 mm3 into base_sleeve
-     J2 140  J3  10  wrist (-90, -90, 90): gap 0.00, overlap 595.6 mm3, wrist_j6_carrier; also wrist_j5_bracket cuts 831 mm3 into base_sleeve
-     J2 140  J3  10  wrist (-90, 0, 0): gap 0.00, overlap 516.8 mm3, wrist_j6_carrier; also el05_j6 cuts 3296 mm3 into rs00_j1
-     J2 140  J3  10  wrist (-90, 0, 90): gap 0.00, overlap 516.8 mm3, wrist_j6_carrier; also el05_j6 cuts 3296 mm3 into rs00_j1
-     J2 140  J3  10  wrist (-90, 90, 0): gap 0.00, overlap 595.6 mm3, wrist_j6_carrier; also wrist_j5_bracket cuts 831 mm3 into base_sleeve
-     J2 140  J3  10  wrist (-90, 90, 90): gap 0.00, overlap 595.6 mm3, wrist_j6_carrier; also wrist_j5_bracket cuts 831 mm3 into base_sleeve
+     J2 140  J3   0  wrist (-90, -90, 0): gap 0.00, overlap 9847.0 mm3, rs00_j5; also rs00_j5 cuts 1602 mm3 into rs00_j1
+     J2 140  J3   0  wrist (-90, -90, 90): gap 0.00, overlap 9847.0 mm3, rs00_j5; also rs00_j5 cuts 1602 mm3 into rs00_j1
+     J2 140  J3   0  wrist (-90, 0, 0): gap 0.00, overlap 5614.1 mm3, rs00_j5; also rs00_j5 cuts 1602 mm3 into rs00_j1
+     J2 140  J3   0  wrist (-90, 0, 90): gap 0.00, overlap 5614.1 mm3, rs00_j5; also rs00_j5 cuts 1602 mm3 into rs00_j1
+     J2 140  J3   0  wrist (-90, 90, 0): gap 0.00, overlap 9823.0 mm3, rs00_j5; also rs00_j5 cuts 1602 mm3 into rs00_j1
+     J2 140  J3   0  wrist (-90, 90, 90): gap 0.00, overlap 9823.0 mm3, rs00_j5; also rs00_j5 cuts 1602 mm3 into rs00_j1
+     J2 140  J3   0  wrist (0, -90, 0): gap 0.00, overlap 12972.6 mm3, rs00_j5; also rs00_j5 cuts 2044 mm3 into rs00_j1
+     J2 140  J3   0  wrist (0, -90, 90): gap 0.00, overlap 12972.6 mm3, rs00_j5; also rs00_j5 cuts 2044 mm3 into rs00_j1
+     J2 140  J3   0  wrist (0, 0, 90): gap 0.00, overlap 13126.4 mm3, rs00_j5; also rs00_j5 cuts 2044 mm3 into rs00_j1
+     J2 140  J3   0  wrist (0, 90, 0): gap 0.00, overlap 14804.9 mm3, rs00_j5; also rs00_j5 cuts 2044 mm3 into rs00_j1
+     J2 140  J3   0  wrist (0, 90, 90): gap 0.00, overlap 14804.9 mm3, rs00_j5; also rs00_j5 cuts 2044 mm3 into rs00_j1
+     J2 140  J3   0  wrist (90, -90, 0): gap 0.00, overlap 9702.1 mm3, rs00_j5; also rs00_j5 cuts 1602 mm3 into rs00_j1
+     J2 140  J3   0  wrist (90, -90, 90): gap 0.00, overlap 9702.1 mm3, rs00_j5; also rs00_j5 cuts 1602 mm3 into rs00_j1
+     J2 140  J3   0  wrist (90, 0, 0): gap 0.00, overlap 5614.1 mm3, rs00_j5; also rs00_j5 cuts 1602 mm3 into rs00_j1
+     J2 140  J3   0  wrist (90, 0, 90): gap 0.00, overlap 5614.1 mm3, rs00_j5; also rs00_j5 cuts 1602 mm3 into rs00_j1
+     J2 140  J3   0  wrist (90, 90, 0): gap 0.00, overlap 9732.8 mm3, rs00_j5; also rs00_j5 cuts 1602 mm3 into rs00_j1
+     J2 140  J3   0  wrist (90, 90, 90): gap 0.00, overlap 9732.8 mm3, rs00_j5; also rs00_j5 cuts 1602 mm3 into rs00_j1
+     J2 140  J3  10  wrist (-90, -90, 0): gap 0.00, overlap 432.2 mm3, wrist_j6_carrier; also wrist_j5_bracket cuts 703 mm3 into base_sleeve
+     J2 140  J3  10  wrist (-90, -90, 90): gap 0.00, overlap 432.2 mm3, wrist_j6_carrier; also wrist_j5_bracket cuts 703 mm3 into base_sleeve
+     J2 140  J3  10  wrist (-90, 0, 0): gap 0.00, overlap 376.4 mm3, wrist_j6_carrier; also el05_j6 cuts 3296 mm3 into rs00_j1
+     J2 140  J3  10  wrist (-90, 0, 90): gap 0.00, overlap 376.4 mm3, wrist_j6_carrier; also el05_j6 cuts 3296 mm3 into rs00_j1
+     J2 140  J3  10  wrist (-90, 90, 0): gap 0.00, overlap 432.2 mm3, wrist_j6_carrier; also wrist_j5_bracket cuts 703 mm3 into base_sleeve
+     J2 140  J3  10  wrist (-90, 90, 90): gap 0.00, overlap 432.2 mm3, wrist_j6_carrier; also wrist_j5_bracket cuts 703 mm3 into base_sleeve
      J2 140  J3  10  wrist (0, 90, 0): gap 0.00, overlap 3460.3 mm3, el05_j6; also el05_j6 cuts 5182 mm3 into rs10p_j2
      J2 140  J3  10  wrist (0, 90, 90): gap 0.00, overlap 3460.3 mm3, el05_j6; also el05_j6 cuts 5182 mm3 into rs10p_j2
-     J2 140  J3  10  wrist (90, -90, 0): gap 0.00, overlap 245.5 mm3, wrist_j6_carrier; also wrist_j5_bracket cuts 507 mm3 into base_sleeve
-     J2 140  J3  10  wrist (90, -90, 90): gap 0.00, overlap 245.5 mm3, wrist_j6_carrier; also wrist_j5_bracket cuts 507 mm3 into base_sleeve
-     J2 140  J3  10  wrist (90, 0, 0): gap 0.00, overlap 226.3 mm3, wrist_j6_carrier; also el05_j6 cuts 3296 mm3 into rs00_j1
-     J2 140  J3  10  wrist (90, 0, 90): gap 0.00, overlap 226.3 mm3, wrist_j6_carrier; also el05_j6 cuts 3296 mm3 into rs00_j1
-     J2 140  J3  10  wrist (90, 90, 0): gap 0.00, overlap 245.5 mm3, wrist_j6_carrier; also wrist_j5_bracket cuts 507 mm3 into base_sleeve
-     J2 140  J3  10  wrist (90, 90, 90): gap 0.00, overlap 245.5 mm3, wrist_j6_carrier; also wrist_j5_bracket cuts 507 mm3 into base_sleeve
+     J2 140  J3  10  wrist (90, -90, 0): gap 0.00, overlap 362.0 mm3, wrist_j6_carrier; also wrist_j5_bracket cuts 616 mm3 into base_sleeve
+     J2 140  J3  10  wrist (90, -90, 90): gap 0.00, overlap 362.0 mm3, wrist_j6_carrier; also wrist_j5_bracket cuts 616 mm3 into base_sleeve
+     J2 140  J3  10  wrist (90, 0, 0): gap 0.00, overlap 332.5 mm3, wrist_j6_carrier; also el05_j6 cuts 3296 mm3 into rs00_j1
+     J2 140  J3  10  wrist (90, 0, 90): gap 0.00, overlap 332.5 mm3, wrist_j6_carrier; also el05_j6 cuts 3296 mm3 into rs00_j1
+     J2 140  J3  10  wrist (90, 90, 0): gap 0.00, overlap 362.0 mm3, wrist_j6_carrier; also wrist_j5_bracket cuts 616 mm3 into base_sleeve
+     J2 140  J3  10  wrist (90, 90, 90): gap 0.00, overlap 362.0 mm3, wrist_j6_carrier; also wrist_j5_bracket cuts 616 mm3 into base_sleeve
      J2 140  J3  20  wrist (0, 90, 0): gap 0.00, overlap 2504.7 mm3, el05_j6; also el05_j6 cuts 705 mm3 into base_sleeve
      J2 140  J3  20  wrist (0, 90, 90): gap 0.00, overlap 8522.6 mm3, el05_j6; also el05_j6 cuts 705 mm3 into base_sleeve
      J2 140  J3  30  wrist (0, 90, 0): gap 0.00, overlap 6679.2 mm3, el05_grip; also el05_grip cuts 77 mm3 into rs00_j1
      J2 140  J3  30  wrist (0, 90, 90): gap 0.00, overlap 4879.9 mm3, el05_grip; also el05_grip cuts 77 mm3 into rs00_j1
      J2 140  J3  40  wrist (0, 90, 0): gap 0.00, overlap 3280.3 mm3, grip_finger_a; also grip_rack_block_a cuts 548 mm3 into base_sleeve
-     J2 140  J3  40  wrist (0, 90, 90): gap 0.00, overlap 2572.8 mm3, grip_pad_a; also mgn7_rail cuts 5 mm3 into base_sleeve
-     J2 150  J3   0  wrist (-90, -90, 0): gap 0.00, overlap 9318.2 mm3, rs00_j5; also rs00_j5 cuts 12155 mm3 into rs00_j1
-     J2 150  J3   0  wrist (-90, -90, 90): gap 0.00, overlap 9318.2 mm3, rs00_j5; also rs00_j5 cuts 12155 mm3 into rs00_j1
-     J2 150  J3   0  wrist (-90, 0, 0): gap 0.00, overlap 5557.1 mm3, rs00_j5; also rs00_j5 cuts 12155 mm3 into rs00_j1
-     J2 150  J3   0  wrist (-90, 0, 90): gap 0.00, overlap 5557.1 mm3, rs00_j5; also rs00_j5 cuts 12155 mm3 into rs00_j1
-     J2 150  J3   0  wrist (-90, 90, 0): gap 0.00, overlap 9412.3 mm3, rs00_j5; also rs00_j5 cuts 12155 mm3 into rs00_j1
-     J2 150  J3   0  wrist (-90, 90, 90): gap 0.00, overlap 9412.3 mm3, rs00_j5; also rs00_j5 cuts 12155 mm3 into rs00_j1
-     J2 150  J3   0  wrist (0, -90, 0): gap 0.00, overlap 12252.9 mm3, rs00_j5; also rs00_j5 cuts 12320 mm3 into rs00_j1
-     J2 150  J3   0  wrist (0, -90, 90): gap 0.00, overlap 12252.9 mm3, rs00_j5; also rs00_j5 cuts 12320 mm3 into rs00_j1
-     J2 150  J3   0  wrist (0, 0, 90): gap 0.00, overlap 12196.7 mm3, rs00_j5; also rs00_j5 cuts 12320 mm3 into rs00_j1
-     J2 150  J3   0  wrist (0, 90, 0): gap 0.00, overlap 14939.6 mm3, rs00_j5; also rs00_j5 cuts 12320 mm3 into rs00_j1
-     J2 150  J3   0  wrist (0, 90, 90): gap 0.00, overlap 14939.6 mm3, rs00_j5; also rs00_j5 cuts 12320 mm3 into rs00_j1
-     J2 150  J3   0  wrist (90, -90, 0): gap 0.00, overlap 9410.6 mm3, rs00_j5; also rs00_j5 cuts 11556 mm3 into rs00_j1
-     J2 150  J3   0  wrist (90, -90, 90): gap 0.00, overlap 9410.6 mm3, rs00_j5; also rs00_j5 cuts 11556 mm3 into rs00_j1
-     J2 150  J3   0  wrist (90, 0, 0): gap 0.00, overlap 5586.2 mm3, rs00_j5; also rs00_j5 cuts 11556 mm3 into rs00_j1
-     J2 150  J3   0  wrist (90, 0, 90): gap 0.00, overlap 5586.2 mm3, rs00_j5; also rs00_j5 cuts 11556 mm3 into rs00_j1
-     J2 150  J3   0  wrist (90, 90, 0): gap 0.00, overlap 9321.3 mm3, rs00_j5; also rs00_j5 cuts 11556 mm3 into rs00_j1
-     J2 150  J3   0  wrist (90, 90, 90): gap 0.00, overlap 9321.3 mm3, rs00_j5; also rs00_j5 cuts 11556 mm3 into rs00_j1
-     J2 150  J3  10  wrist (-90, -90, 0): gap 0.00, overlap 1084.6 mm3, wrist_j6_carrier; also rs00_j5 cuts 50 mm3 into rs00_j1
-     J2 150  J3  10  wrist (-90, -90, 90): gap 0.00, overlap 1084.6 mm3, wrist_j6_carrier; also rs00_j5 cuts 50 mm3 into rs00_j1
-     J2 150  J3  10  wrist (-90, 0, 0): gap 0.00, overlap 750.9 mm3, wrist_j6_carrier; also rs00_j5 cuts 50 mm3 into rs00_j1
-     J2 150  J3  10  wrist (-90, 0, 90): gap 0.00, overlap 750.9 mm3, wrist_j6_carrier; also rs00_j5 cuts 50 mm3 into rs00_j1
-     J2 150  J3  10  wrist (-90, 90, 0): gap 0.00, overlap 1084.6 mm3, wrist_j6_carrier; also rs00_j5 cuts 50 mm3 into rs00_j1
-     J2 150  J3  10  wrist (-90, 90, 90): gap 0.00, overlap 1084.6 mm3, wrist_j6_carrier; also rs00_j5 cuts 50 mm3 into rs00_j1
+     J2 140  J3  40  wrist (0, 90, 90): gap 0.00, overlap 2572.8 mm3, grip_finger_a; also mgn7_rail cuts 5 mm3 into base_sleeve
+     J2 150  J3   0  wrist (-90, -90, 0): gap 0.00, overlap 9331.9 mm3, rs00_j5; also rs00_j5 cuts 12236 mm3 into rs00_j1
+     J2 150  J3   0  wrist (-90, -90, 90): gap 0.00, overlap 9331.9 mm3, rs00_j5; also rs00_j5 cuts 12236 mm3 into rs00_j1
+     J2 150  J3   0  wrist (-90, 0, 0): gap 0.00, overlap 5571.6 mm3, rs00_j5; also rs00_j5 cuts 12236 mm3 into rs00_j1
+     J2 150  J3   0  wrist (-90, 0, 90): gap 0.00, overlap 5571.6 mm3, rs00_j5; also rs00_j5 cuts 12236 mm3 into rs00_j1
+     J2 150  J3   0  wrist (-90, 90, 0): gap 0.00, overlap 9426.0 mm3, rs00_j5; also rs00_j5 cuts 12236 mm3 into rs00_j1
+     J2 150  J3   0  wrist (-90, 90, 90): gap 0.00, overlap 9426.0 mm3, rs00_j5; also rs00_j5 cuts 12236 mm3 into rs00_j1
+     J2 150  J3   0  wrist (0, -90, 0): gap 0.00, overlap 12229.0 mm3, rs00_j5; also rs00_j5 cuts 12317 mm3 into rs00_j1
+     J2 150  J3   0  wrist (0, -90, 90): gap 0.00, overlap 12229.0 mm3, rs00_j5; also rs00_j5 cuts 12317 mm3 into rs00_j1
+     J2 150  J3   0  wrist (0, 0, 90): gap 0.00, overlap 12169.1 mm3, rs00_j5; also rs00_j5 cuts 12317 mm3 into rs00_j1
+     J2 150  J3   0  wrist (0, 90, 0): gap 0.00, overlap 14916.3 mm3, rs00_j5; also rs00_j5 cuts 12317 mm3 into rs00_j1
+     J2 150  J3   0  wrist (0, 90, 90): gap 0.00, overlap 14916.3 mm3, rs00_j5; also rs00_j5 cuts 12317 mm3 into rs00_j1
+     J2 150  J3   0  wrist (90, -90, 0): gap 0.00, overlap 9396.9 mm3, rs00_j5; also rs00_j5 cuts 11473 mm3 into rs00_j1
+     J2 150  J3   0  wrist (90, -90, 90): gap 0.00, overlap 9396.9 mm3, rs00_j5; also rs00_j5 cuts 11473 mm3 into rs00_j1
+     J2 150  J3   0  wrist (90, 0, 0): gap 0.00, overlap 5571.6 mm3, rs00_j5; also rs00_j5 cuts 11473 mm3 into rs00_j1
+     J2 150  J3   0  wrist (90, 0, 90): gap 0.00, overlap 5571.6 mm3, rs00_j5; also rs00_j5 cuts 11473 mm3 into rs00_j1
+     J2 150  J3   0  wrist (90, 90, 0): gap 0.00, overlap 9307.7 mm3, rs00_j5; also rs00_j5 cuts 11473 mm3 into rs00_j1
+     J2 150  J3   0  wrist (90, 90, 90): gap 0.00, overlap 9307.7 mm3, rs00_j5; also rs00_j5 cuts 11473 mm3 into rs00_j1
+     J2 150  J3  10  wrist (-90, -90, 0): gap 0.00, overlap 884.9 mm3, wrist_j6_carrier; also rs00_j5 cuts 35 mm3 into rs00_j1
+     J2 150  J3  10  wrist (-90, -90, 90): gap 0.00, overlap 884.9 mm3, wrist_j6_carrier; also rs00_j5 cuts 35 mm3 into rs00_j1
+     J2 150  J3  10  wrist (-90, 0, 0): gap 0.00, overlap 614.2 mm3, wrist_j6_carrier; also rs00_j5 cuts 35 mm3 into rs00_j1
+     J2 150  J3  10  wrist (-90, 0, 90): gap 0.00, overlap 614.2 mm3, wrist_j6_carrier; also rs00_j5 cuts 35 mm3 into rs00_j1
+     J2 150  J3  10  wrist (-90, 90, 0): gap 0.00, overlap 884.9 mm3, wrist_j6_carrier; also rs00_j5 cuts 35 mm3 into rs00_j1
+     J2 150  J3  10  wrist (-90, 90, 90): gap 0.00, overlap 884.9 mm3, wrist_j6_carrier; also rs00_j5 cuts 35 mm3 into rs00_j1
      J2 150  J3  10  wrist (0, 90, 0): gap 0.00, overlap 4007.1 mm3, el05_j6; also rs00_j5 cuts 3657 mm3 into base_sleeve
      J2 150  J3  10  wrist (0, 90, 90): gap 0.00, overlap 4007.1 mm3, el05_j6; also rs00_j5 cuts 3657 mm3 into base_sleeve
-     J2 150  J3  10  wrist (90, -90, 0): gap 0.00, overlap 959.9 mm3, wrist_j6_carrier; also rs00_j5 cuts 23 mm3 into rs00_j1
-     J2 150  J3  10  wrist (90, -90, 90): gap 0.00, overlap 959.9 mm3, wrist_j6_carrier; also rs00_j5 cuts 23 mm3 into rs00_j1
-     J2 150  J3  10  wrist (90, 0, 0): gap 0.00, overlap 805.5 mm3, wrist_j6_carrier; also rs00_j5 cuts 23 mm3 into rs00_j1
-     J2 150  J3  10  wrist (90, 0, 90): gap 0.00, overlap 805.5 mm3, wrist_j6_carrier; also rs00_j5 cuts 23 mm3 into rs00_j1
-     J2 150  J3  10  wrist (90, 90, 0): gap 0.00, overlap 959.9 mm3, wrist_j6_carrier; also rs00_j5 cuts 23 mm3 into rs00_j1
-     J2 150  J3  10  wrist (90, 90, 90): gap 0.00, overlap 959.9 mm3, wrist_j6_carrier; also rs00_j5 cuts 23 mm3 into rs00_j1
+     J2 150  J3  10  wrist (90, -90, 0): gap 0.00, overlap 1204.7 mm3, wrist_j6_carrier; also rs00_j5 cuts 35 mm3 into rs00_j1
+     J2 150  J3  10  wrist (90, -90, 90): gap 0.00, overlap 1204.7 mm3, wrist_j6_carrier; also rs00_j5 cuts 35 mm3 into rs00_j1
+     J2 150  J3  10  wrist (90, 0, 0): gap 0.00, overlap 993.5 mm3, wrist_j6_carrier; also rs00_j5 cuts 35 mm3 into rs00_j1
+     J2 150  J3  10  wrist (90, 0, 90): gap 0.00, overlap 993.5 mm3, wrist_j6_carrier; also rs00_j5 cuts 35 mm3 into rs00_j1
+     J2 150  J3  10  wrist (90, 90, 0): gap 0.00, overlap 1204.7 mm3, wrist_j6_carrier; also rs00_j5 cuts 35 mm3 into rs00_j1
+     J2 150  J3  10  wrist (90, 90, 90): gap 0.00, overlap 1204.7 mm3, wrist_j6_carrier; also rs00_j5 cuts 35 mm3 into rs00_j1
      J2 150  J3  20  wrist (0, 90, 0): gap 0.00, overlap 3391.7 mm3, el05_j6; also el05_j6 cuts 345 mm3 into rs00_j1
      J2 150  J3  20  wrist (0, 90, 90): gap 0.00, overlap 7794.8 mm3, el05_j6; also el05_j6 cuts 345 mm3 into rs00_j1
      J2 150  J3  30  wrist (0, 90, 0): gap 0.00, overlap 4778.9 mm3, el05_grip; also el05_grip cuts 2784 mm3 into rs00_j1
      J2 150  J3  30  wrist (0, 90, 90): gap 0.00, overlap 6422.1 mm3, el05_grip; also el05_grip cuts 2784 mm3 into rs00_j1
      J2 150  J3  40  wrist (0, 90, 0): gap 0.00, overlap 3351.8 mm3, grip_rack_block_a; also grip_carrier cuts 525 mm3 into base_sleeve
      J2 150  J3  40  wrist (0, 90, 90): gap 0.00, overlap 3522.6 mm3, grip_finger_a; also grip_carrier cuts 252 mm3 into rs00_j1
-     J2 160  J3   0  wrist (-90, -90, 0): gap 0.00, overlap 7458.8 mm3, rs00_j5; also rs00_j5 cuts 28524 mm3 into rs00_j1
-     J2 160  J3   0  wrist (-90, -90, 90): gap 0.00, overlap 7458.8 mm3, rs00_j5; also rs00_j5 cuts 28524 mm3 into rs00_j1
-     J2 160  J3   0  wrist (-90, 0, 0): gap 0.00, overlap 4770.8 mm3, rs00_j5; also rs00_j5 cuts 28524 mm3 into rs00_j1
-     J2 160  J3   0  wrist (-90, 0, 90): gap 0.00, overlap 4770.8 mm3, rs00_j5; also rs00_j5 cuts 28524 mm3 into rs00_j1
-     J2 160  J3   0  wrist (-90, 90, 0): gap 0.00, overlap 7447.0 mm3, rs00_j5; also rs00_j5 cuts 28524 mm3 into rs00_j1
-     J2 160  J3   0  wrist (-90, 90, 90): gap 0.00, overlap 7447.0 mm3, rs00_j5; also rs00_j5 cuts 28524 mm3 into rs00_j1
-     J2 160  J3   0  wrist (0, -90, 0): gap 0.00, overlap 10516.4 mm3, rs00_j5; also rs00_j5 cuts 30325 mm3 into rs00_j1
-     J2 160  J3   0  wrist (0, -90, 90): gap 0.00, overlap 10516.4 mm3, rs00_j5; also rs00_j5 cuts 30325 mm3 into rs00_j1
-     J2 160  J3   0  wrist (0, 0, 90): gap 0.00, overlap 10752.4 mm3, rs00_j5; also rs00_j5 cuts 30325 mm3 into rs00_j1
-     J2 160  J3   0  wrist (0, 90, 0): gap 0.00, overlap 13637.9 mm3, rs00_j5; also rs00_j5 cuts 30325 mm3 into rs00_j1
-     J2 160  J3   0  wrist (0, 90, 90): gap 0.00, overlap 13637.9 mm3, rs00_j5; also rs00_j5 cuts 30325 mm3 into rs00_j1
-     J2 160  J3   0  wrist (90, -90, 0): gap 0.00, overlap 7478.9 mm3, rs00_j5; also rs00_j5 cuts 29144 mm3 into rs00_j1
-     J2 160  J3   0  wrist (90, -90, 90): gap 0.00, overlap 7478.9 mm3, rs00_j5; also rs00_j5 cuts 29144 mm3 into rs00_j1
-     J2 160  J3   0  wrist (90, 0, 0): gap 0.00, overlap 4805.5 mm3, rs00_j5; also rs00_j5 cuts 29144 mm3 into rs00_j1
-     J2 160  J3   0  wrist (90, 0, 90): gap 0.00, overlap 4805.5 mm3, rs00_j5; also rs00_j5 cuts 29144 mm3 into rs00_j1
-     J2 160  J3   0  wrist (90, 90, 0): gap 0.00, overlap 7490.7 mm3, rs00_j5; also rs00_j5 cuts 29144 mm3 into rs00_j1
-     J2 160  J3   0  wrist (90, 90, 90): gap 0.00, overlap 7490.7 mm3, rs00_j5; also rs00_j5 cuts 29144 mm3 into rs00_j1
-     J2 160  J3  10  wrist (-90, -90, 0): gap 0.00, overlap 1332.8 mm3, wrist_j6_carrier; also rs00_j5 cuts 6516 mm3 into rs00_j1
-     J2 160  J3  10  wrist (-90, -90, 90): gap 0.00, overlap 1332.8 mm3, wrist_j6_carrier; also rs00_j5 cuts 6516 mm3 into rs00_j1
-     J2 160  J3  10  wrist (-90, 0, 0): gap 0.00, overlap 909.2 mm3, wrist_j6_carrier; also rs00_j5 cuts 6516 mm3 into rs00_j1
-     J2 160  J3  10  wrist (-90, 0, 90): gap 0.00, overlap 909.2 mm3, wrist_j6_carrier; also rs00_j5 cuts 6516 mm3 into rs00_j1
-     J2 160  J3  10  wrist (-90, 90, 0): gap 0.00, overlap 1332.8 mm3, wrist_j6_carrier; also rs00_j5 cuts 6516 mm3 into rs00_j1
-     J2 160  J3  10  wrist (-90, 90, 90): gap 0.00, overlap 1332.8 mm3, wrist_j6_carrier; also rs00_j5 cuts 6516 mm3 into rs00_j1
-     J2 160  J3  10  wrist (0, 90, 0): gap 0.00, overlap 3959.3 mm3, el05_j6; also rs00_j5 cuts 4516 mm3 into rs00_j1
-     J2 160  J3  10  wrist (0, 90, 90): gap 0.00, overlap 3959.3 mm3, el05_j6; also rs00_j5 cuts 4516 mm3 into rs00_j1
-     J2 160  J3  10  wrist (90, -90, 0): gap 0.00, overlap 1048.1 mm3, wrist_j6_carrier; also rs00_j5 cuts 6615 mm3 into rs00_j1
-     J2 160  J3  10  wrist (90, -90, 90): gap 0.00, overlap 1048.1 mm3, wrist_j6_carrier; also rs00_j5 cuts 6615 mm3 into rs00_j1
-     J2 160  J3  10  wrist (90, 0, 0): gap 0.00, overlap 711.4 mm3, wrist_j6_carrier; also rs00_j5 cuts 6615 mm3 into rs00_j1
-     J2 160  J3  10  wrist (90, 0, 90): gap 0.00, overlap 711.4 mm3, wrist_j6_carrier; also rs00_j5 cuts 6615 mm3 into rs00_j1
-     J2 160  J3  10  wrist (90, 90, 0): gap 0.00, overlap 1048.1 mm3, wrist_j6_carrier; also rs00_j5 cuts 6615 mm3 into rs00_j1
-     J2 160  J3  10  wrist (90, 90, 90): gap 0.00, overlap 1048.1 mm3, wrist_j6_carrier; also rs00_j5 cuts 6615 mm3 into rs00_j1
+     J2 160  J3   0  wrist (-90, -90, 0): gap 0.00, overlap 7476.3 mm3, rs00_j5; also rs00_j5 cuts 28955 mm3 into rs00_j1
+     J2 160  J3   0  wrist (-90, -90, 90): gap 0.00, overlap 7476.3 mm3, rs00_j5; also rs00_j5 cuts 28955 mm3 into rs00_j1
+     J2 160  J3   0  wrist (-90, 0, 0): gap 0.00, overlap 4788.8 mm3, rs00_j5; also rs00_j5 cuts 28955 mm3 into rs00_j1
+     J2 160  J3   0  wrist (-90, 0, 90): gap 0.00, overlap 4788.8 mm3, rs00_j5; also rs00_j5 cuts 28955 mm3 into rs00_j1
+     J2 160  J3   0  wrist (-90, 90, 0): gap 0.00, overlap 7464.4 mm3, rs00_j5; also rs00_j5 cuts 28955 mm3 into rs00_j1
+     J2 160  J3   0  wrist (-90, 90, 90): gap 0.00, overlap 7464.4 mm3, rs00_j5; also rs00_j5 cuts 28955 mm3 into rs00_j1
+     J2 160  J3   0  wrist (0, -90, 0): gap 0.00, overlap 10512.7 mm3, rs00_j5; also rs00_j5 cuts 30375 mm3 into rs00_j1
+     J2 160  J3   0  wrist (0, -90, 90): gap 0.00, overlap 10512.7 mm3, rs00_j5; also rs00_j5 cuts 30375 mm3 into rs00_j1
+     J2 160  J3   0  wrist (0, 0, 90): gap 0.00, overlap 10746.0 mm3, rs00_j5; also rs00_j5 cuts 30375 mm3 into rs00_j1
+     J2 160  J3   0  wrist (0, 90, 0): gap 0.00, overlap 13633.9 mm3, rs00_j5; also rs00_j5 cuts 30375 mm3 into rs00_j1
+     J2 160  J3   0  wrist (0, 90, 90): gap 0.00, overlap 13633.9 mm3, rs00_j5; also rs00_j5 cuts 30375 mm3 into rs00_j1
+     J2 160  J3   0  wrist (90, -90, 0): gap 0.00, overlap 7463.5 mm3, rs00_j5; also rs00_j5 cuts 28729 mm3 into rs00_j1
+     J2 160  J3   0  wrist (90, -90, 90): gap 0.00, overlap 7463.5 mm3, rs00_j5; also rs00_j5 cuts 28729 mm3 into rs00_j1
+     J2 160  J3   0  wrist (90, 0, 0): gap 0.00, overlap 4788.8 mm3, rs00_j5; also rs00_j5 cuts 28729 mm3 into rs00_j1
+     J2 160  J3   0  wrist (90, 0, 90): gap 0.00, overlap 4788.8 mm3, rs00_j5; also rs00_j5 cuts 28729 mm3 into rs00_j1
+     J2 160  J3   0  wrist (90, 90, 0): gap 0.00, overlap 7475.3 mm3, rs00_j5; also rs00_j5 cuts 28729 mm3 into rs00_j1
+     J2 160  J3   0  wrist (90, 90, 90): gap 0.00, overlap 7475.3 mm3, rs00_j5; also rs00_j5 cuts 28729 mm3 into rs00_j1
+     J2 160  J3  10  wrist (-90, -90, 0): gap 0.00, overlap 1095.3 mm3, wrist_j6_carrier; also rs00_j5 cuts 6242 mm3 into rs00_j1
+     J2 160  J3  10  wrist (-90, -90, 90): gap 0.00, overlap 1095.3 mm3, wrist_j6_carrier; also rs00_j5 cuts 6242 mm3 into rs00_j1
+     J2 160  J3  10  wrist (-90, 0, 0): gap 0.00, overlap 752.0 mm3, wrist_j6_carrier; also rs00_j5 cuts 6242 mm3 into rs00_j1
+     J2 160  J3  10  wrist (-90, 0, 90): gap 0.00, overlap 752.0 mm3, wrist_j6_carrier; also rs00_j5 cuts 6242 mm3 into rs00_j1
+     J2 160  J3  10  wrist (-90, 90, 0): gap 0.00, overlap 1095.3 mm3, wrist_j6_carrier; also rs00_j5 cuts 6242 mm3 into rs00_j1
+     J2 160  J3  10  wrist (-90, 90, 90): gap 0.00, overlap 1095.3 mm3, wrist_j6_carrier; also rs00_j5 cuts 6242 mm3 into rs00_j1
+     J2 160  J3  10  wrist (0, 90, 0): gap 0.00, overlap 3959.3 mm3, el05_j6; also rs00_j5 cuts 4511 mm3 into rs00_j1
+     J2 160  J3  10  wrist (0, 90, 90): gap 0.00, overlap 3959.3 mm3, el05_j6; also rs00_j5 cuts 4511 mm3 into rs00_j1
+     J2 160  J3  10  wrist (90, -90, 0): gap 0.00, overlap 1318.7 mm3, wrist_j6_carrier; also rs00_j5 cuts 6869 mm3 into rs00_j1
+     J2 160  J3  10  wrist (90, -90, 90): gap 0.00, overlap 1318.7 mm3, wrist_j6_carrier; also rs00_j5 cuts 6869 mm3 into rs00_j1
+     J2 160  J3  10  wrist (90, 0, 0): gap 0.00, overlap 902.3 mm3, wrist_j6_carrier; also rs00_j5 cuts 6869 mm3 into rs00_j1
+     J2 160  J3  10  wrist (90, 0, 90): gap 0.00, overlap 902.3 mm3, wrist_j6_carrier; also rs00_j5 cuts 6869 mm3 into rs00_j1
+     J2 160  J3  10  wrist (90, 90, 0): gap 0.00, overlap 1318.7 mm3, wrist_j6_carrier; also rs00_j5 cuts 6869 mm3 into rs00_j1
+     J2 160  J3  10  wrist (90, 90, 90): gap 0.00, overlap 1318.7 mm3, wrist_j6_carrier; also rs00_j5 cuts 6869 mm3 into rs00_j1
      J2 160  J3  20  wrist (0, 90, 0): gap 0.00, overlap 6871.8 mm3, el05_j6; also el05_j6 cuts 5975 mm3 into rs00_j1
      J2 160  J3  20  wrist (0, 90, 90): gap 0.00, overlap 5660.1 mm3, el05_j6; also el05_j6 cuts 5975 mm3 into rs00_j1
      J2 160  J3  30  wrist (0, 90, 0): gap 0.00, overlap 3567.9 mm3, el05_grip; also el05_grip cuts 11673 mm3 into rs00_j1
      J2 160  J3  30  wrist (0, 90, 90): gap 0.00, overlap 5397.9 mm3, el05_grip; also el05_grip cuts 11673 mm3 into rs00_j1
      J2 160  J3  40  wrist (0, 90, 0): gap 0.00, overlap 1608.0 mm3, grip_finger_a; also el05_grip cuts 74 mm3 into rs00_j1
      J2 160  J3  40  wrist (0, 90, 90): gap 0.00, overlap 3358.7 mm3, mgn7_rail; also el05_grip cuts 74 mm3 into rs00_j1
-     J2 170  J3   0  wrist (-90, -90, 0): gap 0.00, overlap 3305.6 mm3, rs00_j5; also rs00_j5 cuts 46717 mm3 into rs00_j1
-     J2 170  J3   0  wrist (-90, -90, 90): gap 0.00, overlap 3305.6 mm3, rs00_j5; also rs00_j5 cuts 46717 mm3 into rs00_j1
-     J2 170  J3   0  wrist (-90, 0, 0): gap 0.00, overlap 3846.2 mm3, rs00_j5; also rs00_j5 cuts 46717 mm3 into rs00_j1
-     J2 170  J3   0  wrist (-90, 0, 90): gap 0.00, overlap 3846.2 mm3, rs00_j5; also rs00_j5 cuts 46717 mm3 into rs00_j1
-     J2 170  J3   0  wrist (-90, 90, 0): gap 0.00, overlap 3305.6 mm3, rs00_j5; also rs00_j5 cuts 46717 mm3 into rs00_j1
-     J2 170  J3   0  wrist (-90, 90, 90): gap 0.00, overlap 3305.6 mm3, rs00_j5; also rs00_j5 cuts 46717 mm3 into rs00_j1
-     J2 170  J3   0  wrist (0, -90, 0): gap 0.00, overlap 6891.4 mm3, rs00_j5; also rs00_j5 cuts 26094 mm3 into base_sleeve
-     J2 170  J3   0  wrist (0, -90, 90): gap 0.00, overlap 6891.4 mm3, rs00_j5; also rs00_j5 cuts 26094 mm3 into base_sleeve
-     J2 170  J3   0  wrist (0, 0, 90): gap 0.00, overlap 7805.8 mm3, rs00_j5; also rs00_j5 cuts 26094 mm3 into base_sleeve
-     J2 170  J3   0  wrist (0, 90, 0): gap 0.00, overlap 8368.1 mm3, rs00_j5; also rs00_j5 cuts 26094 mm3 into base_sleeve
-     J2 170  J3   0  wrist (0, 90, 90): gap 0.00, overlap 8368.1 mm3, rs00_j5; also rs00_j5 cuts 26094 mm3 into base_sleeve
-     J2 170  J3   0  wrist (90, -90, 0): gap 0.00, overlap 3366.6 mm3, rs00_j5; also rs00_j5 cuts 49176 mm3 into rs00_j1
-     J2 170  J3   0  wrist (90, -90, 90): gap 0.00, overlap 3366.6 mm3, rs00_j5; also rs00_j5 cuts 49176 mm3 into rs00_j1
-     J2 170  J3   0  wrist (90, 0, 0): gap 0.00, overlap 3689.1 mm3, rs00_j5; also rs00_j5 cuts 49176 mm3 into rs00_j1
-     J2 170  J3   0  wrist (90, 0, 90): gap 0.00, overlap 3689.1 mm3, rs00_j5; also rs00_j5 cuts 49176 mm3 into rs00_j1
-     J2 170  J3   0  wrist (90, 90, 0): gap 0.00, overlap 3366.6 mm3, rs00_j5; also rs00_j5 cuts 49176 mm3 into rs00_j1
-     J2 170  J3   0  wrist (90, 90, 90): gap 0.00, overlap 3366.6 mm3, rs00_j5; also rs00_j5 cuts 49176 mm3 into rs00_j1
-     J2 170  J3  10  wrist (-90, -90, 0): gap 0.00, overlap 650.3 mm3, wrist_j6_carrier; also rs00_j5 cuts 31098 mm3 into rs00_j1
-     J2 170  J3  10  wrist (-90, -90, 90): gap 0.00, overlap 650.3 mm3, wrist_j6_carrier; also rs00_j5 cuts 31098 mm3 into rs00_j1
-     J2 170  J3  10  wrist (-90, 0, 0): gap 0.00, overlap 317.7 mm3, wrist_j6_carrier; also rs00_j5 cuts 31098 mm3 into rs00_j1
-     J2 170  J3  10  wrist (-90, 0, 90): gap 0.00, overlap 317.7 mm3, wrist_j6_carrier; also rs00_j5 cuts 31098 mm3 into rs00_j1
-     J2 170  J3  10  wrist (-90, 90, 0): gap 0.00, overlap 650.3 mm3, wrist_j6_carrier; also rs00_j5 cuts 31098 mm3 into rs00_j1
-     J2 170  J3  10  wrist (-90, 90, 90): gap 0.00, overlap 650.3 mm3, wrist_j6_carrier; also rs00_j5 cuts 31098 mm3 into rs00_j1
-     J2 170  J3  10  wrist (0, 90, 0): gap 0.00, overlap 2534.4 mm3, el05_j6; also rs00_j5 cuts 33058 mm3 into rs00_j1
-     J2 170  J3  10  wrist (0, 90, 90): gap 0.00, overlap 2534.4 mm3, el05_j6; also rs00_j5 cuts 33058 mm3 into rs00_j1
-     J2 170  J3  10  wrist (90, -90, 0): gap 0.00, overlap 293.2 mm3, wrist_j6_carrier; also rs00_j5 cuts 29655 mm3 into rs00_j1
-     J2 170  J3  10  wrist (90, -90, 90): gap 0.00, overlap 293.2 mm3, wrist_j6_carrier; also rs00_j5 cuts 29655 mm3 into rs00_j1
-     J2 170  J3  10  wrist (90, 0, 0): gap 0.00, overlap 130.9 mm3, wrist_j6_carrier; also rs00_j5 cuts 29655 mm3 into rs00_j1
-     J2 170  J3  10  wrist (90, 0, 90): gap 0.00, overlap 130.9 mm3, wrist_j6_carrier; also rs00_j5 cuts 29655 mm3 into rs00_j1
-     J2 170  J3  10  wrist (90, 90, 0): gap 0.00, overlap 293.2 mm3, wrist_j6_carrier; also rs00_j5 cuts 29655 mm3 into rs00_j1
-     J2 170  J3  10  wrist (90, 90, 90): gap 0.00, overlap 293.2 mm3, wrist_j6_carrier; also rs00_j5 cuts 29655 mm3 into rs00_j1
+     J2 170  J3   0  wrist (-90, -90, 0): gap 0.00, overlap 3262.0 mm3, rs00_j5; also rs00_j5 cuts 47553 mm3 into rs00_j1
+     J2 170  J3   0  wrist (-90, -90, 90): gap 0.00, overlap 3262.0 mm3, rs00_j5; also rs00_j5 cuts 47553 mm3 into rs00_j1
+     J2 170  J3   0  wrist (-90, 0, 0): gap 0.00, overlap 3791.2 mm3, rs00_j5; also rs00_j5 cuts 47553 mm3 into rs00_j1
+     J2 170  J3   0  wrist (-90, 0, 90): gap 0.00, overlap 3791.2 mm3, rs00_j5; also rs00_j5 cuts 47553 mm3 into rs00_j1
+     J2 170  J3   0  wrist (-90, 90, 0): gap 0.00, overlap 3262.0 mm3, rs00_j5; also rs00_j5 cuts 47553 mm3 into rs00_j1
+     J2 170  J3   0  wrist (-90, 90, 90): gap 0.00, overlap 3262.0 mm3, rs00_j5; also rs00_j5 cuts 47553 mm3 into rs00_j1
+     J2 170  J3   0  wrist (0, -90, 0): gap 0.00, overlap 6891.7 mm3, rs00_j5; also rs00_j5 cuts 26029 mm3 into base_sleeve
+     J2 170  J3   0  wrist (0, -90, 90): gap 0.00, overlap 6891.7 mm3, rs00_j5; also rs00_j5 cuts 26029 mm3 into base_sleeve
+     J2 170  J3   0  wrist (0, 0, 90): gap 0.00, overlap 7806.1 mm3, rs00_j5; also rs00_j5 cuts 26029 mm3 into base_sleeve
+     J2 170  J3   0  wrist (0, 90, 0): gap 0.00, overlap 8368.8 mm3, rs00_j5; also rs00_j5 cuts 26029 mm3 into base_sleeve
+     J2 170  J3   0  wrist (0, 90, 90): gap 0.00, overlap 8368.8 mm3, rs00_j5; also rs00_j5 cuts 26029 mm3 into base_sleeve
+     J2 170  J3   0  wrist (90, -90, 0): gap 0.00, overlap 3355.1 mm3, rs00_j5; also rs00_j5 cuts 48348 mm3 into rs00_j1
+     J2 170  J3   0  wrist (90, -90, 90): gap 0.00, overlap 3355.1 mm3, rs00_j5; also rs00_j5 cuts 48348 mm3 into rs00_j1
+     J2 170  J3   0  wrist (90, 0, 0): gap 0.00, overlap 3689.7 mm3, rs00_j5; also rs00_j5 cuts 48348 mm3 into rs00_j1
+     J2 170  J3   0  wrist (90, 0, 90): gap 0.00, overlap 3689.7 mm3, rs00_j5; also rs00_j5 cuts 48348 mm3 into rs00_j1
+     J2 170  J3   0  wrist (90, 90, 0): gap 0.00, overlap 3355.1 mm3, rs00_j5; also rs00_j5 cuts 48348 mm3 into rs00_j1
+     J2 170  J3   0  wrist (90, 90, 90): gap 0.00, overlap 3355.1 mm3, rs00_j5; also rs00_j5 cuts 48348 mm3 into rs00_j1
+     J2 170  J3  10  wrist (-90, -90, 0): gap 0.00, overlap 454.0 mm3, wrist_j6_carrier; also rs00_j5 cuts 30482 mm3 into rs00_j1
+     J2 170  J3  10  wrist (-90, -90, 90): gap 0.00, overlap 454.0 mm3, wrist_j6_carrier; also rs00_j5 cuts 30482 mm3 into rs00_j1
+     J2 170  J3  10  wrist (-90, 0, 0): gap 0.00, overlap 212.9 mm3, wrist_j6_carrier; also rs00_j5 cuts 30482 mm3 into rs00_j1
+     J2 170  J3  10  wrist (-90, 0, 90): gap 0.00, overlap 212.9 mm3, wrist_j6_carrier; also rs00_j5 cuts 30482 mm3 into rs00_j1
+     J2 170  J3  10  wrist (-90, 90, 0): gap 0.00, overlap 454.0 mm3, wrist_j6_carrier; also rs00_j5 cuts 30482 mm3 into rs00_j1
+     J2 170  J3  10  wrist (-90, 90, 90): gap 0.00, overlap 454.0 mm3, wrist_j6_carrier; also rs00_j5 cuts 30482 mm3 into rs00_j1
+     J2 170  J3  10  wrist (0, 90, 0): gap 0.00, overlap 2534.4 mm3, el05_j6; also rs00_j5 cuts 33077 mm3 into rs00_j1
+     J2 170  J3  10  wrist (0, 90, 90): gap 0.00, overlap 2534.4 mm3, el05_j6; also rs00_j5 cuts 33077 mm3 into rs00_j1
+     J2 170  J3  10  wrist (90, -90, 0): gap 0.00, overlap 453.8 mm3, wrist_j6_carrier; also rs00_j5 cuts 30256 mm3 into rs00_j1
+     J2 170  J3  10  wrist (90, -90, 90): gap 0.00, overlap 453.8 mm3, wrist_j6_carrier; also rs00_j5 cuts 30256 mm3 into rs00_j1
+     J2 170  J3  10  wrist (90, 0, 0): gap 0.00, overlap 209.4 mm3, wrist_j6_carrier; also rs00_j5 cuts 30256 mm3 into rs00_j1
+     J2 170  J3  10  wrist (90, 0, 90): gap 0.00, overlap 209.4 mm3, wrist_j6_carrier; also rs00_j5 cuts 30256 mm3 into rs00_j1
+     J2 170  J3  10  wrist (90, 90, 0): gap 0.00, overlap 453.8 mm3, wrist_j6_carrier; also rs00_j5 cuts 30256 mm3 into rs00_j1
+     J2 170  J3  10  wrist (90, 90, 90): gap 0.00, overlap 453.8 mm3, wrist_j6_carrier; also rs00_j5 cuts 30256 mm3 into rs00_j1
      J2 170  J3  20  wrist (0, 90, 0): gap 0.00, overlap 5394.5 mm3, el05_j6; also rs00_j5 cuts 1084 mm3 into base_sleeve
      J2 170  J3  20  wrist (0, 90, 90): gap 0.00, overlap 2937.6 mm3, el05_j6; also rs00_j5 cuts 1084 mm3 into base_sleeve
      J2 170  J3  30  wrist (0, 90, 0): gap 0.00, overlap 1329.3 mm3, el05_grip; also el05_j6 cuts 495 mm3 into rs00_j1
      J2 170  J3  30  wrist (0, 90, 90): gap 0.00, overlap 1888.1 mm3, el05_grip; also el05_j6 cuts 495 mm3 into rs00_j1
      J2 170  J3  40  wrist (0, 90, 0): gap 0.00, overlap 2031.3 mm3, grip_finger_a; also el05_grip cuts 9423 mm3 into rs00_j1
-     J2 170  J3  40  wrist (0, 90, 90): gap 0.00, overlap 2585.7 mm3, grip_rack_block_a; also el05_grip cuts 9435 mm3 into rs00_j1
-     J2 180  J3   0  wrist (-90, -90, 0): gap 0.00, overlap 2584.9 mm3, wrist_j5_bracket; also rs00_j5 cuts 67423 mm3 into rs00_j1
-     J2 180  J3   0  wrist (-90, -90, 90): gap 0.00, overlap 2584.9 mm3, wrist_j5_bracket; also rs00_j5 cuts 67423 mm3 into rs00_j1
-     J2 180  J3   0  wrist (-90, 0, 0): gap 0.00, overlap 4957.2 mm3, el05_j6; also rs00_j5 cuts 67423 mm3 into rs00_j1
-     J2 180  J3   0  wrist (-90, 0, 90): gap 0.00, overlap 4957.2 mm3, el05_j6; also rs00_j5 cuts 67423 mm3 into rs00_j1
-     J2 180  J3   0  wrist (-90, 90, 0): gap 0.00, overlap 2584.9 mm3, wrist_j5_bracket; also rs00_j5 cuts 67423 mm3 into rs00_j1
-     J2 180  J3   0  wrist (-90, 90, 90): gap 0.00, overlap 2584.9 mm3, wrist_j5_bracket; also rs00_j5 cuts 67423 mm3 into rs00_j1
-     J2 180  J3   0  wrist (0, -90, 0): gap 0.00, overlap 6195.0 mm3, wrist_j5_bracket; also rs00_j5 cuts 62588 mm3 into rs00_j1
-     J2 180  J3   0  wrist (0, -90, 90): gap 0.00, overlap 6195.0 mm3, wrist_j5_bracket; also rs00_j5 cuts 62588 mm3 into rs00_j1
-     J2 180  J3   0  wrist (0, 0, 90): gap 0.00, overlap 11135.6 mm3, el05_j6; also rs00_j5 cuts 62588 mm3 into rs00_j1
-     J2 180  J3   0  wrist (0, 90, 0): gap 0.00, overlap 6195.0 mm3, wrist_j5_bracket; also rs00_j5 cuts 62588 mm3 into rs00_j1
-     J2 180  J3   0  wrist (0, 90, 90): gap 0.00, overlap 6195.0 mm3, wrist_j5_bracket; also rs00_j5 cuts 62588 mm3 into rs00_j1
-     J2 180  J3   0  wrist (90, -90, 0): gap 0.00, overlap 2579.0 mm3, wrist_j5_bracket; also rs00_j5 cuts 70134 mm3 into rs00_j1
-     J2 180  J3   0  wrist (90, -90, 90): gap 0.00, overlap 2579.0 mm3, wrist_j5_bracket; also rs00_j5 cuts 70134 mm3 into rs00_j1
-     J2 180  J3   0  wrist (90, 0, 0): gap 0.00, overlap 4951.3 mm3, el05_j6; also rs00_j5 cuts 70134 mm3 into rs00_j1
-     J2 180  J3   0  wrist (90, 0, 90): gap 0.00, overlap 4951.3 mm3, el05_j6; also rs00_j5 cuts 70134 mm3 into rs00_j1
-     J2 180  J3   0  wrist (90, 90, 0): gap 0.00, overlap 2579.0 mm3, wrist_j5_bracket; also rs00_j5 cuts 70134 mm3 into rs00_j1
-     J2 180  J3   0  wrist (90, 90, 90): gap 0.00, overlap 2579.0 mm3, wrist_j5_bracket; also rs00_j5 cuts 70134 mm3 into rs00_j1
-     J2 180  J3  10  wrist (0, 90, 0): gap 0.00, overlap 26.4 mm3, el05_j6; also rs00_j5 cuts 64020 mm3 into rs00_j1
-     J2 180  J3  10  wrist (0, 90, 90): gap 0.00, overlap 26.4 mm3, el05_j6; also rs00_j5 cuts 64020 mm3 into rs00_j1
+     J2 170  J3  40  wrist (0, 90, 90): gap 0.00, overlap 2585.7 mm3, grip_finger_a; also el05_grip cuts 9435 mm3 into rs00_j1
+     J2 180  J3   0  wrist (-90, -90, 0): gap 0.00, overlap 2705.3 mm3, wrist_j5_bracket; also rs00_j5 cuts 68699 mm3 into rs00_j1
+     J2 180  J3   0  wrist (-90, -90, 90): gap 0.00, overlap 2705.3 mm3, wrist_j5_bracket; also rs00_j5 cuts 68699 mm3 into rs00_j1
+     J2 180  J3   0  wrist (-90, 0, 0): gap 0.00, overlap 5077.6 mm3, el05_j6; also rs00_j5 cuts 68699 mm3 into rs00_j1
+     J2 180  J3   0  wrist (-90, 0, 90): gap 0.00, overlap 5077.6 mm3, el05_j6; also rs00_j5 cuts 68699 mm3 into rs00_j1
+     J2 180  J3   0  wrist (-90, 90, 0): gap 0.00, overlap 2705.3 mm3, wrist_j5_bracket; also rs00_j5 cuts 68699 mm3 into rs00_j1
+     J2 180  J3   0  wrist (-90, 90, 90): gap 0.00, overlap 2705.3 mm3, wrist_j5_bracket; also rs00_j5 cuts 68699 mm3 into rs00_j1
+     J2 180  J3   0  wrist (0, -90, 0): gap 0.00, overlap 6264.4 mm3, wrist_j5_bracket; also rs00_j5 cuts 62603 mm3 into rs00_j1
+     J2 180  J3   0  wrist (0, -90, 90): gap 0.00, overlap 6264.4 mm3, wrist_j5_bracket; also rs00_j5 cuts 62603 mm3 into rs00_j1
+     J2 180  J3   0  wrist (0, 0, 90): gap 0.00, overlap 11206.1 mm3, el05_j6; also rs00_j5 cuts 62603 mm3 into rs00_j1
+     J2 180  J3   0  wrist (0, 90, 0): gap 0.00, overlap 6264.4 mm3, wrist_j5_bracket; also rs00_j5 cuts 62603 mm3 into rs00_j1
+     J2 180  J3   0  wrist (0, 90, 90): gap 0.00, overlap 6264.4 mm3, wrist_j5_bracket; also rs00_j5 cuts 62603 mm3 into rs00_j1
+     J2 180  J3   0  wrist (90, -90, 0): gap 0.00, overlap 2705.3 mm3, wrist_j5_bracket; also rs00_j5 cuts 68859 mm3 into rs00_j1
+     J2 180  J3   0  wrist (90, -90, 90): gap 0.00, overlap 2705.3 mm3, wrist_j5_bracket; also rs00_j5 cuts 68859 mm3 into rs00_j1
+     J2 180  J3   0  wrist (90, 0, 0): gap 0.00, overlap 5077.6 mm3, el05_j6; also rs00_j5 cuts 68859 mm3 into rs00_j1
+     J2 180  J3   0  wrist (90, 0, 90): gap 0.00, overlap 5077.6 mm3, el05_j6; also rs00_j5 cuts 68859 mm3 into rs00_j1
+     J2 180  J3   0  wrist (90, 90, 0): gap 0.00, overlap 2705.3 mm3, wrist_j5_bracket; also rs00_j5 cuts 68859 mm3 into rs00_j1
+     J2 180  J3   0  wrist (90, 90, 90): gap 0.00, overlap 2705.3 mm3, wrist_j5_bracket; also rs00_j5 cuts 68859 mm3 into rs00_j1
+     J2 180  J3  10  wrist (0, 90, 0): gap 0.00, overlap 26.4 mm3, el05_j6; also rs00_j5 cuts 64087 mm3 into rs00_j1
+     J2 180  J3  10  wrist (0, 90, 90): gap 0.00, overlap 26.4 mm3, el05_j6; also rs00_j5 cuts 64087 mm3 into rs00_j1
      J2 180  J3  20  wrist (0, 90, 0): gap 0.00, overlap 3276.0 mm3, el05_j6; also rs00_j5 cuts 583 mm3 into rs00_j1
      J2 180  J3  20  wrist (0, 90, 90): gap 0.00, overlap 61.5 mm3, el05_j6; also rs00_j5 cuts 583 mm3 into rs00_j1
      J2 180  J3  30  wrist (0, 90, 0): gap 0.00, overlap 0.0 mm3, grip_rack_block_a; also el05_j6 cuts 10341 mm3 into rs00_j1
