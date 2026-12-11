@@ -619,7 +619,7 @@ def _lid_joint(name, lid_label, z0, z1):
 # --- Forearm (fixed to the J3 output). Frame: forearm axis = Z, J3 axis at x = +ELBOW_OFFSET.
 ELBOW_IN = PIVOT_IN  # 37.0, inner face of the elbow plates
 ELBOW_OV = 36.0  # as long as the J4 joint's legs (owner: 45 looked far too big next to them)
-J4_JOINT_T = 8.0  # plate of the turning body's J4 end piece (owner, 2026-12-02: 8, was 6: 4.8 mm under the six rotor screws' heads, was 2.8; the body is 2 mm shorter)
+J4_JOINT_T = 7.0  # plate of the turning body's J4 end piece (owner, 2026-12-11: 7, so the body starts 41 mm from J3 as the upper arm's does from J2; 3.8 mm under the six rotor screws' heads. 8 from 2026-12-02 (4.8 under), 6 before (2.8))
 J4_JOINT_OV = SEAT_L  # 40: how far their two legs run along the body
 J4_JOINT_X = UA_HW  # 21.5, half width of the two legs: the flat part of the 55 mm body's side face
 ELBOW_LOBE_DRIVE = 23.0  # elbow drive plate: round end, 46 mm (the six M4 heads on the J3 rotor need 35; owner: a little bigger than 42)
@@ -924,7 +924,7 @@ def _roll_end_at():
 
 
 def _fa_body_z():
-    """Forearm body: its lower end (42.0, on the J4 end piece's plate) and its upper end (180.5: the J5 bracket's floor sits on it)."""
+    """Forearm body: its lower end (41.0, on the J4 end piece's plate) and its upper end (179.0: the J5 bracket's floor sits on it). The upper arm's body is 41 .. 179 too: one print."""
     return P.J4_HUB_Z + J4_JOINT_T, P.WRIST_BASE_Z
 
 
