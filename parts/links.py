@@ -139,7 +139,7 @@ PIVOT_LEAD_IN = 0.4  # 45 deg, on the pin's free end: the end that enters the be
 PIVOT_INSERT_L = 5
 
 # --- Forearm, Y stations
-FA_SEAT = -P.J5_STATOR_Y  # 25.05, plate seat on the body = J5 stator face
+FA_SEAT = -P.J5_STATOR_Y  # 25.55, plate seat on the body = J5 stator face
 FA_BASE_OV = 36.0  # overlap of the J4 cup's tongues on the forearm body
 
 # --- J4 bearing (6812: 60 x 78 x 10) around the J4 motor body. z = 0 is the J4 rotor face.

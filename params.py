@@ -105,8 +105,8 @@ J4_HUB_Z = J4_STATOR_Z + J4_CAP_T + AXK_STACK  # 34.0: underside of the part tha
 # room for a motor-sized lobe on each link (J5 lies over J2 when folded) plus air.
 ELBOW_OFFSET = (RS10P_R + WALL) + RUN_CLEAR + (RS00_R + WALL)  # 66.5
 
-# --- J5: RS00 wrist pitch, across the forearm, overall length centred on Y = 0, rotor on -Y
-J5_STATOR_Y = -((RS00_BODY_L + RS00_ROTOR_H) / 2.0 - RS00_ROTOR_H)  # -25.05
+# --- J5: RS00 wrist pitch, across the forearm, 51.1 mm body centred on Y = 0 as J2 / J3 (owner, 2026-12-09; was overall length with the rotor centred, -25.05), rotor on -Y
+J5_STATOR_Y = -RS00_BODY_L / 2.0  # -25.55
 WRIST_BRACKET_HX = RS00_R  # 28.5: the wrist bracket is 57 mm wide, walls and floor alike (owner), the motors' diameter
 
 # --- J6: EL05 tool roll, in line, right after the J5 barrel.

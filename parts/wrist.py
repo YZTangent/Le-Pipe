@@ -20,13 +20,13 @@ from parts import links as K
 import params as P
 import lib.robstride_rs00 as RS00
 
-Y_NEG = P.J5_STATOR_Y  # -25.05, J5 stator front face (the output side)
-Y_POS = Y_NEG + P.RS00_BODY_L  # +26.05, J5 rear cap
+Y_NEG = P.J5_STATOR_Y  # -25.55, J5 stator front face (the output side)
+Y_POS = Y_NEG + P.RS00_BODY_L  # +25.55, J5 rear cap
 
 # --- J5 U-bracket (frame: z = 0 at the J4 rotor face, J5 axis along Y at z = J4_TO_J5)
 # Owner, 2026-12-06: both walls 7.5 mm (were 8 and 7), heads sunk 3.0, so M3x8 fits J5's front face and its rear cap alike:
 # 4.5 mm of wall under the head, 3.5 mm in thread (rear thread 3.9 deep: M3x6 was 0.8 short there, M3x8 bottomed).
-# The walls' outer faces are no longer level with the legs under them: -Y 0.5 mm inside, +Y 0.5 mm outside.
+# J5's body is centred (owner, 2026-12-09), so both walls' outer faces are at 33.05, level with the legs under them.
 WALL_T = 7.5  # -Y wall on J5's front face
 WALL_POS_T = 7.5  # +Y wall on J5's rear cap (7 before: owner, 2026-11-29, level with the leg under it)
 BR_LOBE = P.WRIST_BRACKET_HX  # 28.5, wall lobe radius (J5 stator bolts on r = 25: 0.6 mm rim outside their 5.8 mm recesses)
@@ -48,8 +48,8 @@ LEG_T = 8.0  # 8 mm legs (fits 7 mm wide 608 bearing + 0.9 mm outer retention li
 CA_X = 22.0  # half width, and radius of the leg lobes
 CA_GAP = P.RUN_CLEAR
 J6_SEAT_R = 23.0  # EL05 body radius (46 mm OD)
-CA_Y_NEG = Y_NEG - WALL_T - CA_GAP  # -34.05, inner face of the drive leg
-CA_Y_POS = Y_POS + WALL_POS_T + CA_GAP  # +35.05, inner face of the bearing leg
+CA_Y_NEG = Y_NEG - WALL_T - CA_GAP  # -34.55, inner face of the drive leg
+CA_Y_POS = Y_POS + WALL_POS_T + CA_GAP  # +34.55, inner face of the bearing leg
 # Screw holes, cap-head recesses and the insert bore take their sizes from fasteners.py (owner, 2026-12-04: M3 holes 3.1, heads 5.8, insert bore 3.8).
 J5_WALL_SINK = 3.0  # J5's stator and rear-cap screws' heads are sunk this deep (flush), not F.M3.sink (3.2): 4.5 mm of wall under them; it sets how far the screws reach
 
@@ -124,8 +124,8 @@ def j5_bracket():
     y_in, y_out = Y_NEG, Y_NEG - WALL_T
     yp_in, yp_out = Y_POS, Y_POS + WALL_POS_T
     z0, z1, r = 0.0, a + BR_LOBE + 1, BR_IN_FILLET
-    # The legs now stand outside the walls (0.45 mm on -Y, 1.45 mm on +Y), so the 45 deg cuts on the U's outside lower corners are gone.
-    cn, cp = max(0.0, -BR_LEG_OUT - y_out), max(0.0, yp_out - BR_LEG_OUT)
+    # Legs and walls are level (J5's body centred, owner 2026-12-09), so the U's outside lower corners are square; a 45 deg cut returns only if a wall is set to stand outside its leg.
+    cn, cp = (v if v > 1e-6 else 0.0 for v in (-BR_LEG_OUT - y_out, yp_out - BR_LEG_OUT))
     # U profile in (y, z)
     pts = [(y_out + cn, z0), (yp_out - cp, z0), (yp_out, z0 + cp), (yp_out, z1), (yp_in, z1)]
     pts += [(yp_in - r + r * math.cos(math.radians(t)), top + r + r * math.sin(math.radians(t))) for t in range(0, -91, -10)]
@@ -158,9 +158,12 @@ def j5_bracket():
     part = K.add_roll_legs(part, K.J4_JOINT_OV, foot=False)
     # The walls' 1 mm edge bevel also ran along their lower edge, which left a V groove across the top of each leg:
     # filled over the legs' width, so wall and leg are one flat face (owner, 2026-11-29: level).
+    # Over the legs' width the walls' outer layer is the unbevelled outline up to 2c: that fills the lower bevel (the V groove
+    # across the top of each leg) and the end of the slanted foot edge's bevel, which reached 0.41 mm inside the legs' width
+    # above it and left a pocket at each leg's top corner (owner, 2026-12-09).
     for wall in (y_out, yp_out):
         sgn = 1 if wall > 0 else -1
-        part = part + Pos(0, wall - sgn * c / 2, z0 + c / 2) * Box(2 * K.J4_JOINT_X, c, c)
+        part = part + (K._prism(outline, wall - sgn * c, wall) & (Pos(0, wall - sgn * c / 2, z0 + c) * Box(2 * K.J4_JOINT_X, c, 2 * c)))
     # Legs and walls are level now; this only acts if a leg is set to stand outside its wall again (45 deg chamfer above it).
     for wall, leg in ((y_out, -BR_LEG_OUT), (yp_out, BR_LEG_OUT)):
         if abs(leg) > abs(wall) + 1e-6:
@@ -179,7 +182,7 @@ def j5_bracket():
             part = part + K._prism(fill, math.copysign(K.FA_BODY_W / 2, wall), wall)
     # Slot through the floor for the plug that points down. The plug sits y_a .. y_b along J5's axis;
     # the slot is centred on the floor and long enough to reach PLUG_SLOT_END past it.
-    y_b = Y_NEG - RS00.CONNECTOR_SHROUD_Z_MIN  # 22.9: far edge of the plug's shroud (y_a = 16.6)
+    y_b = Y_NEG - RS00.CONNECTOR_SHROUD_Z_MIN  # 22.4: far edge of the plug's shroud (y_a = 16.1)
     half_l = y_b + PLUG_SLOT_END
     part = part - extrude(K.RectangleRounded(PLUG_SLOT_W, 2 * half_l, PLUG_SLOT_R), top + 1)  # from the floor's underside up: the legs below are not cut
     part = part - K._cyl_y(19.0, y_in + 1, y_out - 1, 0, a)  # the spacer passes through here
