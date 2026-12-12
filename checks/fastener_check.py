@@ -3,13 +3,18 @@ exports/bom_fasteners.txt.
 
 Arm at 'home', jaws closed; the gripper's moving screws (gripper_rack.moving_joints) are tested a second time with
 the jaws open ('(open)'). Each screw is modelled as a head (size.head_d x size.head_h) on its seat and a shank
-(size.d x declared length). One line per joint and rule:
+(size.d x declared length); a countersunk head as a cone below its seat, the face it is flush with. One line per
+joint and rule:
 1. names unique; length one of the lengths allowed for the size (fasteners.allowed_lengths: the owner's for M3 and
    M4, M2's own; only a 'free:' joint may leave it undeclared; an accessory's screws marked counted=False are
    outside this rule and the BOM's totals, and still tested); insert lengths one of fasteners.insert_lengths(size)
    (M3 and M2 inserts); nuts are M3 (the only size rule 6 and the BOM know);
 2. head: with its declared washer under it, overlaps no part and no motor; a ring head_d wide round the hole,
    0.1 mm under the seat, lies at least 90 % in the part the head is declared to sit in;
+   a countersunk head (fasteners: head 'countersunk') is tested as a cone, head_d wide at its seat and narrowing
+   below it to the thread: it overlaps no part and no motor (its countersink is wider than it); what it bears on is
+   the countersink's cone, so a conical shell 0.1 mm outside the countersink, over the head's depth, lies at least
+   90 % in the declared part; the stack under it (3) is counted from the countersink's foot, the head fills the rest;
 3. shank (length less the washer, where the tightened screw puts it): overlaps no part and no motor, except that
    a screw into a motor's thread is not tested against that one motor (threads are drawn as tap-drill holes, or
    not drawn at all: see 4);
@@ -57,7 +62,7 @@ for _path in (OUT_TXT, OUT_BOM):  # before anything that can fail: an old result
     if os.path.exists(_path):
         os.remove(_path)
 
-from build123d import Cylinder, GeomType, Pos, Vector  # noqa: E402
+from build123d import Cone, Cylinder, GeomType, Pos, Vector  # noqa: E402
 from OCP.BRepAdaptor import BRepAdaptor_Surface  # noqa: E402
 
 import arm  # noqa: E402
@@ -79,7 +84,8 @@ SINK_OVER_HEAD = 0.2  # mm: a counterbore is this much deeper than its head is t
 TIP_ROOM = 0.3  # mm, tip to the bottom of a blind insert bore; below a relieved bore, how far past the tip the relief hole is tested
 SHORT_THREAD_ROOM = 0.3  # mm: a thread shorter than min_engage is to be taken whole less this. The plan's figure (docs/changes/2026-12-04-fasteners-plan.md, note under the Task 3 table); not the owner's and not a maker's
 BEAR_MIN = 0.90  # share of the ring under a head or a nut that must be in the part it bears on
-BEAR_T = 0.1  # mm, thickness of that ring
+BEAR_T = 0.1  # mm, thickness of that ring; round a countersunk head, of the conical shell outside its countersink (across the axis)
+HEAD_SHORT = {"countersunk": "csk"}  # head styles as the summary table's 11-wide screw column shows them; the BOM gives the word in full
 SLEEVE_MIN = 0.999  # share of the sleeve round an insert that must be one part
 SLEEVE_IN, SLEEVE_OUT = 0.6, 1.6  # mm outside the bore's wall: the sleeve
 PIN_SLACK = 0.1  # mm: the pin tried in an insert bore is this much narrower than the bore
@@ -155,6 +161,23 @@ def bearing_share(at, size_in_d, size_out_d, host, parts):
     ring = at * (Pos(0, 0, -BEAR_T / 2) * (Cylinder(size_out_d / 2, BEAR_T) - Cylinder(size_in_d / 2, BEAR_T)))
     solid = [s for s, _ in parts if s.label == host]
     return ov(ring, solid[0]) / ring.volume if solid else 0.0
+
+
+def cone_bearing_share(at, size, host, parts):
+    """Share of a conical shell BEAR_T thick (across the axis) just outside the countersink of a countersunk screw seated at `at`, over the depth of the head's cone, that lies in the part labelled host."""
+    depth, wide = F.countersunk_head_depth(size), F.countersink_d(size) / 2
+    narrow = wide - depth * math.tan(math.radians(F.CSK_ANGLE / 2))  # the countersink's radius at the head's foot
+    shell = at * (Pos(0, 0, -depth / 2) * (Cone(narrow + BEAR_T, wide + BEAR_T, depth) - Cone(narrow, wide, depth)))
+    solid = [s for s, _ in parts if s.label == host]
+    return ov(shell, solid[0]) / shell.volume if solid else 0.0
+
+
+def stack_air(seat, size, grip, parts):
+    """mm of air along the screw between its seat and `grip` below it. Under a countersunk head the stack is counted from the countersink's foot: above it the head fills the countersink."""
+    if size.head != "countersunk":
+        return grip - tube_plastic(seat, size, grip, parts)
+    skip = F.countersink_depth(size)
+    return (grip - skip) - tube_plastic(seat * Pos(0, 0, -skip), size, grip - skip, parts) if grip - skip > TOL else 0.0
 
 
 # --- Motor holes, placed as params.motor_mounts places the motors; thread figures from the lib modules and specs
@@ -358,14 +381,21 @@ def check_joint(j, parts, motors, holes, tag=""):
     below = None if j.length is None else j.length - j.washer  # shank below the seat
 
     # 2. head
+    sunk = j.size.head == "countersunk"  # a cone below the seat, in a countersink (fasteners.Joint allows no washer under it)
     head_hits, bear = [], []
     for seat in j.seats:
         head_hits += hits(seat * j.head(), parts + motors)
         if j.head_bought is None:
-            bear.append(bearing_share(seat, j.size.clear_d, j.size.head_d, j.head_part, parts))
-    ok &= expect(not head_hits, f"{name}: head {j.size.head_d:.1f} x {j.size.head_h:.1f}{washer} on its seat ({len(j.seats)} off) overlaps: {listed(head_hits)} (nothing wanted)")
+            bear.append(cone_bearing_share(seat, j.size, j.head_part, parts) if sunk else bearing_share(seat, j.size.clear_d, j.size.head_d, j.head_part, parts))
+    if sunk:
+        ok &= expect(not head_hits, f"{name}: countersunk head {j.size.head_d:.1f} x {j.size.head_h:.1f}, flush with its seat ({len(j.seats)} off): its cone ({j.size.head_d:.1f} to {j.size.d:.1f} mm wide over the {F.countersunk_head_depth(j.size):.1f} mm below the seat) overlaps: {listed(head_hits)} (nothing wanted)")
+    else:
+        ok &= expect(not head_hits, f"{name}: head {j.size.head_d:.1f} x {j.size.head_h:.1f}{washer} on its seat ({len(j.seats)} off) overlaps: {listed(head_hits)} (nothing wanted)")
     if j.head_bought:
         note(f"{name}: head bears on {j.head_bought}, which is not drawn: not tested")
+    elif sunk:
+        ok &= expect(min(bear) >= BEAR_MIN, f"{name}: cone the head bears on (a shell {BEAR_T} mm outside the {F.countersink_d(j.size):.1f} mm countersink, over the head's {F.countersunk_head_depth(j.size):.1f} mm) in {j.head_part}: {100 * min(bear):.1f} % (at least {100 * BEAR_MIN:.0f})")
+        note(f"{name}: the stack under the head is counted from the countersink's foot, {mm(F.countersink_depth(j.size))} mm below the seat: above it the head fills the countersink")
     else:
         ok &= expect(min(bear) >= BEAR_MIN, f"{name}: ring under the head ({j.size.clear_d:.1f} to {j.size.head_d:.1f} mm) in {j.head_part}: {100 * min(bear):.1f} % (at least {100 * BEAR_MIN:.0f})")
 
@@ -398,7 +428,7 @@ def check_joint(j, parts, motors, holes, tag=""):
         start, limit, floor = max(f["start"] for f in figs), min(f["limit"] for f in figs), min(f["floor"] for f in figs)
         fig = figs[0]
         grips = [along for _, along in found["pairs"]]
-        airs = [g - tube_plastic(seat, j.size, g, parts) if g > TOL else 0.0 for seat, g in zip(j.seats, grips, strict=True)]
+        airs = [stack_air(seat, j.size, g, parts) if g > TOL else 0.0 for seat, g in zip(j.seats, grips, strict=True)]
         thread = floor - start  # T: the thread's length in the STEP
         lo = min(j.size.min_engage, thread - SHORT_THREAD_ROOM)
         tip_drawn, tip_tight = below - max(grips), below - (min(grips) - j.pull_in)
@@ -433,7 +463,7 @@ def check_joint(j, parts, motors, holes, tag=""):
     elif j.kind == "insert":  # 5
         length = j.insert_length  # fasteners.Joint refuses a size with no insert, and a length that is not one of its size's
         mouths = [seat * Pos(0, 0, -j.grip) for seat in j.seats]
-        airs = [j.grip - tube_plastic(seat, j.size, j.grip, parts) for seat in j.seats]
+        airs = [stack_air(seat, j.size, j.grip, parts) for seat in j.seats]
         ok &= expect(all(abs(a - declared_air) <= AIR_TOL for a in airs), f"{name}: stack under the head: seat to the insert's mouth {mm(j.grip)} mm; air in it {mm(min(airs))} .. {mm(max(airs))} mm; {air_words}")
         bores_ok, text, kinds = insert_bores(name, mouths, length, parts, j.size)
         blind = [k == "blind" for k in kinds]
@@ -495,7 +525,7 @@ def check_joint(j, parts, motors, holes, tag=""):
             nut_hits += hits(near * (Pos(0, 0, -F.NUT_M3_H / 2) * Cylinder(F.NUT_M3_AF / 2, F.NUT_M3_H)), parts + motors)
             if j.nut_bought is None:
                 shares.append(bearing_share(near * Pos(0, 0, BEAR_T), j.size.clear_d, F.NUT_M3_AF, j.nut_part, parts))
-            airs.append(j.grip - tube_plastic(seat, j.size, j.grip, parts))
+            airs.append(stack_air(seat, j.size, j.grip, parts))
         past = below - j.grip - F.NUT_M3_H
         row.update(grip=j.grip, air=max(airs), tip=below - (j.grip - j.pull_in), engage=F.NUT_M3_H if past >= -EPS else below - j.grip, room=past)
         ok &= expect(all(abs(a - declared_air) <= AIR_TOL for a in airs), f"{name}: stack between head and nut: {mm(j.grip)} mm; air in it {mm(min(airs))} .. {mm(max(airs))} mm; {air_words}")
@@ -544,6 +574,7 @@ BARE = re.compile(r"(?:\b(?:Cylinder|Circle|RegularPolygon|_hole|_radial)|_cyl(?
 def table_literals():
     """Every size in fasteners.py, as a diameter and as a radius, and the sizes the part files used to carry."""
     diameters = {F.insert_bore_d(size) for size in F.INSERT_SIZES} | {F.NUT_M3_AF, F.NUT_M3_AC, F.M2_PILOT_D}
+    diameters |= {F.countersink_d(size) for size in F.SIZES if size.head == "countersunk"}
     for size in F.SIZES:
         diameters |= {v for v in (size.clear_d, size.cbore_d, size.head_d, size.nut_pocket_af) if v is not None}
     return sorted({round(v, 4) for v in diameters} | {round(v / 2, 4) for v in diameters} | set(LEGACY))
@@ -608,7 +639,7 @@ motors = boxed(arm.build_motors("home"))
 joints = arm.build_joints("home")
 holes = motor_holes() + carriage_holes(P.GRIP_DEFAULT_OPEN)
 out.append(f"arm at home: {len(parts)} parts, {len(motors)} motors, {len(joints)} joints, {sum(len(j.seats) for j in joints)} screws, {len(holes)} motor holes")
-out.append("sizes: " + "; ".join(f"{s.name} hole {s.clear_d} head {s.head_d} x {s.head_h}" + (f" in a {s.cbore_d} x {s.sink} counterbore" if s.cbore_d else ", no counterbore") for s in F.SIZES) + f"; insert bores {', '.join(f'{s.name} {F.insert_bore_d(s)}' for s in F.INSERT_SIZES)}, blind depth L + {F.INSERT_EXTRA}; washer M3 {F.WASHER_M3_T} thick (from memory; no joint uses one)")
+out.append("sizes: " + "; ".join(f"{s.name} hole {s.clear_d} head {s.head_d} x {s.head_h}" + (f", countersink {F.countersink_d(s)} x {F.CSK_ANGLE:.0f} deg" if s.head == "countersunk" else f" in a {s.cbore_d} x {s.sink} counterbore" if s.cbore_d else ", no counterbore") for s in F.SIZES) + f"; insert bores {', '.join(f'{s.name} {F.insert_bore_d(s)}' for s in F.INSERT_SIZES)}, blind depth L + {F.INSERT_EXTRA}; washer M3 {F.WASHER_M3_T} thick (from memory; no joint uses one)")
 groups = {}
 for h in holes:
     groups.setdefault((h["motor"], h["group"]), h)
@@ -678,7 +709,7 @@ for mod, const, why in (
     (gripper, "RING_REAR_SINK", "depth, not F.M3.sink"),
     (gripper_mech, "CARRIAGE_HEAD_SINK", "depth, not F.M2.sink (crank-slider gripper, not in the arm)"),
     (gripper_rack, "FINGER_M2_SEAT", "finger under the M2 heads, on the pocket's floor"),
-    (gripper_rack, "Z_FLANGE", "pinion's flange under the M4 button heads"),
+    (gripper_rack, "Z_FLANGE", "pinion's flange; the countersunk M4 heads are flush with its top"),
     (gripper, "M4_UNDER_HEAD", "disc under the J6 rotor screws' heads"),
     (gripper_mech, "M4_UNDER_HEAD", "crank under the rotor screws' heads (crank-slider gripper, not in the arm)"),
     (gripper_mech, "PIN_LIP_R", "lip on the crank under each rod bearing (crank-slider gripper, not in the arm)"),
@@ -753,7 +784,7 @@ out.append("-- joints (mm; air: in the stack under the head; tip: past the hole'
 out.append(f"     {'name':20s} {'screw':11s} {'qty':>3s}  {'into':26s} {'grip':>6s} {'air':>5s} {'tip':>6s} {'engaged':>7s} {'room':>6s}  result")
 fmt = lambda v, w=6: " " * (w - 1) + "-" if v is None else f"{mm(v):>{w}s}"  # noqa: E731
 for j, row in zip(joints, rows, strict=True):
-    screw = f"{j.size.name.split()[0]}x{j.length if j.length is not None else '?'}" + ("" if j.size.head == "cap" else f" {j.size.head}")
+    screw = f"{j.size.name.split()[0]}x{j.length if j.length is not None else '?'}" + ("" if j.size.head == "cap" else f" {HEAD_SHORT.get(j.size.head, j.size.head)}")
     result = "FAIL" if not row["ok"] else ("not tested" if j.kind == "free" else "ok")
     out.append(f"     {j.name:20s} {screw:11s} {len(j.seats):3d}  {j.into.split(' (')[0].split(',')[0][:26]:26s} {fmt(row['grip'])} {fmt(row['air'], 5)} {fmt(row['tip'])} {fmt(row['engage'], 7)} {fmt(row['room'])}  {result}")
 for j, row in zip(open_joints, rows_open, strict=True):
