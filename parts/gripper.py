@@ -28,7 +28,7 @@ import params as P
 import lib.robstride_el05 as E
 
 # Screw holes, cap-head recesses and insert bores take their sizes from fasteners.py (owner, 2026-12-04: M3 3.1 / 5.8, M4 4.1 / 7.2, insert bore 3.8).
-M4_UNDER_HEAD = 3.5  # plastic under the M4 heads (owner, 2026-12-07: M4x6 here, not M4x8; 5.5 before): an M4x6 then goes 2.5 mm into the rotor (tip limit 2.7; thread 2.8 in the STEP, 3.0 in the manual). As the rack gripper's pinion flange
+M4_UNDER_HEAD = 3.5  # plastic under the M4 heads (owner, 2026-12-07: M4x6 here, not M4x8; 5.5 before): an M4x6 then goes 2.5 mm into the rotor (tip limit 2.7; thread 2.8 in the STEP, 3.0 in the manual).
 # Ring's four screws into the gripper motor's rear cap: heads sunk this deep into the ring's underside (F.M3.sink, 3.2, before 2026-12-07). The ring is 7.5 tall now (was 10): 2.5 mm of it is left
 # under the heads and an M3x8 then goes 5.5 mm past the rear cap's face (thread from 2.0, limit 7.5); with 3.2 no allowed length fits (M3x12 goes 7.7). 5.0 is not the owner's figure.
 RING_REAR_SINK = 5.0
@@ -70,12 +70,6 @@ def _radial(r, r0, r1, angle, z):
     return Rot(0, 0, angle) * (Pos((r0 + r1) / 2, 0, z) * Rot(0, 90, 0) * Cylinder(r, r1 - r0))
 
 
-def _turned(xy):
-    """A point of the J6 rotor's pattern (x, y), where it lies in the disc: turned by DISC_CLOCK about the axis."""
-    c, s = math.cos(math.radians(DISC_CLOCK)), math.sin(math.radians(DISC_CLOCK))
-    return c * xy[0] - s * xy[1], s * xy[0] + c * xy[1]
-
-
 def _disc_rotor_seats():
     """J6 rotor: 3 x M4 into 3 of its 6 holes, heads sunk in the disc's top with M4_UNDER_HEAD of disc under them. The pattern is turned by DISC_CLOCK against the ring."""
     return [Rot(0, 0, DISC_CLOCK) * F.seat((*E.ROTOR_MOUNT_HOLES_XY[k], M4_UNDER_HEAD), (0, 0, 1)) for k in M4_USED]
@@ -110,8 +104,8 @@ def j6_disc():
         part = part - _hole(F.M3.cbore_d / 2 + HEAD_STEP, Z_BOSS, Z_DISC + 1, st.position.X, st.position.Y)
     for st in _disc_rotor_seats():  # 3 x M4 into the rotor (tip limit 2.7; thread 2.8 / 3.0): hole to 1 mm below the disc, head recess to 1 mm above it
         part = part - st * F.clearance(F.M4, M4_UNDER_HEAD + 1) - st * F.counterbore(F.M4, sink=Z_DISC - M4_UNDER_HEAD)
-    for x, y in map(_turned, E.ROTOR_DOWEL_PINS_XY):  # the rotor's three fixed 4 mm pins, turned with the M4 holes
-        part = part - _hole(PIN_R, -1, PIN_DEPTH, x, y)
+    for x, y in E.ROTOR_DOWEL_PINS_XY:  # the rotor's three fixed 4 mm pins, turned with the M4 holes
+        part = part - Rot(0, 0, DISC_CLOCK) * _hole(PIN_R, -1, PIN_DEPTH, x, y)
     for a in SIDE_ANGLES:  # side screws: a clearance hole in from the rim to a hex nut in a slot near the centre
         part = part - _radial(F.M3.clear_d / 2, NUT_R - 0.5, R_DISC + 1, a, Z_SIDE)
         z0 = Z_SIDE - NUT_HALF_H  # the nut rests on its lower corner at the screw's height

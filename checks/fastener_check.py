@@ -381,20 +381,20 @@ def check_joint(j, parts, motors, holes, tag=""):
     below = None if j.length is None else j.length - j.washer  # shank below the seat
 
     # 2. head
-    sunk = j.size.head == "countersunk"  # a cone below the seat, in a countersink (fasteners.Joint allows no washer under it)
+    countersunk = j.size.head == "countersunk"  # a cone below the seat, in a countersink (fasteners.Joint allows no washer under it)
     head_hits, bear = [], []
     for seat in j.seats:
         head_hits += hits(seat * j.head(), parts + motors)
         if j.head_bought is None:
-            bear.append(cone_bearing_share(seat, j.size, j.head_part, parts) if sunk else bearing_share(seat, j.size.clear_d, j.size.head_d, j.head_part, parts))
-    if sunk:
+            bear.append(cone_bearing_share(seat, j.size, j.head_part, parts) if countersunk else bearing_share(seat, j.size.clear_d, j.size.head_d, j.head_part, parts))
+    if countersunk:
         ok &= expect(not head_hits, f"{name}: countersunk head {j.size.head_d:.1f} x {j.size.head_h:.1f}, flush with its seat ({len(j.seats)} off): its cone ({j.size.head_d:.1f} to {j.size.d:.1f} mm wide over the {F.countersunk_head_depth(j.size):.1f} mm below the seat) overlaps: {listed(head_hits)} (nothing wanted)")
     else:
         ok &= expect(not head_hits, f"{name}: head {j.size.head_d:.1f} x {j.size.head_h:.1f}{washer} on its seat ({len(j.seats)} off) overlaps: {listed(head_hits)} (nothing wanted)")
     if j.head_bought:
         note(f"{name}: head bears on {j.head_bought}, which is not drawn: not tested")
-    elif sunk:
-        ok &= expect(min(bear) >= BEAR_MIN, f"{name}: cone the head bears on (a shell {BEAR_T} mm outside the {F.countersink_d(j.size):.1f} mm countersink, over the head's {F.countersunk_head_depth(j.size):.1f} mm) in {j.head_part}: {100 * min(bear):.1f} % (at least {100 * BEAR_MIN:.0f})")
+    elif countersunk:
+        ok &= expect(min(bear) >= BEAR_MIN, f"{name}: cone the head bears on (a shell {BEAR_T} mm thick just outside the {F.countersink_d(j.size):.1f} mm countersink, over the head's {F.countersunk_head_depth(j.size):.1f} mm) in {j.head_part}: {100 * min(bear):.1f} % (at least {100 * BEAR_MIN:.0f})")
         note(f"{name}: the stack under the head is counted from the countersink's foot, {mm(F.countersink_depth(j.size))} mm below the seat: above it the head fills the countersink")
     else:
         ok &= expect(min(bear) >= BEAR_MIN, f"{name}: ring under the head ({j.size.clear_d:.1f} to {j.size.head_d:.1f} mm) in {j.head_part}: {100 * min(bear):.1f} % (at least {100 * BEAR_MIN:.0f})")
@@ -444,6 +444,9 @@ def check_joint(j, parts, motors, holes, tag=""):
         shallow = f" (THREAD SHORTER THAN THE {j.size.min_engage:.1f} mm NORMALLY ASKED: it is {mm(thread)} long in the STEP (floor {floor} - start {start}), so the whole thread less {SHORT_THREAD_ROOM} is wanted; maker's limit for the tip {fig['maker']}; margin to that limit {mm(limit - tip_tight, sign=True)}; an ok here is a short engagement, not a comfortable fit)" if short else ""
         low_ok = expect(engaged >= lo - EPS, f"{name}: as drawn, tip {mm(tip_drawn)} mm past the hole's face, {mm(engaged)} mm in thread: at least {mm(lo)} wanted; margin {mm(engaged - lo, sign=True)}{shallow}")
         high_ok = expect(tip_tight <= limit + EPS, f"{name}: tightened, tip {mm(tip_tight)} mm past the hole's face: at most {mm(limit)} allowed; margin {mm(limit - tip_tight, sign=True)}")
+        if countersunk:  # a head smaller than nominal sits deeper in the countersink, and the tip with it
+            deeper = F.countersunk_sink_max(j.size)
+            high_ok &= expect(tip_tight + deeper <= limit + EPS, f"{name}: with the smallest head the tables allow ({F.countersunk_head_min_d(j.size)} mm across) the screw sits {mm(deeper)} mm deeper in its {F.countersink_d(j.size):.1f} mm countersink: tip {mm(tip_tight + deeper)} mm past the hole's face: at most {mm(limit)} allowed; margin {mm(limit - tip_tight - deeper, sign=True)}")
         ok &= low_ok and high_ok
         if not (low_ok and high_ok):  # what each allowed length would do here
 

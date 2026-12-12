@@ -86,7 +86,7 @@ FINGER_L = P.JAW_L  # 70.0 mm
 # --- Plan dimensions & clearances
 R_MOTOR = E.STATOR_HOUSING_RADIUS  # 23.0 mm
 R_RING = R_MOTOR + 2.0  # 25.0 mm
-R_FLANGE = 16.0  # pinion's flange (owner, 2026-12-12; was the rotor's own 15.0): the countersunk heads (8.0 across on the 12.0 circle) reach 16.0 and lie wholly in it. Past the rotor (15.0) it hangs over the motor's recessed gap (face 1.0 mm lower out to 18.0, probed on the model), so it rubs nothing
+R_FLANGE = 16.0  # pinion's flange (owner, 2026-12-12; was the rotor's own 15.0): the countersunk heads (8.0 across on the 12.0 circle) reach 16.0 and lie wholly in it. The head's edge is on the flange's rim at the top face: no wall outside it there. Past the rotor (15.0) the flange hangs over the motor's recessed gap (1.0 mm lower in the model out past 18.0; lib ROTOR_SEAL_MOAT_RADIUS 18.5), so it rubs nothing
 R_BORE = 16.5  # carrier ring's bore: 0.5 mm radial clearance around the pinion's flange (1.5 before 2026-12-12, flange 15.0)
 ARM_HALF_W = 5.0  # 10 mm wide rail arms (MGN7 rail is 7 mm wide; clears rack tips at 6.25 mm)
 X_ARM_UP = R_BORE  # 16.5 mm: rail arms step up right at the carrier ring bore
@@ -246,7 +246,7 @@ def pinion():
     standing on the flange (no stem, nothing overhangs: it prints flange down).
 
     3 x M4x8 DIN 7991 countersunk screws at R=12 mm, heads flush with the flange's top. They are
-    NOT outside the teeth (r_a = 8.4 mm; the heads reach in to R = 8.0, the countersinks further):
+    NOT outside the teeth (r_a = 8.4 mm; the heads and their countersinks reach in to R = 8.0):
     the holes are turned by PINION_HOLE_CLOCK so that each screw sits in a tooth gap, and is
     reached from above through it. The rotor's three pins sit in blind pockets in the underside.
     """

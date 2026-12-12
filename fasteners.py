@@ -1,6 +1,6 @@
 """Fastener table for the whole arm: one size per hole, the cutters that make them, and the record of each screw.
 Owner, 2026-12-04: M3 clearance 3.1, M4 clearance 4.1, M3 cap-head counterbore 5.8, M4 7.2; M3 heat-set inserts are
-4.0 mm outside, bore 3.8; inserts 3 / 5 / 8 mm long. Owner, 2026-12-06: screws 6 / 8 / 12 / 16 mm long (were 6 / 8 / 10 / 12 / 18).
+4.0 mm outside, bore 3.8; inserts 3 / 5 / 8 mm long. Owner, 2026-12-12: the rack gripper's pinion screws are DIN 7991 countersunk M4 (M4_CSK; seat on the face the head is flush with). Owner, 2026-12-06: screws 6 / 8 / 12 / 16 mm long (were 6 / 8 / 10 / 12 / 18).
 Owner, 2026-12-08: M2 heat-set inserts (the gripper rail's) are 3.0 mm outside, bore 2.9, 5 mm long.
 No part file may define a screw, head, insert or nut dimension of its own. checks/fastener_check.py has a grep for
 it (rule 8): a lint for the common forms, not a proof. It catches a constant whose name contains SCREW, HEAD, INSERT,
@@ -81,7 +81,7 @@ M2 = Size(
 # M4 countersunk (the rack gripper's three pinion screws since 2026-12-12, parts/gripper_rack.py; owner: DIN 7991; M4x6 button heads before). Head 8.0 across (7.64 min), 2.3 tall, 90 deg: supplier tables, 2026-12-12, not the standard itself.
 # The head is flush with the face it is sunk in: a Joint's seat is on that face and its length is counted from there (a countersunk screw's length includes its head).
 M4_CSK = dataclasses.replace(M4, name="M4 countersunk", head="countersunk", head_d=8.0, head_h=2.3, cbore_d=None, sink=None)
-CSK_M4_D = 8.4  # countersink across, at the face: the most the pinion's teeth leave (8.4 clears them by 0.01 mm, probed 2026-12-12). Not the owner's
+CSK_M4_HEAD_MIN_D = 7.64  # the smallest M4 head those tables allow: in a countersink of the nominal head's width it sits (8.0 - 7.64) / 2 = 0.18 mm deeper, and its tip goes that much further
 CSK_ANGLE = 90.0  # deg, included: the head's cone and the countersink's
 
 SIZES = (M2, M3, M4, M4_CSK)
@@ -153,15 +153,28 @@ def _cone_h(d_wide: float, d_narrow: float) -> float:
     return (d_wide - d_narrow) / 2 / math.tan(math.radians(CSK_ANGLE / 2))
 
 
-def _countersunk(size: Size) -> None:
+def _require_countersunk(size: Size) -> None:
+    """ValueError unless the size has a countersunk head."""
     if size.head != "countersunk":
         raise ValueError(f"{size.name} has no countersunk head in the table")
 
 
 def countersink_d(size: Size) -> float:
-    """The countersink's width at the face the head is flush with."""
-    _countersunk(size)
-    return CSK_M4_D
+    """The countersink's width at the face: the nominal head's, so that head is flush. (8.4 until review, 2026-12-12: an 8.0 head sat 0.2 mm deep in it and its tip went 2.7 mm into the EL05 rotor, the limit.)"""
+    _require_countersunk(size)
+    return size.head_d
+
+
+def countersunk_head_min_d(size: Size) -> float:
+    """The smallest head the tables allow for this size."""
+    if size is not M4_CSK:
+        raise ValueError(f"no smallest head for {size.name} in the table")
+    return CSK_M4_HEAD_MIN_D
+
+
+def countersunk_sink_max(size: Size) -> float:
+    """How far below flush the smallest head sits in the countersink (both cones CSK_ANGLE; this figure holds for 90 deg)."""
+    return (size.head_d - countersunk_head_min_d(size)) / 2 / math.tan(math.radians(CSK_ANGLE / 2))
 
 
 def countersink_depth(size: Size) -> float:
@@ -170,8 +183,8 @@ def countersink_depth(size: Size) -> float:
 
 
 def countersunk_head_depth(size: Size) -> float:
-    """How far below the face the head's cone reaches, where it has narrowed to the thread: less than head_h, which is the cone to a point less its tip, as the tables give it."""
-    _countersunk(size)
+    """How far below the face the head's cone reaches, where it has narrowed to the thread: the cone alone (2.0 for M4). head_h (2.3, the tables' figure) is taller: what the 0.3 is (a rim above the cone) was not looked up, and no geometry here uses head_h for a countersunk size; it is only printed."""
+    _require_countersunk(size)
     return _cone_h(size.head_d, size.d)
 
 

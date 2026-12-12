@@ -53,13 +53,13 @@ def check() -> int:
     print(f"=== Rack-and-Pinion Gripper Prototype Check ===")
     print(f"Module {M.GEAR_MOD} mm, Pinion {M.PINION_TEETH}T (r_p={M.R_PITCH:.2f}, r_a={M.R_ADD:.2f}, r_f={M.R_ROOT:.3f} mm)")
     print(f"Rack {M.RACK_TEETH}T, backlash={M.GEAR_BACKLASH:.2f} mm, Y_back={M.Y_RACK_BACK:.2f} mm")
-    print(f"Z stackup: ring={M.Z_RING:.1f}, gear={M.Z_GEAR0:.1f}..{M.Z_GEAR1:.1f}, rail_seat={M.Z_SEAT:.1f}, car_top={M.Z_CAR_TOP:.1f}, finger_base={M.Z_BLOCK1:.1f} mm")
+    print(f"Z stackup: ring={M.Z_RING:.1f}, racks={M.Z_GEAR0:.1f}..{M.Z_GEAR1:.1f}, pinion teeth={M.Z_TEETH0:.1f}..{M.Z_GEAR1:.1f}, rail_seat={M.Z_SEAT:.1f}, car_top={M.Z_CAR_TOP:.1f}, finger_base={M.Z_BLOCK1:.1f} mm")
     print(f"Force (constant across stroke): {force_cont:.1f} N @ 1.8 Nm cont, {force_peak:.1f} N @ 6.0 Nm peak")
     print(f"Pinion rotation for 0..{M.JAW_OPEN:.1f} mm: 0.0 .. {M.pinion_angle_deg(M.JAW_OPEN):.1f} deg")
 
     # 1. Static rotor-fit check (pinion vs full EL05 including its 3 protruding dowel pins)
     motor_full = robstride_el05()
-    pinion_0 = M.pinion()
+    pinion_0 = Rot(0, 0, -M.PINION_HOLE_CLOCK) * M.pinion()  # the pinion's rotor pattern is turned against its teeth: turned back, its pin pockets sit on the motor model's pins
     pin_common = pinion_0 & motor_full
     pin_vol = pin_common.volume if pin_common is not None else 0.0
     print(f"rotor-fit check (pinion on EL05 w/ dowel pins): overlap = {pin_vol:.4f} mm3")

@@ -6,7 +6,7 @@ import params as P
 from lib.robstride_el05 import robstride_el05
 
 GAP = 24.0
-m6 = robstride_el05()  # J6: rotor face at z = 0
+m6 = Rot(0, 0, gripper.DISC_CLOCK) * robstride_el05()  # J6: rotor face at z = 0; turned by the disc's clock so its pins and holes sit under the disc's (the model does not turn its rotor)
 m6.label, m6.color = "el05_j6", Color("SlateGray")
 parts = [m6]
 lift = {"grip_j6_disc": 1.0, "grip_ring": 2.0}
