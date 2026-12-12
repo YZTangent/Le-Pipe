@@ -28,9 +28,9 @@ class Size:
     name: str
     d: float  # thread, nominal: the shank
     clear_d: float  # through hole
-    head_d: float  # cap head, as bought
-    head_h: float  # cap head's height, as bought
-    head: str  # head style, for the BOM: 'cap' (socket head cap screw) or 'button' (button / low head)
+    head_d: float  # head, as bought
+    head_h: float  # head's height, as bought
+    head: str  # head style, for the BOM and for Joint.head(): 'cap' (socket head cap screw), 'button' (button / low head) or 'countersunk' (flat head in a countersink, flush: no counterbore)
     cbore_d: float | None  # counterbore for that head; None: no counterbored head of this size in the arm
     sink: float | None  # counterbore depth: head_h + 0.2, head just below the face
     nut_pocket_af: float | None  # POCKET for a hex nut, across flats (the nut itself: NUT_M3_AF); None: no pocket of this size
@@ -82,8 +82,13 @@ M2 = Size(
 # counterbore. Height 2.2 is that file's figure (flange 3.5, "head top 5.7 mm"); diameter 7.6 is ISO 7380's from memory,
 # the file states none. Neither is the owner's.
 M4_BUTTON = dataclasses.replace(M4, name="M4 button", head="button", head_d=7.6, head_h=2.2, cbore_d=None, sink=None)
+# M4 countersunk (the rack gripper's three pinion screws since 2026-12-12; owner: DIN 7991). Head 8.0 across (7.64 min), 2.3 tall, 90 deg: supplier tables, 2026-12-12, not the standard itself.
+# The head is flush with the face it is sunk in: a Joint's seat is on that face and its length is counted from there (a countersunk screw's length includes its head).
+M4_CSK = dataclasses.replace(M4, name="M4 countersunk", head="countersunk", head_d=8.0, head_h=2.3, cbore_d=None, sink=None)
+CSK_M4_D = 8.4  # countersink across, at the face: the most the pinion's teeth leave (8.4 clears them by 0.01 mm, probed 2026-12-12). Not the owner's
+CSK_ANGLE = 90.0  # deg, included: the head's cone and the countersink's
 
-SIZES = (M2, M3, M4, M4_BUTTON)
+SIZES = (M2, M3, M4, M4_BUTTON, M4_CSK)
 
 
 def allowed_lengths(size: Size) -> tuple:
@@ -147,6 +152,39 @@ def counterbore(size: Size, above: float = 1.0, sink: float | None = None):
     return Pos(0, 0, h / 2) * Cylinder(size.cbore_d / 2, h)
 
 
+def _cone_h(d_wide: float, d_narrow: float) -> float:
+    """Height over which a cone of CSK_ANGLE narrows from one diameter to the other."""
+    return (d_wide - d_narrow) / 2 / math.tan(math.radians(CSK_ANGLE / 2))
+
+
+def _countersunk(size: Size) -> None:
+    if size.head != "countersunk":
+        raise ValueError(f"{size.name} has no countersunk head in the table")
+
+
+def countersink_d(size: Size) -> float:
+    """The countersink's width at the face the head is flush with."""
+    _countersunk(size)
+    return CSK_M4_D
+
+
+def countersink_depth(size: Size) -> float:
+    """How far below the face the countersink's cone meets the screw's through hole."""
+    return _cone_h(countersink_d(size), size.clear_d)
+
+
+def countersunk_head_depth(size: Size) -> float:
+    """How far below the face the head's cone reaches, where it has narrowed to the thread: less than head_h, which is the cone to a point less its tip, as the tables give it."""
+    _countersunk(size)
+    return _cone_h(size.head_d, size.d)
+
+
+def countersink(size: Size, above: float = 1.0):
+    """Room for a countersunk head, flush: a cone from the countersink's width at the seat (z = 0, the face the head is flush with) down to the through hole, and `above` of that width over the face."""
+    wide, depth = countersink_d(size) / 2, countersink_depth(size)
+    return Pos(0, 0, -depth / 2) * Cone(size.clear_d / 2, wide, depth) + Pos(0, 0, above / 2) * Cylinder(wide, above)
+
+
 def insert_bore(length: int, open_to: float = 0.0, size: Size = M3):
     """Bore for a heat-set insert of `size` (M3 unless given), `length` long, pressed in along -Z from a face at
     z = 0: blind, INSERT_EXTRA deeper than the insert. `open_to` > 0 makes it a through bore: full width down to
@@ -170,7 +208,8 @@ def nut_pocket(size: Size, depth: float | None = None, above: float = 0.0):
 @dataclass(frozen=True)
 class Joint:
     """One group of identical screws. seats: Locations in the frame of the part list that owns the head; origin on
-    the face the head (or its washer) bears on, +Z out through the head (the screw runs along -Z).
+    the face the head (or its washer) bears on, +Z out through the head (the screw runs along -Z). A countersunk
+    head's seat is on the face it is flush with: the head lies below it, and the length counts from it.
     into: 'insert:<length>' | 'nut' | 'thread:<motor or carriage> <hole group>' | 'free:<reason>' (not checked for engagement, reason shown in the BOM).
     counted: False for an accessory's screws the owner leaves out of the BOM's totals and of the allowed lengths; they are still tested.
     washer: thickness of what sits between head and seat; the shank below the seat is length - washer.
@@ -215,6 +254,8 @@ class Joint:
             raise ValueError(f"{self.name}: grip is for 'insert' and 'nut' joints; a thread's is measured to the motor's hole")
         if self.kind == "free" and (self.pull_in or self.gap or self.undrawn):
             raise ValueError(f"{self.name}: pull_in, gap and undrawn describe a tested stack; a 'free:' joint has none")
+        if self.size.head == "countersunk" and self.washer:
+            raise ValueError(f"{self.name}: no washer under a countersunk head")
         if min(self.washer, self.pull_in, self.gap, self.undrawn) < 0:
             raise ValueError(f"{self.name}: washer, pull_in, gap and undrawn cannot be negative")
         if self.length is None and self.kind != "free":
@@ -251,12 +292,16 @@ class Joint:
         return dataclasses.replace(self, seats=tuple(frame * s for s in self.seats))
 
     def head(self):
-        """The head and whatever is under it (the washer, drawn as wide as the head), standing on the seat."""
+        """The head and whatever is under it (the washer, drawn as wide as the head), standing on the seat. A countersunk
+        head: its cone, head_d wide at the seat and narrowing below it to the thread (nothing stands above the seat)."""
+        if self.size.head == "countersunk":
+            depth = countersunk_head_depth(self.size)
+            return Pos(0, 0, -depth / 2) * Cone(self.size.d / 2, self.size.head_d / 2, depth)
         h = self.washer + self.size.head_h
         return Pos(0, 0, h / 2) * Cylinder(self.size.head_d / 2, h)
 
     def shank(self):
-        """The shank: from under the head (washer above the seat) down its whole length."""
+        """The shank: from under the head (washer above the seat) down its whole length. Countersunk: from the seat, through the head's cone."""
         if self.length is None:
             raise ValueError(f"{self.name}: length not declared, no shank")
         return Pos(0, 0, self.washer - self.length / 2) * Cylinder(self.size.d / 2, self.length)
