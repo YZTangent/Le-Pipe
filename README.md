@@ -67,5 +67,6 @@ The arm is written in Python with [build123d](https://github.com/gumyr/build123d
 - `views/` holds the scripts behind the renders: single parts, exploded views, whole-arm poses.
 - `export/` writes the whole arm as a STEP file into `exports/step/` and one STL per printed part into `exports/stl/`; `exports/export_arm.txt` lists the parts and how many of each to print.
 - `lib/` models the bought parts: motors, bearings, linear rails.
+- [`BOM.md`](BOM.md) lists all non-3D-printed parts to buy (actuators, bearings, linear rail, fasteners, inserts, nuts, base mount, optional D405 camera).
 - Run every script from the project's top folder.
 - `DESIGN_NOTES.md` records each design decision in order.
