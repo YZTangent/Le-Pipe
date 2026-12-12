@@ -86,7 +86,8 @@ FINGER_L = P.JAW_L  # 70.0 mm
 # --- Plan dimensions & clearances
 R_MOTOR = E.STATOR_HOUSING_RADIUS  # 23.0 mm
 R_RING = R_MOTOR + 2.0  # 25.0 mm
-R_BORE = 16.5  # 1.5 mm radial clearance around pinion rotor flange (R=15.0)
+R_FLANGE = 16.0  # pinion's flange (owner, 2026-12-12; was the rotor's own 15.0): the countersunk heads (8.0 across on the 12.0 circle) reach 16.0 and lie wholly in it. Past the rotor (15.0) it hangs over the motor's recessed gap (face 1.0 mm lower out to 18.0, probed on the model), so it rubs nothing
+R_BORE = 16.5  # carrier ring's bore: 0.5 mm radial clearance around the pinion's flange (1.5 before 2026-12-12, flange 15.0)
 ARM_HALF_W = 5.0  # 10 mm wide rail arms (MGN7 rail is 7 mm wide; clears rack tips at 6.25 mm)
 X_ARM_UP = R_BORE  # 16.5 mm: rail arms step up right at the carrier ring bore
 X_STOP = RAIL_L / 2.0  # 80.0 mm
@@ -221,7 +222,7 @@ def carrier():
         x0, x1 = sorted((s * X_STOP, s * (X_STOP + STOP_T)))
         part = part + _box(x0, x1, -ARM_HALF_W, ARM_HALF_W, 0, Z_STOP)
 
-    # Center bore for pinion rotor flange (clears R=15.0 flange by 1.5 mm)
+    # Center bore for the pinion's flange (R_FLANGE, 0.5 mm clear all round)
     part = part - _cyl(R_BORE, -1, Z_RING + 1)
 
     # 8 x M3 stator front mounting holes (clocked by MOTOR_ANGLE; full tool access from above)
@@ -249,7 +250,7 @@ def pinion():
     the holes are turned by PINION_HOLE_CLOCK so that each screw sits in a tooth gap, and is
     reached from above through it. The rotor's three pins sit in blind pockets in the underside.
     """
-    part = _cyl(E.ROTOR_FLANGE_RADIUS, 0.0, Z_FLANGE) + _pinion_gear()
+    part = _cyl(R_FLANGE, 0.0, Z_FLANGE) + _pinion_gear()
     for st in _pinion_seats():  # through the flange, 1 mm past each face, and the countersink in the flange's top (1 mm of its width above the face, in the tooth gap)
         part = part - st * F.clearance(F.M4_CSK, Z_FLANGE + 1.0) - st * F.countersink(F.M4_CSK)
     pins_at = Rot(0, 0, PINION_HOLE_CLOCK)  # the pins turn with the screw holes
