@@ -30,7 +30,7 @@ class Size:
     clear_d: float  # through hole
     head_d: float  # head, as bought
     head_h: float  # head's height, as bought
-    head: str  # head style, for the BOM and for Joint.head(): 'cap' (socket head cap screw), 'button' (button / low head) or 'countersunk' (flat head in a countersink, flush: no counterbore)
+    head: str  # head style, for the BOM and for Joint.head(): 'cap' (socket head cap screw) or 'countersunk' (flat head in a countersink, flush: no counterbore). No button head in the arm since 2026-12-12 (the pinion's M4 button size left the table)
     cbore_d: float | None  # counterbore for that head; None: no counterbored head of this size in the arm
     sink: float | None  # counterbore depth: head_h + 0.2, head just below the face
     nut_pocket_af: float | None  # POCKET for a hex nut, across flats (the nut itself: NUT_M3_AF); None: no pocket of this size
@@ -78,17 +78,13 @@ M2 = Size(
     nut_pocket_h=None,
     min_engage=2.0,
 )
-# M4 button / low head (the rack gripper's three pinion screws, parts/gripper_rack.py): M4 with a lower, wider head and no
-# counterbore. Height 2.2 is that file's figure (flange 3.5, "head top 5.7 mm"); diameter 7.6 is ISO 7380's from memory,
-# the file states none. Neither is the owner's.
-M4_BUTTON = dataclasses.replace(M4, name="M4 button", head="button", head_d=7.6, head_h=2.2, cbore_d=None, sink=None)
-# M4 countersunk (the rack gripper's three pinion screws since 2026-12-12; owner: DIN 7991). Head 8.0 across (7.64 min), 2.3 tall, 90 deg: supplier tables, 2026-12-12, not the standard itself.
+# M4 countersunk (the rack gripper's three pinion screws since 2026-12-12, parts/gripper_rack.py; owner: DIN 7991; M4x6 button heads before). Head 8.0 across (7.64 min), 2.3 tall, 90 deg: supplier tables, 2026-12-12, not the standard itself.
 # The head is flush with the face it is sunk in: a Joint's seat is on that face and its length is counted from there (a countersunk screw's length includes its head).
 M4_CSK = dataclasses.replace(M4, name="M4 countersunk", head="countersunk", head_d=8.0, head_h=2.3, cbore_d=None, sink=None)
 CSK_M4_D = 8.4  # countersink across, at the face: the most the pinion's teeth leave (8.4 clears them by 0.01 mm, probed 2026-12-12). Not the owner's
 CSK_ANGLE = 90.0  # deg, included: the head's cone and the countersink's
 
-SIZES = (M2, M3, M4, M4_BUTTON, M4_CSK)
+SIZES = (M2, M3, M4, M4_CSK)
 
 
 def allowed_lengths(size: Size) -> tuple:

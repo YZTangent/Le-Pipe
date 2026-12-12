@@ -1,9 +1,10 @@
 """Low-profile rack-and-pinion gripper prototype on the EL05 gripper motor.
 
 Alternative to the crank-slider mechanism in parts/gripper_mech.py:
-- Compact 12T m=1.2 pinion (Ø16.8 mm OD — ~1/3 the Ø46 mm motor face) on a low-profile
-  rotor flange (3 x M4x6 button-head / low-head screws sit completely OUTSIDE the pinion
-  teeth at R=12 mm with direct top access).
+- Compact 12T m=1.2 pinion (Ø16.8 mm OD — ~1/3 the Ø46 mm motor face) on a 5.5 mm rotor
+  flange, teeth down to the flange (owner, 2026-12-12). 3 x M4x8 DIN 7991 countersunk screws
+  at R=12 mm, heads flush with the flange's top, each in a tooth gap (the teeth reach R=8.4,
+  the heads' inner edge R=8.0), reached from above.
 - Opposing 20T racks tuck tightly alongside the MGN7C carriages (Y = +/-12.0 mm outer face,
   24 mm total mechanism width — well inside both the 40 mm fingers and 46 mm motor).
 - Drops mechanism stack height (motor face to finger base) from 30.1 mm to 23.4 mm (-6.7 mm).
@@ -43,14 +44,14 @@ from lib import robstride_el05 as E
 
 # --- Travel and compact gear parameters
 JAW_OPEN = P.JAW_OPEN_MM  # 105.0 mm opening between gripping faces
-MOTOR_ANGLE = P.GRIP_MOTOR_CLOCK - P.GRIP_RAIL_CLOCK  # -82 deg
+MOTOR_ANGLE = P.GRIP_MOTOR_CLOCK - P.GRIP_RAIL_CLOCK  # -90 deg (-82 until 2026-12-12, the motor then at clock 8): the motor's eight front holes are at 22.5 + 45k from the rail
 STROKE = JAW_OPEN / 2.0  # 52.5 mm per jaw
 RAIL_L = 160.0
 CAR_X0 = 16.25  # carriage centre when closed (carriage 5.0 .. 27.5 mm from centre)
 
 GEAR_MOD = 1.2  # mm module
 GEAR_PA = 20.0  # deg pressure angle
-PINION_TEETH = 12  # even, div by 4 -> 180 deg symmetry; Ø16.8 mm OD clears M4 bolts at R=12
+PINION_TEETH = 12  # even, div by 4 -> 180 deg symmetry; Ø16.8 mm OD. The M4 screws at R=12 sit in tooth gaps (PINION_HOLE_CLOCK): their heads reach in to R=8.0, the teeth out to 8.4
 R_PITCH = GEAR_MOD * PINION_TEETH / 2.0  # 7.20 mm
 R_ADD = R_PITCH + GEAR_MOD  # 8.40 mm tip radius (Ø16.8 mm OD!)
 R_ROOT = R_PITCH - 1.25 * GEAR_MOD  # 5.70 mm root radius
@@ -70,9 +71,10 @@ RACK_CENTER_X = -CAR_X0 - 7.0 * GEAR_PITCH  # -42.639 mm -> spans [-76.57, -8.71
 
 # --- Low-profile Z stackup (mm above motor output face Z = 0)
 Z_RING = 5.0  # carrier ring: 3.2 mm M3 cbore + 1.8 mm web (M3x6 engages 4.2 mm, matching J1/J4)
-Z_FLANGE = 3.5  # pinion lower rotor flange (3 x M4x6 button-head: 2.5 mm into rotor, head top 5.7 mm)
-Z_GEAR0 = 6.0  # pinion & rack underside (1.0 mm over carrier ring, 0.3 mm over M4x6 button heads)
-GEAR_H = 5.6  # gear face width
+Z_FLANGE = 5.5  # pinion's rotor flange (owner, 2026-12-12: 3 x M4x8 DIN 7991 countersunk, flush; 8 - 5.5 = 2.5 mm into the rotor, limit 2.7). 0.5 mm under the racks. Was 3.5 under M4x6 button heads
+Z_GEAR0 = 6.0  # racks' underside (1.0 mm over carrier ring, 0.5 mm over the pinion's flange and its flush screw heads). Until 2026-12-12 also the underside of the pinion's teeth
+Z_TEETH0 = Z_FLANGE  # pinion's teeth start on the flange (owner, 2026-12-12: "extend all the way to the plate"; they hung 2.5 mm above it on a stem)
+GEAR_H = 5.6  # rack face width; the pinion's teeth are Z_GEAR1 - Z_TEETH0 = 6.1 tall
 Z_GEAR1 = Z_GEAR0 + GEAR_H  # 11.6 mm pinion & rack top
 Z_SEAT = P.GRIP_RAIL_SEAT  # 12.4: rail seat (0.8 mm air above pinion top; crank-slider: 14.1 mm)
 Z_STOP = Z_SEAT + 5.0  # 17.4 mm rail end stops
@@ -99,12 +101,19 @@ CAR_LIP_T = 2.5  # +Y lip width
 JAW_CORNER_R = 3.5
 
 # Fasteners: hole, head and counterbore sizes from fasteners.py (2026-12-06: M3 holes 3.1 and counterbores 5.8, were 3.4 and
-# 5.9; M4 holes 4.1, were 4.5; M2 as it was). The pinion's M4x6 are button / low heads: F.M4_BUTTON.
+# 5.9; M4 holes 4.1, were 4.5; M2 as it was). The pinion's M4x8 are countersunk, DIN 7991 (owner, 2026-12-12): F.M4_CSK, countersink F.countersink.
 RAIL_INSERT_L = 5  # M2 heat-set inserts under the rail, pressed in from the rail seat (owner, 2026-12-08: 3.0 outside, bore 2.9, 5 long; sizes in fasteners.py)
 M4_USED = (1, 3, 5)
 # Finger bolts directly to carriage through block with 4 x M2x8 SHCS:
 # 2.8 mm finger seat + 3.0 mm block web + 2.2 mm into carriage (2.5 mm depth) = 8.0 mm.
 FINGER_M2_SEAT = 2.8
+# The pinion's screw and pin holes are turned against its teeth so that a tooth gap is centred on each screw (2026-12-12; the pinion sits on a rotor,
+# so how its holes are clocked against its teeth is free; not the owner's figure). The gear has a tooth at -Y (270 deg) at pinion angle 0 (see RACK_CENTER_X),
+# so gap centres are at 270 + half a tooth pitch + whole pitches; this is the smallest turn that moves hole M4_USED[0] (90.4 deg on the rotor) onto one: +14.6 deg, to 105.
+# The three holes are 120 deg apart, four tooth pitches: all three then sit in gaps.
+_TOOTH_PITCH_DEG = 360.0 / PINION_TEETH  # 30
+PINION_HOLE_CLOCK = (270.0 + _TOOTH_PITCH_DEG / 2 - E.ROTOR_MOUNT_ANGLES_DEG[M4_USED[0]] + _TOOTH_PITCH_DEG / 2) % _TOOTH_PITCH_DEG - _TOOTH_PITCH_DEG / 2
+PINION_PIN_DEPTH = 3.6  # blind pockets for the rotor's three pins, from the underside (the pins stand 3.0; as the J6 disc's PIN_DEPTH). Through holes would cut the teeth: the pin holes span radius 6.7 .. 11.0, the teeth 5.7 .. 8.4
 # Open center pocket in the finger back so all 4 M2 screws sit exposed on a flat floor
 FINGER_POCKET_HW = 9.5  # 19 mm wide opening (clears M2 heads at y=+/-6 by 3.5 mm; leaves 6.5 mm side cheeks)
 FINGER_POCKET_X0 = -7.5  # front wall of pocket (clears M2 heads at x=-4 by 3.5 mm; 8.75 mm solid gripping face)
@@ -176,8 +185,19 @@ def _rail_insert_mouths():
 
 
 def _pinion_seats():
-    """Rotor: 3 x M4x6 button-head screws into 3 of its 6 holes, heads on the flange's shelf (pinion's own frame)."""
-    return [F.seat((*E.ROTOR_MOUNT_HOLES_XY[k], Z_FLANGE), (0, 0, 1)) for k in M4_USED]
+    """Rotor: 3 x M4x8 countersunk screws into 3 of its 6 holes, heads flush with the flange's top: the seats are on that face (pinion's own frame). Turned by PINION_HOLE_CLOCK against the teeth."""
+    return [Rot(0, 0, PINION_HOLE_CLOCK) * F.seat((*E.ROTOR_MOUNT_HOLES_XY[k], Z_FLANGE), (0, 0, 1)) for k in M4_USED]
+
+
+def _pinion_gear():
+    """The pinion's teeth alone, placed as in the part: on the flange, up to the racks' top."""
+    return Pos(0, 0, (Z_TEETH0 + Z_GEAR1) / 2.0) * SpurGear(
+        module=GEAR_MOD,
+        tooth_count=PINION_TEETH,
+        pressure_angle=GEAR_PA,
+        thickness=Z_GEAR1 - Z_TEETH0,
+        mode=Mode.PRIVATE,
+    )
 
 
 def _finger_seats():
@@ -221,25 +241,20 @@ def carrier():
 
 
 def pinion():
-    """Compact 12T m=1.2 pinion (Ø16.8 mm OD) on a low-profile EL05 rotor flange.
+    """Compact 12T m=1.2 pinion (Ø16.8 mm OD) on an EL05 rotor flange Z_FLANGE thick, the teeth
+    standing on the flange (no stem, nothing overhangs: it prints flange down).
 
-    3 x M4x6 button-head / low-head screws sit at R=12 mm on the Z=3.5 mm flange shelf,
-    completely outside the pinion teeth (r_a = 8.4 mm) for direct vertical tool access.
+    3 x M4x8 DIN 7991 countersunk screws at R=12 mm, heads flush with the flange's top. They are
+    NOT outside the teeth (r_a = 8.4 mm; the heads reach in to R = 8.0, the countersinks further):
+    the holes are turned by PINION_HOLE_CLOCK so that each screw sits in a tooth gap, and is
+    reached from above through it. The rotor's three pins sit in blind pockets in the underside.
     """
-    flange = _cyl(E.ROTOR_FLANGE_RADIUS, 0.0, Z_FLANGE)
-    stem = _cyl(R_ROOT, Z_FLANGE - 0.5, Z_GEAR0 + 0.5)
-    gear = Pos(0, 0, (Z_GEAR0 + Z_GEAR1) / 2.0) * SpurGear(
-        module=GEAR_MOD,
-        tooth_count=PINION_TEETH,
-        pressure_angle=GEAR_PA,
-        thickness=GEAR_H,
-        mode=Mode.PRIVATE,
-    )
-    part = flange + stem + gear
-    for st in _pinion_seats():  # through the flange, 1 mm past each face; no counterbore: the low heads stand on the shelf
-        part = part - st * F.clearance(F.M4_BUTTON, Z_FLANGE + 1.0)
+    part = _cyl(E.ROTOR_FLANGE_RADIUS, 0.0, Z_FLANGE) + _pinion_gear()
+    for st in _pinion_seats():  # through the flange, 1 mm past each face, and the countersink in the flange's top (1 mm of its width above the face, in the tooth gap)
+        part = part - st * F.clearance(F.M4_CSK, Z_FLANGE + 1.0) - st * F.countersink(F.M4_CSK)
+    pins_at = Rot(0, 0, PINION_HOLE_CLOCK)  # the pins turn with the screw holes
     for x, y in E.ROTOR_DOWEL_PINS_XY:
-        part = part - _cyl(E.ROTOR_DOWEL_SLIP_BORE_D / 2.0, -1.0, Z_FLANGE + 1.0, x, y)
+        part = part - pins_at * _cyl(E.ROTOR_DOWEL_SLIP_BORE_D / 2.0, -1.0, PINION_PIN_DEPTH, x, y)
     return part
 
 
@@ -411,7 +426,7 @@ def joints(opening: float = P.GRIP_DEFAULT_OPEN) -> list:
 def moving_joints(opening: float = P.GRIP_DEFAULT_OPEN) -> list:
     """The screws of joints(opening) that move with the jaws: on the pinion and through the two fingers. Checks test these at both ends of the travel."""
     pinion_at, jaws = _placements(opening)
-    out = [F.Joint(name="pinion_rotor", size=F.M4_BUTTON, length=6, seats=tuple(pinion_at * st for st in _pinion_seats()), into="thread:el05 rotor", head_part="grip_pinion")]
+    out = [F.Joint(name="pinion_rotor", size=F.M4_CSK, length=8, seats=tuple(pinion_at * st for st in _pinion_seats()), into="thread:el05 rotor", head_part="grip_pinion")]
     for name, _, jaw_at in jaws:
         # through the finger's pocket floor and the block's web into the carriage's four M2 threads
         out.append(F.Joint(name=f"finger_{name}", size=F.M2, length=8, seats=tuple(jaw_at * st for st in _finger_seats()), into="thread:mgn7c carriage", head_part=f"grip_finger_{name}"))
