@@ -1396,6 +1396,55 @@ commit 60eb749.
     another part closes right behind it, but for a narrower hole, would be judged 'relieved' (none in the arm).
   - Not done: `renders/`, `README.md`; the wrist's STLs (untouched); M2 insert pull-out strength, torque; the M2
     bore's depth allowance and lead-in were not asked of the owner. Not merged into `main`.
+- 2026-12-09 / 12, carrier screws levelled, a side screw moved, pinion on countersunk M4x8 (owner; branch
+  `gripper-clock`, stacked on `rail-inserts` `7eb414e`; requirement and plan in `docs/changes/`).
+  - Owner: turn things "so that the 8 screws are aligned (top 2 screws are parallel to the floor basically)", to
+    leave room between the pairs for a side stopper for the racks (not in this change); the motor turns, not the
+    rail; "we can move the side screw if needed"; the J6 disc keeps its M4x6 cap heads and "is so freely
+    editable, since its rotating on the J6 face"; pinion: teeth "all the way to the plate", screws DIN 7991
+    countersunk M4x8 on a 5.5 mm flange; flange radius 16.0 (option A of three shown).
+  - `params.GRIP_MOTOR_CLOCK` 8 -> 0. `grip_carrier`: its eight stator screws at 22.5 + 45k deg from the rail
+    (were 30.5 + 45k). Their head recesses no longer notch the rail arms (267 mm3 before): they pass 0.04 mm
+    beside the arms' side faces, a 5.5 mm head 0.19 mm from an arm. Volume 21928.17 -> 22106.93 mm3 (88.7 mm3 of
+    that not traced).
+  - `grip_ring`: rear screws derived from the motor's angles, at 37 / 127 / 217 / 307 (were written out as 45 +
+    90k); side screws 0 / 105 / 240 (105 was 120, which met the rear screw at 127). Measured on the built part:
+    the 105 screw's cutters to the nearest rear screw's 1.83 mm, the 240 one's 2.17, the 0 one's 6.85.
+  - `grip_j6_disc`: scallops follow the rear screws; its rotor pattern (3 x M4, 3 pins) is turned
+    `DISC_CLOCK` = -15 deg against the ring, not the owner's figure: SO WITH J6 AT ITS ZERO THE GRIPPER SITS 15 DEG
+    FROM WHERE IT DID; J6's zero is to be set to suit. Walls measured: scallop to M4 recess 0.69 mm (the thinnest
+    this change makes), side hole to M4 recess 0.77 (as before), nut slot to pin hole 1.33, nut slot to nut slot
+    2.56, M4 recess to the rim 0.90 (as before), pin hole to M4 recess 0.47 over 0.1 mm of height (as before).
+    Other clocks and freeing all three side screws were probed: none better than 0.78.
+  - `grip_pinion`: flange 0 .. 5.5 (was 3.5), radius 16.0 (was the rotor's 15.0; 0.50 mm inside the carrier's
+    bore at every angle tried; past R 15 it is over the motor's recessed gap); teeth from the flange up (z 5.5 ..
+    11.6; no stem, no overhang; the racks still start at 6.0, 0.5 over the flange); hole pattern turned 14.56 deg
+    against the teeth so a tooth gap is centred on each screw; pin pockets blind, 3.6 deep (through holes would
+    cut the teeth); 3 x M4x8 countersunk, flush. Volume 3313.64 -> 4905.45 mm3. The head's edge lies on the
+    flange's rim at the top face.
+  - Countersink 8.0 mm, the head's width (DIN 7991 M4: 8.0 across, 7.64 least, 2.3 tall, 90 deg; supplier tables
+    by web search, not the standard). First cut at 8.4: both reviews found that an 8.0 head sat 0.2 mm deep in it
+    and its tip reached the rotor's 2.7 mm limit. Now: countersink to teeth 0.21 mm; tip 2.50 mm into the rotor
+    (limit 2.7, floor in the STEP 2.8); with the smallest head 0.18 deeper, 2.68: MARGIN 0.02 mm. A cone printed
+    oversize sinks the head further; nothing here allows for that.
+  - `fasteners.py`: `M4_CSK`, `countersink()`, cone head; `M4_BUTTON` gone. `checks/fastener_check.py`: a
+    countersunk head tested as a cone, the plastic round it (99.4 % in the pinion; 85.5 % with the 15.0 flange and
+    8.4 countersink, which failed), the stack counted from the countersink's foot, the smallest head's tip.
+    357 ok, 0 failures; lines changed only for `pinion_rotor`, `j6_disc_rotor` (turned -15.00), `ring_rear`,
+    `ring_side`, the sizes and the BOM (3 x M4 x 8 countersunk for 3 x M4 x 6 button; M4 lengths 6, 8, 16).
+  - Run on the final code: `arm.py` 0 clashes (7 poses); all 15 `checks/*.py` exit 0; `roll_check` "q6=0: no
+    overlap" with the disc turned back by its clock; `joint_check.txt` and `d405_check.txt` unchanged;
+    `views/gripper_rack_view.py` 0 overlaps over the stroke (pinion to carrier 0.50, to rail 0.80). Changed
+    records: `skeleton_check.txt` (pinion 32 x 32), `loads.txt` (link 6 490.3 -> 491.9 g, moving 3163 g),
+    `j2_range_check.txt` (overlap volumes in blocked positions; two positions name another part). Exports written
+    again: `grip_carrier`, `grip_ring`, `grip_j6_disc`, `grip_pinion` STLs, `arm_home.step`, `export_arm.txt`.
+  - Three views now turn the motor model by the disc's / pinion's clock (its pins stood in solid plastic).
+  - Left from the reviews: the countersink is keyed to M4 alone; rule 8 now looks for bare 4.0 and 8.0 in part
+    files (round numbers); a countersunk seat less than the countersink's depth above the hole's face is not
+    caught (none exists). The fixes after the reviews were not reviewed again.
+  - Not done: whether a 2.5 mm key reaches the pinion's screws through the tooth gap under the rail; strength of
+    the disc's thin walls; `renders/`, `README.md`; `parts/gripper_mech.py` (follows the clock, not checked);
+    rebase of this branch and `rail-inserts` onto `main` (`f45ce5a` on 2026-12-12). Not merged.
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the

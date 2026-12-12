@@ -19,4 +19,4 @@ not checked (length not declared; only the head is tested)
 accessories, not counted (owner, 2026-12-06: outside the totals above and the allowed lengths)
   M3 x 10   qty 4    d405_to_pad: into insert:5
   M3, length not declared   qty 2    d405_camera: into free:camera's two rear threads (depth not measured; the code says length to suit)
-checks/fastener_check.txt: FAILURES: 2 (this list is of screws as declared, fitting or not)
+checks/fastener_check.txt: FAILURES: 0

@@ -1,5 +1,5 @@
 arm at home: 45 parts, 7 motors, 36 joints, 178 screws, 124 motor holes
-sizes: M2 hole 2.4 head 3.8 x 2.0 in a 4.4 x 2.2 counterbore; M3 hole 3.1 head 5.5 x 3.0 in a 5.8 x 3.2 counterbore; M4 hole 4.1 head 7.0 x 4.0 in a 7.2 x 4.2 counterbore; M4 countersunk hole 4.1 head 8.0 x 2.3, countersink 8.4 x 90 deg; insert bores M3 3.8, M2 2.9, blind depth L + 0.5; washer M3 0.5 thick (from memory; no joint uses one)
+sizes: M2 hole 2.4 head 3.8 x 2.0 in a 4.4 x 2.2 counterbore; M3 hole 3.1 head 5.5 x 3.0 in a 5.8 x 3.2 counterbore; M4 hole 4.1 head 7.0 x 4.0 in a 7.2 x 4.2 counterbore; M4 countersunk hole 4.1 head 8.0 x 2.3, countersink 8.0 x 90 deg; insert bores M3 3.8, M2 2.9, blind depth L + 0.5; washer M3 0.5 thick (from memory; no joint uses one)
 threaded holes (motors and the two MGN7C carriages): 16 of 23 hole groups are drawn in the models (as tap-drill holes; probed on each hole's axis). Not drawn: el05_grip stator_rear, el05_j6 stator_rear, rs00_j1 stator_rear, rs00_j4 stator_rear, rs00_j5 stator_rear, rs10p_j2 stator_rear, rs10p_j3 stator_rear: a screw into one of those is tested against the lib's figures alone, with no geometry behind them
 -- 1. declarations
 ok   joint names unique: 36 names, 36 different
@@ -293,14 +293,15 @@ ok   rail: 8 bore(s) for a 5 mm insert (8 blind with a relief hole below): pin 2
 ok   rail: as drawn, screw 10 less the grip 2.50: 5.00 mm in the 5 mm insert (the screw runs 7.50 mm past the mouth: the insert's whole length is engaged): at least 2.00 wanted; margin +3.00
 ok   rail: tightened, tip 7.50 mm past the mouth; 8 blind bore(s), 5.5 deep, with a relief hole below: all 5 mm of the insert engaged, tip 2.50 mm past the insert; a pin 2.3 wide from the bore's bottom to 0.3 past the tip (2.30 long) overlaps: none (nothing wanted: the relief hole is at least 2.3 mm wide that far)
 ok   pinion_rotor: countersunk head 8.0 x 2.3, flush with its seat (3 off): its cone (8.0 to 4.0 mm wide over the 2.0 mm below the seat) overlaps: none (nothing wanted)
-FAIL pinion_rotor: cone the head bears on (a shell 0.1 mm outside the 8.4 mm countersink, over the head's 2.0 mm) in grip_pinion: 85.5 % (at least 90)
-     pinion_rotor: the stack under the head is counted from the countersink's foot, 2.15 mm below the seat: above it the head fills the countersink
+ok   pinion_rotor: cone the head bears on (a shell 0.1 mm thick just outside the 8.0 mm countersink, over the head's 2.0 mm) in grip_pinion: 99.4 % (at least 90)
+     pinion_rotor: the stack under the head is counted from the countersink's foot, 1.95 mm below the seat: above it the head fills the countersink
 ok   pinion_rotor: shank 4.0 x 8 tightened, overlaps: none (nothing wanted; tested against every part and motor but el05_grip, whose thread it enters)
 ok   pinion_rotor: 3 of 3 screws each on its own 'el05 rotor' hole of el05_grip, within 0.05 mm; across the axis and along the arc at the hole's radius, all screws at one turn of the rotor, the rotor's holes turned -15.44 deg from the model's
      pinion_rotor: thread starts 0.0 below the hole's face [at the face: tap drill from the face]; maker's limit 2.7 [2.7 (lib/robstride_el05.py ROTOR_MOUNT_MAX_SCREW_PROTRUSION)]; floor in the STEP 2.8 [3.0 (lib/robstride_el05.py ROTOR_MOUNT_DEPTH), 2.8 (spec mounting_holes depth_mm)]; limit used 2.7; datasheet depth 3.0
 ok   pinion_rotor: stack under the head: seat to hole face 5.50 .. 5.50 mm (0 or more wanted: a seat inside the motor fails); air in it 0.00 .. 0.00 mm; declared: 0.00 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.00 (the air must equal it)
 ok   pinion_rotor: as drawn, tip 2.50 mm past the hole's face, 2.50 mm in thread: at least 2.50 wanted; margin +0.00 (THREAD SHORTER THAN THE 4.0 mm NORMALLY ASKED: it is 2.80 long in the STEP (floor 2.8 - start 0.0), so the whole thread less 0.3 is wanted; maker's limit for the tip 2.7; margin to that limit +0.20; an ok here is a short engagement, not a comfortable fit)
 ok   pinion_rotor: tightened, tip 2.50 mm past the hole's face: at most 2.70 allowed; margin +0.20
+ok   pinion_rotor: with the smallest head the tables allow (7.64 mm across) the screw sits 0.18 mm deeper in its 8.0 mm countersink: tip 2.68 mm past the hole's face: at most 2.70 allowed; margin +0.02
 ok   finger_a: head 3.8 x 2.0 on its seat (4 off) overlaps: none (nothing wanted)
 ok   finger_a: ring under the head (2.4 to 3.8 mm) in grip_finger_a: 100.0 % (at least 90)
 ok   finger_a: shank 2.0 x 10 tightened, overlaps: none (nothing wanted; tested against every part and motor but mgn7c_carriage_a, whose thread it enters)
@@ -319,14 +320,15 @@ ok   finger_b: as drawn, tip 2.20 mm past the hole's face, 2.20 mm in thread: at
 ok   finger_b: tightened, tip 2.20 mm past the hole's face: at most 2.50 allowed; margin +0.30
 -- gripper's moving screws again, jaws open
 ok   pinion_rotor (open): countersunk head 8.0 x 2.3, flush with its seat (3 off): its cone (8.0 to 4.0 mm wide over the 2.0 mm below the seat) overlaps: none (nothing wanted)
-FAIL pinion_rotor (open): cone the head bears on (a shell 0.1 mm outside the 8.4 mm countersink, over the head's 2.0 mm) in grip_pinion: 85.5 % (at least 90)
-     pinion_rotor (open): the stack under the head is counted from the countersink's foot, 2.15 mm below the seat: above it the head fills the countersink
+ok   pinion_rotor (open): cone the head bears on (a shell 0.1 mm thick just outside the 8.0 mm countersink, over the head's 2.0 mm) in grip_pinion: 99.4 % (at least 90)
+     pinion_rotor (open): the stack under the head is counted from the countersink's foot, 1.95 mm below the seat: above it the head fills the countersink
 ok   pinion_rotor (open): shank 4.0 x 8 tightened, overlaps: none (nothing wanted; tested against every part and motor but el05_grip, whose thread it enters)
 ok   pinion_rotor (open): 3 of 3 screws each on its own 'el05 rotor' hole of el05_grip, within 0.05 mm; across the axis and along the arc at the hole's radius, all screws at one turn of the rotor, the rotor's holes turned -17.66 deg from the model's
      pinion_rotor (open): thread starts 0.0 below the hole's face [at the face: tap drill from the face]; maker's limit 2.7 [2.7 (lib/robstride_el05.py ROTOR_MOUNT_MAX_SCREW_PROTRUSION)]; floor in the STEP 2.8 [3.0 (lib/robstride_el05.py ROTOR_MOUNT_DEPTH), 2.8 (spec mounting_holes depth_mm)]; limit used 2.7; datasheet depth 3.0
 ok   pinion_rotor (open): stack under the head: seat to hole face 5.50 .. 5.50 mm (0 or more wanted: a seat inside the motor fails); air in it 0.00 .. 0.00 mm; declared: 0.00 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.00 (the air must equal it)
 ok   pinion_rotor (open): as drawn, tip 2.50 mm past the hole's face, 2.50 mm in thread: at least 2.50 wanted; margin +0.00 (THREAD SHORTER THAN THE 4.0 mm NORMALLY ASKED: it is 2.80 long in the STEP (floor 2.8 - start 0.0), so the whole thread less 0.3 is wanted; maker's limit for the tip 2.7; margin to that limit +0.20; an ok here is a short engagement, not a comfortable fit)
 ok   pinion_rotor (open): tightened, tip 2.50 mm past the hole's face: at most 2.70 allowed; margin +0.20
+ok   pinion_rotor (open): with the smallest head the tables allow (7.64 mm across) the screw sits 0.18 mm deeper in its 8.0 mm countersink: tip 2.68 mm past the hole's face: at most 2.70 allowed; margin +0.02
 ok   finger_a (open): head 3.8 x 2.0 on its seat (4 off) overlaps: none (nothing wanted)
 ok   finger_a (open): ring under the head (2.4 to 3.8 mm) in grip_finger_a: 100.0 % (at least 90)
 ok   finger_a (open): shank 2.0 x 10 tightened, overlaps: none (nothing wanted; tested against every part and motor but mgn7c_carriage_a, whose thread it enters)
@@ -348,7 +350,7 @@ ok   pads: 12 bore(s) for a 5 mm insert (12 blind): pin 3.7 wide, 5.3 long in a 
 -- 8. no fastener sizes in the part files
 ok   the gate's own test: 30 sample lines (18 that must be caught, 12 that must pass); wrongly judged: none
 ok   parts/*.py: lines that define a size name (one of SCREW, HEAD, INSERT, NUT, CLEAR in it and ending _R, _D, _AF, _W, _H, _T, _BORE, _DIA; or M<n>_R / _D) or pass a table size to Cylinder, Circle, RegularPolygon, _cyl, _cyl_x/y/z, _hole or _radial as a bare first argument, '<size> / 2' or radius=: none (a lint for these forms, not a proof: see fasteners.py)
-     sizes looked for as bare numbers: [1.0, 1.2, 1.45, 1.55, 1.7, 1.9, 2.0, 2.025, 2.05, 2.2, 2.25, 2.3, 2.4, 2.75, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.5, 3.6, 3.8, 4.0, 4.1, 4.2, 4.4, 5.5, 5.7, 5.8, 6.4, 7.0, 7.2, 8.0, 8.4]
+     sizes looked for as bare numbers: [1.0, 1.2, 1.45, 1.55, 1.7, 1.9, 2.0, 2.025, 2.05, 2.2, 2.25, 2.3, 2.4, 2.75, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.5, 3.6, 3.8, 4.0, 4.1, 4.4, 5.5, 5.7, 5.8, 6.4, 7.0, 7.2, 8.0]
 allowed names (stay in their part files):
      parts/gripper_mech.py FINGER_HEAD_R = 3.0: room round a head on the finger; also a fillet radius, it shapes the finger
      parts/gripper_mech.py NUT_H = 2.6: depth of the crank's nut pockets, 2.6: not the table's pocket depth, the crank is 5 mm thick
@@ -454,10 +456,10 @@ ok   rail: 8 of 8 declared M2 x 5 mm inserts have a 2.9 mm bore under their mout
      d405_camera          M3x?          2  free:camera's two rear thr      -     -      -       -      -  not tested
      carrier_stator       M3x6          8  thread:el05 stator_front     1.80  0.00   4.20    4.20   0.50  ok
      rail                 M2x10         8  insert:5                     2.50  0.00   7.50    5.00      -  ok
-     pinion_rotor         M4x8 csk      3  thread:el05 rotor            5.50  0.00   2.50    2.50   0.20  FAIL
+     pinion_rotor         M4x8 csk      3  thread:el05 rotor            5.50  0.00   2.50    2.50   0.20  ok
      finger_a             M2x10         4  thread:mgn7c carriage        7.80  0.00   2.20    2.20   0.30  ok
      finger_b             M2x10         4  thread:mgn7c carriage        7.80  0.00   2.20    2.20   0.30  ok
-     pinion_rotor (open)                                                FAIL
+     pinion_rotor (open)                                                ok
      finger_a (open)                                                    ok
      finger_b (open)                                                    ok
 -- BOM (exports/bom_fasteners.txt)
@@ -485,4 +487,4 @@ accessories, not counted (owner, 2026-12-06: outside the totals above and the al
 ok   BOM cross-check, screws: holes of the screw's size found on declared axes, by size and length: {('M2', 10): 16, ('M3', 6): 40, ('M3', 8): 19, ('M3', 12): 18, ('M3', 16): 37, ('M4', 6): 15, ('M4', 16): 12, ('M4 countersunk', 8): 3}; BOM: {('M2', 10): 16, ('M3', 6): 40, ('M3', 8): 19, ('M3', 12): 18, ('M3', 16): 37, ('M4', 6): 15, ('M4', 16): 12, ('M4 countersunk', 8): 3}
 ok   BOM cross-check, inserts: bores found under declared mouths, by size and insert length: {('M2', 5): 8, ('M3', 5): 27}; BOM: {('M2', 5): 8, ('M3', 5): 27}
      nuts have no feature of their own to count in every joint (ring_side's three sit in slots, not pockets): their BOM line is the sum over 'nut' joints, each tested by rule 6
-FAILURES: 2
+FAILURES: 0
