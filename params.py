@@ -124,7 +124,7 @@ GRIP_BOSS_H = 1.0  # boss on the J6 rotor; keeps the disc off J6's fixed front f
 GRIP_DISC_R = 16.5  # disc radius; the ring's wall (16.65 .. 23) then carries the gripper motor's rear screws
 GRIP_FIT = 0.15  # air between the disc and the ring
 GRIP_GAP_TO_J6 = 9.0  # J6 output face to the gripper motor's rear cap = top of the ring. Owner, 2026-12-07: joint thinned ("maybe about 8.5 mm thick down from the current 11": the disc is 8.5, was 11; this was 11.5)
-GRIP_MOTOR_CLOCK = 8.0  # deg: gripper motor turned about its axis so its rear screws fall at 45/135/225/315
+GRIP_MOTOR_CLOCK = 0.0  # deg (owner, 2026-12-09; was 8.0, which put the motor's rear screws at 45/135/225/315 in the ring): the motor's eight front holes (22.5 + 45k) now sit symmetric about the rail, so the carrier's screws are level in pairs; its rear screws are at 37/127/217/307 in the ring
 GRIP_FACE_Z = GRIP_GAP_TO_J6 + EL05_BODY_L  # 53.0 from the J6 output face (55.5 before 2026-12-07)
 # Accessory pads on the gripper motor's ring (owner, 2026-11-22): one tongue on +X and one on -X of
 # grip_ring, running forward along the gripper motor's barrel, each with six M3 heat-set inserts.
