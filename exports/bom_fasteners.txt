@@ -1,5 +1,5 @@
 screws
-  M2 x 10  cap head   qty 8    finger_a (4), finger_b (4)
+  M2 x 8   cap head   qty 8    finger_a (4), finger_b (4)
   M3 x 6   cap head   qty 40   j1_stator (6), ua_rear_j2 (4), ua_rear_j3 (4), ua_lid (6), elbow_j4_stator (6), fa_lid (6), carrier_stator (8)
   M3 x 8   cap head   qty 21   ua_pivot_j2 (1), ua_pivot_j3 (1), j5_stator (6), j5_rear (4), j5_pivot (1), j6_rear (4), ring_rear (4)
   M3 x 12  cap head   qty 16   roll_end_legs (8), j5_bracket_legs (8)
@@ -7,7 +7,7 @@ screws
   M4 x 6   cap head   qty 15   ua_stator_j2 (6), ua_stator_j3 (6), j6_disc_rotor (3)
   M4 x 16  cap head   qty 12   j2_rotor (6), elbow_j3_rotor (6)
   M4 x 6   button head   qty 3    pinion_rotor (3)
-lengths in use: M2: 10; M3: 6, 8, 12, 16; M4: 6, 16
+lengths in use: M2: 8; M3: 6, 8, 12, 16; M4: 6, 16
 inserts
   M3 x 5   qty 27   ua_pivot_j2 (1), ua_pivot_j3 (1), ua_lid (6), fa_lid (6), j5_pivot (1), accessory pads (12): d405_to_pad uses 4, 8 unused
 nuts

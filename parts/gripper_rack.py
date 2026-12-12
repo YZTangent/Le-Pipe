@@ -10,7 +10,7 @@ Alternative to the crank-slider mechanism in parts/gripper_mech.py:
 - Unifies the rack and slider block into one printed piece per jaw (identical for jaws A and B
   via 180 deg Z rotation). Its vertical drop wall doubles as the carriage locating lip.
 - The gripper finger bolts directly onto the MGN7C carriage THROUGH the unified rack-slider
-  block using 4 x M2x10 SHCS (4.8 mm finger seat + 3.0 mm block web + 2.2 mm into the
+  block using 4 x M2x8 SHCS (2.8 mm finger seat + 3.0 mm block web + 2.2 mm into the
   carriage's 2.5 mm M2 threads). The unified block has only 4 x M2 clearance through-holes.
 - Stationary backing guide bridges on grip_carrier directly behind the pinion mesh zone
   react the 20 deg radial gear separating force so the plastic racks cannot deflect or skip.
@@ -101,9 +101,9 @@ JAW_CORNER_R = 3.5
 # Fasteners: hole, head and counterbore sizes from fasteners.py (2026-12-06: M3 holes 3.1 and counterbores 5.8, were 3.4 and
 # 5.9; M4 holes 4.1, were 4.5; M2 as it was). The pinion's M4x6 are button / low heads: F.M4_BUTTON.
 M4_USED = (1, 3, 5)
-# Finger bolts directly to carriage through block with 4 x M2x10 SHCS:
-# 4.8 mm finger seat + 3.0 mm block web + 2.2 mm into carriage (2.5 mm depth) = 10.0 mm.
-FINGER_M2_SEAT = 4.8
+# Finger bolts directly to carriage through block with 4 x M2x8 SHCS:
+# 2.8 mm finger seat + 3.0 mm block web + 2.2 mm into carriage (2.5 mm depth) = 8.0 mm.
+FINGER_M2_SEAT = 2.8
 # Open center pocket in the finger back so all 4 M2 screws sit exposed on a flat floor
 FINGER_POCKET_HW = 9.5  # 19 mm wide opening (clears M2 heads at y=+/-6 by 3.5 mm; leaves 6.5 mm side cheeks)
 FINGER_POCKET_X0 = -7.5  # front wall of pocket (clears M2 heads at x=-4 by 3.5 mm; 8.75 mm solid gripping face)
@@ -175,7 +175,7 @@ def _pinion_seats():
 
 
 def _finger_seats():
-    """Finger through the rack block into the carriage: 4 x M2x10, heads on the floor of the finger's pocket (jaw's frame)."""
+    """Finger through the rack block into the carriage: 4 x M2x8, heads on the floor of the finger's pocket (jaw's frame)."""
     return [F.seat((x, y, Z_BLOCK1 + FINGER_M2_SEAT), (0, 0, 1)) for x, y in G.CAR_HOLES_XY]
 
 
@@ -320,7 +320,7 @@ def finger(length: float = FINGER_L):
     )
     part = part - pocket
 
-    # 4 x M2x10 SHCS clearance holes through the flat floor into rack_block and MGN7C carriage
+    # 4 x M2x8 SHCS clearance holes through the flat floor into rack_block and MGN7C carriage
     for st in _finger_seats():  # through the pocket's floor, 1 mm past each face
         part = part - st * F.clearance(F.M2, FINGER_M2_SEAT + 1.0)
 
@@ -406,5 +406,5 @@ def moving_joints(opening: float = P.GRIP_DEFAULT_OPEN) -> list:
     out = [F.Joint(name="pinion_rotor", size=F.M4_BUTTON, length=6, seats=tuple(pinion_at * st for st in _pinion_seats()), into="thread:el05 rotor", head_part="grip_pinion")]
     for name, _, jaw_at in jaws:
         # through the finger's pocket floor and the block's web into the carriage's four M2 threads
-        out.append(F.Joint(name=f"finger_{name}", size=F.M2, length=10, seats=tuple(jaw_at * st for st in _finger_seats()), into="thread:mgn7c carriage", head_part=f"grip_finger_{name}"))
+        out.append(F.Joint(name=f"finger_{name}", size=F.M2, length=8, seats=tuple(jaw_at * st for st in _finger_seats()), into="thread:mgn7c carriage", head_part=f"grip_finger_{name}"))
     return out

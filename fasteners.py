@@ -16,7 +16,7 @@ import math
 from build123d import Cone, Cylinder, Location, Plane, Pos, RegularPolygon, extrude
 
 SCREW_LENGTHS = (6, 8, 12, 16)  # owner, 2026-12-06, for M3 and M4 ("we should only need x6 x8 x12 and x16"; not a hard rule: a site that cannot meet it is reported). Before: 6 / 8 / 10 / 12 / 18
-M2_LENGTHS = (10,)  # the fingers' screws on the rack gripper (parts/gripper_rack.py states M2x10); the owner's lengths are for M3 and M4
+M2_LENGTHS = (8,)  # the fingers' screws on the rack gripper (parts/gripper_rack.py states M2x8); the owner's lengths are for M3 and M4
 INSERT_LENGTHS = (3, 5, 8)  # owner
 JOINT_KINDS = ("insert", "nut", "thread", "free")  # what a screw goes into: the part of Joint.into before the colon
 

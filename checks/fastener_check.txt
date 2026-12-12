@@ -38,10 +38,10 @@ ok   ring_side: 3 x M3 x 16, into nut; head in grip_ring (lengths allowed for M3
      d405_to_pad: 4 x M3 x 10, into insert:5; head in d405_mount (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8)): an accessory, NOT COUNTED: outside the allowed lengths and the BOM's totals (owner, 2026-12-06); still tested below
      d405_camera: 2 x M3 length not declared, into free:camera's two rear threads (depth not measured; the code says length to suit); head in d405_mount (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8)): declared free, NOT TESTED for fit; an accessory, not counted
 ok   carrier_stator: 8 x M3 x 6, into thread:el05 stator_front; head in grip_carrier (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8))
-     rail: 8 x M2 length not declared, into free:thread the screw cuts in the carrier arm's 2.0 mm hole; length not in the code; head in mgn7_rail (lengths allowed for M2: (10,), inserts (3, 5, 8)): declared free, NOT TESTED for fit
+     rail: 8 x M2 length not declared, into free:thread the screw cuts in the carrier arm's 2.0 mm hole; length not in the code; head in mgn7_rail (lengths allowed for M2: (8,), inserts (3, 5, 8)): declared free, NOT TESTED for fit
 ok   pinion_rotor: 3 x M4 button x 6, into thread:el05 rotor; head in grip_pinion (lengths allowed for M4 button: (6, 8, 12, 16), inserts (3, 5, 8))
-ok   finger_a: 4 x M2 x 10, into thread:mgn7c carriage; head in grip_finger_a (lengths allowed for M2: (10,), inserts (3, 5, 8))
-ok   finger_b: 4 x M2 x 10, into thread:mgn7c carriage; head in grip_finger_b (lengths allowed for M2: (10,), inserts (3, 5, 8))
+ok   finger_a: 4 x M2 x 8, into thread:mgn7c carriage; head in grip_finger_a (lengths allowed for M2: (8,), inserts (3, 5, 8))
+ok   finger_b: 4 x M2 x 8, into thread:mgn7c carriage; head in grip_finger_b (lengths allowed for M2: (8,), inserts (3, 5, 8))
 -- 2 to 7. each joint
 ok   j1_stator: head 5.5 x 3.0 on its seat (6 off) overlaps: none (nothing wanted)
 ok   j1_stator: ring under the head (3.1 to 5.5 mm) in base_sleeve: 100.0 % (at least 90)
@@ -305,18 +305,18 @@ ok   pinion_rotor: as drawn, tip 2.50 mm past the hole's face, 2.50 mm in thread
 ok   pinion_rotor: tightened, tip 2.50 mm past the hole's face: at most 2.70 allowed; margin +0.20
 ok   finger_a: head 3.8 x 2.0 on its seat (4 off) overlaps: none (nothing wanted)
 ok   finger_a: ring under the head (2.4 to 3.8 mm) in grip_finger_a: 100.0 % (at least 90)
-ok   finger_a: shank 2.0 x 10 tightened, overlaps: none (nothing wanted; tested against every part and motor but mgn7c_carriage_a, whose thread it enters)
+ok   finger_a: shank 2.0 x 8 tightened, overlaps: none (nothing wanted; tested against every part and motor but mgn7c_carriage_a, whose thread it enters)
 ok   finger_a: 4 of 4 screws each on its own 'mgn7c carriage' hole of mgn7c_carriage_a, within 0.05 mm
      finger_a: thread starts 0.0 below the hole's face [at the face: tap drill from the face]; maker's limit 2.5 [2.5 (lib/mgn7c_linear_guide.py CAR_HOLE_DEPTH)]; floor in the STEP 2.5 [2.5 (lib/mgn7c_linear_guide.py CAR_HOLE_DEPTH)]; limit used 2.5
-ok   finger_a: stack under the head: seat to hole face 7.80 .. 7.80 mm (0 or more wanted: a seat inside the motor fails); air in it 0.00 .. 0.00 mm; declared: 0.00 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.00 (the air must equal it)
+ok   finger_a: stack under the head: seat to hole face 5.80 .. 5.80 mm (0 or more wanted: a seat inside the motor fails); air in it 0.00 .. 0.00 mm; declared: 0.00 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.00 (the air must equal it)
 ok   finger_a: as drawn, tip 2.20 mm past the hole's face, 2.20 mm in thread: at least 2.00 wanted; margin +0.20
 ok   finger_a: tightened, tip 2.20 mm past the hole's face: at most 2.50 allowed; margin +0.30
 ok   finger_b: head 3.8 x 2.0 on its seat (4 off) overlaps: none (nothing wanted)
 ok   finger_b: ring under the head (2.4 to 3.8 mm) in grip_finger_b: 100.0 % (at least 90)
-ok   finger_b: shank 2.0 x 10 tightened, overlaps: none (nothing wanted; tested against every part and motor but mgn7c_carriage_b, whose thread it enters)
+ok   finger_b: shank 2.0 x 8 tightened, overlaps: none (nothing wanted; tested against every part and motor but mgn7c_carriage_b, whose thread it enters)
 ok   finger_b: 4 of 4 screws each on its own 'mgn7c carriage' hole of mgn7c_carriage_b, within 0.05 mm
      finger_b: thread starts 0.0 below the hole's face [at the face: tap drill from the face]; maker's limit 2.5 [2.5 (lib/mgn7c_linear_guide.py CAR_HOLE_DEPTH)]; floor in the STEP 2.5 [2.5 (lib/mgn7c_linear_guide.py CAR_HOLE_DEPTH)]; limit used 2.5
-ok   finger_b: stack under the head: seat to hole face 7.80 .. 7.80 mm (0 or more wanted: a seat inside the motor fails); air in it 0.00 .. 0.00 mm; declared: 0.00 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.00 (the air must equal it)
+ok   finger_b: stack under the head: seat to hole face 5.80 .. 5.80 mm (0 or more wanted: a seat inside the motor fails); air in it 0.00 .. 0.00 mm; declared: 0.00 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.00 (the air must equal it)
 ok   finger_b: as drawn, tip 2.20 mm past the hole's face, 2.20 mm in thread: at least 2.00 wanted; margin +0.20
 ok   finger_b: tightened, tip 2.20 mm past the hole's face: at most 2.50 allowed; margin +0.30
 -- gripper's moving screws again, jaws open
@@ -330,18 +330,18 @@ ok   pinion_rotor (open): as drawn, tip 2.50 mm past the hole's face, 2.50 mm in
 ok   pinion_rotor (open): tightened, tip 2.50 mm past the hole's face: at most 2.70 allowed; margin +0.20
 ok   finger_a (open): head 3.8 x 2.0 on its seat (4 off) overlaps: none (nothing wanted)
 ok   finger_a (open): ring under the head (2.4 to 3.8 mm) in grip_finger_a: 100.0 % (at least 90)
-ok   finger_a (open): shank 2.0 x 10 tightened, overlaps: none (nothing wanted; tested against every part and motor but mgn7c_carriage_a, whose thread it enters)
+ok   finger_a (open): shank 2.0 x 8 tightened, overlaps: none (nothing wanted; tested against every part and motor but mgn7c_carriage_a, whose thread it enters)
 ok   finger_a (open): 4 of 4 screws each on its own 'mgn7c carriage' hole of mgn7c_carriage_a, within 0.05 mm
      finger_a (open): thread starts 0.0 below the hole's face [at the face: tap drill from the face]; maker's limit 2.5 [2.5 (lib/mgn7c_linear_guide.py CAR_HOLE_DEPTH)]; floor in the STEP 2.5 [2.5 (lib/mgn7c_linear_guide.py CAR_HOLE_DEPTH)]; limit used 2.5
-ok   finger_a (open): stack under the head: seat to hole face 7.80 .. 7.80 mm (0 or more wanted: a seat inside the motor fails); air in it 0.00 .. 0.00 mm; declared: 0.00 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.00 (the air must equal it)
+ok   finger_a (open): stack under the head: seat to hole face 5.80 .. 5.80 mm (0 or more wanted: a seat inside the motor fails); air in it 0.00 .. 0.00 mm; declared: 0.00 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.00 (the air must equal it)
 ok   finger_a (open): as drawn, tip 2.20 mm past the hole's face, 2.20 mm in thread: at least 2.00 wanted; margin +0.20
 ok   finger_a (open): tightened, tip 2.20 mm past the hole's face: at most 2.50 allowed; margin +0.30
 ok   finger_b (open): head 3.8 x 2.0 on its seat (4 off) overlaps: none (nothing wanted)
 ok   finger_b (open): ring under the head (2.4 to 3.8 mm) in grip_finger_b: 100.0 % (at least 90)
-ok   finger_b (open): shank 2.0 x 10 tightened, overlaps: none (nothing wanted; tested against every part and motor but mgn7c_carriage_b, whose thread it enters)
+ok   finger_b (open): shank 2.0 x 8 tightened, overlaps: none (nothing wanted; tested against every part and motor but mgn7c_carriage_b, whose thread it enters)
 ok   finger_b (open): 4 of 4 screws each on its own 'mgn7c carriage' hole of mgn7c_carriage_b, within 0.05 mm
      finger_b (open): thread starts 0.0 below the hole's face [at the face: tap drill from the face]; maker's limit 2.5 [2.5 (lib/mgn7c_linear_guide.py CAR_HOLE_DEPTH)]; floor in the STEP 2.5 [2.5 (lib/mgn7c_linear_guide.py CAR_HOLE_DEPTH)]; limit used 2.5
-ok   finger_b (open): stack under the head: seat to hole face 7.80 .. 7.80 mm (0 or more wanted: a seat inside the motor fails); air in it 0.00 .. 0.00 mm; declared: 0.00 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.00 (the air must equal it)
+ok   finger_b (open): stack under the head: seat to hole face 5.80 .. 5.80 mm (0 or more wanted: a seat inside the motor fails); air in it 0.00 .. 0.00 mm; declared: 0.00 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.00 (the air must equal it)
 ok   finger_b (open): as drawn, tip 2.20 mm past the hole's face, 2.20 mm in thread: at least 2.00 wanted; margin +0.20
 ok   finger_b (open): tightened, tip 2.20 mm past the hole's face: at most 2.50 allowed; margin +0.30
 -- accessory pads' insert bores
@@ -366,7 +366,7 @@ not from the table (stay in their part files):
      wrist.J5_WALL_SINK = 3.0: depth, not F.M3.sink
      gripper.RING_REAR_SINK = 5.0: depth, not F.M3.sink
      gripper_mech.CARRIAGE_HEAD_SINK = 2.5: depth, not F.M2.sink (crank-slider gripper, not in the arm)
-     gripper_rack.FINGER_M2_SEAT = 4.8: finger under the M2 heads, on the pocket's floor
+     gripper_rack.FINGER_M2_SEAT = 2.8: finger under the M2 heads, on the pocket's floor
      gripper_rack.Z_FLANGE = 3.5: pinion's flange under the M4 button heads
      gripper.M4_UNDER_HEAD = 3.5: disc under the J6 rotor screws' heads
      gripper_mech.M4_UNDER_HEAD = 5.5: crank under the rotor screws' heads (crank-slider gripper, not in the arm)
@@ -453,14 +453,14 @@ ok   pads without a screw: 8 of 8 declared 5 mm inserts have a 3.8 mm bore under
      carrier_stator       M3x6          8  thread:el05 stator_front     1.80  0.00   4.20    4.20   0.50  ok
      rail                 M2x?          8  free:thread the screw cuts      -     -      -       -      -  not tested
      pinion_rotor         M4x6 button   3  thread:el05 rotor            3.50  0.00   2.50    2.50   0.20  ok
-     finger_a             M2x10         4  thread:mgn7c carriage        7.80  0.00   2.20    2.20   0.30  ok
-     finger_b             M2x10         4  thread:mgn7c carriage        7.80  0.00   2.20    2.20   0.30  ok
+     finger_a             M2x8          4  thread:mgn7c carriage        5.80  0.00   2.20    2.20   0.30  ok
+     finger_b             M2x8          4  thread:mgn7c carriage        5.80  0.00   2.20    2.20   0.30  ok
      pinion_rotor (open)                                                ok
      finger_a (open)                                                    ok
      finger_b (open)                                                    ok
 -- BOM (exports/bom_fasteners.txt)
 screws
-  M2 x 10  cap head   qty 8    finger_a (4), finger_b (4)
+  M2 x 8   cap head   qty 8    finger_a (4), finger_b (4)
   M3 x 6   cap head   qty 40   j1_stator (6), ua_rear_j2 (4), ua_rear_j3 (4), ua_lid (6), elbow_j4_stator (6), fa_lid (6), carrier_stator (8)
   M3 x 8   cap head   qty 21   ua_pivot_j2 (1), ua_pivot_j3 (1), j5_stator (6), j5_rear (4), j5_pivot (1), j6_rear (4), ring_rear (4)
   M3 x 12  cap head   qty 16   roll_end_legs (8), j5_bracket_legs (8)
@@ -468,7 +468,7 @@ screws
   M4 x 6   cap head   qty 15   ua_stator_j2 (6), ua_stator_j3 (6), j6_disc_rotor (3)
   M4 x 16  cap head   qty 12   j2_rotor (6), elbow_j3_rotor (6)
   M4 x 6   button head   qty 3    pinion_rotor (3)
-lengths in use: M2: 10; M3: 6, 8, 12, 16; M4: 6, 16
+lengths in use: M2: 8; M3: 6, 8, 12, 16; M4: 6, 16
 inserts
   M3 x 5   qty 27   ua_pivot_j2 (1), ua_pivot_j3 (1), ua_lid (6), fa_lid (6), j5_pivot (1), accessory pads (12): d405_to_pad uses 4, 8 unused
 nuts
@@ -479,7 +479,7 @@ not checked (length not declared; only the head is tested)
 accessories, not counted (owner, 2026-12-06: outside the totals above and the allowed lengths)
   M3 x 10   qty 4    d405_to_pad: into insert:5
   M3, length not declared   qty 2    d405_camera: into free:camera's two rear threads (depth not measured; the code says length to suit)
-ok   BOM cross-check, screws: holes of the screw's size found on declared axes, by size and length: {('M2', 10): 8, ('M3', 6): 40, ('M3', 8): 21, ('M3', 12): 16, ('M3', 16): 37, ('M4', 6): 15, ('M4', 16): 12, ('M4 button', 6): 3}; BOM: {('M2', 10): 8, ('M3', 6): 40, ('M3', 8): 21, ('M3', 12): 16, ('M3', 16): 37, ('M4', 6): 15, ('M4', 16): 12, ('M4 button', 6): 3}
+ok   BOM cross-check, screws: holes of the screw's size found on declared axes, by size and length: {('M2', 8): 8, ('M3', 6): 40, ('M3', 8): 21, ('M3', 12): 16, ('M3', 16): 37, ('M4', 6): 15, ('M4', 16): 12, ('M4 button', 6): 3}; BOM: {('M2', 8): 8, ('M3', 6): 40, ('M3', 8): 21, ('M3', 12): 16, ('M3', 16): 37, ('M4', 6): 15, ('M4', 16): 12, ('M4 button', 6): 3}
 ok   BOM cross-check, inserts: 3.8 mm bores found under declared mouths, by insert length: {5: 27}; BOM: {5: 27}
      nuts have no feature of their own to count in every joint (ring_side's three sit in slots, not pockets): their BOM line is the sum over 'nut' joints, each tested by rule 6
 FAILURES: 0
