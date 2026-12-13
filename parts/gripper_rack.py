@@ -13,8 +13,9 @@ Alternative to the crank-slider mechanism in parts/gripper_mech.py:
 - The gripper finger bolts directly onto the MGN7C carriage THROUGH the unified rack-slider
   block using 4 x M2x8 SHCS (2.8 mm finger seat + 3.0 mm block web + 2.2 mm into the
   carriage's 2.5 mm M2 threads). The unified block has only 4 x M2 clearance through-holes.
-- Stationary backing guide bridges on grip_carrier directly behind the pinion mesh zone
-  react the 20 deg radial gear separating force so the plastic racks cannot deflect or skip.
+- Two guide blocks on grip_carrier, one behind each rack at the pinion (GUIDE_GAP behind the
+  rack's back; owner, 2026-12-12), take the gear's separating force so the racks cannot bend
+  away from the pinion or skip.
 
 Frame: Z = 0 at the gripper motor's output face, +Z towards the fingertips, X along the rail,
 motor axis on Z. Jaw A is on +X (rack on -Y), jaw B is jaw A turned 180 deg about Z (rack on +Y).
@@ -25,14 +26,17 @@ import math
 from bd_warehouse.gear import RackGear, SpurGear
 from build123d import (
     Box,
-    Circle,
     Cylinder,
+    Face,
+    Line,
     Mode,
     Plane,
     Polygon,
     Pos,
     RectangleRounded,
     Rot,
+    ThreePointArc,
+    Wire,
     extrude,
     fillet,
 )
@@ -90,8 +94,19 @@ R_FLANGE = 16.0  # pinion's flange (owner, 2026-12-12; was the rotor's own 15.0)
 R_BORE = 16.5  # carrier ring's bore: 0.5 mm radial clearance around the pinion's flange (1.5 before 2026-12-12, flange 15.0)
 ARM_HALF_W = 5.0  # 10 mm wide rail arms (MGN7 rail is 7 mm wide; clears rack tips at 6.25 mm)
 X_ARM_UP = R_BORE  # 16.5 mm: rail arms step up right at the carrier ring bore
-X_STOP = RAIL_L / 2.0  # 80.0 mm
-STOP_T = 3.0
+X_STOP = RAIL_L / 2.0  # 80.0 mm: the rail's ends; a jaw's outer face at full opening
+STOP_T = 3.0  # the old end stop's length: only end_cover() still reads it (the carrier has nubs since 2026-12-13); goes with the cover
+
+# Guide blocks behind the racks, fairing, nubs (owner, 2026-12-12 / 13; docs/changes/2026-12-13-rack-guides-end-blocks-requirement-plan.md)
+GUIDE_GAP = 0.2  # owner: running gap between a rack's back and the guide block behind it
+GUIDE_HALF_L = 4.5  # guide block's half length along the rail (not the owner's): the level pair of motor screw recesses have their edges at 7.94 - 2.9 = 5.04, so 0.54 mm of plate is left each side; the rack blocks come no nearer than x = 5.0 (closed)
+FAIR_X = 45.0  # where the fairing meets the arm's side (not the owner's: where the straight taper ended before 2026-12-13)
+# Fairing: seen from above, an arc tangent to the ring and to the arm's side (owner: "a nice curve", tangent to both). Its radius follows from FAIR_X: the centre is at
+# (FAIR_X, ARM_HALF_W + r) and R_RING + r from the motor's axis, so FAIR_X^2 + (ARM_HALF_W + r)^2 = (R_RING + r)^2
+FAIR_R = (FAIR_X**2 - (R_RING**2 - ARM_HALF_W**2)) / (2.0 * (R_RING - ARM_HALF_W))  # 35.625
+NUB_L = 8.0  # nub: the arm carried on past the rail's end, up to Z_STOP, into the end block (owner: the carrier carries the nub; the length is not the owner's). 2.55 mm of wall from the insert's bore to the nub's end
+X_NUB_SCREW = X_STOP + NUB_L / 2.0  # 84.0: the end block's screw, in the middle of the nub; parallel to the rail screws (owner)
+END_INSERT_L = 5  # owner: M2 heat-set insert, 5 long, in the nub's top (sizes in fasteners.py); the end block's M2x10 goes into it
 
 # Unified slider-block & finger geometry (32 mm width: midpoint between 24 mm rack seat and 40 mm old finger)
 BLOCK_HALF_L = G.CAR_L / 2.0  # 11.25 mm
@@ -138,7 +153,7 @@ COVER_TALL_X0 = X_STOP
 COVER_SLEEVE_Z1 = Z_SEAT - 1.5  # 10.9 mm (below carriage bottom 13.9 mm)
 COVER_FIT = 0.1
 COVER_R = 3.0
-SNAP_X, SNAP_R = 70.0, 2.0
+SNAP_X, SNAP_R = 70.0, 2.0  # the cover's ribs; the carrier's grooves for them went 2026-12-13
 
 
 def pinion_angle_deg(opening: float) -> float:
@@ -185,6 +200,11 @@ def _rail_insert_mouths():
     return [F.seat((st.position.X, 0, Z_SEAT), (0, 0, 1)) for st in _rail_seats()]
 
 
+def _end_insert_mouths():
+    """Mouths of the two nubs' insert bores: on each nub's top face, +Z out of the bore."""
+    return [Rot(0, 0, turn) * F.seat((X_NUB_SCREW, 0, Z_STOP), (0, 0, 1)) for turn in (0, 180)]
+
+
 def _pinion_seats():
     """Rotor: 3 x M4x8 countersunk screws into 3 of its 6 holes, heads flush with the flange's top: the seats are on that face (pinion's own frame). Turned by PINION_HOLE_CLOCK against the teeth."""
     return [Rot(0, 0, PINION_HOLE_CLOCK) * F.seat((*E.ROTOR_MOUNT_HOLES_XY[k], Z_FLANGE), (0, 0, 1)) for k in M4_USED]
@@ -206,21 +226,43 @@ def _finger_seats():
     return [F.seat((x, y, Z_BLOCK1 + FINGER_M2_SEAT), (0, 0, 1)) for x, y in G.CAR_HOLES_XY]
 
 
-def carrier():
-    """Low-profile ring on motor front face + slender rail arms + end stops."""
-    x_fair = 45.0
-    plan = Circle(R_RING) + Polygon(
-        (0, R_RING), (x_fair, ARM_HALF_W), (x_fair, -ARM_HALF_W), (0, -R_RING),
-        (-x_fair, -ARM_HALF_W), (-x_fair, ARM_HALF_W), align=None,
-    )
-    part = extrude(plan, Z_RING, dir=(0, 0, 1))
+def _carrier_plan():
+    """The ring plate's outline seen from above: the ring's circle, and on each side a strip ARM_HALF_W wide out to FAIR_X, joined to the circle by four arcs
+    of radius FAIR_R, each tangent to the circle and to the strip's side (owner, 2026-12-12). Until 2026-12-13 straight tapers from (0, +/-R_RING) to
+    (+/-FAIR_X, +/-ARM_HALF_W): each of those lines left the ring's circle where the arc now touches it and ended where the arc ends, so the new outline is the old
+    one less the four slivers between chord and arc. Drawn as one wire (the circle fused with the tapers less the arcs' discs gave three faces and an invalid solid:
+    the curves only touch). The strip's ends at +/-FAIR_X are square: they lie inside the arms."""
+    w, r = ARM_HALF_W, FAIR_R
+    k = R_RING / (R_RING + r)
+    tx, ty = k * FAIR_X, k * (w + r)  # where an arc touches the ring: on the line from the motor's axis to the arc's centre (FAIR_X, w + r)
+    a_mid = (-math.pi / 2 + math.atan2(ty - (w + r), tx - FAIR_X)) / 2.0  # half way round the arc, seen from its centre: it starts straight below the centre, on the arm's side
+    mx, my = FAIR_X + r * math.cos(a_mid), w + r + r * math.sin(a_mid)
 
-    # Rail arms stepping up to Z_SEAT at R_BORE, plus end stops
+    def arc(sx, sy):
+        return ThreePointArc((sx * FAIR_X, sy * w), (sx * mx, sy * my), (sx * tx, sy * ty))
+
+    return Face(Wire([
+        Line((FAIR_X, -w), (FAIR_X, w)), arc(1, 1), ThreePointArc((tx, ty), (0, R_RING), (-tx, ty)), arc(-1, 1),
+        Line((-FAIR_X, w), (-FAIR_X, -w)), arc(-1, -1), ThreePointArc((-tx, -ty), (0, -R_RING), (tx, -ty)), arc(1, -1),
+    ]))
+
+
+def carrier():
+    """Low-profile ring on motor front face + slender rail arms + a guide block behind each rack + a nub past each end of the rail for the end block."""
+    part = extrude(_carrier_plan(), Z_RING, dir=(0, 0, 1))
+
+    # Rail arms stepping up to Z_SEAT at R_BORE; past the rail's end each is carried on NUB_L as a nub, up to Z_STOP (the old end stop's height): it stops the carriage and the end block slots over it
     for s in (-1, 1):
         x0, x1 = sorted((s * X_ARM_UP, s * X_STOP))
         part = part + _box(x0, x1, -ARM_HALF_W, ARM_HALF_W, 0, Z_SEAT)
-        x0, x1 = sorted((s * X_STOP, s * (X_STOP + STOP_T)))
+        x0, x1 = sorted((s * X_STOP, s * (X_STOP + NUB_L)))
         part = part + _box(x0, x1, -ARM_HALF_W, ARM_HALF_W, 0, Z_STOP)
+
+    # Guide blocks: from GUIDE_GAP behind each rack's back out to the ring's outline, from the ring plate up to the racks' top. Added before the bore and the
+    # motor screws' recesses are cut, so those cut through whatever of a block stands in them (the bore, 1 mm above the plate, takes a 0.3 mm notch out of each block's foot: the pinion's flange stands 0.5 mm above the plate there)
+    for s in (-1, 1):
+        y0, y1 = sorted((s * (BLOCK_HALF_W + GUIDE_GAP), s * (R_RING + 1.0)))
+        part = part + (_box(-GUIDE_HALF_L, GUIDE_HALF_L, y0, y1, Z_RING, Z_GEAR1) & _cyl(R_RING, Z_RING - 1.0, Z_GEAR1 + 1.0))
 
     # Center bore for the pinion's flange (R_FLANGE, 0.5 mm clear all round)
     part = part - _cyl(R_BORE, -1, Z_RING + 1)
@@ -234,10 +276,9 @@ def carrier():
     for mouth in _rail_insert_mouths():
         part = part - mouth * F.insert_bore(RAIL_INSERT_L, size=F.M2) - mouth * F.clearance(F.M2, Z_SEAT + 1)
 
-    # TPU end cover snap grooves
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            part = part - _cyl(SNAP_R, -1, Z_SEAT + 1, sx * SNAP_X, sy * ARM_HALF_W)
+    # End blocks: an M2 insert in each nub's top face, and as under the rail a relief hole of the screw's clearance size below it through to the underside
+    for mouth in _end_insert_mouths():
+        part = part - mouth * F.insert_bore(END_INSERT_L, size=F.M2) - mouth * F.clearance(F.M2, Z_STOP + 1)
     return part
 
 
