@@ -27,8 +27,6 @@ EXPLODE_Z = {
     "grip_finger_b": 4.0,
     "grip_pad_a": 4.0,
     "grip_pad_b": 4.0,
-    "grip_end_block_a": 0.0,
-    "grip_end_block_b": 0.0,
 }
 
 

@@ -16,9 +16,8 @@ Alternative to the crank-slider mechanism in parts/gripper_mech.py:
 - Two guide blocks on grip_carrier, one behind each rack at the pinion (GUIDE_GAP behind the
   rack's back; owner, 2026-12-12), take the gear's separating force so the racks cannot bend
   away from the pinion or skip.
-- Each arm ends in a nub past the rail's end with an M2x5 heat-set insert; a TPU end block
-  (grip_end_block, 32 mm wide) slides onto it and is held by one M2x10 from the top. The jaw's
-  whole outer face meets it at full opening (owner, 2026-12-12; snap-on covers before).
+- Each arm ends in an end cup, part of grip_carrier (owner, 2026-12-13; after the reBot rail cap):
+  floor, end wall and two cheeks round the jaw at full opening, 37 mm wide. No separate cap, no screw.
 
 Frame: Z = 0 at the gripper motor's output face, +Z towards the fingertips, X along the rail,
 motor axis on Z. Jaw A is on +X (rack on -Y), jaw B is jaw A turned 180 deg about Z (rack on +Y).
@@ -41,7 +40,6 @@ from build123d import (
     ThreePointArc,
     Wire,
     extrude,
-    fillet,
 )
 
 import fasteners as F
@@ -84,7 +82,6 @@ Z_TEETH0 = Z_FLANGE  # pinion's teeth start on the flange (owner, 2026-12-12: "e
 GEAR_H = 5.6  # rack face width; the pinion's teeth are Z_GEAR1 - Z_TEETH0 = 6.1 tall
 Z_GEAR1 = Z_GEAR0 + GEAR_H  # 11.6 mm pinion & rack top
 Z_SEAT = P.GRIP_RAIL_SEAT  # 12.4: rail seat (0.8 mm air above pinion top; crank-slider: 14.1 mm)
-Z_STOP = Z_SEAT + 5.0  # 17.4 mm: the nubs' top (the rail end stops' height until 2026-12-13); the carriage's end meets the nub's face at full opening
 Z_CAR_TOP = Z_SEAT + G.CAR_TOP  # 20.4 mm carriage top (was 22.1 mm)
 BLOCK_WEB_T = 3.0  # unified block top plate clamped between finger and carriage
 Z_BLOCK1 = Z_CAR_TOP + BLOCK_WEB_T  # 23.4 mm finger base (was 30.1 mm -> 6.7 mm lower!)
@@ -106,9 +103,6 @@ FAIR_X = 45.0  # where the fairing meets the arm's side (not the owner's: where 
 # Fairing: seen from above, an arc tangent to the ring and to the arm's side (owner: "a nice curve", tangent to both). Its radius follows from FAIR_X: the centre is at
 # (FAIR_X, ARM_HALF_W + r) and R_RING + r from the motor's axis, so FAIR_X^2 + (ARM_HALF_W + r)^2 = (R_RING + r)^2
 FAIR_R = (FAIR_X**2 - (R_RING**2 - ARM_HALF_W**2)) / (2.0 * (R_RING - ARM_HALF_W))  # 35.625
-NUB_L = 8.0  # nub: the arm carried on past the rail's end, up to Z_STOP, into the end block (owner: the carrier carries the nub; the length is not the owner's). 2.55 mm of wall from the insert's bore to the nub's end
-X_NUB_SCREW = X_STOP + NUB_L / 2.0  # 84.0: the end block's screw, in the middle of the nub; parallel to the rail screws (owner)
-END_INSERT_L = 5  # owner: M2 heat-set insert, 5 long, in the nub's top (sizes in fasteners.py); the end block's M2x10 goes into it
 
 # Unified slider-block & finger geometry (32 mm width: midpoint between 24 mm rack seat and 40 mm old finger)
 BLOCK_HALF_L = G.CAR_L / 2.0  # 11.25 mm
@@ -146,19 +140,13 @@ PAD_SINK = PAD_T
 FINGER_TIP_T = 4.0
 PAD_FIT = 0.2
 
-# TPU end blocks (owner, 2026-12-12 / 13: they cover the whole of a jaw's outer face, slot over the carrier's nub, and are held by one M2x10 into the nub's insert, parallel to the rail screws).
-# Until 2026-12-13 snap-on covers over the arm ends (as parts/gripper_mech.py still has). The sizes below are not the owner's.
-END_FIT = 0.1  # between the nub and the block's socket, on every side (as the old cover's fit)
-# Owner, 2026-12-13: "The same design principles for the old stopper applies here still." The old cover's, from DESIGN_NOTES (2026-11) and its code: TPU wrapped round the arm's end, under it too;
-# "outside edges rounded 3 mm, the faces towards the mechanism square; the jaw block lands flat on it at full open". Its walls were 3.5 (sides, underneath), 4.0 (end), 3.4 (top).
-END_R = 3.0  # rounding of every outside edge of the block; the edges of its face towards the mechanism stay square (owner, as the old cover)
-END_WALL = 3.5  # TPU under the nub (as the old cover's wall under the arm): the socket is closed underneath, the block wraps the nub's end
-END_END = 4.0  # TPU beyond the nub's end (as the old cover's end wall; 2.4 as first drawn)
-END_BLOCK_L = NUB_L + END_FIT + END_END  # 12.1: the block along the rail, x 80.0 .. 92.1. Its face at X_STOP is where a jaw's outer face stands at full opening (as the old cover's stop face)
-Z_END_BOTTOM = -(END_FIT + END_WALL)  # -3.6: the block's underside (as the old cover's)
-END_TOP = 3.4  # TPU under the screw's head, over the nub's top and END_FIT (as the old cover's top)
-Z_END_SEAT = Z_STOP + END_FIT + END_TOP  # 20.9: the screw's seat. M2x10 from here: 3.5 to the insert's mouth, 5.0 in the insert, tip 1.5 past it, in the relief hole
-Z_END_TOP = Z_BLOCK1 + FINGER_SEAT  # 29.8: the block's top, where the finger's flat outer face ends (the rack block's and the finger's outer face are flat from Z_GEAR0 to here)
+# End cups (owner, 2026-12-13: "lets just make the cap part of the carrier block"; shape after the owner's reference, the reBot gripper rail cap: "extend AROUND the ends not just a flat face";
+# "do not take up more space on the side than necessary"). Each is a floor, an end wall and two cheeks round the jaw where it stands at full opening, open on top and towards the mechanism. The sizes are not the owner's.
+END_WALL_T = 5.0  # the end wall along the rail, x 80 .. 85: the jaw lands flat on it at full opening
+CUP_GAP = 0.5  # air between a jaw's side and a cheek (the cheeks do not guide)
+CUP_CHEEK_T = 2.0  # a cheek's thickness: the cup is 2 x (0.5 + 2.0) = 5 mm wider than the jaw, 37 mm
+CUP_L = 2.0 * BLOCK_HALF_L  # 22.5: the cheeks and the floor reach as far in from the end wall as the jaw is long
+Z_END_TOP = Z_BLOCK1 + FINGER_SEAT  # 29.8: the cup's top, where the finger's flat outer face ends (the rack block's and the finger's outer face are flat from Z_GEAR0 to here)
 
 
 def pinion_angle_deg(opening: float) -> float:
@@ -205,16 +193,6 @@ def _rail_insert_mouths():
     return [F.seat((st.position.X, 0, Z_SEAT), (0, 0, 1)) for st in _rail_seats()]
 
 
-def _end_block_seats():
-    """End block's screw (M2x10) into the insert in the nub: head on the floor of the block's access hole (the +X block's frame, which is the carrier's)."""
-    return [F.seat((X_NUB_SCREW, 0, Z_END_SEAT), (0, 0, 1))]
-
-
-def _end_insert_mouths():
-    """Mouths of the two nubs' insert bores: on each nub's top face, +Z out of the bore."""
-    return [Rot(0, 0, turn) * F.seat((st.position.X, 0, Z_STOP), (0, 0, 1)) for turn in (0, 180) for st in _end_block_seats()]
-
-
 def _pinion_seats():
     """Rotor: 3 x M4x8 countersunk screws into 3 of its 6 holes, heads flush with the flange's top: the seats are on that face (pinion's own frame). Turned by PINION_HOLE_CLOCK against the teeth."""
     return [Rot(0, 0, PINION_HOLE_CLOCK) * F.seat((*E.ROTOR_MOUNT_HOLES_XY[k], Z_FLANGE), (0, 0, 1)) for k in M4_USED]
@@ -257,16 +235,27 @@ def _carrier_plan():
     ]))
 
 
+def _end_cup():
+    """End cup at the +X end, part of grip_carrier (after the owner's reference cap): a floor as thick as the ring plate, an end wall whose face at X_STOP the jaw
+    (rack block, finger) and the carriage land flat on at full opening, and a cheek CUP_GAP outside each side of the jaw, up to where the finger's flat sides end.
+    Open on top and towards the mechanism. Upright corners rounded round the jaw's own (JAW_CORNER_R), inside and out."""
+    hw_in = BLOCK_HALF_W + CUP_GAP
+    hw_out = hw_in + CUP_CHEEK_T
+    x0, x1 = X_STOP - CUP_L, X_STOP + END_WALL_T
+    outer = _rounded_box(x0 - 20.0, x1, -hw_out, hw_out, 0, Z_END_TOP, JAW_CORNER_R + CUP_GAP + CUP_CHEEK_T)
+    inner = _rounded_box(x0 - 21.0, X_STOP, -hw_in, hw_in, Z_RING, Z_END_TOP + 1.0, JAW_CORNER_R + CUP_GAP)
+    return (outer - inner) & _box(x0, x1 + 1.0, -hw_out - 1.0, hw_out + 1.0, -1.0, Z_END_TOP + 1.0)
+
+
 def carrier():
-    """Low-profile ring on motor front face + slender rail arms + a guide block behind each rack + a nub past each end of the rail for the end block."""
+    """Low-profile ring on motor front face + slender rail arms + a guide block behind each rack + an end cup round each end of the rail, which the jaw stands in at full opening."""
     part = extrude(_carrier_plan(), Z_RING, dir=(0, 0, 1))
 
-    # Rail arms stepping up to Z_SEAT at R_BORE; past the rail's end each is carried on NUB_L as a nub, up to Z_STOP (the old end stop's height): it stops the carriage and the end block slots over it
+    # Rail arms stepping up to Z_SEAT at R_BORE, and an end cup round each end of the rail (_end_cup)
+    cup = _end_cup()
     for s in (-1, 1):
         x0, x1 = sorted((s * X_ARM_UP, s * X_STOP))
-        part = part + _box(x0, x1, -ARM_HALF_W, ARM_HALF_W, 0, Z_SEAT)
-        x0, x1 = sorted((s * X_STOP, s * (X_STOP + NUB_L)))
-        part = part + _box(x0, x1, -ARM_HALF_W, ARM_HALF_W, 0, Z_STOP)
+        part = part + _box(x0, x1, -ARM_HALF_W, ARM_HALF_W, 0, Z_SEAT) + Rot(0, 0, 0 if s > 0 else 180) * cup
 
     # Guide blocks: from GUIDE_GAP behind each rack's back out to the ring's outline, from the ring plate up to the racks' top. Added before the bore and the
     # motor screws' recesses are cut, so those cut through whatever of a block stands in them (the bore, 1 mm above the plate, takes a 0.3 mm notch out of each block's foot: the pinion's flange stands 0.5 mm above the plate there)
@@ -286,9 +275,6 @@ def carrier():
     for mouth in _rail_insert_mouths():
         part = part - mouth * F.insert_bore(RAIL_INSERT_L, size=F.M2) - mouth * F.clearance(F.M2, Z_SEAT + 1)
 
-    # End blocks: an M2 insert in each nub's top face, and as under the rail a relief hole of the screw's clearance size below it through to the underside
-    for mouth in _end_insert_mouths():
-        part = part - mouth * F.insert_bore(END_INSERT_L, size=F.M2) - mouth * F.clearance(F.M2, Z_STOP + 1)
     return part
 
 
@@ -410,19 +396,6 @@ def pad():
     return slab & _prism_x(_finger_front(z0, top), x_in - PAD_T, x_in + PAD_T)
 
 
-def end_block():
-    """TPU end block for the +X end: covers the whole of the jaw's outer face (the jaw lands flat on its face at X_STOP at full opening), slots over the carrier's nub
-    along the rail (socket open towards the carrier only: the block wraps the nub's top, sides, end and underside) and is held by one M2x10 down into the nub's insert,
-    its head at the foot of an access hole from the top. Every outside edge is rounded END_R; the face towards the mechanism keeps square edges (owner: as the old cover)."""
-    part = _box(X_STOP, X_STOP + END_BLOCK_L, -BLOCK_HALF_W, BLOCK_HALF_W, Z_END_BOTTOM, Z_END_TOP)
-    part = fillet([e for e in part.edges() if not all(abs(e.position_at(t).X - X_STOP) < 1e-6 for t in (0.0, 0.5, 1.0))], END_R)  # all edges but the four of the face at X_STOP
-    in_hw = ARM_HALF_W + END_FIT
-    part = part - _box(X_STOP - 1.0, X_STOP + NUB_L + END_FIT, -in_hw, in_hw, -END_FIT, Z_STOP + END_FIT)  # socket: the nub and END_FIT round it, 1 mm past its open face
-    for st in _end_block_seats():  # hole from the seat to 1 mm into the socket; the head's access hole from the seat up through the top, 1 mm past it
-        part = part - st * F.clearance(F.M2, END_TOP + 1.0) - st * F.counterbore(F.M2, above=1.0, sink=Z_END_TOP - Z_END_SEAT)
-    return part
-
-
 def _placements(opening):
     """Where parts() puts the moving parts at a given opening: the pinion's placement, and per jaw (name, turn, jaw's placement)."""
     jaw_at = Pos(CAR_X0 + opening / 2.0, 0, 0)
@@ -450,7 +423,6 @@ def parts(opening: float = P.GRIP_DEFAULT_OPEN) -> list:
             (f"grip_rack_block_{name}", jaw_at * rack_block(), "SeaGreen"),
             (f"grip_finger_{name}", jaw_at * finger(), "MediumPurple"),
             (f"grip_pad_{name}", jaw_at * pad(), "FireBrick"),
-            (f"grip_end_block_{name}", turn * end_block(), "Orange"),
         ]
     return out
 
@@ -462,9 +434,6 @@ def joints(opening: float = P.GRIP_DEFAULT_OPEN) -> list:
         # 2.5 mm of rail under each head (its height less its counterbore), then the insert's mouth on the rail seat
         F.Joint(name="rail", size=F.M2, length=10, seats=tuple(_rail_seats()), into=f"insert:{RAIL_INSERT_L}", head_part="mgn7_rail", grip=G.RAIL_H - G.RAIL_CBORE_H),
     ]
-    for name, turn, _ in _placements(opening)[1]:
-        # END_TOP of end block under each head, then END_FIT of air that stays (the socket's fit over the nub), then the insert's mouth on the nub's top. One joint per block: a joint names one head part
-        fixed.append(F.Joint(name=f"end_block_{name}", size=F.M2, length=10, seats=tuple(turn * st for st in _end_block_seats()), into=f"insert:{END_INSERT_L}", head_part=f"grip_end_block_{name}", grip=END_TOP + END_FIT, pull_in=END_FIT))  # the 0.1 fit over the nub is in the clamped stack and nothing else holds the block in z: the screw closes it
     return fixed + moving_joints(opening)
 
 

@@ -37,7 +37,7 @@ SAME["j2_spacer"] = SAME["forearm_j3_spacer"] = "rs10p_spacer"  # links.rs10p_sp
 SAME["j1_spacer"] = SAME["forearm_roll_spacer"] = "rs00_thrust_spacer"  # links.rs00_thrust_spacer, placed at J1 and at J4
 SAME["upper_arm_body"] = SAME["forearm_body"] = "link_body"  # links._body at 41 .. 179 on both links (owner, 2026-12-11)
 SAME["upper_arm_lid"] = SAME["forearm_lid"] = "link_lid"
-for name in ("grip_rack_block", "grip_finger", "grip_pad", "grip_end_block"):
+for name in ("grip_rack_block", "grip_finger", "grip_pad"):
     SAME[name + "_a"] = SAME[name + "_b"] = name
 # Print orientation the owner has settled: lid face (+X) up. The pivot sleeve is written collar down (not the owner's: axis
 # vertical, head recess up, as export_wrist.py wrote J5's sleeve). Everything else is written as it is drawn.
