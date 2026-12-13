@@ -41,6 +41,7 @@ from build123d import (
     ThreePointArc,
     Wire,
     extrude,
+    fillet,
 )
 
 import fasteners as F
@@ -148,7 +149,13 @@ PAD_FIT = 0.2
 # TPU end blocks (owner, 2026-12-12 / 13: they cover the whole of a jaw's outer face, slot over the carrier's nub, and are held by one M2x10 into the nub's insert, parallel to the rail screws).
 # Until 2026-12-13 snap-on covers over the arm ends (as parts/gripper_mech.py still has). The sizes below are not the owner's.
 END_FIT = 0.1  # between the nub and the block's socket, on every side (as the old cover's fit)
-END_BLOCK_L = 10.5  # the block along the rail, x 80.0 .. 90.5: the nub (NUB_L 8.0), END_FIT, and 2.4 mm of end wall. Its face at X_STOP is where a jaw's outer face stands at full opening (as the old cover's stop face)
+# Owner, 2026-12-13: "The same design principles for the old stopper applies here still." The old cover's, from DESIGN_NOTES (2026-11) and its code: TPU wrapped round the arm's end, under it too;
+# "outside edges rounded 3 mm, the faces towards the mechanism square; the jaw block lands flat on it at full open". Its walls were 3.5 (sides, underneath), 4.0 (end), 3.4 (top).
+END_R = 3.0  # rounding of every outside edge of the block; the edges of its face towards the mechanism stay square (owner, as the old cover)
+END_WALL = 3.5  # TPU under the nub (as the old cover's wall under the arm): the socket is closed underneath, the block wraps the nub's end
+END_END = 4.0  # TPU beyond the nub's end (as the old cover's end wall; 2.4 as first drawn)
+END_BLOCK_L = NUB_L + END_FIT + END_END  # 12.1: the block along the rail, x 80.0 .. 92.1. Its face at X_STOP is where a jaw's outer face stands at full opening (as the old cover's stop face)
+Z_END_BOTTOM = -(END_FIT + END_WALL)  # -3.6: the block's underside (as the old cover's)
 END_TOP = 3.4  # TPU under the screw's head, over the nub's top and END_FIT (as the old cover's top)
 Z_END_SEAT = Z_STOP + END_FIT + END_TOP  # 20.9: the screw's seat. M2x10 from here: 3.5 to the insert's mouth, 5.0 in the insert, tip 1.5 past it, in the relief hole
 Z_END_TOP = Z_BLOCK1 + FINGER_SEAT  # 29.8: the block's top, where the finger's flat outer face ends (the rack block's and the finger's outer face are flat from Z_GEAR0 to here)
@@ -404,11 +411,13 @@ def pad():
 
 
 def end_block():
-    """TPU end block for the +X end: covers the whole of the jaw's outer face (the jaw meets its face at X_STOP at full opening), slots over the carrier's nub
-    along the rail (socket open towards the carrier and underneath) and is held by one M2x10 down into the nub's insert, its head at the foot of an access hole from the top."""
-    part = _rounded_box(X_STOP, X_STOP + END_BLOCK_L, -BLOCK_HALF_W, BLOCK_HALF_W, 0.0, Z_END_TOP, JAW_CORNER_R)
+    """TPU end block for the +X end: covers the whole of the jaw's outer face (the jaw lands flat on its face at X_STOP at full opening), slots over the carrier's nub
+    along the rail (socket open towards the carrier only: the block wraps the nub's top, sides, end and underside) and is held by one M2x10 down into the nub's insert,
+    its head at the foot of an access hole from the top. Every outside edge is rounded END_R; the face towards the mechanism keeps square edges (owner: as the old cover)."""
+    part = _box(X_STOP, X_STOP + END_BLOCK_L, -BLOCK_HALF_W, BLOCK_HALF_W, Z_END_BOTTOM, Z_END_TOP)
+    part = fillet([e for e in part.edges() if not all(abs(e.position_at(t).X - X_STOP) < 1e-6 for t in (0.0, 0.5, 1.0))], END_R)  # all edges but the four of the face at X_STOP
     in_hw = ARM_HALF_W + END_FIT
-    part = part - _box(X_STOP - 1.0, X_STOP + NUB_L + END_FIT, -in_hw, in_hw, -1.0, Z_STOP + END_FIT)  # socket: the nub and END_FIT round it, 1 mm past the two open faces
+    part = part - _box(X_STOP - 1.0, X_STOP + NUB_L + END_FIT, -in_hw, in_hw, -END_FIT, Z_STOP + END_FIT)  # socket: the nub and END_FIT round it, 1 mm past its open face
     for st in _end_block_seats():  # hole from the seat to 1 mm into the socket; the head's access hole from the seat up through the top, 1 mm past it
         part = part - st * F.clearance(F.M2, END_TOP + 1.0) - st * F.counterbore(F.M2, above=1.0, sink=Z_END_TOP - Z_END_SEAT)
     return part
