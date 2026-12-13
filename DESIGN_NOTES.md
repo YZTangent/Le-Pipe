@@ -1477,6 +1477,22 @@ commit 60eb749.
   - Reviews (regression: no issue, parts rebuilt and the stroke tried at 14 openings; sanitation; security): fixed
     comments, the joint's record, a label in `views/gripper_rack_view.py`. Left: the nub's and the rail's insert
     cuts are two like loops.
+  - Same day, end block redrawn (owner: "The same design principles for the old stopper applies here still.
+    You forgor them."). The old cover's, from its entry above and its code: "outside edges rounded 3 mm, the
+    faces towards the mechanism square; the jaw block lands flat on it" (owner's words), and, read off its shape
+    and not confirmed by the owner, TPU round the arm's end underneath too (3.5) and 4.0 beyond the end. Now:
+    x 80.0 .. 92.1, y +/-16, z -3.6 .. 29.8; every edge rounded 3.0 but the four of the face at x = 80; socket
+    open towards the carrier only; 10999.6 mm3 (8102.9). The first block had its four vertical edges rounded
+    3.5, the jaw's side included, was open underneath and had a 2.4 mm end wall. Gripper 184.2 mm long.
+    On this block: no overlap at openings 0 / 52.5 / 104 / 105, jaw to block 0.5 at 104 and 0.000 at 105;
+    `views/gripper_rack_view.py` 0 overlaps; `arm.py` 0 clashes (7 poses); all 15 checks exit 0;
+    `fastener_check.txt`, `rest_contact.txt`, `j6_sweep_check.txt` unchanged; `loads` link 6 505.1 g, moving
+    3177 g; `j2_range_check` overlap volumes only. `grip_end_block.stl`, `arm_home.step` exported again. Not
+    reviewed again. The figures for the first block earlier in this entry (10.5 long, 2.4 end wall, open
+    underneath, 181 mm, 500.0 g, 3171 g) are superseded by these.
+  - Guide blocks' far face (owner: "align their far edge to the curve of the circle"): it is the ring's own
+    R 25 cylinder since they were drawn (measured on the part); over 9 mm it bulges 0.41 mm. Whether the owner
+    meant another edge is open.
   - Not done: no mutation test of the new joint; print matters (the notch, the M2 head on TPU, the block's
     unsupported wings); `renders/`, `README.md` (their gripper pictures show the old carrier and covers).
 

@@ -41,12 +41,12 @@ mgn7c_carriage_a             solids=1 valid=True size=22.5 x 17.0 x 6.5
 grip_rack_block_a            solids=1 valid=True size=87.8 x 32.0 x 17.4
 grip_finger_a                solids=1 valid=True size=27.5 x 32.0 x 70.0
 grip_pad_a                   solids=1 valid=True size=2.0 x 24.4 x 12.0
-grip_end_block_a             solids=1 valid=True size=10.5 x 32.0 x 29.8
+grip_end_block_a             solids=1 valid=True size=12.1 x 32.0 x 33.4
 mgn7c_carriage_b             solids=1 valid=True size=22.5 x 17.0 x 6.5
 grip_rack_block_b            solids=1 valid=True size=87.8 x 32.0 x 17.4
 grip_finger_b                solids=1 valid=True size=27.5 x 32.0 x 70.0
 grip_pad_b                   solids=1 valid=True size=2.0 x 24.4 x 12.0
-grip_end_block_b             solids=1 valid=True size=10.5 x 32.0 x 29.8
+grip_end_block_b             solids=1 valid=True size=12.1 x 32.0 x 33.4
 pose home      : clear
 pose reach     : clear
 pose work      : clear

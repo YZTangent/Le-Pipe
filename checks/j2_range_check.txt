@@ -76,7 +76,7 @@ self-test: seven parts placed here against arm.py's 'rolled' pose, largest volum
      J2  70  J3  20  wrist (0, 90, 0): gap 0.00, overlap 1667.0 mm3, grip_finger_a; also el05_grip cuts 24261 mm3 into rs10p_j2
      J2  70  J3  20  wrist (0, 90, 90): gap 0.00, overlap 3727.1 mm3, grip_finger_a; also el05_grip cuts 24260 mm3 into rs10p_j2
      J2  70  J3  40  wrist (0, 90, 0): gap 0.00, overlap 1.4 mm3, grip_finger_a; NOTHING ELSE IN THE WAY
-     J2  70  J3  40  wrist (0, 90, 90): gap 0.25, overlap 0.0 mm3, grip_finger_a; also grip_end_block_b cuts 506 mm3 into upper_arm_body
+     J2  70  J3  40  wrist (0, 90, 90): gap 0.25, overlap 0.0 mm3, grip_finger_a; also grip_end_block_b cuts 692 mm3 into upper_arm_body
      J2  80  J3   0  wrist (0, 90, 0): gap 0.00, overlap 2505.9 mm3, d405_mount; also el05_j6 cuts 67666 mm3 into rs10p_j2
      J2  80  J3   0  wrist (0, 90, 90): gap 0.63, overlap 0.0 mm3, d405_mount; also el05_j6 cuts 67666 mm3 into rs10p_j2
      J2  80  J3  10  wrist (0, 90, 0): gap 0.00, overlap 665.6 mm3, grip_carrier; also el05_j6 cuts 5182 mm3 into rs10p_j2
