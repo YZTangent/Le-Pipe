@@ -183,7 +183,7 @@ def _carrier_seats():
 
 
 def _rail_seats():
-    """Rail screws (M2x10) into the inserts in the carrier's two arms: heads in the rail's own counterbores. The rail's holes over the ring's bore stay empty."""
+    """Rail screws (M2x8) into the inserts in the carrier's two arms: heads in the rail's own counterbores. The rail's holes over the ring's bore stay empty."""
     z = Z_SEAT + G.RAIL_H - G.RAIL_CBORE_H
     return [F.seat((x, 0, z), (0, 0, 1)) for x in G.rail_hole_xs(RAIL_L) if abs(x) > X_ARM_UP + 2.0]
 
@@ -271,7 +271,7 @@ def carrier():
         part = part - st * F.clearance(F.M3, Z_RING - F.M3.sink + 1) - st * F.counterbore(F.M3, above=Z_SEAT + 1 - Z_RING)
 
     # MGN7 rail: an M2 heat-set insert under each screw, pressed in from the rail seat; below it a relief hole of the
-    # screw's clearance size through to the underside (the M2x10's tip runs 2 mm past the bore's bottom)
+    # screw's clearance size through to the underside (kept from when the rail's screws were M2x10 and ran 2 mm past the bore's bottom; an M2x8's tip stops at the bore's bottom)
     for mouth in _rail_insert_mouths():
         part = part - mouth * F.insert_bore(RAIL_INSERT_L, size=F.M2) - mouth * F.clearance(F.M2, Z_SEAT + 1)
 
@@ -432,7 +432,8 @@ def joints(opening: float = P.GRIP_DEFAULT_OPEN) -> list:
     fixed = [
         F.Joint(name="carrier_stator", size=F.M3, length=6, seats=tuple(_carrier_seats()), into="thread:el05 stator_front", head_part="grip_carrier"),
         # 2.5 mm of rail under each head (its height less its counterbore), then the insert's mouth on the rail seat
-        F.Joint(name="rail", size=F.M2, length=10, seats=tuple(_rail_seats()), into=f"insert:{RAIL_INSERT_L}", head_part="mgn7_rail", grip=G.RAIL_H - G.RAIL_CBORE_H),
+        # M2x8 since the rebase onto main of 2026-12-13, where the fingers' screws became M2x8 and M2 has that one length (owner, 2026-12-08: M2 stays one length; it was 10 then): 5.5 past the mouth, all 5 mm of the insert
+        F.Joint(name="rail", size=F.M2, length=8, seats=tuple(_rail_seats()), into=f"insert:{RAIL_INSERT_L}", head_part="mgn7_rail", grip=G.RAIL_H - G.RAIL_CBORE_H),
     ]
     return fixed + moving_joints(opening)
 
