@@ -101,7 +101,7 @@ def check() -> int:
         print(
             f"opening {opening:6.2f} mm (theta={theta:6.1f} deg): {status} | "
             f"gaps: pin-rack=({d_pa:.3f},{d_pb:.3f}) pin-car={d_pc:.2f} pin-rail={d_pr:.2f} "
-            f"rack-guide={d_ac:.2f} rackA-B={d_ab:.2f} mm"
+            f"rackA-carrier={d_ac:.2f} rackA-B={d_ab:.2f} mm"
         )
         for x, y, v in pose_overlaps:
             print(f"   OVERLAP {x} / {y}: {v:.3f} mm3")

@@ -5,8 +5,8 @@ Alternative to the crank-slider mechanism in parts/gripper_mech.py:
   flange, teeth down to the flange (owner, 2026-12-12). 3 x M4x8 DIN 7991 countersunk screws
   at R=12 mm, heads flush with the flange's top, each in a tooth gap (the teeth reach R=8.4,
   the heads' inner edge R=8.0), reached from above.
-- Opposing 20T racks tuck tightly alongside the MGN7C carriages (Y = +/-12.0 mm outer face,
-  24 mm total mechanism width — well inside both the 40 mm fingers and 46 mm motor).
+- Opposing racks tuck alongside the MGN7C carriages; their backs are at Y = +/-16.0 mm, flush
+  with the 32 mm wide rack blocks and fingers (since 2026-12-05; 12.0 before).
 - Drops mechanism stack height (motor face to finger base) from 30.1 mm to 23.4 mm (-6.7 mm).
 - Unifies the rack and slider block into one printed piece per jaw (identical for jaws A and B
   via 180 deg Z rotation). Its vertical drop wall doubles as the carriage locating lip.
@@ -16,6 +16,9 @@ Alternative to the crank-slider mechanism in parts/gripper_mech.py:
 - Two guide blocks on grip_carrier, one behind each rack at the pinion (GUIDE_GAP behind the
   rack's back; owner, 2026-12-12), take the gear's separating force so the racks cannot bend
   away from the pinion or skip.
+- Each arm ends in a nub past the rail's end with an M2x5 heat-set insert; a TPU end block
+  (grip_end_block, 32 mm wide) slides onto it and is held by one M2x10 from the top. The jaw's
+  whole outer face meets it at full opening (owner, 2026-12-12; snap-on covers before).
 
 Frame: Z = 0 at the gripper motor's output face, +Z towards the fingertips, X along the rail,
 motor axis on Z. Jaw A is on +X (rack on -Y), jaw B is jaw A turned 180 deg about Z (rack on +Y).
@@ -80,7 +83,7 @@ Z_TEETH0 = Z_FLANGE  # pinion's teeth start on the flange (owner, 2026-12-12: "e
 GEAR_H = 5.6  # rack face width; the pinion's teeth are Z_GEAR1 - Z_TEETH0 = 6.1 tall
 Z_GEAR1 = Z_GEAR0 + GEAR_H  # 11.6 mm pinion & rack top
 Z_SEAT = P.GRIP_RAIL_SEAT  # 12.4: rail seat (0.8 mm air above pinion top; crank-slider: 14.1 mm)
-Z_STOP = Z_SEAT + 5.0  # 17.4 mm rail end stops
+Z_STOP = Z_SEAT + 5.0  # 17.4 mm: the nubs' top (the rail end stops' height until 2026-12-13); the carriage's end meets the nub's face at full opening
 Z_CAR_TOP = Z_SEAT + G.CAR_TOP  # 20.4 mm carriage top (was 22.1 mm)
 BLOCK_WEB_T = 3.0  # unified block top plate clamped between finger and carriage
 Z_BLOCK1 = Z_CAR_TOP + BLOCK_WEB_T  # 23.4 mm finger base (was 30.1 mm -> 6.7 mm lower!)
@@ -97,7 +100,7 @@ X_STOP = RAIL_L / 2.0  # 80.0 mm: the rail's ends; a jaw's outer face at full op
 
 # Guide blocks behind the racks, fairing, nubs (owner, 2026-12-12 / 13; docs/changes/2026-12-13-rack-guides-end-blocks-requirement-plan.md)
 GUIDE_GAP = 0.2  # owner: running gap between a rack's back and the guide block behind it
-GUIDE_HALF_L = 4.5  # guide block's half length along the rail (not the owner's): the level pair of motor screw recesses have their edges at 7.94 - 2.9 = 5.04, so 0.54 mm of plate is left each side; the rack blocks come no nearer than x = 5.0 (closed)
+GUIDE_HALF_L = 4.5  # guide block's half length along the rail (not the owner's): the level pair of motor screw recesses have their edges at 7.94 - 2.9 = 5.04, so 0.54 mm of plate is left each side (for MOTOR_ANGLE = -90: work it out again if the motor is clocked again). The jaws never reach the blocks: everything of a jaw lies within |y| <= 16.0
 FAIR_X = 45.0  # where the fairing meets the arm's side (not the owner's: where the straight taper ended before 2026-12-13)
 # Fairing: seen from above, an arc tangent to the ring and to the arm's side (owner: "a nice curve", tangent to both). Its radius follows from FAIR_X: the centre is at
 # (FAIR_X, ARM_HALF_W + r) and R_RING + r from the motor's axis, so FAIR_X^2 + (ARM_HALF_W + r)^2 = (R_RING + r)^2
@@ -227,7 +230,7 @@ def _finger_seats():
 
 
 def _carrier_plan():
-    """The ring plate's outline seen from above: the ring's circle, and on each side a strip ARM_HALF_W wide out to FAIR_X, joined to the circle by four arcs
+    """The ring plate's outline seen from above: the ring's circle, and on each side a strip as wide as the arms (+/-ARM_HALF_W) out to FAIR_X, joined to the circle by four arcs
     of radius FAIR_R, each tangent to the circle and to the strip's side (owner, 2026-12-12). Until 2026-12-13 straight tapers from (0, +/-R_RING) to
     (+/-FAIR_X, +/-ARM_HALF_W): each of those lines left the ring's circle where the arc now touches it and ended where the arc ends, so the new outline is the old
     one less the four slivers between chord and arc. Drawn as one wire (the circle fused with the tapers less the arcs' discs gave three faces and an invalid solid:
@@ -307,7 +310,7 @@ def rack_block():
       40 mm finger footprint (Y in [-20, +20]).
     - Contains ONLY 4 x M2 clearance through-holes matching G.CAR_HOLES_XY so the finger
       bolts straight through this block into the MGN7C carriage.
-    - Vertical drop wall at Y in [-12.0, -8.95] sits right beside the carriage (-8.5 mm),
+    - Vertical drop wall at Y in [-16.0, -8.95] sits right beside the carriage (-8.5 mm),
       acting as both the -Y carriage locating rail and the direct load path to the rack!
     """
     # Body: the top face's outline (22.5 x 32, rounded corners). On the rack's side (-Y) it is carried straight
@@ -452,7 +455,7 @@ def joints(opening: float = P.GRIP_DEFAULT_OPEN) -> list:
     ]
     for name, turn, _ in _placements(opening)[1]:
         # END_TOP of end block under each head, then END_FIT of air that stays (the socket's fit over the nub), then the insert's mouth on the nub's top. One joint per block: a joint names one head part
-        fixed.append(F.Joint(name=f"end_block_{name}", size=F.M2, length=10, seats=tuple(turn * st for st in _end_block_seats()), into=f"insert:{END_INSERT_L}", head_part=f"grip_end_block_{name}", grip=END_TOP + END_FIT, gap=END_FIT))
+        fixed.append(F.Joint(name=f"end_block_{name}", size=F.M2, length=10, seats=tuple(turn * st for st in _end_block_seats()), into=f"insert:{END_INSERT_L}", head_part=f"grip_end_block_{name}", grip=END_TOP + END_FIT, pull_in=END_FIT))  # the 0.1 fit over the nub is in the clamped stack and nothing else holds the block in z: the screw closes it
     return fixed + moving_joints(opening)
 
 

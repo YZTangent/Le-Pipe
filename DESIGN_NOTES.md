@@ -1445,6 +1445,40 @@ commit 60eb749.
   - Not done: whether a 2.5 mm key reaches the pinion's screws through the tooth gap under the rail; strength of
     the disc's thin walls; `renders/`, `README.md`; `parts/gripper_mech.py` (follows the clock, not checked);
     rebase of this branch and `rail-inserts` onto `main` (`f45ce5a` on 2026-12-12). Not merged.
+- 2026-12-12 / 13, rack guide blocks, curved fairing, screwed end blocks (owner; branch `gripper-clock`, on top of
+  the entry above; `docs/changes/2026-12-13-rack-guides-end-blocks-requirement-plan.md`). Supersedes "No walls
+  behind the racks" and "nothing backs them" (2026-12-05 / 06) and the snap-on covers.
+  - Owner: "top and bottom alignment blocks for the rack", 0.2 mm behind the rack; the taper from ring to arms
+    "a nice curve" in the outline seen from above; end blocks "cover the whole end of the finger", TPU, joined by
+    "a screw parallel to the rail screws" (M2x10 into an M2x5 insert), the carrier carrying the nub.
+  - `grip_carrier` (valid, one solid; 22106.93 -> 23807.24 mm3; 176 mm long, was 166):
+    guide blocks x +/-4.5, |y| 16.2 to the ring's outline, z 5.0 .. 11.6: rack to block 0.200 mm at every opening
+    tried, overlap 0; 0.54 mm of plate between a block's side and the motor screw recesses; all eight motor screws
+    free straight up; a 0.3 mm notch at each block's foot (z 5 .. 6, from the pinion's bore) keeps the pinion's
+    flange 0.5 clear. Outline one wire: four arcs R 35.625 tangent to the ring and to the arms at x = +/-45 (not
+    the owner's figure; shown to the owner as a render, answer open); 239 mm2 of plate less; 3.13 mm of plate
+    outside the recesses nearest the arms (the four on the ring's own circle keep their 1.35). Nubs x 80 .. 88,
+    as wide as the arm, top at 17.4, in place of the end stops; snap grooves gone; M2 insert bore and relief hole
+    in each nub, walls 3.55 to the sides and 2.55 to the end.
+  - `grip_end_block` (was `grip_end_cover`; TPU; x 80.0 .. 90.5, y +/-16, z 0 .. 29.8; 8102.9 mm3): socket over the
+    nub (0.1 fit), open towards the carrier and underneath; end wall 2.4; screw seat at z 20.9 with 3.4 mm of TPU
+    under the head, in a 4.4 mm access hole from the top. Jaw, finger and carriage to the block: 0.5 mm at 104 mm
+    opening, 0.000 at 105; no overlap with any gripper part over the stroke. The height stops where the finger's
+    back begins to slope (answer open with the owner). The gripper is 181 mm long (was 174.2).
+  - Joints `end_block_a` / `_b`: M2x10, `insert:5`, grip 3.5 of which the 0.1 fit is closed by the screw: 5.00 mm in
+    the insert, tip 1.60 past it in the relief hole; head ring 100 % in the block (0.7 mm wide, on TPU). BOM:
+    M2 x 10 qty 18 (was 16), inserts M2 x 5 qty 10 (was 8).
+  - Run on the code before the review's comment edits (geometry identical, carrier volume the same): `arm.py`
+    0 clashes (7 poses); all 15 checks exit 0; `rest_contact` and `j6_sweep_check` unchanged; `j2_range_check` 360
+    positions (355 blocked by another part, was 354; ears alone 2, was 3); `loads` link 6 500.0 g (491.9), moving
+    3171 g (3163), the TPU blocks weighed as PETG x 0.7 (about 7 g each; nearer 10 solid). `fastener_check` run
+    again after the joint's record changed: 377 ok, 0 failures. Exports: `grip_carrier.stl`,
+    `grip_end_block.stl` (new), `grip_end_cover.stl` deleted, `arm_home.step`, `export_arm.txt`.
+  - Reviews (regression: no issue, parts rebuilt and the stroke tried at 14 openings; sanitation; security): fixed
+    comments, the joint's record, a label in `views/gripper_rack_view.py`. Left: the nub's and the rail's insert
+    cuts are two like loops.
+  - Not done: no mutation test of the new joint; print matters (the notch, the M2 head on TPU, the block's
+    unsupported wings); `renders/`, `README.md` (their gripper pictures show the old carrier and covers).
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
@@ -1454,6 +1488,6 @@ commit 60eb749.
   elbow offset 66.5 - 32.5 plate end - 28.5 bracket end). Owner: fix on a later branch; no mated plugs in the clash list; nothing sized or load-checked.
 - Forearm: elbow bracket (66.5 mm offset) -> body -> J4 motor mount. Wrist bracket on J4's
   output carrying the J5 motor. To be designed.
-- Rack-and-pinion gripper (2026-12-06): nothing but the TPU end covers stops the jaws at full open (the crank
-  gripper had stops on the carrier), and nothing but the pads meeting stops them closed. MGN7C carriage sizes in
+- Rack-and-pinion gripper (2026-12-06; 2026-12-13): at full open the jaws meet the TPU end blocks and, at the same
+  opening, the carriages' ends meet the carrier's nubs (rigid); nothing but the pads meeting stops them closed. MGN7C carriage sizes in
   lib/mgn7c_linear_guide.py are still from memory, and the fingers now hang on its four M2 threads alone.

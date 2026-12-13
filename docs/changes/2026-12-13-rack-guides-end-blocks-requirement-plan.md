@@ -34,10 +34,10 @@ Owner, 2026-12-12:
 | # | Figure | Why |
 |---|---|---|
 | A1 | Guide block: x -4.5 .. +4.5 (0.54 mm wall to each motor screw's head recess, whose edge is at 5.04); from 0.2 mm (owner) behind the rack's back, \|y\| = 16.2, out to the ring's outline; z from the ring plate (5.0) to the rack's top (11.6). One at +y, one at -y. | The rack blocks come no nearer than x = 5.0 (closed): 0.5 mm. |
-| A2 | Fairing arc radius 35.625: tangent to the ring (R 25) and to the arm's side (y = 5) at x = 45, where the taper ends today. `(45^2 - (25^2 - 5^2)) / (2 (25 - 5))`. Owner sees the render before it is final. | Leaves about 5 mm of plate outside the recesses at (19.17, 7.94). |
+| A2 | Fairing arc radius 35.625: tangent to the ring (R 25) and to the arm's side (y = 5) at x = 45, where the taper ends today. `(45^2 - (25^2 - 5^2)) / (2 (25 - 5))`. Owner sees the render before it is final. | Leaves 3.13 mm of plate outside the recesses at (19.17, 7.94) (measured 2026-12-13; "about 5 mm" as first written was the straight taper's figure). |
 | A3 | Nub: the arm carried on past the rail's end, x 80 .. 88, y +/-5, z 0 .. 17.4 (today's stop is x 80 .. 83 at that height). Insert bore (M2, 5 long) in its top face at x = 84, relief hole of `F.M2.clear_d` below it through to the underside, as under the rail. | Walls round the 2.9 bore: 3.55 mm to the nub's sides, 2.55 to its end. |
-| A4 | End block: x 80.0 .. 90.5 (2.5 mm end wall beyond the nub and its fit), y +/-16, z 0 .. 29.8; vertical edges rounded `JAW_CORNER_R`; a socket the nub's shape plus 0.1 mm fit, open towards the carrier and underneath; pushed on along the rail. | Face at x = 80.0: the jaw meets it at the nominal 105 mm opening, as it meets the cover today. |
-| A5 | Screw seat at z = 20.9 (3.4 mm of TPU and 0.1 fit over the nub's top), head in an access hole of `F.M2.cbore_d` from the seat up through the block's top. Joint: M2x10, `insert:5`, grip 3.5, of which 0.1 is fit that stays. Expected: 5.0 in the insert, tip 1.5 past it, in the relief hole. | As the rail's joint, with 1 mm more under the head. |
+| A4 | End block: x 80.0 .. 90.5 (2.4 mm end wall beyond the nub and its fit; "2.5" as first written did not add up), y +/-16, z 0 .. 29.8; vertical edges rounded `JAW_CORNER_R`; a socket the nub's shape plus 0.1 mm fit, open towards the carrier and underneath; pushed on along the rail. | Face at x = 80.0: the jaw meets it at the nominal 105 mm opening, as it meets the cover today. |
+| A5 | Screw seat at z = 20.9 (3.4 mm of TPU and 0.1 fit over the nub's top), head in an access hole of `F.M2.cbore_d` from the seat up through the block's top. Joint: M2x10, `insert:5`, grip 3.5, of which 0.1 is fit that the screw closes (first declared as a gap that stays; review, 2026-12-13). Expected: 5.0 in the insert, tip 1.5 past it, in the relief hole. | As the rail's joint, with 1 mm more under the head. |
 | A6 | Label and STL become `grip_end_block_a/b`, `grip_end_block` (no longer a cover). `parts/gripper_mech.py` keeps its own `end_cover` (not in the arm). | Name follows the part. |
 
 ## Requirements
@@ -45,7 +45,7 @@ Owner, 2026-12-12:
 | # | Requirement |
 |---|---|
 | R1 | `carrier()`: two guide blocks (A1), fused with the ring plate; the pinion's bore and the motor screws' recesses and driver access (straight up from each recess) stay clear. Rack to guide block: 0.2 mm at every opening tested (0, 52.5, 105), overlap 0. |
-| R2 | `carrier()` outline: arcs (A2) replace the four straight tapers; the outline is tangent-continuous at both ends of each arc; every motor screw recess keeps at least 2 mm of plate outside it. |
+| R2 | `carrier()` outline: arcs (A2) replace the four straight tapers; the outline is tangent-continuous at both ends of each arc; the fairing leaves every motor screw recess at least 2 mm of plate (3.13 measured). The four recesses on the ring's own circle keep the 1.35 mm they had (ring 2 mm larger than the motor: not this change's). |
 | R3 | `carrier()`: nubs (A3) replace the end stops; snap grooves removed; an M2 insert bore and relief hole in each nub; the rail's eight insert bores unchanged. |
 | R4 | `end_block()` (A4, A5) replaces `end_cover()`; valid, one solid; no overlap with carrier, rail, carriages, rack blocks or fingers at openings 0 .. 105; jaw to end block 0.00 mm at 105 (touching, as today), air before that. |
 | R5 | Joint `end_block` declared (2 screws) and tested by `checks/fastener_check.py`: 0 failures; BOM M2 x 10 qty 18, inserts M2 x 5 qty 10. No fastener figure in the part file. |

@@ -297,17 +297,17 @@ ok   rail: tightened, tip 7.50 mm past the mouth; 8 blind bore(s), 5.5 deep, wit
 ok   end_block_a: head 3.8 x 2.0 on its seat (1 off) overlaps: none (nothing wanted)
 ok   end_block_a: ring under the head (2.4 to 3.8 mm) in grip_end_block_a: 100.0 % (at least 90)
 ok   end_block_a: shank 2.0 x 10 tightened, overlaps: none (nothing wanted; tested against parts and motors)
-ok   end_block_a: stack under the head: seat to the insert's mouth 3.50 mm; air in it 0.10 .. 0.10 mm; declared: 0.00 the screw closes + 0.10 fit that stays + 0.00 bought parts not drawn = 0.10 (the air must equal it)
+ok   end_block_a: stack under the head: seat to the insert's mouth 3.50 mm; air in it 0.10 .. 0.10 mm; declared: 0.10 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.10 (the air must equal it)
 ok   end_block_a: 1 bore(s) for a 5 mm insert (1 blind with a relief hole below): pin 2.8 wide, 5.3 long in a blind bore and 5.0 in a through bore, overlaps: none (nothing wanted); sleeve round the bore 100.00 % one part (at least 99.9)
 ok   end_block_a: as drawn, screw 10 less the grip 3.50: 5.00 mm in the 5 mm insert (the screw runs 6.50 mm past the mouth: the insert's whole length is engaged): at least 2.00 wanted; margin +3.00
-ok   end_block_a: tightened, tip 6.50 mm past the mouth; 1 blind bore(s), 5.5 deep, with a relief hole below: all 5 mm of the insert engaged, tip 1.50 mm past the insert; a pin 2.3 wide from the bore's bottom to 0.3 past the tip (1.30 long) overlaps: none (nothing wanted: the relief hole is at least 2.3 mm wide that far)
+ok   end_block_a: tightened, tip 6.60 mm past the mouth; 1 blind bore(s), 5.5 deep, with a relief hole below: all 5 mm of the insert engaged, tip 1.60 mm past the insert; a pin 2.3 wide from the bore's bottom to 0.3 past the tip (1.40 long) overlaps: none (nothing wanted: the relief hole is at least 2.3 mm wide that far)
 ok   end_block_b: head 3.8 x 2.0 on its seat (1 off) overlaps: none (nothing wanted)
 ok   end_block_b: ring under the head (2.4 to 3.8 mm) in grip_end_block_b: 100.0 % (at least 90)
 ok   end_block_b: shank 2.0 x 10 tightened, overlaps: none (nothing wanted; tested against parts and motors)
-ok   end_block_b: stack under the head: seat to the insert's mouth 3.50 mm; air in it 0.10 .. 0.10 mm; declared: 0.00 the screw closes + 0.10 fit that stays + 0.00 bought parts not drawn = 0.10 (the air must equal it)
+ok   end_block_b: stack under the head: seat to the insert's mouth 3.50 mm; air in it 0.10 .. 0.10 mm; declared: 0.10 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.10 (the air must equal it)
 ok   end_block_b: 1 bore(s) for a 5 mm insert (1 blind with a relief hole below): pin 2.8 wide, 5.3 long in a blind bore and 5.0 in a through bore, overlaps: none (nothing wanted); sleeve round the bore 100.00 % one part (at least 99.9)
 ok   end_block_b: as drawn, screw 10 less the grip 3.50: 5.00 mm in the 5 mm insert (the screw runs 6.50 mm past the mouth: the insert's whole length is engaged): at least 2.00 wanted; margin +3.00
-ok   end_block_b: tightened, tip 6.50 mm past the mouth; 1 blind bore(s), 5.5 deep, with a relief hole below: all 5 mm of the insert engaged, tip 1.50 mm past the insert; a pin 2.3 wide from the bore's bottom to 0.3 past the tip (1.30 long) overlaps: none (nothing wanted: the relief hole is at least 2.3 mm wide that far)
+ok   end_block_b: tightened, tip 6.60 mm past the mouth; 1 blind bore(s), 5.5 deep, with a relief hole below: all 5 mm of the insert engaged, tip 1.60 mm past the insert; a pin 2.3 wide from the bore's bottom to 0.3 past the tip (1.40 long) overlaps: none (nothing wanted: the relief hole is at least 2.3 mm wide that far)
 ok   pinion_rotor: countersunk head 8.0 x 2.3, flush with its seat (3 off): its cone (8.0 to 4.0 mm wide over the 2.0 mm below the seat) overlaps: none (nothing wanted)
 ok   pinion_rotor: cone the head bears on (a shell 0.1 mm thick just outside the 8.0 mm countersink, over the head's 2.0 mm) in grip_pinion: 99.4 % (at least 90)
      pinion_rotor: the stack under the head is counted from the countersink's foot, 1.95 mm below the seat: above it the head fills the countersink
@@ -476,8 +476,8 @@ ok   end_block_b: 1 of 1 declared M2 x 5 mm inserts have a 2.9 mm bore under the
      d405_camera          M3x?          2  free:camera's two rear thr      -     -      -       -      -  not tested
      carrier_stator       M3x6          8  thread:el05 stator_front     1.80  0.00   4.20    4.20   0.50  ok
      rail                 M2x10         8  insert:5                     2.50  0.00   7.50    5.00      -  ok
-     end_block_a          M2x10         1  insert:5                     3.50  0.10   6.50    5.00      -  ok
-     end_block_b          M2x10         1  insert:5                     3.50  0.10   6.50    5.00      -  ok
+     end_block_a          M2x10         1  insert:5                     3.50  0.10   6.60    5.00      -  ok
+     end_block_b          M2x10         1  insert:5                     3.50  0.10   6.60    5.00      -  ok
      pinion_rotor         M4x8 csk      3  thread:el05 rotor            5.50  0.00   2.50    2.50   0.20  ok
      finger_a             M2x10         4  thread:mgn7c carriage        7.80  0.00   2.20    2.20   0.30  ok
      finger_b             M2x10         4  thread:mgn7c carriage        7.80  0.00   2.20    2.20   0.30  ok
