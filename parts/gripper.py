@@ -8,7 +8,7 @@ Assembly order:
    three 4 mm pins in their holes. Drop an M3 hex nut into each of the three slots near its centre.
 2. grip_ring (a plain donut, as tall as the disc) -> gripper motor's rear cap: 4 x M3 up
    through the ring's wall from its underside, heads sunk.
-3. Slip the ring over the disc and drive 3 x M3 in from the side, into the nuts.
+3. Slip the ring over the disc and drive 3 x M3 in from the side (at 0, 105 and 240 deg), into the nuts.
 No heat-set inserts in the joint itself (owner: they cost wall thickness in a printed part). The
 side screws are at mid height of both parts.
 
@@ -28,17 +28,18 @@ import params as P
 import lib.robstride_el05 as E
 
 # Screw holes, cap-head recesses and insert bores take their sizes from fasteners.py (owner, 2026-12-04: M3 3.1 / 5.8, M4 4.1 / 7.2, insert bore 3.8).
-M4_UNDER_HEAD = 3.5  # plastic under the M4 heads (owner, 2026-12-07: M4x6 here, not M4x8; 5.5 before): an M4x6 then goes 2.5 mm into the rotor (tip limit 2.7; thread 2.8 in the STEP, 3.0 in the manual). As the rack gripper's pinion flange
+M4_UNDER_HEAD = 3.5  # plastic under the M4 heads (owner, 2026-12-07: M4x6 here, not M4x8; 5.5 before): an M4x6 then goes 2.5 mm into the rotor (tip limit 2.7; thread 2.8 in the STEP, 3.0 in the manual).
 # Ring's four screws into the gripper motor's rear cap: heads sunk this deep into the ring's underside (F.M3.sink, 3.2, before 2026-12-07). The ring is 7.5 tall now (was 10): 2.5 mm of it is left
 # under the heads and an M3x8 then goes 5.5 mm past the rear cap's face (thread from 2.0, limit 7.5); with 3.2 no allowed length fits (M3x12 goes 7.7). 5.0 is not the owner's figure.
 RING_REAR_SINK = 5.0
-M4_USED = (1, 3, 5)  # 3 of the rotor's 6 M4 holes (owner: 3 is enough): 90, 210, 330 deg
+M4_USED = (1, 3, 5)  # 3 of the rotor's 6 M4 holes (owner: 3 is enough): 90.4, 210.4, 330.4 deg on the rotor; turned by DISC_CLOCK they are at 75.4, 195.4, 315.4 in the disc
 NUT_W, NUT_T, NUT_HALF_H = F.M3.nut_pocket_af, 2.7, 3.3  # slot for an M3 hex nut: 5.5 across flats, 2.4 thick, 6.35 across corners
 NUT_R = 3.8  # inner face of the nut slots, from the axis. 2026-12-06: 2.0 mm further out (was 1.8, owner then: as close to the centre as they go; the three nuts would touch at 1.6), so the side screws are M3x16: grip 13.3, tip 0.3 past the nut. 3.8 is not the owner's figure
 HEAD_STEP = 0.4  # the disc's scallops are this much bigger in radius than the ring's head recesses
 PIN_R, PIN_DEPTH = E.ROTOR_DOWEL_SLIP_BORE_D / 2, 3.6  # the pins stand 3.0 mm proud
-SIDE_ANGLES = (0.0, 120.0, 240.0)  # side screws: clear of the M4 screws and the pins
-REAR_ANGLES = (45.0, 135.0, 225.0, 315.0)  # gripper motor's 4 rear-cap screws, with the motor clocked by P.GRIP_MOTOR_CLOCK
+SIDE_ANGLES = (0.0, 105.0, 240.0)  # side screws. 105 was 120 until 2026-12-12: with the motor at clock 0 a rear screw sits at 127 (owner: "we can move the side screw if needed"). Probed: 1.83 mm to that rear screw's recess in the ring. 105 is not the owner's figure
+REAR_ANGLES = tuple(a + P.GRIP_MOTOR_CLOCK for a in E.STATOR_REAR_MOUNT_ANGLES_DEG)  # gripper motor's 4 rear-cap screws, in this file's frame: 37 / 127 / 217 / 307 with the motor at clock 0 (owner, 2026-12-09; 45 / 135 / 225 / 315 written out before, the motor then at clock 8)
+DISC_CLOCK = -15.0  # deg: the disc's rotor pattern (3 x M4, 3 pins) turned against the ring, so the side holes and rim scallops miss it (probed 2026-12-12: thinnest wall 0.69 mm, an M4 recess to a scallop). With J6 at its zero the gripper therefore sits 15 deg from where the rotor's own pattern would put it; J6's zero is set to suit (owner: the disc turns on the J6 face, how it is clocked does not matter). -15 is not the owner's figure
 
 REAR_XY = [
     (E.STATOR_REAR_MOUNT_RADIUS * math.cos(math.radians(a)), E.STATOR_REAR_MOUNT_RADIUS * math.sin(math.radians(a)))
@@ -70,8 +71,8 @@ def _radial(r, r0, r1, angle, z):
 
 
 def _disc_rotor_seats():
-    """J6 rotor: 3 x M4 into 3 of its 6 holes, heads sunk in the disc's top with M4_UNDER_HEAD of disc under them."""
-    return [F.seat((*E.ROTOR_MOUNT_HOLES_XY[k], M4_UNDER_HEAD), (0, 0, 1)) for k in M4_USED]
+    """J6 rotor: 3 x M4 into 3 of its 6 holes, heads sunk in the disc's top with M4_UNDER_HEAD of disc under them. The pattern is turned by DISC_CLOCK against the ring."""
+    return [Rot(0, 0, DISC_CLOCK) * F.seat((*E.ROTOR_MOUNT_HOLES_XY[k], M4_UNDER_HEAD), (0, 0, 1)) for k in M4_USED]
 
 
 def _ring_rear_seats():
@@ -103,8 +104,8 @@ def j6_disc():
         part = part - _hole(F.M3.cbore_d / 2 + HEAD_STEP, Z_BOSS, Z_DISC + 1, st.position.X, st.position.Y)
     for st in _disc_rotor_seats():  # 3 x M4 into the rotor (tip limit 2.7; thread 2.8 / 3.0): hole to 1 mm below the disc, head recess to 1 mm above it
         part = part - st * F.clearance(F.M4, M4_UNDER_HEAD + 1) - st * F.counterbore(F.M4, sink=Z_DISC - M4_UNDER_HEAD)
-    for x, y in E.ROTOR_DOWEL_PINS_XY:  # the rotor's three fixed 4 mm pins
-        part = part - _hole(PIN_R, -1, PIN_DEPTH, x, y)
+    for x, y in E.ROTOR_DOWEL_PINS_XY:  # the rotor's three fixed 4 mm pins, turned with the M4 holes
+        part = part - Rot(0, 0, DISC_CLOCK) * _hole(PIN_R, -1, PIN_DEPTH, x, y)
     for a in SIDE_ANGLES:  # side screws: a clearance hole in from the rim to a hex nut in a slot near the centre
         part = part - _radial(F.M3.clear_d / 2, NUT_R - 0.5, R_DISC + 1, a, Z_SIDE)
         z0 = Z_SIDE - NUT_HALF_H  # the nut rests on its lower corner at the screw's height

@@ -1,47 +1,47 @@
-arm at home: 43 parts, 7 motors, 36 joints, 178 screws, 124 motor holes
-sizes: M2 hole 2.4 head 3.8 x 2.0 in a 4.4 x 2.2 counterbore; M3 hole 3.1 head 5.5 x 3.0 in a 5.8 x 3.2 counterbore; M4 hole 4.1 head 7.0 x 4.0 in a 7.2 x 4.2 counterbore; M4 button hole 4.1 head 7.6 x 2.2, no counterbore; insert bore 3.8, blind depth L + 0.5; washer M3 0.5 thick (from memory; no joint uses one)
+arm at home: 41 parts, 7 motors, 36 joints, 178 screws, 124 motor holes
+sizes: M2 hole 2.4 head 3.8 x 2.0 in a 4.4 x 2.2 counterbore; M3 hole 3.1 head 5.5 x 3.0 in a 5.8 x 3.2 counterbore; M4 hole 4.1 head 7.0 x 4.0 in a 7.2 x 4.2 counterbore; M4 countersunk hole 4.1 head 8.0 x 2.3, countersink 8.0 x 90 deg; insert bores M3 3.8, M2 2.9, blind depth L + 0.5; washer M3 0.5 thick (from memory; no joint uses one)
 threaded holes (motors and the two MGN7C carriages): 16 of 23 hole groups are drawn in the models (as tap-drill holes; probed on each hole's axis). Not drawn: el05_grip stator_rear, el05_j6 stator_rear, rs00_j1 stator_rear, rs00_j4 stator_rear, rs00_j5 stator_rear, rs10p_j2 stator_rear, rs10p_j3 stator_rear: a screw into one of those is tested against the lib's figures alone, with no geometry behind them
 -- 1. declarations
 ok   joint names unique: 36 names, 36 different
 ok   M2: counterbore depth 2.2 = head height 2.0 + 0.2
 ok   M3: counterbore depth 3.2 = head height 3.0 + 0.2
 ok   M4: counterbore depth 4.2 = head height 4.0 + 0.2
-ok   j1_stator: 6 x M3 x 6, into thread:rs00 stator_front; head in base_sleeve (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8))
-     base_to_profile: 12 x M4 length not declared, into free:T-nuts in the slots of the 20 mm profile the foot sits on (profile and nuts not drawn); 4.8 mm of foot under the head, length not in the code; head in base_sleeve (lengths allowed for M4: (6, 8, 12, 16), inserts (3, 5, 8)): declared free, NOT TESTED for fit
-ok   j1_rotor: 6 x M3 x 16, into thread:rs00 rotor; head in turret_fork (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8))
-ok   j2_rotor: 6 x M4 x 16, into thread:rs10p rotor; head in turret_fork (lengths allowed for M4: (6, 8, 12, 16), inserts (3, 5, 8))
-ok   ua_plate_j2_motor: 4 x M3 x 16, into nut; head in upper_arm_plate_j2_motor (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8))
-ok   ua_plate_j2_pivot: 4 x M3 x 16, into nut; head in upper_arm_plate_j2_pivot (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8))
-ok   ua_plate_j3_motor: 4 x M3 x 16, into nut; head in upper_arm_plate_j3_motor (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8))
-ok   ua_plate_j3_pivot: 4 x M3 x 16, into nut; head in upper_arm_plate_j3_pivot (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8))
-ok   ua_stator_j2: 6 x M4 x 6, into thread:rs10p stator_front; head in upper_arm_plate_j2_motor (lengths allowed for M4: (6, 8, 12, 16), inserts (3, 5, 8))
-ok   ua_rear_j2: 4 x M3 x 6, into thread:rs10p stator_rear; head in upper_arm_plate_j2_pivot (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8))
-ok   ua_pivot_j2: 1 x M3 x 8, into insert:5; head in upper_arm_sleeve_j2 (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8))
-ok   ua_stator_j3: 6 x M4 x 6, into thread:rs10p stator_front; head in upper_arm_plate_j3_motor (lengths allowed for M4: (6, 8, 12, 16), inserts (3, 5, 8))
-ok   ua_rear_j3: 4 x M3 x 6, into thread:rs10p stator_rear; head in upper_arm_plate_j3_pivot (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8))
-ok   ua_pivot_j3: 1 x M3 x 8, into insert:5; head in upper_arm_sleeve_j3 (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8))
-ok   ua_lid: 6 x M3 x 6, into insert:5; head in upper_arm_lid (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8))
-ok   elbow_j4_stator: 6 x M3 x 6, into thread:rs00 stator_front; head in forearm_elbow_housing (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8))
-ok   elbow_j3_rotor: 6 x M4 x 16, into thread:rs10p rotor; head in forearm_elbow_housing (lengths allowed for M4: (6, 8, 12, 16), inserts (3, 5, 8))
-ok   roll_end_rotor: 6 x M3 x 16, into thread:rs00 rotor; head in forearm_roll_end_j4 (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8))
-ok   roll_end_legs: 8 x M3 x 12, into nut; head in forearm_roll_end_j4 (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8))
-ok   fa_lid: 6 x M3 x 6, into insert:5; head in forearm_lid (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8))
-ok   j5_bracket_legs: 8 x M3 x 12, into nut; head in wrist_j5_bracket (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8))
-ok   j5_stator: 6 x M3 x 8, into thread:rs00 stator_front; head in wrist_j5_bracket (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8))
-ok   j5_rear: 4 x M3 x 8, into thread:rs00 stator_rear; head in wrist_j5_bracket (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8))
-ok   j5_rotor: 6 x M3 x 16, into thread:rs00 rotor; head in wrist_j6_carrier (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8))
-ok   j5_pivot: 1 x M3 x 8, into insert:5; head in wrist_j5_pivot_sleeve (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8))
-ok   j6_rear: 4 x M3 x 8, into thread:el05 stator_rear; head in wrist_j6_carrier (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8))
-ok   j6_disc_rotor: 3 x M4 x 6, into thread:el05 rotor; head in grip_j6_disc (lengths allowed for M4: (6, 8, 12, 16), inserts (3, 5, 8))
-ok   ring_rear: 4 x M3 x 8, into thread:el05 stator_rear; head in grip_ring (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8))
-ok   ring_side: 3 x M3 x 16, into nut; head in grip_ring (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8))
-     d405_to_pad: 4 x M3 x 10, into insert:5; head in d405_mount (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8)): an accessory, NOT COUNTED: outside the allowed lengths and the BOM's totals (owner, 2026-12-06); still tested below
-     d405_camera: 2 x M3 length not declared, into free:camera's two rear threads (depth not measured; the code says length to suit); head in d405_mount (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8)): declared free, NOT TESTED for fit; an accessory, not counted
-ok   carrier_stator: 8 x M3 x 6, into thread:el05 stator_front; head in grip_carrier (lengths allowed for M3: (6, 8, 12, 16), inserts (3, 5, 8))
-     rail: 8 x M2 length not declared, into free:thread the screw cuts in the carrier arm's 2.0 mm hole; length not in the code; head in mgn7_rail (lengths allowed for M2: (8,), inserts (3, 5, 8)): declared free, NOT TESTED for fit
-ok   pinion_rotor: 3 x M4 button x 6, into thread:el05 rotor; head in grip_pinion (lengths allowed for M4 button: (6, 8, 12, 16), inserts (3, 5, 8))
-ok   finger_a: 4 x M2 x 8, into thread:mgn7c carriage; head in grip_finger_a (lengths allowed for M2: (8,), inserts (3, 5, 8))
-ok   finger_b: 4 x M2 x 8, into thread:mgn7c carriage; head in grip_finger_b (lengths allowed for M2: (8,), inserts (3, 5, 8))
+ok   j1_stator: 6 x M3 x 6, into thread:rs00 stator_front; head in base_sleeve (lengths allowed for M3: (6, 8, 12, 16), inserts M3 (3, 5, 8), M2 (5,))
+     base_to_profile: 12 x M4 length not declared, into free:T-nuts in the slots of the 20 mm profile the foot sits on (profile and nuts not drawn); 4.8 mm of foot under the head, length not in the code; head in base_sleeve (lengths allowed for M4: (6, 8, 12, 16), inserts M3 (3, 5, 8), M2 (5,)): declared free, NOT TESTED for fit
+ok   j1_rotor: 6 x M3 x 16, into thread:rs00 rotor; head in turret_fork (lengths allowed for M3: (6, 8, 12, 16), inserts M3 (3, 5, 8), M2 (5,))
+ok   j2_rotor: 6 x M4 x 16, into thread:rs10p rotor; head in turret_fork (lengths allowed for M4: (6, 8, 12, 16), inserts M3 (3, 5, 8), M2 (5,))
+ok   ua_plate_j2_motor: 4 x M3 x 16, into nut; head in upper_arm_plate_j2_motor (lengths allowed for M3: (6, 8, 12, 16), inserts M3 (3, 5, 8), M2 (5,))
+ok   ua_plate_j2_pivot: 4 x M3 x 16, into nut; head in upper_arm_plate_j2_pivot (lengths allowed for M3: (6, 8, 12, 16), inserts M3 (3, 5, 8), M2 (5,))
+ok   ua_plate_j3_motor: 4 x M3 x 16, into nut; head in upper_arm_plate_j3_motor (lengths allowed for M3: (6, 8, 12, 16), inserts M3 (3, 5, 8), M2 (5,))
+ok   ua_plate_j3_pivot: 4 x M3 x 16, into nut; head in upper_arm_plate_j3_pivot (lengths allowed for M3: (6, 8, 12, 16), inserts M3 (3, 5, 8), M2 (5,))
+ok   ua_stator_j2: 6 x M4 x 6, into thread:rs10p stator_front; head in upper_arm_plate_j2_motor (lengths allowed for M4: (6, 8, 12, 16), inserts M3 (3, 5, 8), M2 (5,))
+ok   ua_rear_j2: 4 x M3 x 6, into thread:rs10p stator_rear; head in upper_arm_plate_j2_pivot (lengths allowed for M3: (6, 8, 12, 16), inserts M3 (3, 5, 8), M2 (5,))
+ok   ua_pivot_j2: 1 x M3 x 8, into insert:5; head in upper_arm_sleeve_j2 (lengths allowed for M3: (6, 8, 12, 16), inserts M3 (3, 5, 8), M2 (5,))
+ok   ua_stator_j3: 6 x M4 x 6, into thread:rs10p stator_front; head in upper_arm_plate_j3_motor (lengths allowed for M4: (6, 8, 12, 16), inserts M3 (3, 5, 8), M2 (5,))
+ok   ua_rear_j3: 4 x M3 x 6, into thread:rs10p stator_rear; head in upper_arm_plate_j3_pivot (lengths allowed for M3: (6, 8, 12, 16), inserts M3 (3, 5, 8), M2 (5,))
+ok   ua_pivot_j3: 1 x M3 x 8, into insert:5; head in upper_arm_sleeve_j3 (lengths allowed for M3: (6, 8, 12, 16), inserts M3 (3, 5, 8), M2 (5,))
+ok   ua_lid: 6 x M3 x 6, into insert:5; head in upper_arm_lid (lengths allowed for M3: (6, 8, 12, 16), inserts M3 (3, 5, 8), M2 (5,))
+ok   elbow_j4_stator: 6 x M3 x 6, into thread:rs00 stator_front; head in forearm_elbow_housing (lengths allowed for M3: (6, 8, 12, 16), inserts M3 (3, 5, 8), M2 (5,))
+ok   elbow_j3_rotor: 6 x M4 x 16, into thread:rs10p rotor; head in forearm_elbow_housing (lengths allowed for M4: (6, 8, 12, 16), inserts M3 (3, 5, 8), M2 (5,))
+ok   roll_end_rotor: 6 x M3 x 16, into thread:rs00 rotor; head in forearm_roll_end_j4 (lengths allowed for M3: (6, 8, 12, 16), inserts M3 (3, 5, 8), M2 (5,))
+ok   roll_end_legs: 8 x M3 x 12, into nut; head in forearm_roll_end_j4 (lengths allowed for M3: (6, 8, 12, 16), inserts M3 (3, 5, 8), M2 (5,))
+ok   fa_lid: 6 x M3 x 6, into insert:5; head in forearm_lid (lengths allowed for M3: (6, 8, 12, 16), inserts M3 (3, 5, 8), M2 (5,))
+ok   j5_bracket_legs: 8 x M3 x 12, into nut; head in wrist_j5_bracket (lengths allowed for M3: (6, 8, 12, 16), inserts M3 (3, 5, 8), M2 (5,))
+ok   j5_stator: 6 x M3 x 8, into thread:rs00 stator_front; head in wrist_j5_bracket (lengths allowed for M3: (6, 8, 12, 16), inserts M3 (3, 5, 8), M2 (5,))
+ok   j5_rear: 4 x M3 x 8, into thread:rs00 stator_rear; head in wrist_j5_bracket (lengths allowed for M3: (6, 8, 12, 16), inserts M3 (3, 5, 8), M2 (5,))
+ok   j5_rotor: 6 x M3 x 16, into thread:rs00 rotor; head in wrist_j6_carrier (lengths allowed for M3: (6, 8, 12, 16), inserts M3 (3, 5, 8), M2 (5,))
+ok   j5_pivot: 1 x M3 x 8, into insert:5; head in wrist_j5_pivot_sleeve (lengths allowed for M3: (6, 8, 12, 16), inserts M3 (3, 5, 8), M2 (5,))
+ok   j6_rear: 4 x M3 x 8, into thread:el05 stator_rear; head in wrist_j6_carrier (lengths allowed for M3: (6, 8, 12, 16), inserts M3 (3, 5, 8), M2 (5,))
+ok   j6_disc_rotor: 3 x M4 x 6, into thread:el05 rotor; head in grip_j6_disc (lengths allowed for M4: (6, 8, 12, 16), inserts M3 (3, 5, 8), M2 (5,))
+ok   ring_rear: 4 x M3 x 8, into thread:el05 stator_rear; head in grip_ring (lengths allowed for M3: (6, 8, 12, 16), inserts M3 (3, 5, 8), M2 (5,))
+ok   ring_side: 3 x M3 x 16, into nut; head in grip_ring (lengths allowed for M3: (6, 8, 12, 16), inserts M3 (3, 5, 8), M2 (5,))
+     d405_to_pad: 4 x M3 x 10, into insert:5; head in d405_mount (lengths allowed for M3: (6, 8, 12, 16), inserts M3 (3, 5, 8), M2 (5,)): an accessory, NOT COUNTED: outside the allowed lengths and the BOM's totals (owner, 2026-12-06); still tested below
+     d405_camera: 2 x M3 length not declared, into free:camera's two rear threads (depth not measured; the code says length to suit); head in d405_mount (lengths allowed for M3: (6, 8, 12, 16), inserts M3 (3, 5, 8), M2 (5,)): declared free, NOT TESTED for fit; an accessory, not counted
+ok   carrier_stator: 8 x M3 x 6, into thread:el05 stator_front; head in grip_carrier (lengths allowed for M3: (6, 8, 12, 16), inserts M3 (3, 5, 8), M2 (5,))
+ok   rail: 8 x M2 x 8, into insert:5; head in mgn7_rail (lengths allowed for M2: (8,), inserts M3 (3, 5, 8), M2 (5,))
+ok   pinion_rotor: 3 x M4 countersunk x 8, into thread:el05 rotor; head in grip_pinion (lengths allowed for M4 countersunk: (6, 8, 12, 16), inserts M3 (3, 5, 8), M2 (5,))
+ok   finger_a: 4 x M2 x 8, into thread:mgn7c carriage; head in grip_finger_a (lengths allowed for M2: (8,), inserts M3 (3, 5, 8), M2 (5,))
+ok   finger_b: 4 x M2 x 8, into thread:mgn7c carriage; head in grip_finger_b (lengths allowed for M2: (8,), inserts M3 (3, 5, 8), M2 (5,))
 -- 2 to 7. each joint
 ok   j1_stator: head 5.5 x 3.0 on its seat (6 off) overlaps: none (nothing wanted)
 ok   j1_stator: ring under the head (3.1 to 5.5 mm) in base_sleeve: 100.0 % (at least 90)
@@ -122,7 +122,6 @@ ok   ua_rear_j2: tightened, tip 3.25 mm past the hole's face: at most 4.00 allow
 ok   ua_pivot_j2: head 5.5 x 3.0 on its seat (1 off) overlaps: none (nothing wanted)
 ok   ua_pivot_j2: ring under the head (3.1 to 5.5 mm) in upper_arm_sleeve_j2: 100.0 % (at least 90)
 ok   ua_pivot_j2: shank 3.0 x 8 tightened, overlaps: none (nothing wanted; tested against parts and motors)
-ok   ua_pivot_j2: insert joints are M3 (this one: M3): the bore, the pin and the BOM line know no other size
 ok   ua_pivot_j2: stack under the head: seat to the insert's mouth 5.00 mm; air in it 0.00 .. 0.00 mm; declared: 0.00 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.00 (the air must equal it)
 ok   ua_pivot_j2: 1 bore(s) for a 5 mm insert (1 through bore): pin 3.7 wide, 5.3 long in a blind bore and 5.0 in a through bore, overlaps: none (nothing wanted); sleeve round the bore 100.00 % one part (at least 99.9)
 ok   ua_pivot_j2: as drawn, screw 8 less the grip 5.00: 3.00 mm in the 5 mm insert: at least 3.00 wanted; margin +0.00
@@ -146,7 +145,6 @@ ok   ua_rear_j3: tightened, tip 3.25 mm past the hole's face: at most 4.00 allow
 ok   ua_pivot_j3: head 5.5 x 3.0 on its seat (1 off) overlaps: none (nothing wanted)
 ok   ua_pivot_j3: ring under the head (3.1 to 5.5 mm) in upper_arm_sleeve_j3: 100.0 % (at least 90)
 ok   ua_pivot_j3: shank 3.0 x 8 tightened, overlaps: none (nothing wanted; tested against parts and motors)
-ok   ua_pivot_j3: insert joints are M3 (this one: M3): the bore, the pin and the BOM line know no other size
 ok   ua_pivot_j3: stack under the head: seat to the insert's mouth 5.00 mm; air in it 0.00 .. 0.00 mm; declared: 0.00 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.00 (the air must equal it)
 ok   ua_pivot_j3: 1 bore(s) for a 5 mm insert (1 through bore): pin 3.7 wide, 5.3 long in a blind bore and 5.0 in a through bore, overlaps: none (nothing wanted); sleeve round the bore 100.00 % one part (at least 99.9)
 ok   ua_pivot_j3: as drawn, screw 8 less the grip 5.00: 3.00 mm in the 5 mm insert: at least 3.00 wanted; margin +0.00
@@ -154,7 +152,6 @@ ok   ua_pivot_j3: as drawn, screw 8 less the grip 5.00: 3.00 mm in the 5 mm inse
 ok   ua_lid: head 5.5 x 3.0 on its seat (6 off) overlaps: none (nothing wanted)
 ok   ua_lid: ring under the head (3.1 to 5.5 mm) in upper_arm_lid: 100.0 % (at least 90)
 ok   ua_lid: shank 3.0 x 6 tightened, overlaps: none (nothing wanted; tested against parts and motors)
-ok   ua_lid: insert joints are M3 (this one: M3): the bore, the pin and the BOM line know no other size
 ok   ua_lid: stack under the head: seat to the insert's mouth 1.80 mm; air in it 0.00 .. 0.00 mm; declared: 0.00 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.00 (the air must equal it)
 ok   ua_lid: 6 bore(s) for a 5 mm insert (6 blind): pin 3.7 wide, 5.3 long in a blind bore and 5.0 in a through bore, overlaps: none (nothing wanted); sleeve round the bore 100.00 % one part (at least 99.9)
 ok   ua_lid: as drawn, screw 6 less the grip 1.80: 4.20 mm in the 5 mm insert: at least 3.00 wanted; margin +1.20
@@ -194,7 +191,6 @@ ok   roll_end_legs: as drawn, screw 12, grip 8.85 to the nut: tip +0.75 mm past 
 ok   fa_lid: head 5.5 x 3.0 on its seat (6 off) overlaps: none (nothing wanted)
 ok   fa_lid: ring under the head (3.1 to 5.5 mm) in forearm_lid: 100.0 % (at least 90)
 ok   fa_lid: shank 3.0 x 6 tightened, overlaps: none (nothing wanted; tested against parts and motors)
-ok   fa_lid: insert joints are M3 (this one: M3): the bore, the pin and the BOM line know no other size
 ok   fa_lid: stack under the head: seat to the insert's mouth 1.80 mm; air in it 0.00 .. 0.00 mm; declared: 0.00 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.00 (the air must equal it)
 ok   fa_lid: 6 bore(s) for a 5 mm insert (6 blind): pin 3.7 wide, 5.3 long in a blind bore and 5.0 in a through bore, overlaps: none (nothing wanted); sleeve round the bore 100.00 % one part (at least 99.9)
 ok   fa_lid: as drawn, screw 6 less the grip 1.80: 4.20 mm in the 5 mm insert: at least 3.00 wanted; margin +1.20
@@ -234,7 +230,6 @@ ok   j5_rotor: tightened, tip 3.20 mm past the hole's face: at most 5.00 allowed
 ok   j5_pivot: head 5.5 x 3.0 on its seat (1 off) overlaps: none (nothing wanted)
 ok   j5_pivot: ring under the head (3.1 to 5.5 mm) in wrist_j5_pivot_sleeve: 100.0 % (at least 90)
 ok   j5_pivot: shank 3.0 x 8 tightened, overlaps: none (nothing wanted; tested against parts and motors)
-ok   j5_pivot: insert joints are M3 (this one: M3): the bore, the pin and the BOM line know no other size
 ok   j5_pivot: stack under the head: seat to the insert's mouth 5.00 mm; air in it 0.00 .. 0.00 mm; declared: 0.00 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.00 (the air must equal it)
 ok   j5_pivot: 1 bore(s) for a 5 mm insert (1 through bore): pin 3.7 wide, 5.3 long in a blind bore and 5.0 in a through bore, overlaps: none (nothing wanted); sleeve round the bore 100.00 % one part (at least 99.9)
 ok   j5_pivot: as drawn, screw 8 less the grip 5.00: 3.00 mm in the 5 mm insert: at least 3.00 wanted; margin +0.00
@@ -250,13 +245,13 @@ ok   j6_rear: tightened, tip 5.20 mm past the hole's face: at most 7.50 allowed;
 ok   j6_disc_rotor: head 7.0 x 4.0 on its seat (3 off) overlaps: none (nothing wanted)
 ok   j6_disc_rotor: ring under the head (4.1 to 7.0 mm) in grip_j6_disc: 100.0 % (at least 90)
 ok   j6_disc_rotor: shank 4.0 x 6 tightened, overlaps: none (nothing wanted; tested against every part and motor but el05_j6, whose thread it enters)
-ok   j6_disc_rotor: 3 of 3 screws each on its own 'el05 rotor' hole of el05_j6, within 0.05 mm; across the axis and along the arc at the hole's radius, all screws at one turn of the rotor
+ok   j6_disc_rotor: 3 of 3 screws each on its own 'el05 rotor' hole of el05_j6, within 0.05 mm; across the axis and along the arc at the hole's radius, all screws at one turn of the rotor, the rotor's holes turned -15.00 deg from the model's
      j6_disc_rotor: thread starts 0.0 below the hole's face [at the face: tap drill from the face]; maker's limit 2.7 [2.7 (lib/robstride_el05.py ROTOR_MOUNT_MAX_SCREW_PROTRUSION)]; floor in the STEP 2.8 [3.0 (lib/robstride_el05.py ROTOR_MOUNT_DEPTH), 2.8 (spec mounting_holes depth_mm)]; limit used 2.7; datasheet depth 3.0
 ok   j6_disc_rotor: stack under the head: seat to hole face 3.50 .. 3.50 mm (0 or more wanted: a seat inside the motor fails); air in it 0.00 .. 0.00 mm; declared: 0.00 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.00 (the air must equal it)
 ok   j6_disc_rotor: as drawn, tip 2.50 mm past the hole's face, 2.50 mm in thread: at least 2.50 wanted; margin +0.00 (THREAD SHORTER THAN THE 4.0 mm NORMALLY ASKED: it is 2.80 long in the STEP (floor 2.8 - start 0.0), so the whole thread less 0.3 is wanted; maker's limit for the tip 2.7; margin to that limit +0.20; an ok here is a short engagement, not a comfortable fit)
 ok   j6_disc_rotor: tightened, tip 2.50 mm past the hole's face: at most 2.70 allowed; margin +0.20
 ok   ring_rear: head 5.5 x 3.0 on its seat (4 off) overlaps: none (nothing wanted)
-ok   ring_rear: ring under the head (3.1 to 5.5 mm) in grip_ring: 98.9 % (at least 90)
+ok   ring_rear: ring under the head (3.1 to 5.5 mm) in grip_ring: 99.0 % (at least 90)
 ok   ring_rear: shank 3.0 x 8 tightened, overlaps: none (nothing wanted; tested against every part and motor but el05_grip, whose thread it enters)
 ok   ring_rear: 4 of 4 screws each on its own 'el05 stator_rear' hole of el05_grip, within 0.05 mm; THESE HOLES ARE NOT DRAWN IN THE MOTOR MODEL: their place and depth rest on the lib's figures alone
      ring_rear: thread starts 2.0 below the hole's face [1.8 (lib/robstride_el05.py STATOR_REAR_CBORE_DEPTH), 1.7 (spec mounting_holes depth_mm (entry bore)), 2.0 (spec non_mounting_bores stator_rear_tap begins)]; maker's limit 7.5 [7.5 (lib/robstride_el05.py STATOR_REAR_MAX_SCREW_PROTRUSION)]; floor in the STEP 10.0 [11.5 (lib/robstride_el05.py STATOR_REAR_STEP_TOTAL_DEPTH), 10.0 (spec non_mounting_bores stator_rear_tap ends)]; limit used 7.5; datasheet depth 8.0; hole not drawn in the motor model
@@ -264,7 +259,7 @@ ok   ring_rear: stack under the head: seat to hole face 2.50 .. 2.50 mm (0 or mo
 ok   ring_rear: as drawn, tip 5.50 mm past the hole's face, 3.50 mm in thread: at least 3.00 wanted; margin +0.50
 ok   ring_rear: tightened, tip 5.50 mm past the hole's face: at most 7.50 allowed; margin +2.00
 ok   ring_side: head 5.5 x 3.0 on its seat (3 off) overlaps: none (nothing wanted)
-ok   ring_side: ring under the head (3.1 to 5.5 mm) in grip_ring: 94.8 % (at least 90)
+ok   ring_side: ring under the head (3.1 to 5.5 mm) in grip_ring: 100.0 % (at least 90)
 ok   ring_side: shank 3.0 x 16 tightened, overlaps: none (nothing wanted; tested against parts and motors)
 ok   ring_side: nut joints are M3 (this one: M3): the nut's size and the BOM line know no other size
 ok   ring_side: stack between head and nut: 13.30 mm; air in it 0.15 .. 0.15 mm; declared: 0.00 the screw closes + 0.15 fit that stays + 0.00 bought parts not drawn = 0.15 (the air must equal it)
@@ -274,7 +269,6 @@ ok   ring_side: as drawn, screw 16, grip 13.30 to the nut: tip +0.30 mm past the
 ok   d405_to_pad: head 5.5 x 3.0 on its seat (4 off) overlaps: none (nothing wanted)
 ok   d405_to_pad: ring under the head (3.1 to 5.5 mm) in d405_mount: 100.0 % (at least 90)
 ok   d405_to_pad: shank 3.0 x 10 tightened, overlaps: none (nothing wanted; tested against parts and motors)
-ok   d405_to_pad: insert joints are M3 (this one: M3): the bore, the pin and the BOM line know no other size
 ok   d405_to_pad: stack under the head: seat to the insert's mouth 6.00 mm; air in it 0.00 .. 0.00 mm; declared: 0.00 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.00 (the air must equal it)
 ok   d405_to_pad: 4 bore(s) for a 5 mm insert (4 blind): pin 3.7 wide, 5.3 long in a blind bore and 5.0 in a through bore, overlaps: none (nothing wanted); sleeve round the bore 100.00 % one part (at least 99.9)
 ok   d405_to_pad: as drawn, screw 10 less the grip 6.00: 4.00 mm in the 5 mm insert: at least 3.00 wanted; margin +1.00
@@ -293,16 +287,21 @@ ok   carrier_stator: as drawn, tip 4.20 mm past the hole's face, 4.20 mm in thre
 ok   carrier_stator: tightened, tip 4.20 mm past the hole's face: at most 4.70 allowed; margin +0.50
 ok   rail: head 3.8 x 2.0 on its seat (8 off) overlaps: none (nothing wanted)
 ok   rail: ring under the head (2.4 to 3.8 mm) in mgn7_rail: 100.0 % (at least 90)
-     rail: length not declared: shank not tested
-     rail: free, not tested beyond its head: thread the screw cuts in the carrier arm's 2.0 mm hole; length not in the code
-ok   pinion_rotor: head 7.6 x 2.2 on its seat (3 off) overlaps: none (nothing wanted)
-ok   pinion_rotor: ring under the head (4.1 to 7.6 mm) in grip_pinion: 91.0 % (at least 90)
-ok   pinion_rotor: shank 4.0 x 6 tightened, overlaps: none (nothing wanted; tested against every part and motor but el05_grip, whose thread it enters)
-ok   pinion_rotor: 3 of 3 screws each on its own 'el05 rotor' hole of el05_grip, within 0.05 mm; across the axis and along the arc at the hole's radius, all screws at one turn of the rotor, the rotor's holes turned +22.00 deg from the model's
+ok   rail: shank 2.0 x 8 tightened, overlaps: none (nothing wanted; tested against parts and motors)
+ok   rail: stack under the head: seat to the insert's mouth 2.50 mm; air in it 0.00 .. 0.00 mm; declared: 0.00 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.00 (the air must equal it)
+ok   rail: 8 bore(s) for a 5 mm insert (8 blind with a relief hole below): pin 2.8 wide, 5.3 long in a blind bore and 5.0 in a through bore, overlaps: none (nothing wanted); sleeve round the bore 100.00 % one part (at least 99.9)
+ok   rail: as drawn, screw 8 less the grip 2.50: 5.00 mm in the 5 mm insert (the screw runs 5.50 mm past the mouth: the insert's whole length is engaged): at least 2.00 wanted; margin +3.00
+ok   rail: tightened, tip 5.50 mm past the mouth; 8 blind bore(s), 5.5 deep, with a relief hole below: all 5 mm of the insert engaged, tip 0.50 mm past the insert; a pin 2.3 wide from the bore's bottom to 0.3 past the tip (0.30 long) overlaps: none (nothing wanted: the relief hole is at least 2.3 mm wide that far)
+ok   pinion_rotor: countersunk head 8.0 x 2.3, flush with its seat (3 off): its cone (8.0 to 4.0 mm wide over the 2.0 mm below the seat) overlaps: none (nothing wanted)
+ok   pinion_rotor: cone the head bears on (a shell 0.1 mm thick just outside the 8.0 mm countersink, over the head's 2.0 mm) in grip_pinion: 99.4 % (at least 90)
+     pinion_rotor: the stack under the head is counted from the countersink's foot, 1.95 mm below the seat: above it the head fills the countersink
+ok   pinion_rotor: shank 4.0 x 8 tightened, overlaps: none (nothing wanted; tested against every part and motor but el05_grip, whose thread it enters)
+ok   pinion_rotor: 3 of 3 screws each on its own 'el05 rotor' hole of el05_grip, within 0.05 mm; across the axis and along the arc at the hole's radius, all screws at one turn of the rotor, the rotor's holes turned -15.44 deg from the model's
      pinion_rotor: thread starts 0.0 below the hole's face [at the face: tap drill from the face]; maker's limit 2.7 [2.7 (lib/robstride_el05.py ROTOR_MOUNT_MAX_SCREW_PROTRUSION)]; floor in the STEP 2.8 [3.0 (lib/robstride_el05.py ROTOR_MOUNT_DEPTH), 2.8 (spec mounting_holes depth_mm)]; limit used 2.7; datasheet depth 3.0
-ok   pinion_rotor: stack under the head: seat to hole face 3.50 .. 3.50 mm (0 or more wanted: a seat inside the motor fails); air in it 0.00 .. 0.00 mm; declared: 0.00 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.00 (the air must equal it)
+ok   pinion_rotor: stack under the head: seat to hole face 5.50 .. 5.50 mm (0 or more wanted: a seat inside the motor fails); air in it 0.00 .. 0.00 mm; declared: 0.00 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.00 (the air must equal it)
 ok   pinion_rotor: as drawn, tip 2.50 mm past the hole's face, 2.50 mm in thread: at least 2.50 wanted; margin +0.00 (THREAD SHORTER THAN THE 4.0 mm NORMALLY ASKED: it is 2.80 long in the STEP (floor 2.8 - start 0.0), so the whole thread less 0.3 is wanted; maker's limit for the tip 2.7; margin to that limit +0.20; an ok here is a short engagement, not a comfortable fit)
 ok   pinion_rotor: tightened, tip 2.50 mm past the hole's face: at most 2.70 allowed; margin +0.20
+ok   pinion_rotor: with the smallest head the tables allow (7.64 mm across) the screw sits 0.18 mm deeper in its 8.0 mm countersink: tip 2.68 mm past the hole's face: at most 2.70 allowed; margin +0.02
 ok   finger_a: head 3.8 x 2.0 on its seat (4 off) overlaps: none (nothing wanted)
 ok   finger_a: ring under the head (2.4 to 3.8 mm) in grip_finger_a: 100.0 % (at least 90)
 ok   finger_a: shank 2.0 x 8 tightened, overlaps: none (nothing wanted; tested against every part and motor but mgn7c_carriage_a, whose thread it enters)
@@ -320,14 +319,16 @@ ok   finger_b: stack under the head: seat to hole face 5.80 .. 5.80 mm (0 or mor
 ok   finger_b: as drawn, tip 2.20 mm past the hole's face, 2.20 mm in thread: at least 2.00 wanted; margin +0.20
 ok   finger_b: tightened, tip 2.20 mm past the hole's face: at most 2.50 allowed; margin +0.30
 -- gripper's moving screws again, jaws open
-ok   pinion_rotor (open): head 7.6 x 2.2 on its seat (3 off) overlaps: none (nothing wanted)
-ok   pinion_rotor (open): ring under the head (4.1 to 7.6 mm) in grip_pinion: 91.0 % (at least 90)
-ok   pinion_rotor (open): shank 4.0 x 6 tightened, overlaps: none (nothing wanted; tested against every part and motor but el05_grip, whose thread it enters)
-ok   pinion_rotor (open): 3 of 3 screws each on its own 'el05 rotor' hole of el05_grip, within 0.05 mm; across the axis and along the arc at the hole's radius, all screws at one turn of the rotor, the rotor's holes turned +19.78 deg from the model's
+ok   pinion_rotor (open): countersunk head 8.0 x 2.3, flush with its seat (3 off): its cone (8.0 to 4.0 mm wide over the 2.0 mm below the seat) overlaps: none (nothing wanted)
+ok   pinion_rotor (open): cone the head bears on (a shell 0.1 mm thick just outside the 8.0 mm countersink, over the head's 2.0 mm) in grip_pinion: 99.4 % (at least 90)
+     pinion_rotor (open): the stack under the head is counted from the countersink's foot, 1.95 mm below the seat: above it the head fills the countersink
+ok   pinion_rotor (open): shank 4.0 x 8 tightened, overlaps: none (nothing wanted; tested against every part and motor but el05_grip, whose thread it enters)
+ok   pinion_rotor (open): 3 of 3 screws each on its own 'el05 rotor' hole of el05_grip, within 0.05 mm; across the axis and along the arc at the hole's radius, all screws at one turn of the rotor, the rotor's holes turned -17.66 deg from the model's
      pinion_rotor (open): thread starts 0.0 below the hole's face [at the face: tap drill from the face]; maker's limit 2.7 [2.7 (lib/robstride_el05.py ROTOR_MOUNT_MAX_SCREW_PROTRUSION)]; floor in the STEP 2.8 [3.0 (lib/robstride_el05.py ROTOR_MOUNT_DEPTH), 2.8 (spec mounting_holes depth_mm)]; limit used 2.7; datasheet depth 3.0
-ok   pinion_rotor (open): stack under the head: seat to hole face 3.50 .. 3.50 mm (0 or more wanted: a seat inside the motor fails); air in it 0.00 .. 0.00 mm; declared: 0.00 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.00 (the air must equal it)
+ok   pinion_rotor (open): stack under the head: seat to hole face 5.50 .. 5.50 mm (0 or more wanted: a seat inside the motor fails); air in it 0.00 .. 0.00 mm; declared: 0.00 the screw closes + 0.00 fit that stays + 0.00 bought parts not drawn = 0.00 (the air must equal it)
 ok   pinion_rotor (open): as drawn, tip 2.50 mm past the hole's face, 2.50 mm in thread: at least 2.50 wanted; margin +0.00 (THREAD SHORTER THAN THE 4.0 mm NORMALLY ASKED: it is 2.80 long in the STEP (floor 2.8 - start 0.0), so the whole thread less 0.3 is wanted; maker's limit for the tip 2.7; margin to that limit +0.20; an ok here is a short engagement, not a comfortable fit)
 ok   pinion_rotor (open): tightened, tip 2.50 mm past the hole's face: at most 2.70 allowed; margin +0.20
+ok   pinion_rotor (open): with the smallest head the tables allow (7.64 mm across) the screw sits 0.18 mm deeper in its 8.0 mm countersink: tip 2.68 mm past the hole's face: at most 2.70 allowed; margin +0.02
 ok   finger_a (open): head 3.8 x 2.0 on its seat (4 off) overlaps: none (nothing wanted)
 ok   finger_a (open): ring under the head (2.4 to 3.8 mm) in grip_finger_a: 100.0 % (at least 90)
 ok   finger_a (open): shank 2.0 x 8 tightened, overlaps: none (nothing wanted; tested against every part and motor but mgn7c_carriage_a, whose thread it enters)
@@ -349,7 +350,7 @@ ok   pads: 12 bore(s) for a 5 mm insert (12 blind): pin 3.7 wide, 5.3 long in a 
 -- 8. no fastener sizes in the part files
 ok   the gate's own test: 30 sample lines (18 that must be caught, 12 that must pass); wrongly judged: none
 ok   parts/*.py: lines that define a size name (one of SCREW, HEAD, INSERT, NUT, CLEAR in it and ending _R, _D, _AF, _W, _H, _T, _BORE, _DIA; or M<n>_R / _D) or pass a table size to Cylinder, Circle, RegularPolygon, _cyl, _cyl_x/y/z, _hole or _radial as a bare first argument, '<size> / 2' or radius=: none (a lint for these forms, not a proof: see fasteners.py)
-     sizes looked for as bare numbers: [1.0, 1.2, 1.55, 1.7, 1.9, 2.0, 2.025, 2.05, 2.2, 2.25, 2.3, 2.4, 2.75, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.5, 3.6, 3.8, 4.1, 4.4, 5.5, 5.7, 5.8, 6.4, 7.0, 7.2, 7.6]
+     sizes looked for as bare numbers: [1.0, 1.2, 1.45, 1.55, 1.7, 1.9, 2.0, 2.025, 2.05, 2.2, 2.25, 2.3, 2.4, 2.75, 2.85, 2.9, 2.95, 3.0, 3.1, 3.2, 3.5, 3.6, 3.8, 4.0, 4.1, 4.4, 5.5, 5.7, 5.8, 6.4, 7.0, 7.2, 8.0]
 allowed names (stay in their part files):
      parts/gripper_mech.py FINGER_HEAD_R = 3.0: room round a head on the finger; also a fillet radius, it shapes the finger
      parts/gripper_mech.py NUT_H = 2.6: depth of the crank's nut pockets, 2.6: not the table's pocket depth, the crank is 5 mm thick
@@ -367,7 +368,7 @@ not from the table (stay in their part files):
      gripper.RING_REAR_SINK = 5.0: depth, not F.M3.sink
      gripper_mech.CARRIAGE_HEAD_SINK = 2.5: depth, not F.M2.sink (crank-slider gripper, not in the arm)
      gripper_rack.FINGER_M2_SEAT = 2.8: finger under the M2 heads, on the pocket's floor
-     gripper_rack.Z_FLANGE = 3.5: pinion's flange under the M4 button heads
+     gripper_rack.Z_FLANGE = 5.5: pinion's flange; the countersunk M4 heads are flush with its top
      gripper.M4_UNDER_HEAD = 3.5: disc under the J6 rotor screws' heads
      gripper_mech.M4_UNDER_HEAD = 5.5: crank under the rotor screws' heads (crank-slider gripper, not in the arm)
      gripper_mech.PIN_LIP_R = 2.4: lip on the crank under each rod bearing (crank-slider gripper, not in the arm)
@@ -405,18 +406,20 @@ ok   ring_side: 3 of 3 screws have a hole of their size (3.1 mm) on their axis i
 ok   d405_to_pad: 4 of 4 screws have a hole of their size (3.1 mm) on their axis in a drawn part
      d405_camera: 0 of 2 screws have a 3.1 mm hole on their axis (free: its holes are not the table's size)
 ok   carrier_stator: 8 of 8 screws have a hole of their size (3.1 mm) on their axis in a drawn part
-ok   rail: 8 of 8 screws have a hole of their size (2.4 or 2.0 mm) on their axis in a drawn part
+ok   rail: 8 of 8 screws have a hole of their size (2.4 mm) on their axis in a drawn part
 ok   pinion_rotor: 3 of 3 screws have a hole of their size (4.1 mm) on their axis in a drawn part
-ok   finger_a: 4 of 4 screws have a hole of their size (2.4 or 2.0 mm) on their axis in a drawn part
-ok   finger_b: 4 of 4 screws have a hole of their size (2.4 or 2.0 mm) on their axis in a drawn part
-ok   printed parts: 3.8 mm bores that lie on no declared insert's axis: none
-ok   ua_pivot_j2: 1 of 1 declared 5 mm inserts have a 3.8 mm bore under their mouth
-ok   ua_pivot_j3: 1 of 1 declared 5 mm inserts have a 3.8 mm bore under their mouth
-ok   ua_lid: 6 of 6 declared 5 mm inserts have a 3.8 mm bore under their mouth
-ok   fa_lid: 6 of 6 declared 5 mm inserts have a 3.8 mm bore under their mouth
-ok   j5_pivot: 1 of 1 declared 5 mm inserts have a 3.8 mm bore under their mouth
-ok   d405_to_pad: 4 of 4 declared 5 mm inserts have a 3.8 mm bore under their mouth
-ok   pads without a screw: 8 of 8 declared 5 mm inserts have a 3.8 mm bore under their mouth
+ok   finger_a: 4 of 4 screws have a hole of their size (2.4 mm) on their axis in a drawn part
+ok   finger_b: 4 of 4 screws have a hole of their size (2.4 mm) on their axis in a drawn part
+ok   printed parts: 3.8 mm bores (M3 inserts) that lie on no declared insert's axis: none
+ok   printed parts: 2.9 mm bores (M2 inserts) that lie on no declared insert's axis: none
+ok   ua_pivot_j2: 1 of 1 declared M3 x 5 mm inserts have a 3.8 mm bore under their mouth
+ok   ua_pivot_j3: 1 of 1 declared M3 x 5 mm inserts have a 3.8 mm bore under their mouth
+ok   ua_lid: 6 of 6 declared M3 x 5 mm inserts have a 3.8 mm bore under their mouth
+ok   fa_lid: 6 of 6 declared M3 x 5 mm inserts have a 3.8 mm bore under their mouth
+ok   j5_pivot: 1 of 1 declared M3 x 5 mm inserts have a 3.8 mm bore under their mouth
+ok   d405_to_pad: 4 of 4 declared M3 x 5 mm inserts have a 3.8 mm bore under their mouth
+ok   pads without a screw: 8 of 8 declared M3 x 5 mm inserts have a 3.8 mm bore under their mouth
+ok   rail: 8 of 8 declared M2 x 5 mm inserts have a 2.9 mm bore under their mouth
 -- joints (mm; air: in the stack under the head; tip: past the hole's face / insert's mouth / nut's near face, tightened; engaged: in thread, insert or nut; room: to the limit, the bore's bottom less 0.3, or past the nut)
      name                 screw       qty  into                         grip   air    tip engaged   room  result
      j1_stator            M3x6          6  thread:rs00 stator_front     1.80  0.00   4.20    4.20   0.80  ok
@@ -451,8 +454,8 @@ ok   pads without a screw: 8 of 8 declared 5 mm inserts have a 3.8 mm bore under
      d405_to_pad          M3x10         4  insert:5                     6.00  0.00   4.00    4.00   1.20  ok
      d405_camera          M3x?          2  free:camera's two rear thr      -     -      -       -      -  not tested
      carrier_stator       M3x6          8  thread:el05 stator_front     1.80  0.00   4.20    4.20   0.50  ok
-     rail                 M2x?          8  free:thread the screw cuts      -     -      -       -      -  not tested
-     pinion_rotor         M4x6 button   3  thread:el05 rotor            3.50  0.00   2.50    2.50   0.20  ok
+     rail                 M2x8          8  insert:5                     2.50  0.00   5.50    5.00      -  ok
+     pinion_rotor         M4x8 csk      3  thread:el05 rotor            5.50  0.00   2.50    2.50   0.20  ok
      finger_a             M2x8          4  thread:mgn7c carriage        5.80  0.00   2.20    2.20   0.30  ok
      finger_b             M2x8          4  thread:mgn7c carriage        5.80  0.00   2.20    2.20   0.30  ok
      pinion_rotor (open)                                                ok
@@ -460,26 +463,27 @@ ok   pads without a screw: 8 of 8 declared 5 mm inserts have a 3.8 mm bore under
      finger_b (open)                                                    ok
 -- BOM (exports/bom_fasteners.txt)
 screws
-  M2 x 8   cap head   qty 8    finger_a (4), finger_b (4)
+  M2 x 8   cap head   qty 16   rail (8), finger_a (4), finger_b (4)
   M3 x 6   cap head   qty 40   j1_stator (6), ua_rear_j2 (4), ua_rear_j3 (4), ua_lid (6), elbow_j4_stator (6), fa_lid (6), carrier_stator (8)
   M3 x 8   cap head   qty 21   ua_pivot_j2 (1), ua_pivot_j3 (1), j5_stator (6), j5_rear (4), j5_pivot (1), j6_rear (4), ring_rear (4)
   M3 x 12  cap head   qty 16   roll_end_legs (8), j5_bracket_legs (8)
   M3 x 16  cap head   qty 37   j1_rotor (6), ua_plate_j2_motor (4), ua_plate_j2_pivot (4), ua_plate_j3_motor (4), ua_plate_j3_pivot (4), roll_end_rotor (6), j5_rotor (6), ring_side (3)
   M4 x 6   cap head   qty 15   ua_stator_j2 (6), ua_stator_j3 (6), j6_disc_rotor (3)
   M4 x 16  cap head   qty 12   j2_rotor (6), elbow_j3_rotor (6)
-  M4 x 6   button head   qty 3    pinion_rotor (3)
-lengths in use: M2: 8; M3: 6, 8, 12, 16; M4: 6, 16
+  M4 x 8   countersunk head   qty 3    pinion_rotor (3)
+lengths in use: M2: 8; M3: 6, 8, 12, 16; M4: 6, 8, 16
 inserts
+  (M3: 4.0 mm outside, bore 3.8; M2: 3.0 mm outside, bore 2.9)
+  M2 x 5   qty 8    rail (8)
   M3 x 5   qty 27   ua_pivot_j2 (1), ua_pivot_j3 (1), ua_lid (6), fa_lid (6), j5_pivot (1), accessory pads (12): d405_to_pad uses 4, 8 unused
 nuts
   M3 hex     qty 35   ua_plate_j2_motor (4), ua_plate_j2_pivot (4), ua_plate_j3_motor (4), ua_plate_j3_pivot (4), roll_end_legs (8), j5_bracket_legs (8), ring_side (3)
 not checked (length not declared; only the head is tested)
   M4, length not declared   qty 12   base_to_profile: T-nuts in the slots of the 20 mm profile the foot sits on (profile and nuts not drawn); 4.8 mm of foot under the head, length not in the code
-  M2, length not declared   qty 8    rail: thread the screw cuts in the carrier arm's 2.0 mm hole; length not in the code
 accessories, not counted (owner, 2026-12-06: outside the totals above and the allowed lengths)
   M3 x 10   qty 4    d405_to_pad: into insert:5
   M3, length not declared   qty 2    d405_camera: into free:camera's two rear threads (depth not measured; the code says length to suit)
-ok   BOM cross-check, screws: holes of the screw's size found on declared axes, by size and length: {('M2', 8): 8, ('M3', 6): 40, ('M3', 8): 21, ('M3', 12): 16, ('M3', 16): 37, ('M4', 6): 15, ('M4', 16): 12, ('M4 button', 6): 3}; BOM: {('M2', 8): 8, ('M3', 6): 40, ('M3', 8): 21, ('M3', 12): 16, ('M3', 16): 37, ('M4', 6): 15, ('M4', 16): 12, ('M4 button', 6): 3}
-ok   BOM cross-check, inserts: 3.8 mm bores found under declared mouths, by insert length: {5: 27}; BOM: {5: 27}
+ok   BOM cross-check, screws: holes of the screw's size found on declared axes, by size and length: {('M2', 8): 16, ('M3', 6): 40, ('M3', 8): 21, ('M3', 12): 16, ('M3', 16): 37, ('M4', 6): 15, ('M4', 16): 12, ('M4 countersunk', 8): 3}; BOM: {('M2', 8): 16, ('M3', 6): 40, ('M3', 8): 21, ('M3', 12): 16, ('M3', 16): 37, ('M4', 6): 15, ('M4', 16): 12, ('M4 countersunk', 8): 3}
+ok   BOM cross-check, inserts: bores found under declared mouths, by size and insert length: {('M2', 5): 8, ('M3', 5): 27}; BOM: {('M2', 5): 8, ('M3', 5): 27}
      nuts have no feature of their own to count in every joint (ring_side's three sit in slots, not pockets): their BOM line is the sum over 'nut' joints, each tested by rule 6
 FAILURES: 0

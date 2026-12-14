@@ -12,7 +12,7 @@ from lib.robstride_el05 import robstride_el05
 
 EXPLODE = float(os.environ.get("EXPLODE", "0"))
 UP = Rot(0, 90, 0)  # tool axis +Z -> X, the -X pad -> up
-m6 = UP * robstride_el05()  # J6: rotor face at z = 0
+m6 = UP * Rot(0, 0, gripper.DISC_CLOCK) * robstride_el05()  # J6: rotor face at z = 0; turned by the disc's clock so its pins and holes sit under the disc's (the model does not turn its rotor)
 m6.label, m6.color = "el05_j6", Color("SlateGray")
 parts = [m6]
 lift = {"grip_j6_disc": 1.0, "grip_ring": 2.0, "d405_mount": 2.0, "d405_camera_stand_in": 2.0}

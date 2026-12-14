@@ -34,7 +34,7 @@ All bought parts required to build **Le-Pipe**, derived from `arm.py`, `params.p
 
 | Size | Qty | Where used |
 |---|---:|---|
-| M2 × 8 | 8 | `finger_a` (4), `finger_b` (4) |
+| M2 × 8 | 16 | `rail` (8) — MGN7 rail onto `grip_carrier`, into M2 heat-set inserts; `finger_a` (4), `finger_b` (4) |
 | M3 × 6 | 40 | `j1_stator` (6), `ua_rear_j2` (4), `ua_rear_j3` (4), `ua_lid` (6), `elbow_j4_stator` (6), `fa_lid` (6), `carrier_stator` (8) |
 | M3 × 8 | 21 | `ua_pivot_j2` (1), `ua_pivot_j3` (1), `j5_stator` (6), `j5_rear` (4), `j5_pivot` (1), `j6_rear` (4), `ring_rear` (4) |
 | M3 × 12 | 16 | `roll_end_legs` (8), `j5_bracket_legs` (8) |
@@ -42,11 +42,11 @@ All bought parts required to build **Le-Pipe**, derived from `arm.py`, `params.p
 | M4 × 6 | 15 | `ua_stator_j2` (6), `ua_stator_j3` (6), `j6_disc_rotor` (3) |
 | M4 × 16 | 12 | `j2_rotor` (6), `elbow_j3_rotor` (6) |
 
-### Button-Head Screws (ISO 7380)
+### Countersunk Socket Screws (DIN 7991 / ISO 10642)
 
 | Size | Qty | Where used |
 |---|---:|---|
-| M4 × 6 button head | 3 | `pinion_rotor` (3) — low head (≤ 2.2 mm) required to clear rack/pinion underside |
+| M4 × 8 countersunk | 3 | `pinion_rotor` (3) — flush in the pinion's 5.5 mm flange; 2.5 mm into the EL05 rotor (limit 2.7) |
 
 ### Unchecked / Length-to-Suit Screws
 
@@ -54,7 +54,6 @@ Lengths are not declared in code (only head clearance is checked in `fastener_ch
 
 | Size | Qty | Notes |
 |---|---:|---|
-| M2 SHCS (length to suit, e.g. M2 × 8) | 8 | `rail` — MGN7 rail onto `grip_carrier` arms (2.5 mm rail under head + 12.4 mm arm, self-tapped into 2.0 mm printed pilot holes) |
 | M4 SHCS (length to suit, e.g. M4 × 8 or M4 × 10) | 12 | `base_to_profile` — `base_sleeve` foot (4.8 mm under head) into M4 T-nuts in 20-series profile |
 
 ### Heat-Set Inserts & Nuts
@@ -62,6 +61,7 @@ Lengths are not declared in code (only head clearance is checked in `fastener_ch
 | Item | Spec | Qty | Where used |
 |---|---|---:|---|
 | M3 × 5 heat-set brass insert | 4.0 mm OD × 5 mm long (pressed into 3.8 mm bore) | 27 | `ua_pivot_j2` (1), `ua_pivot_j3` (1), `ua_lid` (6), `fa_lid` (6), `j5_pivot` (1), wrist accessory pads (12: 4 used by D405 mount, 8 spare; 15 min without pads) |
+| M2 × 5 heat-set brass insert | 3.0 mm OD × 5 mm long (pressed into 2.9 mm bore) | 8 | `rail` (8), in the `grip_carrier` arms |
 | M3 hex nut | DIN 934 (5.5 mm AF × 2.4 mm thick) | 35 | `ua_plate_j2_motor` (4), `ua_plate_j2_pivot` (4), `ua_plate_j3_motor` (4), `ua_plate_j3_pivot` (4), `roll_end_legs` (8), `j5_bracket_legs` (8), `ring_side` (3) |
 | M4 T-nut | 20-series aluminium extrusion slot | 12 | `base_to_profile` |
 
@@ -74,7 +74,7 @@ Lengths are not declared in code (only head clearance is checked in `fastener_ch
 | 80 × 20 aluminium extrusion | 20-series profile (4 slots at 20 mm pitch along Y); length to suit rig/bench | 1 | Bolts to `base_sleeve` foot (`80 × 160 mm`) |
 | 2 mm rubber sheet / grip pad | Cut to 24.4 × 12 mm (or print `grip_pad.stl` in TPU) | 2 | Flush fingertip pads |
 | PETG filament | — | — | Structural printed parts |
-| TPU filament (optional) | — | — | `grip_end_cover.stl` (×2) rail bumpers, optional `grip_pad.stl` (×2) |
+| TPU filament (optional) | — | — | optional `grip_pad.stl` (×2) |
 
 ---
 

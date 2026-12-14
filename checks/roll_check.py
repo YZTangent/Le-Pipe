@@ -8,7 +8,7 @@ import params as P
 from lib.robstride_el05 import robstride_el05
 
 m = robstride_el05()
-plate = gripper.j6_disc()
+plate = Rot(0, 0, -gripper.DISC_CLOCK) * gripper.j6_disc()  # the motor model's rotor is at its own zero; the disc's rotor pattern is clocked against the ring by DISC_CLOCK, so the disc is turned back onto the rotor
 out = []
 for q in (0, P.POSES["rolled"]["q6"]):
     r = m & (Rot(0, 0, q) * plate)

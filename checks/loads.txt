@@ -7,89 +7,89 @@ Masses (g)
   link 3:   492.3   forearm_elbow_housing 151, forearm_j3_spacer 5, axk3552_j4 26, rs00_j4 310
   link 4:   565.6   forearm_roll_spacer 6, forearm_roll_end_j4 42, forearm_body 113, forearm_lid 16, wrist_j5_bracket 78, rs00_j5 310
   link 5:   294.0   wrist_j6_carrier 45, wrist_j5_spacer 6, wrist_j5_pivot_sleeve 0, el05_j6 242
-  link 6:   490.6   grip_j6_disc 5, grip_ring 18, d405_mount 19, d405_camera_stand_in 60, grip_carrier 20, grip_pinion 3, mgn7_rail 35, mgn7c_carriage_a 10, grip_rack_block_a 7, grip_finger_a 23, grip_pad_a 0, grip_end_cover_a 4, mgn7c_carriage_b 10, grip_rack_block_b 7, grip_finger_b 23, grip_pad_b 0, grip_end_cover_b 4, el05_grip 242
-  moving (link 1 and beyond): 3163
+  link 6:   500.7   grip_j6_disc 5, grip_ring 18, d405_mount 19, d405_camera_stand_in 60, grip_carrier 38, grip_pinion 4, mgn7_rail 35, mgn7c_carriage_a 10, grip_rack_block_a 7, grip_finger_a 22, grip_pad_a 0, mgn7c_carriage_b 10, grip_rack_block_b 7, grip_finger_b 22, grip_pad_b 0, el05_grip 242
+  moving (link 1 and beyond): 3173
 
 pose home: holding torque about each joint axis, N.m, payload 0 / 0.5 / 1 kg
   J1:    0.00 /    0.00 /    0.00
-  J2:    3.45 /    5.65 /    7.85
-  J3:    3.45 /    5.65 /    7.85
+  J2:    3.49 /    5.69 /    7.89
+  J3:    3.49 /    5.69 /    7.89
   J4:    0.00 /    0.00 /    0.00
-  J5:    0.76 /    1.88 /    3.00
+  J5:    0.78 /    1.90 /    3.02
   J6:    0.00 /    0.00 /    0.00
-  J4 face, bending moment:  3.09 /  5.16 /  7.23
-  thrust bearing, push on one side = pull on the rotor (bending / 22.5 mm), N:   137 /   229 /   321
+  J4 face, bending moment:  3.12 /  5.19 /  7.27
+  thrust bearing, push on one side = pull on the rotor (bending / 22.5 mm), N:   139 /   231 /   323
 
 pose reach: holding torque about each joint axis, N.m, payload 0 / 0.5 / 1 kg
   J1:    0.00 /    0.00 /    0.00
-  J2:    8.71 /   11.99 /   15.27
-  J3:    3.45 /    5.65 /    7.85
+  J2:    8.77 /   12.05 /   15.33
+  J3:    3.49 /    5.69 /    7.89
   J4:    0.00 /    0.00 /    0.00
-  J5:    0.76 /    1.88 /    3.00
+  J5:    0.78 /    1.90 /    3.02
   J6:    0.00 /    0.00 /    0.00
-  J4 face, bending moment:  3.09 /  5.16 /  7.23
-  thrust bearing, push on one side = pull on the rotor (bending / 22.5 mm), N:   137 /   229 /   321
+  J4 face, bending moment:  3.12 /  5.19 /  7.27
+  thrust bearing, push on one side = pull on the rotor (bending / 22.5 mm), N:   139 /   231 /   323
 
 pose work: holding torque about each joint axis, N.m, payload 0 / 0.5 / 1 kg
   J1:    0.00 /    0.00 /    0.00
-  J2:    5.97 /    8.20 /   10.42
-  J3:    3.34 /    5.03 /    6.72
+  J2:    6.02 /    8.24 /   10.47
+  J3:    3.38 /    5.06 /    6.75
   J4:    0.00 /    0.00 /    0.00
-  J5:    0.42 /    0.98 /    1.54
+  J5:    0.43 /    0.99 /    1.55
   J6:    0.00 /    0.00 /    0.00
-  J4 face, bending moment:  2.61 /  4.06 /  5.52
-  thrust bearing, push on one side = pull on the rotor (bending / 22.5 mm), N:   116 /   180 /   245
+  J4 face, bending moment:  2.63 /  4.09 /  5.54
+  thrust bearing, push on one side = pull on the rotor (bending / 22.5 mm), N:   117 /   182 /   246
 
 pose wrist_up: holding torque about each joint axis, N.m, payload 0 / 0.5 / 1 kg
   J1:    0.00 /    0.00 /    0.00
-  J2:    2.64 /    3.72 /    4.80
-  J3:    2.64 /    3.72 /    4.80
+  J2:    2.66 /    3.74 /    4.82
+  J3:    2.66 /    3.74 /    4.82
   J4:    0.00 /    0.00 /    0.00
   J5:   -0.05 /   -0.05 /   -0.05
   J6:    0.00 /    0.00 /    0.00
-  J4 face, bending moment:  2.28 /  3.23 /  4.18
-  thrust bearing, push on one side = pull on the rotor (bending / 22.5 mm), N:   101 /   144 /   186
+  J4 face, bending moment:  2.30 /  3.25 /  4.20
+  thrust bearing, push on one side = pull on the rotor (bending / 22.5 mm), N:   102 /   144 /   187
 
 pose wrist_down: holding torque about each joint axis, N.m, payload 0 / 0.5 / 1 kg
   J1:    0.00 /    0.00 /    0.00
-  J2:    2.73 /    3.81 /    4.89
-  J3:    2.73 /    3.81 /    4.89
+  J2:    2.76 /    3.84 /    4.91
+  J3:    2.76 /    3.84 /    4.92
   J4:    0.00 /    0.00 /    0.00
   J5:    0.05 /    0.05 /    0.05
   J6:    0.00 /    0.00 /    0.00
-  J4 face, bending moment:  2.37 /  3.32 /  4.27
-  thrust bearing, push on one side = pull on the rotor (bending / 22.5 mm), N:   105 /   148 /   190
+  J4 face, bending moment:  2.39 /  3.34 /  4.29
+  thrust bearing, push on one side = pull on the rotor (bending / 22.5 mm), N:   106 /   149 /   191
 
 pose rolled: holding torque about each joint axis, N.m, payload 0 / 0.5 / 1 kg
   J1:    0.00 /    0.00 /    0.00
-  J2:    3.07 /    4.71 /    6.35
-  J3:    3.07 /    4.71 /    6.35
-  J4:   -0.66 /   -1.63 /   -2.60
+  J2:    3.10 /    4.74 /    6.38
+  J3:    3.10 /    4.74 /    6.38
+  J4:   -0.67 /   -1.64 /   -2.61
   J5:    0.00 /    0.00 /    0.00
   J6:   -0.00 /   -0.00 /   -0.00
-  J4 face, bending moment:  2.71 /  4.22 /  5.73
-  thrust bearing, push on one side = pull on the rotor (bending / 22.5 mm), N:   120 /   187 /   255
+  J4 face, bending moment:  2.73 /  4.24 /  5.76
+  thrust bearing, push on one side = pull on the rotor (bending / 22.5 mm), N:   121 /   189 /   256
 
 pose rest: holding torque about each joint axis, N.m, payload 0 / 0.5 / 1 kg
   J1:    0.00 /    0.00 /    0.00
-  J2:   -1.81 /   -0.69 /    0.43
-  J3:    3.45 /    5.65 /    7.85
+  J2:   -1.79 /   -0.67 /    0.45
+  J3:    3.49 /    5.69 /    7.89
   J4:    0.00 /    0.00 /    0.00
-  J5:    0.76 /    1.88 /    3.00
+  J5:    0.78 /    1.90 /    3.02
   J6:    0.00 /    0.00 /    0.00
-  J4 face, bending moment:  3.09 /  5.16 /  7.23
-  thrust bearing, push on one side = pull on the rotor (bending / 22.5 mm), N:   137 /   229 /   321
+  J4 face, bending moment:  3.12 /  5.19 /  7.27
+  thrust bearing, push on one side = pull on the rotor (bending / 22.5 mm), N:   139 /   231 /   323
 
 Worst pose per joint, no payload, against the motor's rated / peak torque
   J1:   0.00 N.m in ''   rated 5, peak 14     0.0 % of rated
-  J2:   8.71 N.m in 'reach'   rated 14, peak 42    62.2 % of rated
-  J3:   3.45 N.m in 'home'   rated 14, peak 42    24.7 % of rated
-  J4:   0.66 N.m in 'rolled'   rated 5, peak 14    13.2 % of rated
-  J5:   0.76 N.m in 'home'   rated 5, peak 14    15.3 % of rated
+  J2:   8.77 N.m in 'reach'   rated 14, peak 42    62.6 % of rated
+  J3:   3.49 N.m in 'home'   rated 14, peak 42    24.9 % of rated
+  J4:   0.67 N.m in 'rolled'   rated 5, peak 14    13.5 % of rated
+  J5:   0.78 N.m in 'home'   rated 5, peak 14    15.6 % of rated
   J6:   0.00 N.m in 'rolled'   rated 1.8, peak 6     0.0 % of rated
-  J4 face bending, no payload: 3.09 N.m in 'reach'
+  J4 face bending, no payload: 3.12 N.m in 'home'
 
 Payload at the fingertips that brings a joint to its rated torque
-  J2 in 'reach': 8.71 N.m unloaded + 6.56 N.m per kg -> 0.81 kg
-  J3 in 'home': 3.45 N.m unloaded + 4.40 N.m per kg -> 2.40 kg
-  J5 in 'home': 0.76 N.m unloaded + 2.24 N.m per kg -> 1.89 kg
+  J2 in 'reach': 8.77 N.m unloaded + 6.56 N.m per kg -> 0.80 kg
+  J3 in 'home': 3.49 N.m unloaded + 4.40 N.m per kg -> 2.39 kg
+  J5 in 'home': 0.78 N.m unloaded + 2.24 N.m per kg -> 1.88 kg

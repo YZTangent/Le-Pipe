@@ -1357,6 +1357,166 @@ commit 60eb749.
     longer describes end cuts; `assembly_check`'s total reads `FAILURES (outer skin probe only; the overlap rows above
     are not judged)`. Rerun on these files: `assembly_check` 0 failures, `body_check` 0 failures. `arm.py` and the
     other thirteen checks were not rerun after these edits.
+- 2026-12-08 / 09, gripper rail on M2 heat-set inserts (owner: the rail's screws "need to be using heat sets"; branch
+  `rail-inserts`, begun on `main` `4da116b`, rebased onto `main` `4bd6150`; requirement and plan in `docs/changes/`).
+  - Owner's figures: insert M2, 3.0 mm outside, 5 mm long ("if it fits the current rail carrier, else 3mm long": it
+    fits), bore 2.9 mm (2.8 was proposed, by the M3 rule of outside less 0.2); screw M2x10, kept as the only M2
+    length, with a relief hole below the insert for its tip. Not the owner's: the bore is `INSERT_EXTRA` 0.5 deeper
+    than the insert and has the 0.5 mm lead-in, both the M3 inserts' figures; the inserts go in from the rail seat.
+  - `grip_carrier`: under each of the rail's 8 screws (x = +/-30, 45, 60, 75) the 2.0 mm pilot hole is now a
+    2.9 x 5.5 mm insert bore from the rail seat (z = 12.4) over a 2.4 mm (`F.M2.clear_d`) relief hole through to the
+    underside. Outside unchanged; valid, one solid; volume 22167.032 -> 21928.172 mm3 (-238.86). Walls from the
+    constants, not measured on the part by a check: 3.55 mm to the arm's sides, about 3.6 mm to the snap grooves and
+    to the end stops (3.05 / 3.1 at the lead-in's mouth). The rail (2.4 mm holes) covers the inserts (3.0).
+  - `fasteners.py`: inserts per screw size (`INSERT_SIZES` = M3, M2; `insert_od`, `insert_bore_d`,
+    `insert_lengths`; `insert_bore(size=)`, M3 by default, so every M3 bore is cut as before). `M2_PILOT_D` stays
+    for `parts/gripper_mech.py` (not in the arm, still on pilots); no joint of the arm can claim a 2.0 mm hole now.
+  - Joint `rail`: M2x10 into `insert:5`, grip 2.5 (rail 4.8 less its 2.3 counterbore); it was `free:`, untested.
+    `checks/fastener_check.py` (355 ok, 0 failures; 353 on `main`): head and shank overlap nothing; air in the stack
+    0.00; 8 bores "blind with a relief hole below", pin 2.8 x 5.3 overlaps nothing, sleeve round the bore 100.00 %
+    one part; 5.00 mm in the insert (all of it; 2.00 wanted), tip 7.50 past the mouth = 2.50 past the insert = 2.00
+    past the bore's bottom; a 2.3 mm pin from the bore's bottom to 0.3 past the tip overlaps nothing.
+  - The check, new: insert widths from the joint's size; a third kind of bore, 'relieved' (blind, with a narrower
+    hole below: the tip may pass the bottom, the relief hole is tried with a pin); engagement is counted up to the
+    insert's length; rule 9 looks for stray bores of each insert size; BOM inserts by size. The M3 inserts' lines
+    read as before but for the size's name (the three through bores are still 'through').
+  - Short of the requirement's R4 ("a hole of at least the size's clearance"): the relief hole is shown to be at
+    least 2.3 mm wide (clearance less `PIN_SLACK` 0.1, as the bore's own pin), not 2.4. It is cut with
+    `F.clearance(F.M2, ...)`. Rule 9's "8 of 8 screws have a hole of their size" is met by the bought rail's own
+    2.4 mm holes and says nothing about the carrier (as before this change).
+  - BOM: M2 x 10 qty 16 (rail 8, fingers 8; was 8), inserts M2 x 5 qty 8 (new), M3 x 5 qty 27 (unchanged); `rail`
+    gone from "not checked".
+  - On the rebased tree (`4bd6150` + this branch): `arm.py` 0 clashes (7 poses); all 15 `checks/*.py` exit 0.
+    Changed records besides the fastener files: `loads.txt` (`grip_carrier` 20 -> 19 g, link 6 490.6 -> 490.3 g,
+    moving mass still 3162 g, torques in the last digit) and `j2_range_check.txt` (overlap volumes in positions
+    already blocked; one position names `grip_rack_block_a` instead of `grip_carrier`; no count changed).
+    `export_arm.py`: `grip_carrier.stl`, `arm_home.step`, `export_arm.txt` written again; no other STL changed.
+  - Reviews (regression, sanitation, security) on the three source files; fixed from them: the hint on a failing
+    relieved bore, the relief line's wording, one list of insert sizes, stale comments. Left: a through bore that
+    another part closes right behind it, but for a narrower hole, would be judged 'relieved' (none in the arm).
+  - Not done: `renders/`, `README.md`; the wrist's STLs (untouched); M2 insert pull-out strength, torque; the M2
+    bore's depth allowance and lead-in were not asked of the owner. Not merged into `main`.
+- 2026-12-09 / 12, carrier screws levelled, a side screw moved, pinion on countersunk M4x8 (owner; branch
+  `gripper-clock`, stacked on `rail-inserts` `7eb414e`; requirement and plan in `docs/changes/`).
+  - Owner: turn things "so that the 8 screws are aligned (top 2 screws are parallel to the floor basically)", to
+    leave room between the pairs for a side stopper for the racks (not in this change); the motor turns, not the
+    rail; "we can move the side screw if needed"; the J6 disc keeps its M4x6 cap heads and "is so freely
+    editable, since its rotating on the J6 face"; pinion: teeth "all the way to the plate", screws DIN 7991
+    countersunk M4x8 on a 5.5 mm flange; flange radius 16.0 (option A of three shown).
+  - `params.GRIP_MOTOR_CLOCK` 8 -> 0. `grip_carrier`: its eight stator screws at 22.5 + 45k deg from the rail
+    (were 30.5 + 45k). Their head recesses no longer notch the rail arms (267 mm3 before): they pass 0.04 mm
+    beside the arms' side faces, a 5.5 mm head 0.19 mm from an arm. Volume 21928.17 -> 22106.93 mm3 (88.7 mm3 of
+    that not traced).
+  - `grip_ring`: rear screws derived from the motor's angles, at 37 / 127 / 217 / 307 (were written out as 45 +
+    90k); side screws 0 / 105 / 240 (105 was 120, which met the rear screw at 127). Measured on the built part:
+    the 105 screw's cutters to the nearest rear screw's 1.83 mm, the 240 one's 2.17, the 0 one's 6.85.
+  - `grip_j6_disc`: scallops follow the rear screws; its rotor pattern (3 x M4, 3 pins) is turned
+    `DISC_CLOCK` = -15 deg against the ring, not the owner's figure: SO WITH J6 AT ITS ZERO THE GRIPPER SITS 15 DEG
+    FROM WHERE IT DID; J6's zero is to be set to suit. Walls measured: scallop to M4 recess 0.69 mm (the thinnest
+    this change makes), side hole to M4 recess 0.77 (as before), nut slot to pin hole 1.33, nut slot to nut slot
+    2.56, M4 recess to the rim 0.90 (as before), pin hole to M4 recess 0.47 over 0.1 mm of height (as before).
+    Other clocks and freeing all three side screws were probed: none better than 0.78.
+  - `grip_pinion`: flange 0 .. 5.5 (was 3.5), radius 16.0 (was the rotor's 15.0; 0.50 mm inside the carrier's
+    bore at every angle tried; past R 15 it is over the motor's recessed gap); teeth from the flange up (z 5.5 ..
+    11.6; no stem, no overhang; the racks still start at 6.0, 0.5 over the flange); hole pattern turned 14.56 deg
+    against the teeth so a tooth gap is centred on each screw; pin pockets blind, 3.6 deep (through holes would
+    cut the teeth); 3 x M4x8 countersunk, flush. Volume 3313.64 -> 4905.45 mm3. The head's edge lies on the
+    flange's rim at the top face.
+  - Countersink 8.0 mm, the head's width (DIN 7991 M4: 8.0 across, 7.64 least, 2.3 tall, 90 deg; supplier tables
+    by web search, not the standard). First cut at 8.4: both reviews found that an 8.0 head sat 0.2 mm deep in it
+    and its tip reached the rotor's 2.7 mm limit. Now: countersink to teeth 0.21 mm; tip 2.50 mm into the rotor
+    (limit 2.7, floor in the STEP 2.8); with the smallest head 0.18 deeper, 2.68: MARGIN 0.02 mm. A cone printed
+    oversize sinks the head further; nothing here allows for that.
+  - `fasteners.py`: `M4_CSK`, `countersink()`, cone head; `M4_BUTTON` gone. `checks/fastener_check.py`: a
+    countersunk head tested as a cone, the plastic round it (99.4 % in the pinion; 85.5 % with the 15.0 flange and
+    8.4 countersink, which failed), the stack counted from the countersink's foot, the smallest head's tip.
+    357 ok, 0 failures; lines changed only for `pinion_rotor`, `j6_disc_rotor` (turned -15.00), `ring_rear`,
+    `ring_side`, the sizes and the BOM (3 x M4 x 8 countersunk for 3 x M4 x 6 button; M4 lengths 6, 8, 16).
+  - Run on the final code: `arm.py` 0 clashes (7 poses); all 15 `checks/*.py` exit 0; `roll_check` "q6=0: no
+    overlap" with the disc turned back by its clock; `joint_check.txt` and `d405_check.txt` unchanged;
+    `views/gripper_rack_view.py` 0 overlaps over the stroke (pinion to carrier 0.50, to rail 0.80). Changed
+    records: `skeleton_check.txt` (pinion 32 x 32), `loads.txt` (link 6 490.3 -> 491.9 g, moving 3163 g),
+    `j2_range_check.txt` (overlap volumes in blocked positions; two positions name another part). Exports written
+    again: `grip_carrier`, `grip_ring`, `grip_j6_disc`, `grip_pinion` STLs, `arm_home.step`, `export_arm.txt`.
+  - Three views now turn the motor model by the disc's / pinion's clock (its pins stood in solid plastic).
+  - Left from the reviews: the countersink is keyed to M4 alone; rule 8 now looks for bare 4.0 and 8.0 in part
+    files (round numbers); a countersunk seat less than the countersink's depth above the hole's face is not
+    caught (none exists). The fixes after the reviews were not reviewed again.
+  - Not done: whether a 2.5 mm key reaches the pinion's screws through the tooth gap under the rail; strength of
+    the disc's thin walls; `renders/`, `README.md`; `parts/gripper_mech.py` (follows the clock, not checked);
+    rebase of this branch and `rail-inserts` onto `main` (`f45ce5a` on 2026-12-12). Not merged.
+- 2026-12-12 / 13, rack guide blocks, curved fairing, screwed end blocks (owner; branch `gripper-clock`, on top of
+  the entry above; `docs/changes/2026-12-13-rack-guides-end-blocks-requirement-plan.md`). Supersedes "No walls
+  behind the racks" and "nothing backs them" (2026-12-05 / 06) and the snap-on covers.
+  - Owner: "top and bottom alignment blocks for the rack", 0.2 mm behind the rack; the taper from ring to arms
+    "a nice curve" in the outline seen from above; end blocks "cover the whole end of the finger", TPU, joined by
+    "a screw parallel to the rail screws" (M2x10 into an M2x5 insert), the carrier carrying the nub.
+  - `grip_carrier` (valid, one solid; 22106.93 -> 23807.24 mm3; 176 mm long, was 166):
+    guide blocks x +/-4.5, |y| 16.2 to the ring's outline, z 5.0 .. 11.6: rack to block 0.200 mm at every opening
+    tried, overlap 0; 0.54 mm of plate between a block's side and the motor screw recesses; all eight motor screws
+    free straight up; a 0.3 mm notch at each block's foot (z 5 .. 6, from the pinion's bore) keeps the pinion's
+    flange 0.5 clear. Outline one wire: four arcs R 35.625 tangent to the ring and to the arms at x = +/-45 (not
+    the owner's figure; shown to the owner as a render, answer open); 239 mm2 of plate less; 3.13 mm of plate
+    outside the recesses nearest the arms (the four on the ring's own circle keep their 1.35). Nubs x 80 .. 88,
+    as wide as the arm, top at 17.4, in place of the end stops; snap grooves gone; M2 insert bore and relief hole
+    in each nub, walls 3.55 to the sides and 2.55 to the end.
+  - `grip_end_block` (was `grip_end_cover`; TPU; x 80.0 .. 90.5, y +/-16, z 0 .. 29.8; 8102.9 mm3): socket over the
+    nub (0.1 fit), open towards the carrier and underneath; end wall 2.4; screw seat at z 20.9 with 3.4 mm of TPU
+    under the head, in a 4.4 mm access hole from the top. Jaw, finger and carriage to the block: 0.5 mm at 104 mm
+    opening, 0.000 at 105; no overlap with any gripper part over the stroke. The height stops where the finger's
+    back begins to slope (answer open with the owner). The gripper is 181 mm long (was 174.2).
+  - Joints `end_block_a` / `_b`: M2x10, `insert:5`, grip 3.5 of which the 0.1 fit is closed by the screw: 5.00 mm in
+    the insert, tip 1.60 past it in the relief hole; head ring 100 % in the block (0.7 mm wide, on TPU). BOM:
+    M2 x 10 qty 18 (was 16), inserts M2 x 5 qty 10 (was 8).
+  - Run on the code before the review's comment edits (geometry identical, carrier volume the same): `arm.py`
+    0 clashes (7 poses); all 15 checks exit 0; `rest_contact` and `j6_sweep_check` unchanged; `j2_range_check` 360
+    positions (355 blocked by another part, was 354; ears alone 2, was 3); `loads` link 6 500.0 g (491.9), moving
+    3171 g (3163), the TPU blocks weighed as PETG x 0.7 (about 7 g each; nearer 10 solid). `fastener_check` run
+    again after the joint's record changed: 377 ok, 0 failures. Exports: `grip_carrier.stl`,
+    `grip_end_block.stl` (new), `grip_end_cover.stl` deleted, `arm_home.step`, `export_arm.txt`.
+  - Reviews (regression: no issue, parts rebuilt and the stroke tried at 14 openings; sanitation; security): fixed
+    comments, the joint's record, a label in `views/gripper_rack_view.py`. Left: the nub's and the rail's insert
+    cuts are two like loops.
+  - Same day, end block redrawn (owner: "The same design principles for the old stopper applies here still.
+    You forgor them."). The old cover's, from its entry above and its code: "outside edges rounded 3 mm, the
+    faces towards the mechanism square; the jaw block lands flat on it" (owner's words), and, read off its shape
+    and not confirmed by the owner, TPU round the arm's end underneath too (3.5) and 4.0 beyond the end. Now:
+    x 80.0 .. 92.1, y +/-16, z -3.6 .. 29.8; every edge rounded 3.0 but the four of the face at x = 80; socket
+    open towards the carrier only; 10999.6 mm3 (8102.9). The first block had its four vertical edges rounded
+    3.5, the jaw's side included, was open underneath and had a 2.4 mm end wall. Gripper 184.2 mm long.
+    On this block: no overlap at openings 0 / 52.5 / 104 / 105, jaw to block 0.5 at 104 and 0.000 at 105;
+    `views/gripper_rack_view.py` 0 overlaps; `arm.py` 0 clashes (7 poses); all 15 checks exit 0;
+    `fastener_check.txt`, `rest_contact.txt`, `j6_sweep_check.txt` unchanged; `loads` link 6 505.1 g, moving
+    3177 g; `j2_range_check` overlap volumes only. `grip_end_block.stl`, `arm_home.step` exported again. Not
+    reviewed again. The figures for the first block earlier in this entry (10.5 long, 2.4 end wall, open
+    underneath, 181 mm, 500.0 g, 3171 g) are superseded by these.
+  - Guide blocks' far face (owner: "align their far edge to the curve of the circle"): it is the ring's own
+    R 25 cylinder since they were drawn (measured on the part); over 9 mm it bulges 0.41 mm. Whether the owner
+    meant another edge is open.
+  - Not done: no mutation test of the new joint; print matters (the notch, the M2 head on TPU, the block's
+    unsupported wings); `renders/`, `README.md` (their gripper pictures show the old carrier and covers).
+- 2026-12-13, end cups part of the carrier; branch rebased and merged (owner: the end caps, "take reference from
+  .../rebot_gripper_rail_cap.stl except for the screw orientation"; "do not take up more space on the side than
+  necessary"; then "lets just make the cap part of the carrier block"; of a flat end wall drawn first: "extend
+  AROUND the ends not just a flat face"; of the cups: "wonderful"). Supersedes the TPU end blocks, nubs and
+  `end_block_a/_b` joints of the entry above.
+  - `grip_carrier`: at each end a cup round the jaw where it stands at full opening: floor 5.0 (the ring plate's
+    thickness), end wall 5.0 (x 80 .. 85), cheeks 2.0 thick at 0.5 mm from the jaw's sides (37 mm wide; jaw 32),
+    22.5 long (the jaw's length), to z 29.8; open on top and towards the mechanism; upright corners rounded round
+    the jaw's, rims square. Sizes not the owner's. 170 x 50 x 29.8 mm, valid, one solid. No overlap with any
+    gripper part at ten openings 0 .. 105; jaw, finger and carriage 0.5 mm from the end wall at 104, 0.000 at 105;
+    finger to cheek 0.5. No cap, no screw: `grip_end_block.stl` deleted. The rail goes in from above, carriages on.
+  - Rebased onto `main` `ddde2d0` (backup `backup/gripper-clock-pre-rebase`). `main` had made the fingers' screws
+    M2x8 and M2 one length of 8, so the rail's screws are M2x8 too (owner, 2026-12-08: M2 stays one length; M2x10
+    then): 5.00 mm in the insert, tip 0.50 past it, at the bore's bottom. Source conflicts settled by hand
+    (`fasteners.py`, `parts/gripper_rack.py`, `export/export_arm.py`); both sides' entries kept in this file.
+  - On the rebased tree: `arm.py` 0 clashes; all 15 checks exit 0 (the last six run again after a server restart
+    stopped the run; same code); `fastener_check` 357 ok, 0 failures; `views/gripper_rack_view.py` 0 overlaps;
+    `j6_sweep_check` clear; `loads` link 6 500.7 g, moving 3173 g. BOM: M2 x 8 qty 16 (rail 8, fingers 8), M2 x 5
+    inserts 8, M4 x 8 countersunk 3. `export_arm.py` run: `grip_carrier.stl`, `arm_home.step` (48 solids),
+    `export_arm.txt`. `BOM.md` brought up to date (rail, pinion screws, M2 inserts, no TPU covers).
+  - Not done: the cups were not reviewed (the owner passed the shape from a render); `export_wrist.py` not run;
+    `renders/` and `README.md` pictures show the old gripper; the stop at full opening is rigid plastic.
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
@@ -1366,6 +1526,6 @@ commit 60eb749.
   elbow offset 66.5 - 32.5 plate end - 28.5 bracket end). Owner: fix on a later branch; no mated plugs in the clash list; nothing sized or load-checked.
 - Forearm: elbow bracket (66.5 mm offset) -> body -> J4 motor mount. Wrist bracket on J4's
   output carrying the J5 motor. To be designed.
-- Rack-and-pinion gripper (2026-12-06): nothing but the TPU end covers stops the jaws at full open (the crank
-  gripper had stops on the carrier), and nothing but the pads meeting stops them closed. MGN7C carriage sizes in
+- Rack-and-pinion gripper (2026-12-06; 2026-12-13): at full open the jaws and the carriages' ends meet the end walls
+  of the carrier's end cups (rigid, no TPU); nothing but the pads meeting stops them closed. MGN7C carriage sizes in
   lib/mgn7c_linear_guide.py are still from memory, and the fingers now hang on its four M2 threads alone.
