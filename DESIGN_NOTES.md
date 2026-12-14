@@ -1495,6 +1495,28 @@ commit 60eb749.
     meant another edge is open.
   - Not done: no mutation test of the new joint; print matters (the notch, the M2 head on TPU, the block's
     unsupported wings); `renders/`, `README.md` (their gripper pictures show the old carrier and covers).
+- 2026-12-13, end cups part of the carrier; branch rebased and merged (owner: the end caps, "take reference from
+  .../rebot_gripper_rail_cap.stl except for the screw orientation"; "do not take up more space on the side than
+  necessary"; then "lets just make the cap part of the carrier block"; of a flat end wall drawn first: "extend
+  AROUND the ends not just a flat face"; of the cups: "wonderful"). Supersedes the TPU end blocks, nubs and
+  `end_block_a/_b` joints of the entry above.
+  - `grip_carrier`: at each end a cup round the jaw where it stands at full opening: floor 5.0 (the ring plate's
+    thickness), end wall 5.0 (x 80 .. 85), cheeks 2.0 thick at 0.5 mm from the jaw's sides (37 mm wide; jaw 32),
+    22.5 long (the jaw's length), to z 29.8; open on top and towards the mechanism; upright corners rounded round
+    the jaw's, rims square. Sizes not the owner's. 170 x 50 x 29.8 mm, valid, one solid. No overlap with any
+    gripper part at ten openings 0 .. 105; jaw, finger and carriage 0.5 mm from the end wall at 104, 0.000 at 105;
+    finger to cheek 0.5. No cap, no screw: `grip_end_block.stl` deleted. The rail goes in from above, carriages on.
+  - Rebased onto `main` `ddde2d0` (backup `backup/gripper-clock-pre-rebase`). `main` had made the fingers' screws
+    M2x8 and M2 one length of 8, so the rail's screws are M2x8 too (owner, 2026-12-08: M2 stays one length; M2x10
+    then): 5.00 mm in the insert, tip 0.50 past it, at the bore's bottom. Source conflicts settled by hand
+    (`fasteners.py`, `parts/gripper_rack.py`, `export/export_arm.py`); both sides' entries kept in this file.
+  - On the rebased tree: `arm.py` 0 clashes; all 15 checks exit 0 (the last six run again after a server restart
+    stopped the run; same code); `fastener_check` 357 ok, 0 failures; `views/gripper_rack_view.py` 0 overlaps;
+    `j6_sweep_check` clear; `loads` link 6 500.7 g, moving 3173 g. BOM: M2 x 8 qty 16 (rail 8, fingers 8), M2 x 5
+    inserts 8, M4 x 8 countersunk 3. `export_arm.py` run: `grip_carrier.stl`, `arm_home.step` (48 solids),
+    `export_arm.txt`. `BOM.md` brought up to date (rail, pinion screws, M2 inserts, no TPU covers).
+  - Not done: the cups were not reviewed (the owner passed the shape from a render); `export_wrist.py` not run;
+    `renders/` and `README.md` pictures show the old gripper; the stop at full opening is rigid plastic.
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
@@ -1504,6 +1526,6 @@ commit 60eb749.
   elbow offset 66.5 - 32.5 plate end - 28.5 bracket end). Owner: fix on a later branch; no mated plugs in the clash list; nothing sized or load-checked.
 - Forearm: elbow bracket (66.5 mm offset) -> body -> J4 motor mount. Wrist bracket on J4's
   output carrying the J5 motor. To be designed.
-- Rack-and-pinion gripper (2026-12-06; 2026-12-13): at full open the jaws meet the TPU end blocks and, at the same
-  opening, the carriages' ends meet the carrier's nubs (rigid); nothing but the pads meeting stops them closed. MGN7C carriage sizes in
+- Rack-and-pinion gripper (2026-12-06; 2026-12-13): at full open the jaws and the carriages' ends meet the end walls
+  of the carrier's end cups (rigid, no TPU); nothing but the pads meeting stops them closed. MGN7C carriage sizes in
   lib/mgn7c_linear_guide.py are still from memory, and the fingers now hang on its four M2 threads alone.
