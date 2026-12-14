@@ -4,7 +4,7 @@ A 3D-printed 6-axis robot arm with RobStride actuators, a spherical wrist and a 
 
 ![Le-Pipe in its home pose](renders/arm_home_iso_front.png)
 
-**Status:** design in progress. This is CAD only so far; fits and strength are untested.
+**Status:** design in progress. This is CAD and a simulation model only so far; fits and strength are untested.
 
 ## Specs
 
@@ -45,6 +45,14 @@ A 3D-printed 6-axis robot arm with RobStride actuators, a spherical wrist and a 
 |---|---|
 | ![Gripper mechanism with the jaws open](renders/grip_rack_open_iso.png) | ![Gripper pulled apart: carrier, pinion, rail and carriages, rack blocks, fingers](renders/grip_rack_exploded_iso.png) |
 
+## Simulation
+
+| The arm in MuJoCo | Collision pieces |
+|---|---|
+| ![The arm in MuJoCo, working pose](sim/renders/sim_work.png) | ![Collision pieces of the arm, home pose](sim/renders/collision_home.png) |
+
+`sim/` has a URDF and a MuJoCo model of the arm, generated from the CAD, a script that picks up a cube and sets it down on a mark ([video](sim/renders/pick_place.mp4)), one that runs every joint through its range and then moves all six together ([video](sim/renders/showcase.mp4)), and one of just the arm demonstrating all 6 TCP DOFs about a neutral pose ([video](sim/renders/tcp_6dof.mp4)). Joint value 0 is the folded pose; ranges: J1 +/-210, J2 0..180, J3 0..270, J4, J5, J6 +/-90 degrees. Details and how to run it: [sim/README.md](sim/README.md).
+
 ## Design highlights
 
 - **Folds flat.** The forearm is offset 66.5 mm from the elbow axis, in the plane of motion, so it lies flat on the upper arm when folded.
@@ -67,6 +75,7 @@ The arm is written in Python with [build123d](https://github.com/gumyr/build123d
 - `views/` holds the scripts behind the renders: single parts, exploded views, whole-arm poses.
 - `export/` writes the whole arm as a STEP file into `exports/step/` and one STL per printed part into `exports/stl/`; `exports/export_arm.txt` lists the parts and how many of each to print.
 - `lib/` models the bought parts: motors, bearings, linear rails.
+- `sim/` holds the simulation model: a URDF and a MuJoCo MJCF written from the CAD by `sim/build_model.py`, the checks of that model against the CAD, and a pick-and-place in MuJoCo. See [sim/README.md](sim/README.md).
 - [`BOM.md`](BOM.md) lists all non-3D-printed parts to buy (actuators, bearings, linear rail, fasteners, inserts, nuts, base mount, optional D405 camera).
 - Run every script from the project's top folder.
 - `DESIGN_NOTES.md` records each design decision in order.

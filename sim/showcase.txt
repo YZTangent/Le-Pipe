@@ -1,0 +1,41 @@
+showcase: 24 parts; joint values in deg, J1 .. J6
+    1.53 s  J3 elbow: unfolds from rest (0 -> 90 deg)            joints now    -0.0    -0.0    90.0    -0.0    -0.0     0.0
+    3.07 s  J2 shoulder: 0 -> 90 deg (home)                      joints now    -0.0    90.0    90.0     0.0     0.0    -0.0
+    4.60 s  J2 -> 180 and J3 -> 180 deg: full reach              joints now     0.0   180.0   180.0    -0.0    -0.0     0.0
+    6.14 s  J2 back to 90, J3 on to 270 deg                      joints now     0.0    90.0   270.0    -0.0    -0.0     0.0
+    9.20 s  J3 elbow: 270 -> 90 deg                              joints now     0.0    90.0    90.0     0.0     0.0    -0.0
+   12.78 s  J1 base: +210, -210 deg                              joints now   210.0    90.0    90.0     0.0     0.0     0.0
+   19.94 s  J1 base: +210, -210 deg                              joints now  -210.0    90.0    90.0    -0.0     0.0    -0.0
+   23.52 s  J1 base: +210, -210 deg                              joints now     0.0    90.0    90.0    -0.0     0.0    -0.0
+   25.06 s  J5 wrist pitch: +90, -90 deg                         joints now     0.0    90.0    90.0     0.0    90.0    -0.0
+   28.13 s  J5 wrist pitch: +90, -90 deg                         joints now     0.0    90.0    90.0    -0.0   -90.0     0.0
+   30.43 s  J5 wrist pitch: +90, -90 deg                         joints now     0.0    90.0    90.0    -0.0    45.0    -0.0
+   31.96 s  J4 forearm roll: +90, -90 deg                        joints now     0.0    90.0    90.0    89.8    45.0     0.0
+   35.03 s  J4 forearm roll: +90, -90 deg                        joints now     0.0    90.0    90.0   -89.8    45.0    -0.0
+   36.56 s  J4 forearm roll: +90, -90 deg                        joints now     0.0    90.0    90.0     0.0    45.0     0.0
+   38.10 s  J6 tool roll: +90, -90 deg, jaws open                joints now    -0.0    90.0    90.0     0.0    45.0    90.0
+   41.17 s  J6 tool roll: +90, -90 deg, jaws open                joints now     0.0    90.0    90.0    -0.0    45.0   -90.0
+   42.70 s  J6 tool roll: +90, -90 deg, jaws open                joints now    -0.0    90.0    90.0     0.0    45.0     0.0
+   43.70 s  all six: to the pivot point                          joints now    -0.0    62.5    34.6     0.0    42.2     0.0
+   53.70 s  all six: fingertips fixed, tool leans round a cone   joints now    -0.0    62.5    34.6     0.0    42.2    -0.0
+   54.93 s  to the circle                                        joints now    -0.0   120.2   107.0     0.0    76.8     0.0
+   64.93 s  tool straight down, round a level circle             joints now     0.0   120.2   107.0     0.0    76.8     0.0
+   66.24 s  back home                                            joints now     0.0    90.0    90.0     0.0    -0.0     0.0
+   67.77 s  home -> rest                                         joints now    -0.0    -0.0    -0.0     0.0    -0.0    -0.0
+   68.77 s  rest                                                 joints now    -0.0     0.0     0.0     0.0     0.0     0.0
+video: sim/renders/showcase.mp4 (2064 frames)
+  ok    J1: went -210.00 ..  210.00 deg of its -210 .. 210
+  ok    J2: went   -0.00 ..  180.00 deg of its 0 .. 180
+  ok    J3: went   -0.00 ..  270.01 deg of its 0 .. 270
+  ok    J4: went  -89.76 ..   89.76 deg of its -90 .. 90
+  ok    J5: went  -90.00 ..   90.00 deg of its -90 .. 90
+  ok    J6: went  -90.00 ..   90.00 deg of its -90 .. 90
+  ok    arm touched nothing but the floor under its base
+  ok    motor torque, worst share of peak per joint: 2% 26% 11% 4% 8% 5%
+  ok    joints behind their commanded values, worst per joint, deg: 0.21 0.48 0.32 0.25 0.18 0.13
+  ok    cone: fingertips stayed within 0.20 mm of the point (allowed 3)
+  ok    cone: all six joints moved; swing per joint, deg: 44.7 42.0 37.3 47.9 35.4 73.9
+  ok    circle: fingertips stayed within 0.15 mm of the 160 mm circle (allowed 3)
+        circle: swing per joint, deg: 35.9 43.3 49.3 0.0 7.4 35.8
+  ok    arm back in the rest pose: largest joint value 0.00 deg
+SHOWCASE: PASS

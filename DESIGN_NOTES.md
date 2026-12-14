@@ -606,6 +606,44 @@ commit 60eb749.
   - Not done / open: no stop at the closed end; nothing sized for load (hand sum: about 95 N per side and
     3 MPa at 5.5 N.m); the TPU covers and the gussets both act at 105 mm nominal, which touches first is
     not known; it is a hard stop, and nothing limits the speed or torque the motor meets it with.
+- 2026-11-27, simulation model (branch mujoco-sim; requirement docs/changes/2026-11-27-mujoco-sim-requirement.md,
+  docs/adr/0001). Owner: joint ranges J1 -210..210, J2 0..180, J3 0..270, J4, J5, J6 -90..90 deg, "where 0 is the
+  rest position"; a URDF / MJCF; accepted when it opens in MuJoCo and runs a simple simulation such as pick and place.
+  Done unattended: everything else here was ASSUMED, not decided by the owner.
+  - `sim/build_model.py` writes sim/le_pipe.xml, scene.xml, pick_place.xml, le_pipe.urdf and the meshes from arm.py.
+    The CAD (params.py, parts, checks) is unchanged.
+  - Joint value 0 = pose 'rest': q2 = s2 - 90, q3 = 180 - s3, others equal (ASSUMED reading of "rest position").
+  - Masses as checks/loads.py; position servos with the gains of lib/*_spec.json and the motors' peak torque as
+    the limit; RS00 rotor inertia 0.004 kg.m2 ASSUMED (not in its spec); gripper 40 N per jaw and 0.2 m/s ASSUMED.
+  - Gripper: slides for the jaws, crank and rods held to them by constraints (quartic fit of the slider-crank,
+    0.08 mm). URDF: mimic joints, crank up to 8 deg and rods up to 18 deg off.
+  - Collision: 340 convex pieces; pads as boxes 0.5 mm proud of the face (drawn flush), friction 1.5 ASSUMED.
+  - sim/checks.txt (sim/verify.py): link frames equal params.frames in the 8 poses and 300 random joint sets,
+    MJCF and URDF; ranges read back as given; moving mass 2983.8 g (loads.txt 2984); no contact between arm parts
+    in any of the 8 poses; each pose held under gravity, worst torque 14 % of peak (J2 in 'work', 6.0 N.m), droop
+    without feed-forward up to 1.4 deg (J2 in 'work'); each joint reaches both ends of its range; gripper opens
+    and closes with the linkage within 0.8 mm while moving.
+  - sim/pick_place.txt (sim/pick_place.py): 40 mm, 50 g cube carried 321 mm, set down 0.1 mm from the mark, arm
+    back at rest; worst torque 13 % of peak. Video sim/renders/pick_place.mp4.
+  - Found on the way: pose 'folded' puts the gripper 120 mm below the board the base stands on (the CAD clash
+    check has no floor). Top-down grasps only reach to about 0.36 m from the J1 axis at 110 mm height.
+  - Not done / open: nothing compared with hardware; no friction, backlash, speed limit or torque-speed curve
+    (a step command drove J3 into the fold fast enough to overshoot its stop by 4 deg and wedge the wrist
+    against the upper arm; commands must be ramped); cables and plugs not modelled; rotors do not turn.
+- 2026-11-28, showcase motion (branch mujoco-sim; docs/changes/2026-11-28-showcase-motion-requirement.md). Owner:
+  "a motion that can show off all 6 dof". `sim/showcase.py`: each joint to both ends of its range in turn, then the
+  fingertips held on one point while the tool runs round a 20 deg cone (all six joints, 35 .. 73 deg of swing each),
+  then a level 160 mm circle with the tool straight down. sim/showcase.txt: all checks pass; no contact; worst
+  torque 26 % of peak (J2); fingertips within 0.2 mm of the point. Video sim/renders/showcase.mp4. Model unchanged.
+  The order, speeds (110 deg/s at most), the point and the cone were ASSUMED, not the owner's.
+  - Found on the way: with the tool near straight down, J5's +90 deg end and the +/-90 deg of J4 and J6 leave
+    little room for the cone. Closest joint to an end of its range, by the IK over one turn: 60 mm up and 200 mm
+    out, 10 deg to spare at a 20 deg cone, 5.6 at 25, 1.1 at 30; 240 mm out, 6.8 at 20 and 1.3 at 25; at 100 mm
+    up only 20 deg at 200 mm out (0.4 to spare); nothing at 140 mm up. Cones about an axis tilted 30 .. 60 deg
+    forward: three cases solved, each with the joint values jumping 20 deg or more between neighbouring points.
+  - Straight arm laid back (J2 = 0, J3 = 180) is not used: by hand sum from params.py the forearm axis is then
+    about 50 mm above the board with the camera mount on its underside. Not run.
+  - `pick_place.Arm.command` can also feed forward the servos' damping term (used by the showcase only).
 
 - 2026-11-24, cap screws only (owner: "i notice we have several counter sunk screwheads. i want hex head only";
   branch explore/hex-head-screws, docs/changes/2026-11-24-hex-head-screws-requirement.md):
@@ -705,6 +743,20 @@ commit 60eb749.
     base, 9220f85. They show the new finger on the arm as it was before the cap-screw and 55 x 55 changes;
     of the ten only arm_home_gripper_open_iso.png was looked at. renders/ was already behind main in the same
     way before this merge.
+- 2026-11-29, simulation rebuilt on the new body (owner: "rebase on top of new main, and rerender all of these").
+  mujoco-sim rebased onto main d0fd7de (55 x 55 bodies, cap screws, solid-core finger); no conflicts. `sim/` rebuilt
+  with build_model.py: 56 parts (the two pivot stand-off rings are new), 342 collision pieces. All of sim/checks.txt,
+  pick_place.txt and showcase.txt pass again; stills, both videos and the viewer screenshot redone. No script
+  changed but for the mass check below.
+  - Moving mass 3083.0 g (2983.8 on the old body). Of that, 3030 is what loads.txt already has (upper arm and
+    screws); the parts that differ from loads.txt, in whole grams: forearm_body 104 (80), wrist_j5_bracket 69 (59),
+    forearm_roll_end_j4 37 (31), fingers 32 each (27), forearm_lid 12 (8).
+  - checks/loads.txt on main is OLDER THAN THE CAD: it says 3030 g moving; last written at fa137aa (2026-11-26),
+    before the 55 x 55 forearm and the finger. loads.main() run on this CAD (file not rewritten) gives 3083 g and
+    J2 in 'reach' 8.83 N.m unloaded -> 0.78 kg payload (file: 8.62, 0.81). Left for the owner: rerun checks/loads.py.
+    sim/verify.py now checks the model's mass against the sum over the CAD's parts (build_model.py writes it to
+    model_info.json) and prints a note when loads.txt disagrees; before, it compared with a number typed in from loads.txt.
+  - With the heavier forearm: holding 'work' takes 6.22 N.m at J2 (was 6.01), 15 % of peak; showcase worst 27 % (26).
 
 - 2026-11-30, arm bodies: inside redone (owner, from the inside renders: too many cable openings, lid short of
   the ends, ribs to be redone; branch explore/body-inside, docs/changes/2026-11-30-body-inside-requirement.md):
@@ -737,6 +789,11 @@ commit 60eb749.
   - Checked: checks/body_check.py (rewritten) 82 ok, 0 failures; checks/dovetail_check.py (updated) 79 ok,
     0 failures. Not run: arm.py's clash list and every other check; their .txt files are for the old bodies.
     renders/ and exports/ not redone (they were already behind main).
+- 2026-12-01, simulation rebuilt on the elbow housing (owner: "rebase onto main and rerender the animations").
+  mujoco-sim rebased onto main 2a8b9b3 (body insides redone, one-piece elbow housing, J4 22.6 mm further back); no
+  conflicts, no script changed. `sim/` rebuilt: 54 parts, 320 collision pieces, moving mass 3160.6 g (loads.txt
+  3161: it is current again). sim/checks.txt, pick_place.txt and showcase.txt all pass; holding 'work' takes
+  6.26 N.m at J2 (15 % of peak), showcase worst 27 %. Both videos, the stills and the viewer screenshot redone.
 
 - 2026-12-02, arm bodies: 48 mm section, plug room at J2 / J3, lid tabs, sunk lid screws (owner, with the printed
   bodies in hand; branch body-48 on main 754de74, docs/changes/2026-12-02-body-48-requirement.md):
@@ -1086,6 +1143,32 @@ commit 60eb749.
     contact about 212 mm2 per limit, not measured); nothing between the 10 deg steps, jaws closed only; body,
     dovetail, j4_elbow, d405, j6_sweep, joint, roll, assembly checks not rerun; J2's mated plug and cable between
     the +Y pads; README, renders/ and exports/ not updated.
+- 2026-12-07, simulation rebuilt on the rack-and-pinion gripper and the J2 stops (owner: "rebase onto main and
+  rerender both animations"). mujoco-sim rebased onto main a6f2579; no conflicts. This time the model generator had
+  to change, not only be rerun; ASSUMED, not reviewed by the owner:
+  - Gripper bodies: jaw_a, jaw_b, pinion (crank, rod_a, rod_b gone). Each jaw's travel is tied to the pinion's turn,
+    7.2 mm per rad (gripper_rack.R_PITCH), in the MJCF by a constraint and in the URDF by mimic, both exact. The
+    teeth do not collide; no backlash. conventions.py reads gripper_rack; grip_body() now fails on a part it does
+    not know instead of putting it on link6.
+  - Jaw damping 400 N.s/m (was 200): the EL05's rotor inertia through the 7.2 mm pinion is 87 kg at each jaw
+    (5 kg on the 30.5 mm crank); with 200 the jaws overshot and were 0.7 mm off after 1.5 s. Force limit kept at
+    40 N per jaw; the pinion would give 125 N at the motor's rated torque.
+  - verify.py: the gripper is checked against where gripper_rack.parts() puts the jaws and the pinion; J3 is driven
+    to 0 with J2 = 0, not 90: with J2 = 90 the grip ring is 2.5 mm inside the 80 mm base sleeve (the dropped pose
+    'folded'). At J3 = 0 the model finds contact from J2 = 90 to 180 and none below (every 2 deg); at J3 = 10
+    from J2 = 120.
+  - `sim/` rebuilt: 52 parts, 318 collision pieces, moving mass 3161.1 g (loads.txt 3161), base 590.2 g.
+    sim/checks.txt, pick_place.txt, showcase.txt all pass; the J2 stop pads cause no contact at J2 = 0 or 180.
+    Both videos, the stills and the viewer screenshot redone.
+- 2026-12-09, TCP 6-DOF animation (branch mujoco-sim; docs/changes/2026-12-09-tcp-6dof-requirement.md). Owner:
+  "an animtion of JUST the arm showing off its 6 dof using the tcp at a fairly neutral pose". `sim/tcp_6dof.py` on
+  `sim/scene.xml` (41.4 s, clamped C^4 quintic B-splines with analytical q/qd, loops at neutral `[0, 80, 75, 0, 50, 0]`
+  deg, TCP x 316 y 0 z 197 mm, jaws 40 mm apart): Tx +/-100, Ty +/-130, Tz +/-90 mm (orientation held <= 0.10 deg),
+  Roll +/-75, Pitch +/-25, Yaw +/-40 deg (TCP pinned <= 0.32 mm), then 20 deg cone + +/-25 deg roll with TCP pinned
+  (all six joints swing 38 .. 91 deg, TCP within 0.40 mm). sim/tcp_6dof.txt: all checks pass, zero contacts, worst
+  torque 12 % of peak. Video
+  sim/renders/tcp_6dof.mp4. Model unchanged; J5 = 50 deg chosen to stay clear of the J5 = 0 wrist singularity and
+  leave room for symmetric pitch/cone.
 
 - 2026-12-07, all heat-set inserts 5 mm (owner: "we can make them all 5mm"; branch fasteners): the lid bosses' twelve
   (links.LID_INSERT_L 8 -> 5, bores 5.5 deep, were 8.5) and the J5 bracket's pivot boss (wrist.J5_PIVOT_INSERT_L 8 -> 5,
@@ -1517,6 +1600,17 @@ commit 60eb749.
     `export_arm.txt`. `BOM.md` brought up to date (rail, pinion screws, M2 inserts, no TPU covers).
   - Not done: the cups were not reviewed (the owner passed the shape from a render); `export_wrist.py` not run;
     `renders/` and `README.md` pictures show the old gripper; the stop at full opening is rigid plastic.
+- 2026-12-14, simulation rebuilt on main cb6883b and merged into main (owner: "lets rebase on top of latest
+  main, export the assets and merge into main"). mujoco-sim rebased onto cb6883b (fastener table, chamfered
+  pivot plates, rotor spacers, collared sleeves, thinner J6 disc, integral carrier end cups, gripper motor at
+  clock 0); one trivial README conflict resolved. `sim/` rebuilt: 48 parts, 333 collision pieces, moving mass
+  3172.9 g (loads.txt 3173), base 590.5 g.
+  - `forearm_roll_spacer` added to `NO_COLLISION`: it sits enclosed inside the J4 rotor/cap/bearing stack on
+    link3; at J3 = 270 deg its rotor lugs sit at 0.00 mm from `upper_arm_body` (link2), so CoACD's 0.76 mm hull
+    bulge clipped it (note: in the CAD at J3 = 270 deg, `forearm_elbow_housing` and `rs00_j4` on link3 also
+    overlap `upper_arm_body`, hidden in MuJoCo only because link2/link3 are parent-child).
+  - sim/checks.txt, pick_place.txt, showcase.txt and tcp_6dof.txt all pass; stills, viewer screenshot and all
+    three videos re-rendered.
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
