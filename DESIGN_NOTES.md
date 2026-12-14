@@ -1719,6 +1719,16 @@ commit 60eb749.
     The ring is counted as solid TPU, 1.21 g/cm3 (16 g).
   - Exports: `wrist_j6_carrier.stl`, `wrist_j5_rest_ring.stl` (new, axis upright, TPU), `arm_home.step` (51 solids),
     `export_arm.txt`. `views/wrist_exploded.py` knows the ring; no view was run.
+  - Rebased onto `main` cb6883b (gripper clock, rail inserts, carrier end cups; old tip kept as
+    `backup/rest-stops-pre-rebase`). The figures above are from the old base ddde2d0. Rerun on the rebased tree,
+    2026-12-14: `arm.py` 7 poses, 0 clashes; 16 checks exit 0 (rest_stop_check FAILURES: 0 with the same figures;
+    fastener_check FAILURES: 0, 178 screws; j6_sweep CLASHES: 0; assembly, body, dovetail FAILURES: 0);
+    `j5_sweep_check` exit 1, FAILURES: 2, the same line (plug box 1.20 mm at q5 = 10), clear ranges as above.
+    `j2_stop_check`: the same four folded rows cut (2464 .. 7882 mm3). `j2_range_check`: under 1.5 mm to the ears 429
+    (main: 362), carrier rows from J2 50 at J3 0. Volumes against main: only `wrist_j6_carrier` (50862.42 to 71790.07)
+    and the new ring. `loads` against main: moving mass 3207 g (3173); J2 in 'reach' 8.99 N.m (8.77), J3 3.63 (3.49),
+    J5 in 'home' 0.85 (0.78); payload at reach 0.75 kg (0.80). Exports written again: `arm_home.step` 49 solids,
+    `wrist_j6_carrier.stl`, `wrist_j5_rest_ring.stl`, `export_arm.txt` (19 STLs).
   - Not done: nothing sized or load-checked (tabs, the 35 mm struts, the J2 plates' round ends, the longer legs); the
     TPU's squash under the forearm is not modelled, so "level" is nominal; no cable beyond the plug box; renders and
     README not regenerated (README: wrist to fingertips 237.6 and reach "about 670" were already stale: 228.4 on main,

@@ -82,6 +82,6 @@ for name in sorted(shape_of):
         f"stl/{name + '.stl':32s} ok={ok} valid={s.is_valid} solids={len(s.solids())} x{count[name]}  "
         f"{bb.size.X:6.1f} x {bb.size.Y:6.1f} x {bb.size.Z:6.1f}  {how}  bytes={os.path.getsize(path)}"
     )
-out.append(f"{len(shape_of)} STLs; the wrist's, but for the pivot sleeve, are written by export/export_wrist.py (wrist_j5_rest_ring.stl is TPU; every other print PETG)")
+out.append(f"{len(shape_of)} STLs; the wrist's, but for the pivot sleeve, are written by export/export_wrist.py (wrist_j5_rest_ring.stl is printed in TPU)")
 print("\n".join(out))
 open(os.path.join(ROOT, "exports", "export_arm.txt"), "w").write("\n".join(out) + "\n")
