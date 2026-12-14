@@ -18,4 +18,4 @@ stl/rs10p_spacer.stl                 ok=True valid=True solids=1 x2    34.0 x   
 stl/turret_fork.stl                  ok=True valid=True solids=1 x1    78.0 x   90.0 x   75.7  as drawn (print orientation not chosen)  bytes=1941284
 stl/upper_arm_plate_motor.stl        ok=True valid=True solids=1 x2    65.0 x   12.3 x  113.5  as drawn (print orientation not chosen)  bytes=611984
 stl/upper_arm_plate_pivot.stl        ok=True valid=True solids=1 x2    65.0 x   12.3 x  113.5  as drawn (print orientation not chosen)  bytes=535984
-19 STLs; the wrist's, but for the pivot sleeve, are written by export/export_wrist.py (wrist_j5_rest_ring.stl is printed in TPU)
+19 STLs; the wrist's, but for the pivot sleeve, are written by export/export_wrist.py

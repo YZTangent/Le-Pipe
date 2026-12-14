@@ -1729,6 +1729,13 @@ commit 60eb749.
     and the new ring. `loads` against main: moving mass 3207 g (3173); J2 in 'reach' 8.99 N.m (8.77), J3 3.63 (3.49),
     J5 in 'home' 0.85 (0.78); payload at reach 0.75 kg (0.80). Exports written again: `arm_home.step` 49 solids,
     `wrist_j6_carrier.stl`, `wrist_j5_rest_ring.stl`, `export_arm.txt` (19 STLs).
+  - Review fixes, 2026-12-14 (no geometry change: carrier 71790.07, ring 13008.47 mm3 as before): `j5_sweep_check`
+    judges the plug box once, over q5 = -90 .. 90 (plug and carrier are both on the wrist), so it now reads
+    FAILURES: 1 for the same 1.20 mm; its range lines say whether the clear range is unbroken (both are);
+    `params.py`'s comment states the 1.2 mm; `loads.py`'s header and "Assumed" line name the TPU ring; the TPU note is
+    in `export_wrist.py`'s output, not `export_arm.txt`; `TAB_Z0` is written from the forearm body (same 25.5).
+    Rerun after these: `j5_sweep_check` (exit 1, FAILURES: 1), `loads`, both exports. `arm.py` and the other 15 checks
+    were not rerun after these edits.
   - Not done: nothing sized or load-checked (tabs, the 35 mm struts, the J2 plates' round ends, the longer legs); the
     TPU's squash under the forearm is not modelled, so "level" is nominal; no cable beyond the plug box; renders and
     README not regenerated (README: wrist to fingertips 237.6 and reach "about 670" were already stale: 228.4 on main,

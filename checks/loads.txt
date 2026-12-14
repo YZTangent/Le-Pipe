@@ -1,4 +1,4 @@
-Assumed: PETG 1.27 g/cm3 x 0.7 solid; no screws, nuts, bearings or cables.
+Assumed: PETG 1.27 g/cm3 x 0.7 solid (wrist_j5_rest_ring: TPU 1.21 g/cm3, solid); no screws, nuts, bearings or cables.
 
 Masses (g)
   link 0:   590.5   base_sleeve 263, as3552_j1_lower 9, axk3552_j1 8, rs00_j1 310

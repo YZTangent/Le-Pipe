@@ -4,7 +4,8 @@ upper port against the carrier. Writes j5_sweep_check.txt.
 The plug is a box (owner's assumed size, not measured; no cable): 2 x PLUG_HALF_W across, as long as the shroud,
 J5_PLUG_H off the barrel, on the port that points along the tool axis at q5 = 0.
 Wanted: home pose clear over q5 = -90 .. 90; rest pose clear over q5 = -90 .. 0 (the tabs stop it at 0, see
-rest_stop_check.py); the plug at least RUN_CLEAR from the carrier at every angle.
+rest_stop_check.py); the plug at least RUN_CLEAR from the carrier over q5 = -90 .. 90 (judged once: plug and carrier
+are both on the wrist, so their distance depends on q5 alone).
 """
 import multiprocessing
 import sys
@@ -63,13 +64,10 @@ def main():
         results = pool.map(at, jobs, chunksize=1)
 
     for pose, (lo, hi) in WANTED.items():
-        rows, plug_gap, plug_at = {}, 1e9, None
-        for _, q5, found, d in (r for r in results if r[0] == pose):
-            rows[q5] = found
-            if d < plug_gap:
-                plug_gap, plug_at = d, q5
+        rows = {q5: found for _, q5, found, _ in (r for r in results if r[0] == pose)}
         clear = [q for q, f in rows.items() if not f]
-        out.append(f"pose {pose}, q5 = {-FAR} .. {FAR} in {STEP} deg steps: clear at {clear[0] if clear else '-'} .. {clear[-1] if clear else '-'} ({len(clear)} of {len(rows)} steps)")
+        unbroken = bool(clear) and len(clear) == (clear[-1] - clear[0]) // STEP + 1
+        out.append(f"pose {pose}, q5 = {-FAR} .. {FAR} in {STEP} deg steps: clear at {clear[0] if clear else '-'} .. {clear[-1] if clear else '-'} ({len(clear)} of {len(rows)} steps; {'unbroken' if unbroken else 'NOT one unbroken range: see the rows below'})")
         for q5, found in rows.items():
             if found:
                 out.append(f"   q5 {q5:4d}: " + "; ".join(found))
@@ -77,10 +75,12 @@ def main():
         ok = not bad
         fails += 0 if ok else 1
         out.append(f"{'ok  ' if ok else 'FAIL'} pose {pose}: wanted clear over {lo} .. {hi}" + ("" if ok else f"; cut at {bad}"))
-        ok = plug_gap >= P.RUN_CLEAR - 1e-6
-        fails += 0 if ok else 1
-        out.append(f"{'ok  ' if ok else 'FAIL'} pose {pose}: plug box to wrist_j6_carrier, least {plug_gap:.2f} mm at q5 = {plug_at} (at least {P.RUN_CLEAR})")
 
+    lo, hi = WANTED["home"]
+    plug_gap, plug_at = min((d, q5) for pose, q5, _, d in results if pose == "home" and lo <= q5 <= hi)
+    ok = plug_gap >= P.RUN_CLEAR - 1e-6
+    fails += 0 if ok else 1
+    out.append(f"{'ok  ' if ok else 'FAIL'} plug box to wrist_j6_carrier over q5 = {lo} .. {hi}: least {plug_gap:.2f} mm at q5 = {plug_at} (at least {P.RUN_CLEAR})")
     out.append(f"FAILURES: {fails}")
     print("\n".join(out))
     open("checks/j5_sweep_check.txt", "w").write("\n".join(out) + "\n")

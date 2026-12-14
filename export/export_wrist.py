@@ -29,5 +29,5 @@ for label, (solid, rot) in jobs.items():
     ok = export_stl(s, path, tolerance=0.01, angular_tolerance=0.1)
     print(
         f"{label:24s} ok={ok} valid={s.is_valid} size={bb.size.X:.1f} x {bb.size.Y:.1f} x {bb.size.Z:.1f} "
-        f"zmin={bb.min.Z:.2f} bytes={os.path.getsize(path)}"
+        f"zmin={bb.min.Z:.2f} bytes={os.path.getsize(path)}" + ("  (TPU)" if label == "wrist_j5_rest_ring" else "")
     )

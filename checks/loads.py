@@ -1,7 +1,7 @@
 """Static loads: what each joint holds against gravity in every pose. Writes checks/loads.txt.
 
 Masses: motors from their spec sheets (lib/*_spec.json); printed parts = model volume x PETG
-density x SOLID_FRACTION (a guess, not a slicer number); rail and carriages from the HIWIN
+density x SOLID_FRACTION (a guess, not a slicer number), but for wrist_j5_rest_ring, counted as solid TPU; rail and carriages from the HIWIN
 catalogue as remembered. Not counted: screws, nuts, bearings, cables, plugs.
 Joint k holds every part on link k and beyond. Arm still, gravity along -Z, no friction.
 """
@@ -124,7 +124,7 @@ def moment(mass_list: list, first_link: int, origin: Vector, payload: float, tip
 def main() -> list:
     out = []
     items = local_items()
-    out.append(f"Assumed: PETG {PETG * 1e6:.2f} g/cm3 x {SOLID_FRACTION} solid; no screws, nuts, bearings or cables.")
+    out.append(f"Assumed: PETG {PETG * 1e6:.2f} g/cm3 x {SOLID_FRACTION} solid (wrist_j5_rest_ring: TPU {TPU * 1e6:.2f} g/cm3, solid); no screws, nuts, bearings or cables.")
     out.append("")
     out.append("Masses (g)")
     home = masses(P.POSES["home"], items)

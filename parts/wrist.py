@@ -58,7 +58,7 @@ J6_SEAT_R = 23.0  # EL05 body radius (46 mm OD)
 # In the rest pose the J2 axis is at x = ELBOW_OFFSET, z = 0 of this frame, and the foot hooks the front of the plate's
 # round end (links.R_LOBE), so the tool's weight (q5 > 0) presses it on. Every point of the foot, which is inside the
 # bracket's width, is TAB_Z0 or more along the tool axis: at q5 = 90 it lies beside the forearm body, RUN_CLEAR off it.
-TAB_Z0 = K.UA_HW + P.RUN_CLEAR  # 25.5
+TAB_Z0 = K.FA_BODY_T / 2 + P.RUN_CLEAR  # 25.5
 TAB_X0, TAB_X1 = 43.0, 57.0  # foot; its corner nearest the J5 axis is 50 mm out, the bracket floor's corner 47.5
 TAB_ROOT_X, TAB_ROOT_Z = 12.0, 12.0  # the strut's lower inner corner, inside the leg
 TAB_FOOT_Y = K.UA_SEAT + 0.5  # 28.0: the foot's inner face; the plate's round end is full height over |y| 27.5 .. 33.5
