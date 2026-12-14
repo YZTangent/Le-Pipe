@@ -1600,6 +1600,17 @@ commit 60eb749.
     `export_arm.txt`. `BOM.md` brought up to date (rail, pinion screws, M2 inserts, no TPU covers).
   - Not done: the cups were not reviewed (the owner passed the shape from a render); `export_wrist.py` not run;
     `renders/` and `README.md` pictures show the old gripper; the stop at full opening is rigid plastic.
+- 2026-12-14, simulation rebuilt on main cb6883b and merged into main (owner: "lets rebase on top of latest
+  main, export the assets and merge into main"). mujoco-sim rebased onto cb6883b (fastener table, chamfered
+  pivot plates, rotor spacers, collared sleeves, thinner J6 disc, integral carrier end cups, gripper motor at
+  clock 0); one trivial README conflict resolved. `sim/` rebuilt: 48 parts, 333 collision pieces, moving mass
+  3172.9 g (loads.txt 3173), base 590.5 g.
+  - `forearm_roll_spacer` added to `NO_COLLISION`: it sits enclosed inside the J4 rotor/cap/bearing stack on
+    link3; at J3 = 270 deg its rotor lugs sit at 0.00 mm from `upper_arm_body` (link2), so CoACD's 0.76 mm hull
+    bulge clipped it (note: in the CAD at J3 = 270 deg, `forearm_elbow_housing` and `rs00_j4` on link3 also
+    overlap `upper_arm_body`, hidden in MuJoCo only because link2/link3 are parent-child).
+  - sim/checks.txt, pick_place.txt, showcase.txt and tcp_6dof.txt all pass; stills, viewer screenshot and all
+    three videos re-rendered.
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the

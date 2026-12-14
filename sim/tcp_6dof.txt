@@ -1,12 +1,12 @@
-tcp_6dof: neutral pose [0.0, 80.0, 75.0, 0.0, 50.0, 0.0] deg -> TCP at x 315.8, y 0.0, z 197.3 mm; jaws 40 mm apart (quintic splines)
+tcp_6dof: neutral pose [0.0, 80.0, 75.0, 0.0, 50.0, 0.0] deg -> TCP at x 314.3, y 0.0, z 199.4 mm; jaws 40 mm apart (quintic splines)
    1.00 s  neutral TCP pose                                         swing deg   0.0   0.0   0.0   0.0   0.0   0.0
    5.40 s  1/6  TCP X translation  (+/-100 mm, orientation fixed)   swing deg   0.0  52.0  43.8   0.0  10.5   0.0
   10.00 s  2/6  TCP Y translation  (+/-130 mm, orientation fixed)   swing deg  69.7  10.6   9.7  46.3   6.5  85.9
   14.40 s  3/6  TCP Z translation  (+/-90 mm, orientation fixed)    swing deg   0.0  11.3  56.5   0.0  46.3   0.0
   19.40 s  4/6  TCP roll  (+/-75 deg, position fixed)               swing deg   0.0   0.0   0.0   0.0   0.0 150.0
-  24.00 s  5/6  TCP pitch  (+/-25 deg, position fixed)              swing deg   0.0  47.0  70.2   0.0  73.1   0.0
-  29.40 s  6/6  TCP yaw  (+/-40 deg, position fixed)                swing deg  41.8  11.8  10.9  65.0  18.9 137.5
-  40.40 s  all 6 DOF: TCP pinned, 20 deg cone + roll                swing deg  45.4  37.6  55.3  91.2  57.7  67.0
+  24.00 s  5/6  TCP pitch  (+/-25 deg, position fixed)              swing deg   0.0  46.4  69.2   0.0  72.8   0.0
+  29.40 s  6/6  TCP yaw  (+/-40 deg, position fixed)                swing deg  41.5  11.6  10.7  64.9  18.8 137.2
+  40.40 s  all 6 DOF: TCP pinned, 20 deg cone + roll                swing deg  44.9  37.2  54.6  90.8  57.5  66.2
   41.40 s  neutral TCP pose                                         swing deg   0.0   0.0   0.0   0.0   0.0   0.0
 video: sim/renders/tcp_6dof.mp4 (1243 frames)
   ok    arm touched nothing but the floor under its base
@@ -18,7 +18,7 @@ video: sim/renders/tcp_6dof.mp4 (1243 frames)
   ok    4/6  TCP roll: TCP pinned within 0.09 mm (allowed 3)
   ok    5/6  TCP pitch: TCP pinned within 0.32 mm (allowed 3)
   ok    6/6  TCP yaw: TCP pinned within 0.23 mm (allowed 3)
-  ok    6-DOF cone+roll: TCP pinned within 0.40 mm (allowed 3)
-  ok    6-DOF cone+roll: all six joints moved; swing deg: 45.4 37.6 55.3 91.2 57.7 67.0
+  ok    6-DOF cone+roll: TCP pinned within 0.39 mm (allowed 3)
+  ok    6-DOF cone+roll: all six joints moved; swing deg: 44.9 37.2 54.6 90.8 57.5 66.2
   ok    arm back at neutral pose: largest joint error 0.00 deg
 TCP 6-DOF: PASS

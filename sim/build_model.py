@@ -75,7 +75,12 @@ COACD_THRESHOLD, COACD_MAX = 0.06, 10
 # thrust bearing (MuJoCo drops parent-child pairs by itself, except when the parent is fixed to the
 # world). jaw_a/jaw_b: the jaws meet at the closed stop, which is the joints' lower limit.
 EXCLUDE = [("base", "link1"), ("jaw_a", "jaw_b")]
-NO_COLLISION = ("grip_pinion", "grip_pad")  # the pinion runs in mesh with the racks (the constraint stands for the teeth); pads get boxes
+# Internal / non-colliding parts:
+# - grip_pinion: runs in mesh with the racks (the constraint stands for the teeth).
+# - grip_pad: gets analytical boxes proud of the gripping face.
+# - forearm_roll_spacer: enclosed inside the J4 rotor/cap/bearing stack on link3; at J3 = 270 deg
+#   its rotor lugs sit at 0.00 mm from upper_arm_body (link2), so CoACD's 0.76 mm hull bulge clipped it.
+NO_COLLISION = ("grip_pinion", "grip_pad", "forearm_roll_spacer")
 
 
 def quat(r: np.ndarray):

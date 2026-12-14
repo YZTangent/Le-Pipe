@@ -67,6 +67,15 @@
     <mesh name="turret_fork_c8" file="collision/turret_fork_c8.stl"/>
     <mesh name="turret_fork_c9" file="collision/turret_fork_c9.stl"/>
     <mesh name="j1_spacer_c0" file="collision/j1_spacer_c0.stl"/>
+    <mesh name="j1_spacer_c1" file="collision/j1_spacer_c1.stl"/>
+    <mesh name="j1_spacer_c2" file="collision/j1_spacer_c2.stl"/>
+    <mesh name="j1_spacer_c3" file="collision/j1_spacer_c3.stl"/>
+    <mesh name="j1_spacer_c4" file="collision/j1_spacer_c4.stl"/>
+    <mesh name="j1_spacer_c5" file="collision/j1_spacer_c5.stl"/>
+    <mesh name="j1_spacer_c6" file="collision/j1_spacer_c6.stl"/>
+    <mesh name="j1_spacer_c7" file="collision/j1_spacer_c7.stl"/>
+    <mesh name="j1_spacer_c8" file="collision/j1_spacer_c8.stl"/>
+    <mesh name="j1_spacer_c9" file="collision/j1_spacer_c9.stl"/>
     <mesh name="as3552_j1_upper_c0" file="collision/as3552_j1_upper_c0.stl"/>
     <mesh name="as3552_j1_upper_c1" file="collision/as3552_j1_upper_c1.stl"/>
     <mesh name="as3552_j1_upper_c2" file="collision/as3552_j1_upper_c2.stl"/>
@@ -78,6 +87,15 @@
     <mesh name="as3552_j1_upper_c8" file="collision/as3552_j1_upper_c8.stl"/>
     <mesh name="as3552_j1_upper_c9" file="collision/as3552_j1_upper_c9.stl"/>
     <mesh name="j2_spacer_c0" file="collision/j2_spacer_c0.stl"/>
+    <mesh name="j2_spacer_c1" file="collision/j2_spacer_c1.stl"/>
+    <mesh name="j2_spacer_c2" file="collision/j2_spacer_c2.stl"/>
+    <mesh name="j2_spacer_c3" file="collision/j2_spacer_c3.stl"/>
+    <mesh name="j2_spacer_c4" file="collision/j2_spacer_c4.stl"/>
+    <mesh name="j2_spacer_c5" file="collision/j2_spacer_c5.stl"/>
+    <mesh name="j2_spacer_c6" file="collision/j2_spacer_c6.stl"/>
+    <mesh name="j2_spacer_c7" file="collision/j2_spacer_c7.stl"/>
+    <mesh name="j2_spacer_c8" file="collision/j2_spacer_c8.stl"/>
+    <mesh name="j2_spacer_c9" file="collision/j2_spacer_c9.stl"/>
     <mesh name="upper_arm_body" file="visual/upper_arm_body.stl"/>
     <mesh name="upper_arm_lid" file="visual/upper_arm_lid.stl"/>
     <mesh name="upper_arm_plate_j2_motor" file="visual/upper_arm_plate_j2_motor.stl"/>
@@ -86,8 +104,6 @@
     <mesh name="upper_arm_plate_j3_pivot" file="visual/upper_arm_plate_j3_pivot.stl"/>
     <mesh name="upper_arm_sleeve_j2" file="visual/upper_arm_sleeve_j2.stl"/>
     <mesh name="upper_arm_sleeve_j3" file="visual/upper_arm_sleeve_j3.stl"/>
-    <mesh name="upper_arm_ring_j2" file="visual/upper_arm_ring_j2.stl"/>
-    <mesh name="upper_arm_ring_j3" file="visual/upper_arm_ring_j3.stl"/>
     <mesh name="rs10p_j2" file="visual/rs10p_j2.stl"/>
     <mesh name="rs10p_j3" file="visual/rs10p_j3.stl"/>
     <mesh name="upper_arm_body_c0" file="collision/upper_arm_body_c0.stl"/>
@@ -107,7 +123,6 @@
     <mesh name="upper_arm_lid_c4" file="collision/upper_arm_lid_c4.stl"/>
     <mesh name="upper_arm_lid_c5" file="collision/upper_arm_lid_c5.stl"/>
     <mesh name="upper_arm_lid_c6" file="collision/upper_arm_lid_c6.stl"/>
-    <mesh name="upper_arm_lid_c7" file="collision/upper_arm_lid_c7.stl"/>
     <mesh name="upper_arm_plate_j2_motor_c0" file="collision/upper_arm_plate_j2_motor_c0.stl"/>
     <mesh name="upper_arm_plate_j2_motor_c1" file="collision/upper_arm_plate_j2_motor_c1.stl"/>
     <mesh name="upper_arm_plate_j2_motor_c2" file="collision/upper_arm_plate_j2_motor_c2.stl"/>
@@ -157,6 +172,7 @@
     <mesh name="upper_arm_sleeve_j2_c6" file="collision/upper_arm_sleeve_j2_c6.stl"/>
     <mesh name="upper_arm_sleeve_j2_c7" file="collision/upper_arm_sleeve_j2_c7.stl"/>
     <mesh name="upper_arm_sleeve_j2_c8" file="collision/upper_arm_sleeve_j2_c8.stl"/>
+    <mesh name="upper_arm_sleeve_j2_c9" file="collision/upper_arm_sleeve_j2_c9.stl"/>
     <mesh name="upper_arm_sleeve_j3_c0" file="collision/upper_arm_sleeve_j3_c0.stl"/>
     <mesh name="upper_arm_sleeve_j3_c1" file="collision/upper_arm_sleeve_j3_c1.stl"/>
     <mesh name="upper_arm_sleeve_j3_c2" file="collision/upper_arm_sleeve_j3_c2.stl"/>
@@ -166,8 +182,7 @@
     <mesh name="upper_arm_sleeve_j3_c6" file="collision/upper_arm_sleeve_j3_c6.stl"/>
     <mesh name="upper_arm_sleeve_j3_c7" file="collision/upper_arm_sleeve_j3_c7.stl"/>
     <mesh name="upper_arm_sleeve_j3_c8" file="collision/upper_arm_sleeve_j3_c8.stl"/>
-    <mesh name="upper_arm_ring_j2_c0" file="collision/upper_arm_ring_j2_c0.stl"/>
-    <mesh name="upper_arm_ring_j3_c0" file="collision/upper_arm_ring_j3_c0.stl"/>
+    <mesh name="upper_arm_sleeve_j3_c9" file="collision/upper_arm_sleeve_j3_c9.stl"/>
     <mesh name="rs10p_j2_c0" file="collision/rs10p_j2_c0.stl"/>
     <mesh name="rs10p_j3_c0" file="collision/rs10p_j3_c0.stl"/>
     <mesh name="forearm_elbow_housing" file="visual/forearm_elbow_housing.stl"/>
@@ -185,6 +200,15 @@
     <mesh name="forearm_elbow_housing_c8" file="collision/forearm_elbow_housing_c8.stl"/>
     <mesh name="forearm_elbow_housing_c9" file="collision/forearm_elbow_housing_c9.stl"/>
     <mesh name="forearm_j3_spacer_c0" file="collision/forearm_j3_spacer_c0.stl"/>
+    <mesh name="forearm_j3_spacer_c1" file="collision/forearm_j3_spacer_c1.stl"/>
+    <mesh name="forearm_j3_spacer_c2" file="collision/forearm_j3_spacer_c2.stl"/>
+    <mesh name="forearm_j3_spacer_c3" file="collision/forearm_j3_spacer_c3.stl"/>
+    <mesh name="forearm_j3_spacer_c4" file="collision/forearm_j3_spacer_c4.stl"/>
+    <mesh name="forearm_j3_spacer_c5" file="collision/forearm_j3_spacer_c5.stl"/>
+    <mesh name="forearm_j3_spacer_c6" file="collision/forearm_j3_spacer_c6.stl"/>
+    <mesh name="forearm_j3_spacer_c7" file="collision/forearm_j3_spacer_c7.stl"/>
+    <mesh name="forearm_j3_spacer_c8" file="collision/forearm_j3_spacer_c8.stl"/>
+    <mesh name="forearm_j3_spacer_c9" file="collision/forearm_j3_spacer_c9.stl"/>
     <mesh name="axk3552_j4_c0" file="collision/axk3552_j4_c0.stl"/>
     <mesh name="axk3552_j4_c1" file="collision/axk3552_j4_c1.stl"/>
     <mesh name="axk3552_j4_c2" file="collision/axk3552_j4_c2.stl"/>
@@ -202,7 +226,6 @@
     <mesh name="forearm_lid" file="visual/forearm_lid.stl"/>
     <mesh name="wrist_j5_bracket" file="visual/wrist_j5_bracket.stl"/>
     <mesh name="rs00_j5" file="visual/rs00_j5.stl"/>
-    <mesh name="forearm_roll_spacer_c0" file="collision/forearm_roll_spacer_c0.stl"/>
     <mesh name="forearm_roll_end_j4_c0" file="collision/forearm_roll_end_j4_c0.stl"/>
     <mesh name="forearm_roll_end_j4_c1" file="collision/forearm_roll_end_j4_c1.stl"/>
     <mesh name="forearm_roll_end_j4_c2" file="collision/forearm_roll_end_j4_c2.stl"/>
@@ -282,8 +305,6 @@
     <mesh name="d405_camera_stand_in" file="visual/d405_camera_stand_in.stl"/>
     <mesh name="grip_carrier" file="visual/grip_carrier.stl"/>
     <mesh name="mgn7_rail" file="visual/mgn7_rail.stl"/>
-    <mesh name="grip_end_cover_a" file="visual/grip_end_cover_a.stl"/>
-    <mesh name="grip_end_cover_b" file="visual/grip_end_cover_b.stl"/>
     <mesh name="el05_grip" file="visual/el05_grip.stl"/>
     <mesh name="grip_j6_disc_c0" file="collision/grip_j6_disc_c0.stl"/>
     <mesh name="grip_j6_disc_c1" file="collision/grip_j6_disc_c1.stl"/>
@@ -327,8 +348,6 @@
     <mesh name="grip_carrier_c8" file="collision/grip_carrier_c8.stl"/>
     <mesh name="grip_carrier_c9" file="collision/grip_carrier_c9.stl"/>
     <mesh name="mgn7_rail_c0" file="collision/mgn7_rail_c0.stl"/>
-    <mesh name="grip_end_cover_a_c0" file="collision/grip_end_cover_a_c0.stl"/>
-    <mesh name="grip_end_cover_b_c0" file="collision/grip_end_cover_b_c0.stl"/>
     <mesh name="el05_grip_c0" file="collision/el05_grip_c0.stl"/>
     <mesh name="mgn7c_carriage_a" file="visual/mgn7c_carriage_a.stl"/>
     <mesh name="grip_rack_block_a" file="visual/grip_rack_block_a.stl"/>
@@ -354,10 +373,6 @@
     <mesh name="grip_finger_a_c3" file="collision/grip_finger_a_c3.stl"/>
     <mesh name="grip_finger_a_c4" file="collision/grip_finger_a_c4.stl"/>
     <mesh name="grip_finger_a_c5" file="collision/grip_finger_a_c5.stl"/>
-    <mesh name="grip_finger_a_c6" file="collision/grip_finger_a_c6.stl"/>
-    <mesh name="grip_finger_a_c7" file="collision/grip_finger_a_c7.stl"/>
-    <mesh name="grip_finger_a_c8" file="collision/grip_finger_a_c8.stl"/>
-    <mesh name="grip_finger_a_c9" file="collision/grip_finger_a_c9.stl"/>
     <mesh name="mgn7c_carriage_b" file="visual/mgn7c_carriage_b.stl"/>
     <mesh name="grip_rack_block_b" file="visual/grip_rack_block_b.stl"/>
     <mesh name="grip_finger_b" file="visual/grip_finger_b.stl"/>
@@ -382,15 +397,11 @@
     <mesh name="grip_finger_b_c3" file="collision/grip_finger_b_c3.stl"/>
     <mesh name="grip_finger_b_c4" file="collision/grip_finger_b_c4.stl"/>
     <mesh name="grip_finger_b_c5" file="collision/grip_finger_b_c5.stl"/>
-    <mesh name="grip_finger_b_c6" file="collision/grip_finger_b_c6.stl"/>
-    <mesh name="grip_finger_b_c7" file="collision/grip_finger_b_c7.stl"/>
-    <mesh name="grip_finger_b_c8" file="collision/grip_finger_b_c8.stl"/>
-    <mesh name="grip_finger_b_c9" file="collision/grip_finger_b_c9.stl"/>
     <mesh name="grip_pinion" file="visual/grip_pinion.stl"/>
   </asset>
   <worldbody>
     <body name="base" childclass="le_pipe">
-      <inertial pos="-1.55418582e-07 1.35088017e-06 0.0289619301" mass="0.590169" fullinertia="0.000595557012 0.000419174509 0.000651104707 4.04924726e-08 -1.12473696e-08 1.59308268e-08"/>
+      <inertial pos="-1.55338107e-07 1.3501764e-06 0.0289534682" mass="0.590476" fullinertia="0.000596829547 0.000419544866 0.000652369943 4.04924727e-08 -1.1246595e-08 1.59240806e-08"/>
       <geom class="visual" mesh="base_sleeve" rgba="0.69 0.769 0.871 1"/>
       <geom class="visual" mesh="as3552_j1_lower" rgba="0.753 0.753 0.753 1"/>
       <geom class="visual" mesh="axk3552_j1" rgba="0.855 0.647 0.125 1"/>
@@ -428,7 +439,7 @@
       <geom class="collision" mesh="rs00_j1_c0"/>
       <body name="link1" pos="0 0 0" quat="1 0 0 0">
         <joint name="joint1" class="rs00" axis="0 0 1" range="-3.66519143 3.66519143"/>
-        <inertial pos="1.12705136e-12 -0.00147301253 0.0798001584" mass="0.129883" fullinertia="0.000177953992 0.000104570823 0.000187222791 3.39622831e-10 0 7.27572697e-06"/>
+        <inertial pos="1.71391034e-12 -0.00182321067 0.0801465251" mass="0.131554" fullinertia="0.000181835955 0.00010695816 0.000188917298 3.39629193e-10 0 9.03828739e-06"/>
         <geom class="visual" mesh="turret_fork" rgba="1 0.549 0 1"/>
         <geom class="visual" mesh="j1_spacer" rgba="0.804 0.522 0.247 1"/>
         <geom class="visual" mesh="as3552_j1_upper" rgba="0.753 0.753 0.753 1"/>
@@ -444,6 +455,15 @@
         <geom class="collision" mesh="turret_fork_c8"/>
         <geom class="collision" mesh="turret_fork_c9"/>
         <geom class="collision" mesh="j1_spacer_c0"/>
+        <geom class="collision" mesh="j1_spacer_c1"/>
+        <geom class="collision" mesh="j1_spacer_c2"/>
+        <geom class="collision" mesh="j1_spacer_c3"/>
+        <geom class="collision" mesh="j1_spacer_c4"/>
+        <geom class="collision" mesh="j1_spacer_c5"/>
+        <geom class="collision" mesh="j1_spacer_c6"/>
+        <geom class="collision" mesh="j1_spacer_c7"/>
+        <geom class="collision" mesh="j1_spacer_c8"/>
+        <geom class="collision" mesh="j1_spacer_c9"/>
         <geom class="collision" mesh="as3552_j1_upper_c0"/>
         <geom class="collision" mesh="as3552_j1_upper_c1"/>
         <geom class="collision" mesh="as3552_j1_upper_c2"/>
@@ -455,9 +475,18 @@
         <geom class="collision" mesh="as3552_j1_upper_c8"/>
         <geom class="collision" mesh="as3552_j1_upper_c9"/>
         <geom class="collision" mesh="j2_spacer_c0"/>
+        <geom class="collision" mesh="j2_spacer_c1"/>
+        <geom class="collision" mesh="j2_spacer_c2"/>
+        <geom class="collision" mesh="j2_spacer_c3"/>
+        <geom class="collision" mesh="j2_spacer_c4"/>
+        <geom class="collision" mesh="j2_spacer_c5"/>
+        <geom class="collision" mesh="j2_spacer_c6"/>
+        <geom class="collision" mesh="j2_spacer_c7"/>
+        <geom class="collision" mesh="j2_spacer_c8"/>
+        <geom class="collision" mesh="j2_spacer_c9"/>
         <body name="link2" pos="0 0 0.117829515" quat="0.707106781 0 -0.707106781 0">
           <joint name="joint2" class="rs10p" axis="0 1 0" range="0 3.14159265"/>
-          <inertial pos="-2.72981863e-05 0.000508750087 0.110001014" mass="1.18896" fullinertia="0.0129962808 0.0128008227 0.000709219151 -1.6526328e-08 5.08169582e-11 -3.07232352e-08"/>
+          <inertial pos="-2.49884055e-05 0.000483680144 0.110001015" mass="1.18866" fullinertia="0.0129911149 0.0127963174 0.000707877624 -1.43808917e-08 5.35127691e-11 -3.07688436e-08"/>
           <geom class="visual" mesh="upper_arm_body" rgba="0.69 0.769 0.871 1"/>
           <geom class="visual" mesh="upper_arm_lid" rgba="0.275 0.51 0.706 1"/>
           <geom class="visual" mesh="upper_arm_plate_j2_motor" rgba="1 0.549 0 1"/>
@@ -466,8 +495,6 @@
           <geom class="visual" mesh="upper_arm_plate_j3_pivot" rgba="0.855 0.647 0.125 1"/>
           <geom class="visual" mesh="upper_arm_sleeve_j2" rgba="0.804 0.522 0.247 1"/>
           <geom class="visual" mesh="upper_arm_sleeve_j3" rgba="0.804 0.522 0.247 1"/>
-          <geom class="visual" mesh="upper_arm_ring_j2" rgba="0.804 0.522 0.247 1"/>
-          <geom class="visual" mesh="upper_arm_ring_j3" rgba="0.804 0.522 0.247 1"/>
           <geom class="visual" mesh="rs10p_j2" rgba="0.184 0.31 0.31 1"/>
           <geom class="visual" mesh="rs10p_j3" rgba="0.184 0.31 0.31 1"/>
           <geom class="collision" mesh="upper_arm_body_c0"/>
@@ -487,7 +514,6 @@
           <geom class="collision" mesh="upper_arm_lid_c4"/>
           <geom class="collision" mesh="upper_arm_lid_c5"/>
           <geom class="collision" mesh="upper_arm_lid_c6"/>
-          <geom class="collision" mesh="upper_arm_lid_c7"/>
           <geom class="collision" mesh="upper_arm_plate_j2_motor_c0"/>
           <geom class="collision" mesh="upper_arm_plate_j2_motor_c1"/>
           <geom class="collision" mesh="upper_arm_plate_j2_motor_c2"/>
@@ -537,6 +563,7 @@
           <geom class="collision" mesh="upper_arm_sleeve_j2_c6"/>
           <geom class="collision" mesh="upper_arm_sleeve_j2_c7"/>
           <geom class="collision" mesh="upper_arm_sleeve_j2_c8"/>
+          <geom class="collision" mesh="upper_arm_sleeve_j2_c9"/>
           <geom class="collision" mesh="upper_arm_sleeve_j3_c0"/>
           <geom class="collision" mesh="upper_arm_sleeve_j3_c1"/>
           <geom class="collision" mesh="upper_arm_sleeve_j3_c2"/>
@@ -546,13 +573,12 @@
           <geom class="collision" mesh="upper_arm_sleeve_j3_c6"/>
           <geom class="collision" mesh="upper_arm_sleeve_j3_c7"/>
           <geom class="collision" mesh="upper_arm_sleeve_j3_c8"/>
-          <geom class="collision" mesh="upper_arm_ring_j2_c0"/>
-          <geom class="collision" mesh="upper_arm_ring_j3_c0"/>
+          <geom class="collision" mesh="upper_arm_sleeve_j3_c9"/>
           <geom class="collision" mesh="rs10p_j2_c0"/>
           <geom class="collision" mesh="rs10p_j3_c0"/>
           <body name="link3" pos="0 0 0.22" quat="0 0 1 0">
             <joint name="joint3" class="rs10p" axis="0 -1 0" range="0 4.71238898"/>
-            <inertial pos="-0.058150776 -0.000409007313 0.00359348559" mass="0.491073" fullinertia="0.000368410395 0.000459141725 0.000558277246 1.17763255e-05 1.32765408e-05 -7.0565872e-07"/>
+            <inertial pos="-0.0580108114 -0.000491912649 0.00358754561" mass="0.492311" fullinertia="0.00036994842 0.00046335765 0.000563808901 1.41453022e-05 1.35366046e-05 -8.52708106e-07"/>
             <geom class="visual" mesh="forearm_elbow_housing" rgba="1 0.549 0 1"/>
             <geom class="visual" mesh="forearm_j3_spacer" rgba="0.804 0.522 0.247 1"/>
             <geom class="visual" mesh="axk3552_j4" rgba="0.753 0.753 0.753 1"/>
@@ -568,6 +594,15 @@
             <geom class="collision" mesh="forearm_elbow_housing_c8"/>
             <geom class="collision" mesh="forearm_elbow_housing_c9"/>
             <geom class="collision" mesh="forearm_j3_spacer_c0"/>
+            <geom class="collision" mesh="forearm_j3_spacer_c1"/>
+            <geom class="collision" mesh="forearm_j3_spacer_c2"/>
+            <geom class="collision" mesh="forearm_j3_spacer_c3"/>
+            <geom class="collision" mesh="forearm_j3_spacer_c4"/>
+            <geom class="collision" mesh="forearm_j3_spacer_c5"/>
+            <geom class="collision" mesh="forearm_j3_spacer_c6"/>
+            <geom class="collision" mesh="forearm_j3_spacer_c7"/>
+            <geom class="collision" mesh="forearm_j3_spacer_c8"/>
+            <geom class="collision" mesh="forearm_j3_spacer_c9"/>
             <geom class="collision" mesh="axk3552_j4_c0"/>
             <geom class="collision" mesh="axk3552_j4_c1"/>
             <geom class="collision" mesh="axk3552_j4_c2"/>
@@ -579,16 +614,15 @@
             <geom class="collision" mesh="axk3552_j4_c8"/>
             <geom class="collision" mesh="axk3552_j4_c9"/>
             <geom class="collision" mesh="rs00_j4_c0"/>
-            <body name="link4" pos="-0.0665 0 0.1805" quat="1 0 0 0">
+            <body name="link4" pos="-0.0665 0 0.179" quat="1 0 0 0">
               <joint name="joint4" class="rs00" axis="0 0 1" range="-1.57079633 1.57079633"/>
-              <inertial pos="-5.94987545e-05 0.000479353256 -0.00499419665" mass="0.563699" fullinertia="0.00255337752 0.00247912218 0.000325442582 -8.31924144e-11 -2.10886546e-06 -1.22933147e-05"/>
+              <inertial pos="-5.38829197e-05 0.00029259343 -0.0031950431" mass="0.565613" fullinertia="0.00253579303 0.00246125958 0.000327427083 6.68521781e-09 -1.95832394e-06 -7.30215401e-06"/>
               <geom class="visual" mesh="forearm_roll_spacer" rgba="0.804 0.522 0.247 1"/>
               <geom class="visual" mesh="forearm_roll_end_j4" rgba="1 0.549 0 1"/>
               <geom class="visual" mesh="forearm_body" rgba="0.69 0.769 0.871 1"/>
               <geom class="visual" mesh="forearm_lid" rgba="0.275 0.51 0.706 1"/>
               <geom class="visual" mesh="wrist_j5_bracket" rgba="1 0.549 0 1"/>
               <geom class="visual" mesh="rs00_j5" rgba="0.412 0.412 0.412 1"/>
-              <geom class="collision" mesh="forearm_roll_spacer_c0"/>
               <geom class="collision" mesh="forearm_roll_end_j4_c0"/>
               <geom class="collision" mesh="forearm_roll_end_j4_c1"/>
               <geom class="collision" mesh="forearm_roll_end_j4_c2"/>
@@ -627,9 +661,9 @@
               <geom class="collision" mesh="wrist_j5_bracket_c8"/>
               <geom class="collision" mesh="wrist_j5_bracket_c9"/>
               <geom class="collision" mesh="rs00_j5_c0"/>
-              <body name="link5" pos="0 0 0.0395" quat="1 0 0 0">
+              <body name="link5" pos="0 0 0.041" quat="1 0 0 0">
                 <joint name="joint5" class="rs00" axis="0 1 0" range="-1.57079633 1.57079633"/>
-                <inertial pos="1.64872545e-06 -0.000784717016 0.0521578809" mass="0.293847" fullinertia="0.000224573445 0.00017625971 0.000127330931 7.99024227e-09 3.14830635e-09 -1.33115152e-05"/>
+                <inertial pos="1.64783832e-06 -0.000777893653 0.0521341319" mass="0.294006" fullinertia="0.000225266421 0.00017661531 0.000127688602 7.99354237e-09 3.13680062e-09 -1.32079251e-05"/>
                 <geom class="visual" mesh="wrist_j6_carrier" rgba="0.855 0.647 0.125 1"/>
                 <geom class="visual" mesh="wrist_j5_spacer" rgba="0.804 0.522 0.247 1"/>
                 <geom class="visual" mesh="wrist_j5_pivot_sleeve" rgba="1 0.549 0 1"/>
@@ -667,15 +701,13 @@
                 <geom class="collision" mesh="el05_j6_c0"/>
                 <body name="link6" pos="0 0 0.082" quat="1 0 0 0">
                   <joint name="joint6" class="el05" axis="0 0 1" range="-1.57079633 1.57079633"/>
-                  <inertial pos="-0.0115738682 6.16495218e-05 0.0378356302" mass="0.410541" fullinertia="0.000334232569 0.000414198659 0.000501986501 -3.37411642e-07 4.94835068e-06 4.73603997e-07"/>
+                  <inertial pos="-0.0113782896 6.02334522e-05 0.0369789714" mass="0.417424" fullinertia="0.000394750365 0.000424144807 0.000560033104 -2.67661438e-07 9.03690878e-06 5.0786056e-07"/>
                   <geom class="visual" mesh="grip_j6_disc" rgba="1 0.388 0.278 1"/>
                   <geom class="visual" mesh="grip_ring" rgba="0.855 0.647 0.125 1"/>
                   <geom class="visual" mesh="d405_mount" rgba="0.235 0.702 0.443 1"/>
                   <geom class="visual" mesh="d405_camera_stand_in" rgba="0.863 0.863 0.863 1"/>
                   <geom class="visual" mesh="grip_carrier" rgba="0.275 0.51 0.706 1"/>
                   <geom class="visual" mesh="mgn7_rail" rgba="0.753 0.753 0.753 1"/>
-                  <geom class="visual" mesh="grip_end_cover_a" rgba="1 0.647 0 1"/>
-                  <geom class="visual" mesh="grip_end_cover_b" rgba="1 0.647 0 1"/>
                   <geom class="visual" mesh="el05_grip" rgba="0.439 0.502 0.565 1"/>
                   <geom class="collision" mesh="grip_j6_disc_c0"/>
                   <geom class="collision" mesh="grip_j6_disc_c1"/>
@@ -719,13 +751,11 @@
                   <geom class="collision" mesh="grip_carrier_c8"/>
                   <geom class="collision" mesh="grip_carrier_c9"/>
                   <geom class="collision" mesh="mgn7_rail_c0"/>
-                  <geom class="collision" mesh="grip_end_cover_a_c0"/>
-                  <geom class="collision" mesh="grip_end_cover_b_c0"/>
                   <geom class="collision" mesh="el05_grip_c0"/>
-                  <site name="tcp" pos="0 0 0.1429" quat="0.707106781 0 0 0.707106781" size="0.004" rgba="1 0 0 0.5" group="4"/>
-                  <body name="jaw_a" pos="0 0.01625 0.0555" quat="0.707106781 0 0 0.707106781">
+                  <site name="tcp" pos="0 0 0.1404" quat="0.707106781 0 0 0.707106781" size="0.004" rgba="1 0 0 0.5" group="4"/>
+                  <body name="jaw_a" pos="0 0.01625 0.053" quat="0.707106781 0 0 0.707106781">
                     <joint name="jaw_a" class="jaw" range="0 0.0525"/>
-                    <inertial pos="-0.00752275528 -0.00134432593 0.0355919458" mass="0.0400675" fullinertia="2.27309181e-05 2.63565835e-05 1.04722769e-05 -1.01813738e-06 6.26441673e-07 -1.36870229e-06"/>
+                    <inertial pos="-0.0076674218 -0.00136470422 0.0357191709" mass="0.0394693" fullinertia="2.26692544e-05 2.62406658e-05 1.03805691e-05 -1.01034485e-06 5.77800534e-07 -1.37555319e-06"/>
                     <geom class="visual" mesh="mgn7c_carriage_a" rgba="0.663 0.663 0.663 1"/>
                     <geom class="visual" mesh="grip_rack_block_a" rgba="0.18 0.545 0.341 1"/>
                     <geom class="visual" mesh="grip_finger_a" rgba="0.576 0.439 0.859 1"/>
@@ -750,15 +780,11 @@
                     <geom class="collision" mesh="grip_finger_a_c3"/>
                     <geom class="collision" mesh="grip_finger_a_c4"/>
                     <geom class="collision" mesh="grip_finger_a_c5"/>
-                    <geom class="collision" mesh="grip_finger_a_c6"/>
-                    <geom class="collision" mesh="grip_finger_a_c7"/>
-                    <geom class="collision" mesh="grip_finger_a_c8"/>
-                    <geom class="collision" mesh="grip_finger_a_c9"/>
                     <geom name="grip_pad_a_box" class="pad" pos="-0.0145 0 0.0874000015" size="0.00225 0.01 0.006"/>
                   </body>
-                  <body name="jaw_b" pos="0 -0.01625 0.0555" quat="0.707106781 0 0 -0.707106781">
+                  <body name="jaw_b" pos="0 -0.01625 0.053" quat="0.707106781 0 0 -0.707106781">
                     <joint name="jaw_b" class="jaw" range="0 0.0525"/>
-                    <inertial pos="-0.00752275528 -0.00134432593 0.0355919458" mass="0.0400675" fullinertia="2.27309181e-05 2.63565835e-05 1.04722769e-05 -1.01813738e-06 6.26441673e-07 -1.36870229e-06"/>
+                    <inertial pos="-0.0076674218 -0.00136470422 0.0357191709" mass="0.0394693" fullinertia="2.26692544e-05 2.62406658e-05 1.03805691e-05 -1.01034485e-06 5.77800534e-07 -1.37555319e-06"/>
                     <geom class="visual" mesh="mgn7c_carriage_b" rgba="0.663 0.663 0.663 1"/>
                     <geom class="visual" mesh="grip_rack_block_b" rgba="0.18 0.545 0.341 1"/>
                     <geom class="visual" mesh="grip_finger_b" rgba="0.576 0.439 0.859 1"/>
@@ -783,15 +809,11 @@
                     <geom class="collision" mesh="grip_finger_b_c3"/>
                     <geom class="collision" mesh="grip_finger_b_c4"/>
                     <geom class="collision" mesh="grip_finger_b_c5"/>
-                    <geom class="collision" mesh="grip_finger_b_c6"/>
-                    <geom class="collision" mesh="grip_finger_b_c7"/>
-                    <geom class="collision" mesh="grip_finger_b_c8"/>
-                    <geom class="collision" mesh="grip_finger_b_c9"/>
                     <geom name="grip_pad_b_box" class="pad" pos="-0.0145 0 0.0874000015" size="0.00225 0.01 0.006"/>
                   </body>
-                  <body name="pinion" pos="0 0 0.0555" quat="0.707106781 0 0 0.707106781">
+                  <body name="pinion" pos="0 0 0.053" quat="0.707106781 0 0 0.707106781">
                     <joint name="pinion" class="pinion" range="-0.05 7.34167"/>
-                    <inertial pos="7.2228258e-09 3.21845428e-09 0.00385763132" mass="0.0029206" fullinertia="1.51208982e-07 1.51209104e-07 2.38880475e-07 0 0 0"/>
+                    <inertial pos="-3.62791923e-07 1.63264428e-07 0.004814375" mass="0.00436094" fullinertia="2.8175331e-07 2.81739474e-07 4.84567826e-07 0 0 1.17673167e-12"/>
                     <geom class="visual" mesh="grip_pinion" rgba="1 0.388 0.278 1"/>
                   </body>
                 </body>
