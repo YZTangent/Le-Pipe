@@ -110,11 +110,12 @@ J5_STATOR_Y = -RS00_BODY_L / 2.0  # -25.55
 WRIST_BRACKET_HX = RS00_R  # 28.5: the wrist bracket is 57 mm wide, walls and floor alike (owner), the motors' diameter
 
 # --- J6: EL05 tool roll, in line, right after the J5 barrel.
-# Between the J5 barrel and J6's rear cap: 3.5 mm of air (the J5 bracket's lobes swing
-# through it) and the 6 mm bridge of the carrier that J6's rear cap bolts to.
+# Between the J5 barrel and J6's rear cap: 12 mm of air (owner, 2026-12-13: a bent XT30 (2+2) plug on J5's upper port,
+# J5_PLUG_H = 10 off the barrel, passes under the bridge at every q5; 3.5 before, and nothing could be plugged there)
+# and the 6 mm bridge of the carrier that J6's rear cap bolts to.
 J6_BRIDGE_T = 6.0
-J6_GAP_TO_J5 = 3.5 + J6_BRIDGE_T  # 9.5
-J6_FACE_Z = RS00_R + J6_GAP_TO_J5 + EL05_BODY_L  # 82.0 along the tool axis from J5
+J6_GAP_TO_J5 = 12.0 + J6_BRIDGE_T  # 18.0 (9.5 before)
+J6_FACE_Z = RS00_R + J6_GAP_TO_J5 + EL05_BODY_L  # 90.5 along the tool axis from J5 (82.0 before)
 
 # --- Gripper: EL05 in line with the tool axis, right behind the J6 output
 # Between them (owner decision, after the reBot-DevArm gripper connector): a disc on the J6 rotor
@@ -143,7 +144,7 @@ RAIL_PLANE_Z = GRIP_FACE_Z + GRIP_RAIL_SEAT  # 67.9 from the J6 output face
 JAW_L = 70.0  # owner: finger length, jaw block to tip (Maker Arm is 80)
 JAW_OPEN_MM = 105.0  # owner: at least 105 (Maker Arm opens 104.8)
 
-J5_AXIS_TO_RAIL = J6_FACE_Z + RAIL_PLANE_Z  # 149.9
+J5_AXIS_TO_RAIL = J6_FACE_Z + RAIL_PLANE_Z  # 158.4
 
 POSES = {
     # q2 = 0 is upper arm straight up; q3 = 0 is forearm in line with the upper arm.

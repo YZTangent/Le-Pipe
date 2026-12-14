@@ -20,6 +20,7 @@ import lib.robstride_rs10p  # noqa: F401
 
 G = 9.81
 PETG = 1.27e-6  # kg / mm3
+TPU = 1.21e-6  # kg / mm3, printed solid (wrist_j5_rest_ring)
 SOLID_FRACTION = 0.7  # guess: thick walls, some infill
 MOTOR = {  # kind: (kg, centre of mass z in the motor's frame, rated N.m, peak N.m)  from lib/*_spec.json
     "rs00": (0.310, -24.5, 5.0, 14.0),
@@ -52,6 +53,8 @@ def part_mass(label: str, shape) -> float:
         return AXK_CAGE_KG
     if label.startswith("as3552"):  # J1: a steel washer
         return shape.volume * STEEL
+    if label == "wrist_j5_rest_ring":
+        return shape.volume * TPU
     return shape.volume * PETG * SOLID_FRACTION
 
 
