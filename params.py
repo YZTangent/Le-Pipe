@@ -144,7 +144,7 @@ RAIL_PLANE_Z = GRIP_FACE_Z + GRIP_RAIL_SEAT  # 67.9 from the J6 output face
 JAW_L = 70.0  # owner: finger length, jaw block to tip (Maker Arm is 80)
 JAW_OPEN_MM = 105.0  # owner: at least 105 (Maker Arm opens 104.8)
 
-J5_AXIS_TO_RAIL = J6_FACE_Z + RAIL_PLANE_Z  # 158.4
+J5_AXIS_TO_RAIL = J6_FACE_Z + RAIL_PLANE_Z  # 155.9 (147.4 before)
 
 POSES = {
     # q2 = 0 is upper arm straight up; q3 = 0 is forearm in line with the upper arm.

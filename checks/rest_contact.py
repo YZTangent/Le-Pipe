@@ -1,7 +1,7 @@
 """How close does the folded forearm end come to the shoulder? Writes rest_contact.txt.
 
-DESIGN_NOTES: when folded, the J5 bracket is meant to land on the upper arm's shoulder plate
-(zero gap), and that contact is the elbow's fold stop. This lists the smallest gap between
+Since 2026-12-13 two contacts hold the rest pose: the TPU ring on J5 lands on the J2 motor (the elbow's fold stop) and
+the J6 carrier's tabs land on the J2 plates (rest_stop_check.py checks both). This lists the smallest gap between
 every part beyond the elbow and every part at the shoulder, in the 'rest' pose.
 """
 import arm

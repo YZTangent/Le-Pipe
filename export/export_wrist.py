@@ -17,6 +17,7 @@ jobs = {
     "wrist_j5_bracket": (wrist.j5_bracket(), Rot(0, -90, 0)),  # on its side, lid face (+X) up: legs, floor and walls all lie in the layers (owner)
     "wrist_j6_carrier": (wrist.j6_carrier(), Rot(180, 0, 0)),  # J6 bridge on the bed, legs up
     "wrist_j5_spacer": (wrist.j5_spacer(), Rot(90, 0, 0)),  # disc flat, carrier face on the bed, lugs up
+    "wrist_j5_rest_ring": (wrist.j5_rest_ring(), Rot(90, 0, 0)),  # TPU; axis upright (not the owner's choice)
 }
 
 for label, (solid, rot) in jobs.items():
