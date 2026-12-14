@@ -1734,8 +1734,8 @@ commit 60eb749.
     FAILURES: 1 for the same 1.20 mm; its range lines say whether the clear range is unbroken (both are);
     `params.py`'s comment states the 1.2 mm; `loads.py`'s header and "Assumed" line name the TPU ring; the TPU note is
     in `export_wrist.py`'s output, not `export_arm.txt`; `TAB_Z0` is written from the forearm body (same 25.5).
-    Rerun after these: `j5_sweep_check` (exit 1, FAILURES: 1), `loads`, both exports. `arm.py` and the other 15 checks
-    were not rerun after these edits.
+    Rerun after these: `j5_sweep_check` (exit 1, FAILURES: 1), `loads`, both exports. Then `arm.py` (7 poses, 0 clashes)
+    and the other 16 checks were rerun on 46c19da: all exit 0, every record came out byte for byte as committed.
   - Not done: nothing sized or load-checked (tabs, the 35 mm struts, the J2 plates' round ends, the longer legs); the
     TPU's squash under the forearm is not modelled, so "level" is nominal; no cable beyond the plug box; renders and
     README not regenerated (README: wrist to fingertips 237.6 and reach "about 670" were already stale: 228.4 on main,
