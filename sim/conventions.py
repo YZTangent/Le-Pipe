@@ -34,6 +34,22 @@ JOINT_MOTOR = {1: "rs00", 2: "rs10p", 3: "rs10p", 4: "rs00", 5: "rs00", 6: "el05
 JAW_STROKE = GM.STROKE * MM  # 0.0525 m per jaw
 
 
+# --- Rest stops (owner, 2026-12-13 / 15). With all joints at 0 (the rest pose) these two pairs of parts touch by design:
+# the TPU ring on J5 and the J6 carrier's tab both land on the J2 motor's barrel. They are the only arm-on-arm contacts
+# the checks allow; the parts can only meet with J3 at 0 (and, for the tab, J5 at 0).
+REST_STOPS = (("rs10p_j2", "wrist_j5_rest_ring"), ("rs10p_j2", "wrist_j6_carrier"))
+REST_STOP_DEPTH = 0.1 * MM  # deepest a rest stop may sit in the barrel with the joints placed at exactly 0
+
+
+def is_rest_stop(model, contact) -> bool:
+    """True if the contact is between the collision pieces (<part>_c<k>) of a pair in REST_STOPS."""
+    parts = []
+    for g in (contact.geom1, contact.geom2):
+        mesh = model.geom_dataid[g]
+        parts.append(model.mesh(mesh).name.rsplit("_c", 1)[0] if mesh >= 0 else "")
+    return tuple(sorted(parts)) in REST_STOPS
+
+
 def loads_masses():
     """(moving mass, base mass) in g as checks/loads.txt states them."""
     import re

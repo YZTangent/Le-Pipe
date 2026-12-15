@@ -43,7 +43,7 @@ from parts import gripper_rack as GM  # noqa: E402
 
 sys.path.insert(0, SIM)
 from conventions import (  # noqa: E402
-    AXIS, DEG, FRAME, JAW_STROKE, JOINT_MOTOR, MM, PINION_M_PER_RAD, PINION_MAX, RANGE_DEG, cad_angles, loads_masses, mat, sim_angles,
+    AXIS, DEG, FRAME, JAW_STROKE, JOINT_MOTOR, MM, PINION_M_PER_RAD, PINION_MAX, RANGE_DEG, REST_STOPS, cad_angles, loads_masses, mat, sim_angles,
 )
 
 # --- Actuators. kp, kv, armature from the `mujoco` block of lib/*_spec.json; peak torque as the limit.
@@ -183,6 +183,31 @@ def convex_pieces(mesh: trimesh.Trimesh, label: str, cache: str) -> list:
     return [p for p in pieces if p.volume > 1e-10]  # drop slivers under 0.1 cm3 / 1000
 
 
+def trim_to_barrel(piece: trimesh.Trimesh, point: np.ndarray, axis: np.ndarray, radius: float) -> trimesh.Trimesh:
+    """A rest stop's convex piece, cut back to planes tangent to the barrel it lands on (axis through `point`).
+
+    The ring's pad and the carrier's tab are hollowed to the J2 motor's barrel; a convex piece fills the hollow and
+    would sit up to 0.6 mm inside the barrel in the rest pose. Each cut is tangent at the piece's deepest point, so
+    what is left touches the barrel there and is nowhere inside it."""
+    for _ in range(12):
+        pts = np.vstack([piece.vertices, piece.triangles_center, piece.vertices[piece.edges_unique].mean(axis=1)])
+        v = pts - point
+        radial = v - np.outer(v @ axis, axis)
+        dist = np.linalg.norm(radial, axis=1)
+        k = int(dist.argmin())
+        if dist[k] > radius - 1e-6:  # within 1 um of the barrel: done
+            break
+        n = radial[k] / dist[k]
+        # the convex piece's part beyond the tangent plane: its vertices there and where its edges cross the plane
+        side = (piece.vertices - point) @ n - radius
+        a, b = piece.edges_unique.T
+        cross = side[a] * side[b] < 0
+        t = side[a][cross] / (side[a][cross] - side[b][cross])
+        on_plane = piece.vertices[a[cross]] + t[:, None] * (piece.vertices[b[cross]] - piece.vertices[a[cross]])
+        piece = trimesh.points.PointCloud(np.vstack([piece.vertices[side >= 0], on_plane])).convex_hull
+    return piece
+
+
 def inertia_of(mesh: trimesh.Trimesh, kg: float):
     """(centre of mass, 3x3 inertia about it) of the part as a uniform solid of mass kg."""
     solid = mesh if mesh.is_volume else mesh.convex_hull
@@ -216,6 +241,10 @@ def build():
     frames0 = body_frames(f0)
     rest = body_frames(P.frames(**cad_angles([0, 0, 0, 0, 0, 0])))
 
+    # Rest stops: the J2 motor's barrel (axis = J2's, along L2's Y) in the rest pose, in each stopped part's body frame.
+    barrel_at, barrel_parts = mat(P.frames(**cad_angles([0, 0, 0, 0, 0, 0]))["L2"]), {b for a, b in REST_STOPS if a == "rs10p_j2"}
+    assert len(barrel_parts) == len(REST_STOPS), "build_model.py trims rest stops against the J2 motor's barrel only"
+
     model = {b: dict(visual=[], collision=[], inertia=[], boxes=[]) for b in BODIES}
     report = []
     with tempfile.TemporaryDirectory() as tmp:
@@ -229,6 +258,9 @@ def build():
             pieces = []
             if not label.startswith(NO_COLLISION):
                 pieces = convex_pieces(mesh, label, cache)
+                if label in barrel_parts:
+                    to_body = np.linalg.inv(mat(rest[body])) @ barrel_at
+                    pieces = [trim_to_barrel(p, to_body[:3, 3], to_body[:3, 1], P.RS10P_R * MM) for p in pieces]
                 for k, piece in enumerate(pieces):
                     name = f"{label}_c{k}"
                     piece.export(os.path.join(col_dir, name + ".stl"))

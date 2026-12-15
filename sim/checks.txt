@@ -1,13 +1,13 @@
 C1  models load in MuJoCo 3.14.0
-  ok    le_pipe.xml: bodies 10, joints 9, actuators 7, geoms 383, meshes 381
-  ok    scene.xml: bodies 10, joints 9, actuators 7, geoms 384, meshes 381
-  ok    pick_place.xml: bodies 11, joints 10, actuators 7, geoms 386, meshes 381
-  ok    le_pipe.urdf: bodies 11, joints 9, actuators 0, geoms 383, meshes 381
+  ok    le_pipe.xml: bodies 10, joints 9, actuators 7, geoms 394, meshes 392
+  ok    scene.xml: bodies 10, joints 9, actuators 7, geoms 395, meshes 392
+  ok    pick_place.xml: bodies 11, joints 10, actuators 7, geoms 397, meshes 392
+  ok    le_pipe.urdf: bodies 11, joints 9, actuators 0, geoms 394, meshes 392
 
 C2  link frames against params.frames (worst over the 8 CAD poses + 300 random joint values inside the ranges)
   ok    le_pipe.xml: position 3.24e-08 mm, rotation 1.51e-05 deg
-  ok    le_pipe.urdf: position 2.25e-06 mm, rotation 1.51e-05 deg
-      all joints 0 = CAD 'rest': tool centre point at x 222.4, y 0.0, z 184.3 mm
+  ok    le_pipe.urdf: position 2.30e-06 mm, rotation 1.51e-05 deg
+      all joints 0 = CAD 'rest': tool centre point at x 230.9, y 0.0, z 184.3 mm
   ok    le_pipe.xml: gripper as gripper_rack.parts() places it over the travel (jaws, and the pinion's turn at its pitch radius): worst 5.59e-14 mm
   ok    le_pipe.urdf: gripper as gripper_rack.parts() places it over the travel (jaws, and the pinion's turn at its pitch radius): worst 1.68e-07 mm
 
@@ -18,10 +18,11 @@ C3  joint ranges read back (deg)
   ok    jaw travel 0..52.5 mm each (105 mm opening)
 
 C4  mass, against the sum over the CAD's parts with the masses of checks/loads.py (written by build_model.py)
-  ok    le_pipe.xml: moving mass 3172.9 g (CAD 3172.9), base 590.5 g (590.5)
-  ok    le_pipe.urdf: moving mass 3172.9 g (CAD 3172.9), base 590.5 g (590.5)
+  ok    le_pipe.xml: moving mass 3204.4 g (CAD 3204.4), base 590.5 g (590.5)
+  ok    le_pipe.urdf: moving mass 3204.4 g (CAD 3204.4), base 590.5 g (590.5)
 
-C5  contacts with the arm placed in each CAD pose (jaws closed and open). Arm against arm must be clear, as in the CAD.
+C5  contacts with the arm placed in each CAD pose (jaws closed and open). Arm against arm must be clear, as in the CAD;
+      in 'rest' the two rest stops touch by design (conventions.REST_STOPS) and are judged on their own line.
       Arm against the floor is reported only: the CAD has no floor.
   ok    home       [0, 90, 90, 0, 0, 0]: arm clear
   ok    reach      [0, 180, 180, 0, 0, 0]: arm clear
@@ -29,17 +30,18 @@ C5  contacts with the arm placed in each CAD pose (jaws closed and open). Arm ag
   ok    wrist_up   [0, 90, 90, 0, -90, 0]: arm clear
   ok    wrist_down [0, 90, 90, 0, 90, 0]: arm clear
   ok    rolled     [0, 90, 90, 90, 60, 90]: arm clear
-  ok    rest       [0, 0, 0, 0, 0, 0]: arm clear
+  ok    rest       [0, 0, 0, 0, 0, 0]: arm clear but for its rest stops
+  ok    rest stops (ring and carrier's tab on the J2 motor) with the joints at exactly 0: 0 contact points, deepest 0.000 mm in (allowed 0.1); none means they stand just clear
 
 C6  holding each CAD pose under gravity for 3 s, position servos commanded to the pose, no feed-forward
       (torque as a share of the motor's peak; droop = joint value reached minus commanded; poses below the floor run without it)
-  ok    home       torque N.m  0.00  3.62  3.53  0.00  0.78  0.00  worst share   9 %  droop deg -0.00 +0.82 -0.81 +0.00 +0.37 -0.00  speed 2.7e-12 rad/s
-  ok    reach      torque N.m  0.00  0.01  3.50  0.00  0.78  0.00  worst share   8 %  droop deg +0.00 +0.00 -0.80 +0.00 +0.37 -0.00  speed 2.7e-10 rad/s
-  ok    work       torque N.m  0.00  6.14  3.37  0.00  0.40  0.00  worst share  15 %  droop deg -0.00 +1.40 -0.77 +0.00 +0.19 -0.00  speed 1.2e-11 rad/s
-  ok    wrist_up   torque N.m  0.00  2.78  2.71  0.00  0.00  0.00  worst share   7 %  droop deg +0.00 +0.63 -0.62 +0.00 -0.00 -0.00  speed 4.2e-11 rad/s
-  ok    wrist_down torque N.m  0.00  2.83  2.77  0.00  0.00  0.00  worst share   7 %  droop deg +0.00 +0.65 -0.63 +0.00 +0.00 +0.00  speed 3.4e-12 rad/s
-  ok    rolled     torque N.m  0.00  3.21  3.13  0.67  0.02  0.00  worst share   8 %  droop deg +0.00 +0.73 -0.72 -0.32 -0.01 -0.00  speed 7.5e-13 rad/s
-  ok    rest       torque N.m  0.00  0.00  0.00  0.00  0.78  0.00  worst share   6 %  droop deg +0.00 -0.00 -0.00 +0.00 +0.37 -0.00  speed 1.6e-11 rad/s
+  ok    home       torque N.m  0.00  3.77  3.68  0.00  0.85  0.00  worst share   9 %  droop deg +0.00 +0.86 -0.84 +0.00 +0.40 -0.00  speed 4.7e-11 rad/s
+  ok    reach      torque N.m  0.00  0.01  3.64  0.00  0.85  0.00  worst share   9 %  droop deg -0.00 +0.00 -0.83 +0.00 +0.40 -0.00  speed 2.5e-10 rad/s
+  ok    work       torque N.m  0.00  6.28  3.47  0.00  0.43  0.00  worst share  15 %  droop deg -0.00 +1.43 -0.79 +0.00 +0.20 -0.00  speed 9.5e-12 rad/s
+  ok    wrist_up   torque N.m  0.00  2.86  2.79  0.00  0.00  0.00  worst share   7 %  droop deg -0.00 +0.65 -0.64 +0.00 -0.00 -0.00  speed 8.0e-11 rad/s
+  ok    wrist_down torque N.m  0.00  2.89  2.83  0.00  0.00  0.00  worst share   7 %  droop deg -0.00 +0.66 -0.65 +0.00 +0.00 +0.00  speed 4.6e-11 rad/s
+  ok    rolled     torque N.m  0.01  3.32  3.23  0.74  0.02  0.00  worst share   8 %  droop deg +0.00 +0.75 -0.74 -0.35 -0.01 -0.00  speed 1.3e-12 rad/s
+  ok    rest       torque N.m  0.00  0.00  0.00  0.01  0.19  0.00  worst share   1 %  droop deg -0.00 -0.00 -0.00 +0.00 +0.09 -0.00  speed 8.3e-06 rad/s
 
 C6b joint stops: each joint driven to both ends of its range in turn, the others at 'home' (command ramped over 2 s, held 1 s; no floor).
       J2 and J3 move with the other of the two set so that the arm does not fold into itself: J2 with J3 = 180;
@@ -50,6 +52,12 @@ C6b joint stops: each joint driven to both ends of its range in turn, the others
   ok    J4: commanded -90 -> reached -90.00; commanded 90 -> reached 90.00
   ok    J5: commanded -90 -> reached -90.00; commanded 90 -> reached 90.00
   ok    J6: commanded -90 -> reached -90.00; commanded 90 -> reached 90.00
+
+C6d rest pose with the six motors off for 3 s (owner, 2026-12-13: at rest, unpowered, the forearm level and the tool straight forward):
+      the rest stops and the joints' own limits hold it. No friction is modelled, so nothing else resists.
+  ok    J1..J5 after 3 s, deg: -0.02 -0.00 -0.00 +0.01 +0.10  (each within 0.5)  speed 2.6e-04 rad/s  rest-stop contact points 6
+      J6 (tool roll) is NOT held by any stop: -3.32 deg after 3 s and turning at 5.4e-02 rad/s. The camera and its mount sit above
+      the roll axis in this pose; in the model only friction, which is not modelled, would keep the roll at 0. Reported, not judged.
 
 C6c gripper: open and close under the servo (home pose), rack-to-pinion error while moving
       (pinion at 417.86 deg)

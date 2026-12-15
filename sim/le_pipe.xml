@@ -225,6 +225,7 @@
     <mesh name="forearm_body" file="visual/forearm_body.stl"/>
     <mesh name="forearm_lid" file="visual/forearm_lid.stl"/>
     <mesh name="wrist_j5_bracket" file="visual/wrist_j5_bracket.stl"/>
+    <mesh name="wrist_j5_rest_ring" file="visual/wrist_j5_rest_ring.stl"/>
     <mesh name="rs00_j5" file="visual/rs00_j5.stl"/>
     <mesh name="forearm_roll_end_j4_c0" file="collision/forearm_roll_end_j4_c0.stl"/>
     <mesh name="forearm_roll_end_j4_c1" file="collision/forearm_roll_end_j4_c1.stl"/>
@@ -263,6 +264,16 @@
     <mesh name="wrist_j5_bracket_c7" file="collision/wrist_j5_bracket_c7.stl"/>
     <mesh name="wrist_j5_bracket_c8" file="collision/wrist_j5_bracket_c8.stl"/>
     <mesh name="wrist_j5_bracket_c9" file="collision/wrist_j5_bracket_c9.stl"/>
+    <mesh name="wrist_j5_rest_ring_c0" file="collision/wrist_j5_rest_ring_c0.stl"/>
+    <mesh name="wrist_j5_rest_ring_c1" file="collision/wrist_j5_rest_ring_c1.stl"/>
+    <mesh name="wrist_j5_rest_ring_c2" file="collision/wrist_j5_rest_ring_c2.stl"/>
+    <mesh name="wrist_j5_rest_ring_c3" file="collision/wrist_j5_rest_ring_c3.stl"/>
+    <mesh name="wrist_j5_rest_ring_c4" file="collision/wrist_j5_rest_ring_c4.stl"/>
+    <mesh name="wrist_j5_rest_ring_c5" file="collision/wrist_j5_rest_ring_c5.stl"/>
+    <mesh name="wrist_j5_rest_ring_c6" file="collision/wrist_j5_rest_ring_c6.stl"/>
+    <mesh name="wrist_j5_rest_ring_c7" file="collision/wrist_j5_rest_ring_c7.stl"/>
+    <mesh name="wrist_j5_rest_ring_c8" file="collision/wrist_j5_rest_ring_c8.stl"/>
+    <mesh name="wrist_j5_rest_ring_c9" file="collision/wrist_j5_rest_ring_c9.stl"/>
     <mesh name="rs00_j5_c0" file="collision/rs00_j5_c0.stl"/>
     <mesh name="wrist_j6_carrier" file="visual/wrist_j6_carrier.stl"/>
     <mesh name="wrist_j5_spacer" file="visual/wrist_j5_spacer.stl"/>
@@ -616,12 +627,13 @@
             <geom class="collision" mesh="rs00_j4_c0"/>
             <body name="link4" pos="-0.0665 0 0.179" quat="1 0 0 0">
               <joint name="joint4" class="rs00" axis="0 0 1" range="-1.57079633 1.57079633"/>
-              <inertial pos="-5.38829197e-05 0.00029259343 -0.0031950431" mass="0.565613" fullinertia="0.00253579303 0.00246125958 0.000327427083 6.68521781e-09 -1.95832394e-06 -7.30215401e-06"/>
+              <inertial pos="0.000189735452 0.000284671408 -0.001998454" mass="0.581353" fullinertia="0.00257172847 0.00250616692 0.000338175006 4.70027508e-08 -8.04812269e-06 -7.10412493e-06"/>
               <geom class="visual" mesh="forearm_roll_spacer" rgba="0.804 0.522 0.247 1"/>
               <geom class="visual" mesh="forearm_roll_end_j4" rgba="1 0.549 0 1"/>
               <geom class="visual" mesh="forearm_body" rgba="0.69 0.769 0.871 1"/>
               <geom class="visual" mesh="forearm_lid" rgba="0.275 0.51 0.706 1"/>
               <geom class="visual" mesh="wrist_j5_bracket" rgba="1 0.549 0 1"/>
+              <geom class="visual" mesh="wrist_j5_rest_ring" rgba="0 0 0 1"/>
               <geom class="visual" mesh="rs00_j5" rgba="0.412 0.412 0.412 1"/>
               <geom class="collision" mesh="forearm_roll_end_j4_c0"/>
               <geom class="collision" mesh="forearm_roll_end_j4_c1"/>
@@ -660,10 +672,20 @@
               <geom class="collision" mesh="wrist_j5_bracket_c7"/>
               <geom class="collision" mesh="wrist_j5_bracket_c8"/>
               <geom class="collision" mesh="wrist_j5_bracket_c9"/>
+              <geom class="collision" mesh="wrist_j5_rest_ring_c0"/>
+              <geom class="collision" mesh="wrist_j5_rest_ring_c1"/>
+              <geom class="collision" mesh="wrist_j5_rest_ring_c2"/>
+              <geom class="collision" mesh="wrist_j5_rest_ring_c3"/>
+              <geom class="collision" mesh="wrist_j5_rest_ring_c4"/>
+              <geom class="collision" mesh="wrist_j5_rest_ring_c5"/>
+              <geom class="collision" mesh="wrist_j5_rest_ring_c6"/>
+              <geom class="collision" mesh="wrist_j5_rest_ring_c7"/>
+              <geom class="collision" mesh="wrist_j5_rest_ring_c8"/>
+              <geom class="collision" mesh="wrist_j5_rest_ring_c9"/>
               <geom class="collision" mesh="rs00_j5_c0"/>
               <body name="link5" pos="0 0 0.041" quat="1 0 0 0">
                 <joint name="joint5" class="rs00" axis="0 1 0" range="-1.57079633 1.57079633"/>
-                <inertial pos="1.64783832e-06 -0.000777893653 0.0521341319" mass="0.294006" fullinertia="0.000225266421 0.00017661531 0.000127688602 7.99354237e-09 3.13680062e-09 -1.32079251e-05"/>
+                <inertial pos="0.00148174187 -0.000789742592 0.0584985493" mass="0.309841" fullinertia="0.000270452181 0.000234373532 0.000157062426 3.38482834e-07 9.71685606e-06 -1.52425331e-05"/>
                 <geom class="visual" mesh="wrist_j6_carrier" rgba="0.855 0.647 0.125 1"/>
                 <geom class="visual" mesh="wrist_j5_spacer" rgba="0.804 0.522 0.247 1"/>
                 <geom class="visual" mesh="wrist_j5_pivot_sleeve" rgba="1 0.549 0 1"/>
@@ -699,7 +721,7 @@
                 <geom class="collision" mesh="wrist_j5_pivot_sleeve_c8"/>
                 <geom class="collision" mesh="wrist_j5_pivot_sleeve_c9"/>
                 <geom class="collision" mesh="el05_j6_c0"/>
-                <body name="link6" pos="0 0 0.082" quat="1 0 0 0">
+                <body name="link6" pos="0 0 0.0905" quat="1 0 0 0">
                   <joint name="joint6" class="el05" axis="0 0 1" range="-1.57079633 1.57079633"/>
                   <inertial pos="-0.0113782896 6.02334522e-05 0.0369789714" mass="0.417424" fullinertia="0.000394750365 0.000424144807 0.000560033104 -2.67661438e-07 9.03690878e-06 5.0786056e-07"/>
                   <geom class="visual" mesh="grip_j6_disc" rgba="1 0.388 0.278 1"/>

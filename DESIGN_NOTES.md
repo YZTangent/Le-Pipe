@@ -1757,6 +1757,21 @@ commit 60eb749.
     FAILURES: 0, 178 screws. Exports written again. A plug on J2's port that faces away from the arm (y 20.6 .. 25.8,
     15 mm off the barrel) is 10.75 mm from the tongue (measured on the prototype, same shape). Renders of the four
     cases were shown to the owner; they are not in the repository.
+  - Simulation (owner, 2026-12-15: in this branch): `sim/` written again on this arm. The model's checks wanted the
+    rest pose free of contact; the rest stops touch there. `sim/conventions.py` names the two contacts
+    (`REST_STOPS`: ring and carrier on `rs10p_j2`); `verify.py` leaves them out of the arm-on-arm test in 'rest' (C5, C6,
+    and C6b's J3 to 0) and judges them on their own line (at most 0.1 mm in with the joints at exactly 0);
+    `showcase.py` and `tcp_6dof.py` leave them out of "touched nothing". First regenerated without more, the convex
+    pieces sat 0.58 mm inside the barrel (they fill the hollows cut to it) and J3 stopped at 0.11 deg;
+    `build_model.trim_to_barrel` now cuts those pieces back to planes tangent to the barrel: 0 contact points, 0.000 mm
+    at exactly 0. New C6d: rest pose, six motors off, 3 s: J1..J5 -0.02 -0.00 -0.00 +0.01 +0.10 deg, 6 contact points
+    on the stops. **J6 is not held: -3.32 deg after 3 s and still turning** (camera and mount above the roll axis; no
+    friction in the model; no stop for J6 is drawn): reported in `checks.txt`, not judged. Under the servo the tab
+    takes the tool's weight: J5 droop in 'rest' 0.09 deg, 0.19 N.m (0.37, 0.78 before).
+    Run: `build_model.py` (49 parts, 343 collision pieces, moving mass 3204.4 g = part list), `verify.py` ALL CHECKS
+    PASS, `pick_place.py` PASS, `showcase.py` PASS, `tcp_6dof.py` PASS, each with its video; `render_views.py` stills.
+    README.md's four figures corrected (236.9 mm, about 680 mm, 0.75 kg, 3.2 kg); its pictures and `renders/` are
+    not regenerated and show the arm without the ring, the tab and the longer wrist.
   - Not done: nothing sized or load-checked (tabs, the 35 mm struts, the J2 plates' round ends, the longer legs); the
     TPU's squash under the forearm is not modelled, so "level" is nominal; no cable beyond the plug box; renders and
     README not regenerated (README: wrist to fingertips 237.6 and reach "about 670" were already stale: 228.4 on main,
@@ -1774,4 +1789,4 @@ commit 60eb749.
   of the carrier's end cups (rigid, no TPU); nothing but the pads meeting stops them closed. MGN7C carriage sizes in
   lib/mgn7c_linear_guide.py are still from memory, and the fingers now hang on its four M2 threads alone.
 - Rest stops (2026-12-13): a plug on J5's upper port has 1.18 mm to the carrier (accepted by the owner, 2026-12-15); with the forearm fully folded the carrier's tab meets the fork once the shoulder is 90 deg up from rest (0.23 mm at 85; without a tab 100); the tab's contact on the J2 motor is about 3.5 mm of arc;
-  the cable from J5's upper port to J6 and the gripper motor is not routed; the ring is not keyed on the barrel.
+  nothing holds J6 (tool roll) at 0 when unpowered but the motor's friction (sim C6d: it turns); the cable from J5's upper port to J6 and the gripper motor is not routed; the ring is not keyed on the barrel.

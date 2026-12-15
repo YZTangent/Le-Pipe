@@ -91,6 +91,7 @@ Gains and inertias are the `mujoco` blocks of `lib/*_spec.json`; the limits are 
 - **Collision:** convex pieces of every part except the pinion and pads. The pads are boxes
   0.5 mm proud of the gripping face (drawn flush), friction 1.5. Pairs that never collide: base/link1
   (the J1 spacer runs through the base's flange), jaw_a/jaw_b (they meet at the closed stop).
+- **Rest stops:** with every joint at 0 the TPU ring on J5 and the tab under the J6 carrier both rest on the J2 motor's barrel (`conventions.REST_STOPS`). Those two contacts are the only arm-on-arm contacts the checks and the motions allow. Their collision pieces are cut back to planes tangent to the barrel (`build_model.trim_to_barrel`), so they touch at 0 and do not sit inside it. With the motors off in that pose J1 to J5 stay within 0.1 deg; J6 (tool roll) is held by nothing in the model and turns, the camera being above the roll axis (`checks.txt`, C6d).
 - **Floor:** z = 0, the board the base stands on. With J3 = 0 (forearm folded on the upper arm) the gripper meets the base from J2 = 90 up; J3 = 0 is clear below that (tried every 2 deg).
 
 ## Pick and place
