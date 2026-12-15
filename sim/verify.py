@@ -16,7 +16,7 @@ import numpy as np
 SIM = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, SIM)
 
-from conventions import DEG, FRAME, JAW_STROKE, MM, RANGE_DEG, REST_STOP_DEPTH, GM, P, PINION_M_PER_RAD, cad_angles, is_rest_stop, loads_masses, mat, pinion_turn, sim_angles  # noqa: E402
+from conventions import DEG, FRAME, JAW_STROKE, MM, RANGE_DEG, REST_STOP_GAP, REST_STOPS, GM, P, PINION_M_PER_RAD, cad_angles, is_rest_stop, loads_masses, mat, pinion_turn, sim_angles  # noqa: E402
 
 OUT, FAIL = [], []
 
@@ -60,10 +60,10 @@ def pose_error(m, d, s_deg):
 
 def arm_contacts(m, d, floor_ok=False, rest_stops=False):
     """[(geom or body names, depth)] of contacts in penetration, cube excluded. With rest_stops, the contacts of
-    conventions.REST_STOPS are left out: they are meant in the rest pose, and only there."""
+    conventions.REST_STOPS are left out (the callers ask for that in the rest pose only)."""
     out = []
     for c in d.contact[: d.ncon]:
-        if c.dist >= 0 or (rest_stops and is_rest_stop(m, c)):
+        if c.dist >= 0 or (rest_stops and is_rest_stop(m, d, c)):
             continue
         b1, b2 = (m.body(m.geom_bodyid[g]).name for g in (c.geom1, c.geom2))
         if "cube" in (b1, b2):
@@ -157,30 +157,33 @@ def main():
     say()
 
     say("C5  contacts with the arm placed in each CAD pose (jaws closed and open). Arm against arm must be clear, as in the CAD;")
-    say("      in 'rest' the two rest stops touch by design (conventions.REST_STOPS) and are judged on their own line.")
+    say("      in 'rest' the two rest stops meet by design (conventions.REST_STOPS) and are judged on their own lines.")
     say("      Arm against the floor is reported only: the CAD has no floor.")
     m = models["scene.xml"]
     d = mujoco.MjData(m)
-    on_floor, stops = {}, []
+    on_floor = {}
     for name, s in poses.items():
         found = []
         for jaw in (0.0, JAW_STROKE):
             set_arm(m, d, s, jaw)
             mujoco.mj_forward(m, d)
             found += arm_contacts(m, d, rest_stops=name == "rest")
-            if name == "rest":
-                stops += [c.dist for c in d.contact[: d.ncon] if is_rest_stop(m, c)]
         floor = [c for c in found if "world" in c[:2]]
         self_hit = [c for c in found if "world" not in c[:2]]
         on_floor[name] = bool(floor)
         text = "arm clear" if not self_hit else "; ".join(f"{a}/{b} ({ga} ~ {gb}) {dist * 1e3:.2f} mm" for a, b, ga, gb, dist in self_hit[:6])
-        if name == "rest":
-            text += " but for its rest stops"
+        if name == "rest" and not self_hit:
+            text += " (rest stops aside)"
         if floor:
             text += f"; BELOW THE FLOOR: {sorted({c[0] if c[1] == 'world' else c[1] for c in floor})}, deepest {min(c[4] for c in floor) * 1e3:.1f} mm (pose needs the base at a table edge)"
         check(not self_hit, f"{name:10s} {[round(x) for x in s]}: {text}")
-    deepest = max(0.0, -min(stops, default=0.0))
-    check(deepest <= REST_STOP_DEPTH, f"rest stops (ring and carrier's tab on the J2 motor) with the joints at exactly 0: {len(stops)} contact points, deepest {deepest * 1e3:.3f} mm in (allowed {REST_STOP_DEPTH * 1e3:g}); none means they stand just clear")
+    # The stops themselves, joints at exactly 0: nearest distance between each stop's pieces and the barrel's (negative = in).
+    set_arm(m, d, poses["rest"])
+    mujoco.mj_forward(m, d)
+    pieces = lambda part: [g for g in range(m.ngeom) if m.geom_contype[g] and m.geom_dataid[g] >= 0 and m.mesh(m.geom_dataid[g]).name.rsplit("_c", 1)[0] == part]  # noqa: E731
+    for barrel, stop in REST_STOPS:
+        gap = min(mujoco.mj_geomDistance(m, d, g1, g2, 0.01, None) for g1 in pieces(barrel) for g2 in pieces(stop))
+        check(abs(gap) <= REST_STOP_GAP, f"rest stop {stop} to {barrel} with the joints at exactly 0: {gap * 1e3:+.3f} mm (within {REST_STOP_GAP * 1e3:g} of touching, in or out)")
     say()
 
     say("C6  holding each CAD pose under gravity for 3 s, position servos commanded to the pose, no feed-forward")
@@ -236,21 +239,22 @@ def main():
     say()
 
     say("C6d rest pose with the six motors off for 3 s (owner, 2026-12-13: at rest, unpowered, the forearm level and the tool straight forward):")
-    say("      the rest stops and the joints' own limits hold it. No friction is modelled, so nothing else resists.")
+    say("      the rest stops and the joints' own limits hold it. No friction is modelled (the joints' small damping aside), so nothing else resists.")
     m = load("scene.xml")
     d = mujoco.MjData(m)
     set_arm(m, d, [0] * 6)
-    m.actuator_gainprm[:6, 0] = 0.0
-    m.actuator_biasprm[:6, 1:3] = 0.0
+    m.actuator_gainprm[:6, 0] = 0.0  # position servos: kp ...
+    m.actuator_biasprm[:6, 1:3] = 0.0  # ... and their -kp, -kv bias terms: no torque from the six motors
     other = set()
     for _ in range(1500):
         mujoco.mj_step(m, d)
         other |= {(a, b) for a, b, *_ in arm_contacts(m, d, rest_stops=True) if "world" not in (a, b)}
     q = [d.qpos[m.joint(f"joint{k}").qposadr[0]] / DEG for k in range(1, 7)]
-    stops = sum(1 for c in d.contact[: d.ncon] if is_rest_stop(m, c))
+    on_stop = [{m.mesh(m.geom_dataid[g]).name.rsplit("_c", 1)[0] for g in (c.geom1, c.geom2)} for c in d.contact[: d.ncon] if is_rest_stop(m, d, c)]
+    held = {part: sum(part in pair for pair in on_stop) for _, part in REST_STOPS}
     speed = float(np.abs(d.qvel[:5]).max())
-    check(max(abs(x) for x in q[:5]) < 0.5 and speed < 1e-3 and stops > 0 and not other,
-          "J1..J5 after 3 s, deg: " + " ".join(f"{x:+.2f}" for x in q[:5]) + f"  (each within 0.5)  speed {speed:.1e} rad/s  rest-stop contact points {stops}" + (f"  OTHER CONTACT {sorted(other)}" if other else ""))
+    check(max(abs(x) for x in q[:5]) < 0.5 and speed < 1e-3 and held["wrist_j6_carrier"] > 0 and not other,
+          "J1..J5 after 3 s, deg: " + " ".join(f"{x:+.2f}" for x in q[:5]) + f"  (each within 0.5)  speed {speed:.1e} rad/s  contact points on the stops: " + ", ".join(f"{p} {n}" for p, n in held.items()) + " (the tab must bear; J3 is at its own limit, so the ring need not)" + (f"  OTHER CONTACT {sorted(other)}" if other else ""))
     say(f"      J6 (tool roll) is NOT held by any stop: {q[5]:+.2f} deg after 3 s and turning at {abs(float(d.qvel[5])):.1e} rad/s. The camera and its mount sit above")
     say("      the roll axis in this pose; in the model only friction, which is not modelled, would keep the roll at 0. Reported, not judged.")
     say()

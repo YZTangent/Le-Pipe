@@ -1,4 +1,4 @@
-"""Rest stops at the wrist (owner, 2026-12-13). Writes rest_stop_check.txt.
+"""Rest stops at the wrist (owner, 2026-12-13; the tab as of 2026-12-15). Writes rest_stop_check.txt.
 
 - wrist_j6_carrier and wrist_j5_rest_ring are each one valid solid;
 - the ring, seated, cuts into neither the J5 motor nor the bracket;
@@ -17,7 +17,7 @@ import lib.robstride_rs10p  # noqa: F401
 
 TOUCH, CUT = 1e-3, 0.01  # mm, mm3: at or under these two parts touch without cutting in
 CARRIER, RING = "wrist_j6_carrier", "wrist_j5_rest_ring"
-TAB_ON = ("rs10p_j2",)  # what the carrier's tab lands on (owner, 2026-12-15: the J2 motor; the J2 plates before)
+LANDS_ON = "rs10p_j2"  # what the ring's pad and the carrier's tab land on (the tab: owner, 2026-12-15; the J2 plates before)
 out, fails = [], 0
 
 
@@ -62,9 +62,8 @@ if RING in rest:
 out.append("carrier's tab on the J2 motor, rest pose (gap mm / overlap mm3):")
 for q5, want in ((-1, "clear"), (0, "touch"), (1, "cut")):
     by = parts_at(q5=q5)
-    for plate in TAB_ON:
-        gap, cut = gap_cut(by[CARRIER], by[plate])
-        expect(verdict(gap, cut, want), f"q5 {q5:3d}: {CARRIER} ~ {plate}: {gap:.3f} / {cut:.2f} (wanted: {want})")
+    gap, cut = gap_cut(by[CARRIER], by[LANDS_ON])
+    expect(verdict(gap, cut, want), f"q5 {q5:3d}: {CARRIER} ~ {LANDS_ON}: {gap:.3f} / {cut:.2f} (wanted: {want})")
 
 out.append("ring's pad on the J2 motor, rest pose (gap mm / overlap mm3):")
 for q3, want in ((179, "clear"), (180, "touch"), (181, "cut")):
@@ -72,8 +71,8 @@ for q3, want in ((179, "clear"), (180, "touch"), (181, "cut")):
     if RING not in by:
         expect(False, f"q3 {q3}: {RING}: no such part")
         continue
-    gap, cut = gap_cut(by[RING], by["rs10p_j2"])
-    expect(verdict(gap, cut, want), f"q3 {q3}: {RING} ~ rs10p_j2: {gap:.3f} / {cut:.2f} (wanted: {want})")
+    gap, cut = gap_cut(by[RING], by[LANDS_ON])
+    expect(verdict(gap, cut, want), f"q3 {q3}: {RING} ~ {LANDS_ON}: {gap:.3f} / {cut:.2f} (wanted: {want})")
 
 out.append(f"FAILURES: {fails}")
 print("\n".join(out))

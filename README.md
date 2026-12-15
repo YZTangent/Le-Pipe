@@ -16,7 +16,7 @@ A 3D-printed 6-axis robot arm with RobStride actuators, a spherical wrist and a 
 | Forearm | 220 mm (J3 axis to J5 axis), with a 66.5 mm elbow offset |
 | Wrist to fingertips | 236.9 mm (J5 axis to fingertips) |
 | Reach | about 680 mm from the shoulder axis to the fingertips, fully extended |
-| Payload | about 0.75 kg at full reach on the shoulder motor's rated torque, with the camera fitted (static estimate from the CAD; screws and cables not counted) |
+| Payload | about 0.76 kg at full reach on the shoulder motor's rated torque, with the camera fitted (static estimate from the CAD; screws and cables not counted) |
 | Moving mass | about 3.2 kg (same estimate) |
 | Bearings | Needle thrust bearings (AXK3552) under the base and forearm roll joints; 608 ball bearings on the off side of the shoulder, elbow and wrist pitch joints |
 | Gripper | Parallel-jaw, rack and pinion on an MGN7 linear rail; 105 mm opening, 70 mm fingers |

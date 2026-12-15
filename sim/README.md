@@ -91,7 +91,7 @@ Gains and inertias are the `mujoco` blocks of `lib/*_spec.json`; the limits are 
 - **Collision:** convex pieces of every part except the pinion and pads. The pads are boxes
   0.5 mm proud of the gripping face (drawn flush), friction 1.5. Pairs that never collide: base/link1
   (the J1 spacer runs through the base's flange), jaw_a/jaw_b (they meet at the closed stop).
-- **Rest stops:** with every joint at 0 the TPU ring on J5 and the tab under the J6 carrier both rest on the J2 motor's barrel (`conventions.REST_STOPS`). Those two contacts are the only arm-on-arm contacts the checks and the motions allow. Their collision pieces are cut back to planes tangent to the barrel (`build_model.trim_to_barrel`), so they touch at 0 and do not sit inside it. With the motors off in that pose J1 to J5 stay within 0.1 deg; J6 (tool roll) is held by nothing in the model and turns, the camera being above the roll axis (`checks.txt`, C6d).
+- **Rest stops:** with every joint at 0 the TPU ring on J5 and the tab under the J6 carrier both rest on the J2 motor's barrel (`conventions.REST_STOPS`). Those two contacts, with J3, J4 and J5 within 1 deg of 0 and no deeper than 0.5 mm, are the only arm-on-arm contacts `verify.py` (in the rest pose) and `showcase.py` allow. Their collision pieces are cut back to planes tangent to the barrel (`build_model.trim_to_barrel`), so at exactly 0 they touch or stand just clear and do not sit inside it. With the motors off in that pose J1 to J5 stay within about 0.1 deg (0.5 is judged); J6 (tool roll) is held by nothing in the model and turns, the camera being above the roll axis (`checks.txt`, C6d).
 - **Floor:** z = 0, the board the base stands on. With J3 = 0 (forearm folded on the upper arm) the gripper meets the base from J2 = 90 up; J3 = 0 is clear below that (tried every 2 deg).
 
 ## Pick and place
@@ -118,7 +118,7 @@ With the tool pointing straight down, the inverse kinematics finds the tool cent
 3. Tool straight down round a level 160 mm circle, twice (five joints; J4 is not needed for it).
 
 It checks itself as it runs (`showcase.txt`): every joint within 1 deg of both ends of its range,
-no contact with itself or the floor, worst torque 26 % of peak (J2), joints at most 0.5 deg behind
+no contact with itself (the rest stops aside) or the floor, worst torque 26 % of peak (J2), joints at most 0.5 deg behind
 their commands. J4 stops at +/-89.76: the gravity feed-forward is clipped at the end of the
 control range, so the servo droops a quarter of a degree there.
 

@@ -188,7 +188,8 @@ def trim_to_barrel(piece: trimesh.Trimesh, point: np.ndarray, axis: np.ndarray, 
 
     The ring's pad and the carrier's tab are hollowed to the J2 motor's barrel; a convex piece fills the hollow and
     would sit up to 0.6 mm inside the barrel in the rest pose. Each cut is tangent at the piece's deepest point, so
-    what is left touches the barrel there and is nowhere inside it."""
+    what is left reaches the barrel there at most (it touches or stands just clear). Tested at the piece's vertices,
+    face centres and edge midpoints; a piece still inside after 12 cuts (one or two are needed) is an error."""
     for _ in range(12):
         pts = np.vstack([piece.vertices, piece.triangles_center, piece.vertices[piece.edges_unique].mean(axis=1)])
         v = pts - point
@@ -205,6 +206,8 @@ def trim_to_barrel(piece: trimesh.Trimesh, point: np.ndarray, axis: np.ndarray, 
         t = side[a][cross] / (side[a][cross] - side[b][cross])
         on_plane = piece.vertices[a[cross]] + t[:, None] * (piece.vertices[b[cross]] - piece.vertices[a[cross]])
         piece = trimesh.points.PointCloud(np.vstack([piece.vertices[side >= 0], on_plane])).convex_hull
+    else:
+        raise ValueError("build_model.py could not trim a rest stop's collision piece clear of the barrel in 12 cuts")
     return piece
 
 
@@ -243,10 +246,11 @@ def build():
 
     # Rest stops: the J2 motor's barrel (axis = J2's, along L2's Y) in the rest pose, in each stopped part's body frame.
     barrel_at, barrel_parts = mat(P.frames(**cad_angles([0, 0, 0, 0, 0, 0]))["L2"]), {b for a, b in REST_STOPS if a == "rs10p_j2"}
-    assert len(barrel_parts) == len(REST_STOPS), "build_model.py trims rest stops against the J2 motor's barrel only"
+    if len(barrel_parts) != len(REST_STOPS):
+        raise ValueError("build_model.py trims rest stops against the J2 motor's barrel only: conventions.REST_STOPS names another")
 
     model = {b: dict(visual=[], collision=[], inertia=[], boxes=[]) for b in BODIES}
-    report = []
+    report, trimmed = [], []
     with tempfile.TemporaryDirectory() as tmp:
         for label, body, at, shape, color, kg in parts:
             local = frames0[body].inverse() * at  # part's group frame in its body's frame
@@ -260,7 +264,9 @@ def build():
                 pieces = convex_pieces(mesh, label, cache)
                 if label in barrel_parts:
                     to_body = np.linalg.inv(mat(rest[body])) @ barrel_at
+                    before = [p.volume for p in pieces]
                     pieces = [trim_to_barrel(p, to_body[:3, 3], to_body[:3, 1], P.RS10P_R * MM) for p in pieces]
+                    trimmed += [f"{label}_c{k} {v0 * 1e9:.1f} -> {p.volume * 1e9:.1f} mm3" for k, (v0, p) in enumerate(zip(before, pieces)) if abs(v0 - p.volume) > 1e-15]
                 for k, piece in enumerate(pieces):
                     name = f"{label}_c{k}"
                     piece.export(os.path.join(col_dir, name + ".stl"))
@@ -295,6 +301,7 @@ def build():
         f"moving mass (all but base): {moving * 1000:.1f} g   (part list: {cad_moving * 1000:.1f}; checks/loads.txt as committed: {loads_masses()[0]:g})",
         f"gripper: rack and pinion, jaw travel = {PINION_M_PER_RAD / MM:g} mm per rad of pinion turn (exact in the MJCF and in the URDF's mimic)",
         f"pinion turn closed -> open: {PINION_MAX / DEG:.2f} deg",
+        "rest stops' collision pieces cut back to the J2 motor's barrel: " + ("; ".join(trimmed) or "none"),
         "",
     ] + report
     open(os.path.join(SIM, "build_model.txt"), "w").write("\n".join(lines) + "\n")
@@ -303,7 +310,7 @@ def build():
              gripper_in_link6=(np.linalg.inv(mat(f0["L6"])) @ mat(gripper_frame(f0))).tolist(), jaw_stroke_m=JAW_STROKE, range_deg={f"joint{k}": v for k, v in RANGE_DEG.items()}),
         open(os.path.join(SIM, "model_info.json"), "w"), indent=1,
     )
-    print("\n".join(lines[:8]))
+    print("\n".join(lines[:9]))
 
 
 # ---------------------------------------------------------------------------------------------

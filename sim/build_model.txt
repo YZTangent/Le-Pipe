@@ -4,6 +4,7 @@ body masses (g): base 590.5, link1 131.6, link2 1188.7, link3 492.3, link4 581.4
 moving mass (all but base): 3204.4 g   (part list: 3204.4; checks/loads.txt as committed: 3204)
 gripper: rack and pinion, jaw travel = 7.2 mm per rad of pinion turn (exact in the MJCF and in the URDF's mimic)
 pinion turn closed -> open: 417.78 deg
+rest stops' collision pieces cut back to the J2 motor's barrel: wrist_j5_rest_ring_c6 3779.8 -> 3562.3 mm3; wrist_j6_carrier_c0 11846.6 -> 11842.3 mm3
 
 base_sleeve                  base     263.4 g  faces   7470  watertight True   collision pieces 10
 as3552_j1_lower              base       9.1 g  faces    336  watertight True   collision pieces 10

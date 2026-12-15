@@ -14,7 +14,7 @@ Part 2, all six together:
 Then back to rest.
 
 Checked while it runs: every joint reaches both ends of its range, the arm touches neither itself
-nor the floor, no motor reaches its torque limit, and in part 2 the fingertips stay where they
+(its rest stops aside, where it starts and ends) nor the floor, no motor reaches its torque limit, and in part 2 the fingertips stay where they
 should. Control as in pick_place.py (position servos, gravity feed-forward), plus the servos' damping
 term fed forward from the wanted joint speeds.
 """
@@ -137,10 +137,11 @@ def plan(arm):
 
 
 def touching(model, data):
-    """Body pairs in contact, the base standing on the floor and the rest stops (conventions.REST_STOPS) aside."""
+    """Body pairs in contact, the base standing on the floor and the rest stops (conventions.REST_STOPS) aside.
+    The motion starts and ends in the rest pose, on the stops."""
     out = set()
     for c in data.contact[: data.ncon]:
-        if c.dist >= 0 or is_rest_stop(model, c):
+        if c.dist >= 0 or is_rest_stop(model, data, c):
             continue
         pair = tuple(sorted(model.body(model.geom_bodyid[g]).name for g in (c.geom1, c.geom2)))
         if pair != ("base", "world"):

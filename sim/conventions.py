@@ -1,4 +1,4 @@
-"""Joint conventions of the simulation model, shared by build_model.py, verify.py and pick_place.py.
+"""Joint conventions of the simulation model and its rest stops, shared by build_model.py, verify.py and showcase.py.
 
 Light: imports params and gripper_rack only (no part is built).
 
@@ -34,20 +34,26 @@ JOINT_MOTOR = {1: "rs00", 2: "rs10p", 3: "rs10p", 4: "rs00", 5: "rs00", 6: "el05
 JAW_STROKE = GM.STROKE * MM  # 0.0525 m per jaw
 
 
-# --- Rest stops (owner, 2026-12-13 / 15). With all joints at 0 (the rest pose) these two pairs of parts touch by design:
-# the TPU ring on J5 and the J6 carrier's tab both land on the J2 motor's barrel. They are the only arm-on-arm contacts
-# the checks allow; the parts can only meet with J3 at 0 (and, for the tab, J5 at 0).
+# --- Rest stops (owner, 2026-12-13 / 15). With all joints at 0 (the rest pose) these two pairs of parts meet by design
+# (0 mm in the CAD; in the model they touch or stand just clear, and press together once gravity acts): the TPU ring on
+# J5 and the J6 carrier's tab both land on the J2 motor's barrel. Each pair is written in alphabetical order, which
+# is_rest_stop relies on. The same parts can also meet where they should not (the carrier's leg on the motor with J4
+# rolled, the tab driven into the barrel by J5), so a contact counts as a rest stop only with J3, J4 and J5 within
+# REST_STOP_JOINT of 0 and no deeper than REST_STOP_PRESS.
 REST_STOPS = (("rs10p_j2", "wrist_j5_rest_ring"), ("rs10p_j2", "wrist_j6_carrier"))
-REST_STOP_DEPTH = 0.1 * MM  # deepest a rest stop may sit in the barrel with the joints placed at exactly 0
+REST_STOP_GAP = 0.1 * MM  # with the joints placed at exactly 0, each stop is within this of its barrel, in or out
+REST_STOP_JOINT = 1.0 * DEG
+REST_STOP_PRESS = 0.5 * MM  # (the tab sits 0.1 mm in with the motors off)
 
 
-def is_rest_stop(model, contact) -> bool:
-    """True if the contact is between the collision pieces (<part>_c<k>) of a pair in REST_STOPS."""
+def is_rest_stop(model, data, contact) -> bool:
+    """True if the contact is a pair of REST_STOPS (collision pieces are named <part>_c<k>) resting as designed."""
     parts = []
     for g in (contact.geom1, contact.geom2):
         mesh = model.geom_dataid[g]
         parts.append(model.mesh(mesh).name.rsplit("_c", 1)[0] if mesh >= 0 else "")
-    return tuple(sorted(parts)) in REST_STOPS
+    near_zero = all(abs(data.qpos[model.joint(f"joint{k}").qposadr[0]]) < REST_STOP_JOINT for k in (3, 4, 5))
+    return tuple(sorted(parts)) in REST_STOPS and near_zero and contact.dist > -REST_STOP_PRESS
 
 
 def loads_masses():

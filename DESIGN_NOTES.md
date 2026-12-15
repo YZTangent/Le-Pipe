@@ -1762,17 +1762,29 @@ commit 60eb749.
     (`REST_STOPS`: ring and carrier on `rs10p_j2`); `verify.py` leaves them out of the arm-on-arm test in 'rest' (C5, C6,
     and C6b's J3 to 0) and judges them on their own line (at most 0.1 mm in with the joints at exactly 0);
     `showcase.py` and `tcp_6dof.py` leave them out of "touched nothing". First regenerated without more, the convex
-    pieces sat 0.58 mm inside the barrel (they fill the hollows cut to it) and J3 stopped at 0.11 deg;
+    pieces sat 0.58 mm inside the barrel (they fill the hollows cut to it) and J3 stopped at 0.11 deg (that run's record is
+    not in the repository);
     `build_model.trim_to_barrel` now cuts those pieces back to planes tangent to the barrel: 0 contact points, 0.000 mm
     at exactly 0. New C6d: rest pose, six motors off, 3 s: J1..J5 -0.02 -0.00 -0.00 +0.01 +0.10 deg, 6 contact points
     on the stops. **J6 is not held: -3.32 deg after 3 s and still turning** (camera and mount above the roll axis; no
     friction in the model; no stop for J6 is drawn): reported in `checks.txt`, not judged. Under the servo the tab
-    takes the tool's weight: J5 droop in 'rest' 0.09 deg, 0.19 N.m (0.37, 0.78 before).
+    takes about three quarters of the tool's weight: J5 droop in 'rest' 0.09 deg, 0.19 N.m (0.37, 0.78 before).
     Run: `build_model.py` (49 parts, 343 collision pieces, moving mass 3204.4 g = part list), `verify.py` ALL CHECKS
     PASS, `pick_place.py` PASS, `showcase.py` PASS, `tcp_6dof.py` PASS, each with its video; `render_views.py` stills.
     README.md's four figures corrected (236.9 mm, about 680 mm, 0.75 kg, 3.2 kg); its pictures and `renders/` are
     not regenerated and show the arm without the ring, the tab and the longer wrist.
-  - Not done: nothing sized or load-checked (tabs, the 35 mm struts, the J2 plates' round ends, the longer legs); the
+  - Review fixes to the simulation, 2026-12-15 (no change to the CAD): a contact counts as a rest stop only with J3, J4 and
+    J5 within 1 deg of 0 and no deeper than 0.5 mm (`conventions.is_rest_stop`); before, any contact of the carrier or
+    the ring with the J2 motor was let through, which a reviewer's scan showed hid the tab driven 27.8 mm into the motor
+    by J5 and the carrier's leg on the motor with J4 rolled. `tcp_6dof.py` is main's again (it never visits rest).
+    `verify.py` C5 measures each stop's distance to the barrel with the joints at exactly 0 (ring +0.000, tab +0.011 mm;
+    0.1 allowed either way; the line before passed with no contact at all); C6d wants the tab bearing (ring 2, tab 4
+    contact points). `build_model.txt` lists the pieces cut (`wrist_j5_rest_ring_c6` 3779.8 -> 3562.3 mm3,
+    `wrist_j6_carrier_c0` 11846.6 -> 11842.3), and the trim raises if a piece is still inside after 12 cuts. Rerun
+    on these: `build_model.py`, `verify.py` ALL CHECKS PASS, `pick_place.py`, `showcase.py`, `tcp_6dof.py` PASS with
+    their videos, `checks/rest_stop_check.py` FAILURES: 0. `render_views.py`, `arm.py` and the other CAD checks not
+    rerun (no geometry or model change since they ran).
+  - Not done: nothing sized or load-checked (the tab; the 35 mm struts were the two-tab design's, the J2 plates' round ends, the longer legs); the
     TPU's squash under the forearm is not modelled, so "level" is nominal; no cable beyond the plug box; renders and
     README not regenerated (README: wrist to fingertips 237.6 and reach "about 670" were already stale: 228.4 on main,
     236.9 now; payload 0.8, moving mass 3.1 kg); `BOM.md` untouched; nothing printed.

@@ -34,7 +34,7 @@ from scipy.spatial.transform import Rotation
 SIM = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, SIM)
 
-from conventions import MM, is_rest_stop, pinion_turn  # noqa: E402
+from conventions import MM, pinion_turn  # noqa: E402
 from pick_place import DEG, Arm, Video, blend  # noqa: E402
 
 # Neutral pose: arm upright and balanced, TCP ~200 mm above the floor, J5 = 50 deg cleanly away
@@ -166,10 +166,10 @@ def plan(arm):
 
 
 def touching(model, data):
-    """Body pairs in contact, the base standing on the floor and the rest stops (conventions.REST_STOPS) aside."""
+    """Body pairs in contact, the base standing on the floor aside."""
     out = set()
     for c in data.contact[: data.ncon]:
-        if c.dist >= 0 or is_rest_stop(model, c):
+        if c.dist >= 0:
             continue
         pair = tuple(sorted(model.body(model.geom_bodyid[g]).name for g in (c.geom1, c.geom2)))
         if pair != ("base", "world"):
@@ -233,7 +233,7 @@ def result(model, data, arm, p0, r0, rec, log=print):
         ok_all = ok_all and bool(ok)
         log(f"  {'ok  ' if ok else 'FAIL'}  {text}")
 
-    check(not rec["hits"], "arm touched nothing but the floor under its base and its own rest stops" + (f" (touched: {sorted(rec['hits'])})" if rec["hits"] else ""))
+    check(not rec["hits"], "arm touched nothing but the floor under its base" + (f" (touched: {sorted(rec['hits'])})" if rec["hits"] else ""))
     check(rec["share"].max() < 0.9, "motor torque, worst share of peak per joint: " + " ".join(f"{x * 100:.0f}%" for x in rec["share"]))
     check(rec["lag"].max() < 3.0 * DEG, "joints behind commanded values, worst per joint, deg: " + " ".join(f"{x / DEG:.2f}" for x in rec["lag"]))
 
