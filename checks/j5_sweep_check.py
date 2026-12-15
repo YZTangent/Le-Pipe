@@ -4,7 +4,7 @@ upper port against the carrier. Writes j5_sweep_check.txt.
 The plug is a box (owner's assumed size, not measured; no cable): 2 x PLUG_HALF_W across, as long as the shroud,
 J5_PLUG_H off the barrel, on the port that points along the tool axis at q5 = 0.
 Wanted: home pose clear over q5 = -90 .. 90; rest pose clear over q5 = -90 .. 0 (the tabs stop it at 0, see
-rest_stop_check.py); the plug at least RUN_CLEAR from the carrier over q5 = -90 .. 90 (judged once: plug and carrier
+rest_stop_check.py); the plug at least PLUG_CLEAR from the carrier over q5 = -90 .. 90 (judged once: plug and carrier
 are both on the wrist, so their distance depends on q5 alone).
 """
 import multiprocessing
@@ -24,6 +24,9 @@ TURNS_WITH_J5 = ("wrist_j6_carrier", "wrist_j5_spacer", "wrist_j5_pivot_sleeve",
 STEP, FAR = 5, 110
 WANTED = {"home": (-90, 90), "rest": (-90, 0)}
 CUT = 0.5  # mm3, as arm.check_clashes
+# Owner, 2026-12-15: 12 mm of air under the bridge stays ("12mm is fine"), so the plug's far corners pass 1.18 mm under it
+# (40.5 - sqrt(38.5^2 + 8^2); 1.20 at the nearest 5 deg step), not RUN_CLEAR. The limit sits just under that.
+PLUG_CLEAR = 1.15
 # Mated plug on J5's upper port, in the wrist frame L4 (it stays with J5's body).
 y_a, y_b = wrist.Y_NEG - RS00.CONNECTOR_SHROUD_Z_MAX, wrist.Y_NEG - RS00.CONNECTOR_SHROUD_Z_MIN
 PLUG = Pos(0, (y_a + y_b) / 2, P.J4_TO_J5 + P.RS00_R + P.J5_PLUG_H / 2) * Box(2 * P.PLUG_HALF_W, y_b - y_a, P.J5_PLUG_H)
@@ -78,9 +81,9 @@ def main():
 
     lo, hi = WANTED["home"]
     plug_gap, plug_at = min((d, q5) for pose, q5, _, d in results if pose == "home" and lo <= q5 <= hi)
-    ok = plug_gap >= P.RUN_CLEAR - 1e-6
+    ok = plug_gap >= PLUG_CLEAR
     fails += 0 if ok else 1
-    out.append(f"{'ok  ' if ok else 'FAIL'} plug box to wrist_j6_carrier over q5 = {lo} .. {hi}: least {plug_gap:.2f} mm at q5 = {plug_at} (at least {P.RUN_CLEAR})")
+    out.append(f"{'ok  ' if ok else 'FAIL'} plug box to wrist_j6_carrier over q5 = {lo} .. {hi}: least {plug_gap:.2f} mm at q5 = {plug_at} (at least {PLUG_CLEAR}; owner accepted 1.2, 2026-12-15)")
     out.append(f"FAILURES: {fails}")
     print("\n".join(out))
     open("checks/j5_sweep_check.txt", "w").write("\n".join(out) + "\n")

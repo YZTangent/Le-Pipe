@@ -65,6 +65,7 @@ a ring over the bracket's lobes (cannot be closed; the owner's ring is on the mo
 | # | Requirement |
 |---|---|
 | R1 | `J6_GAP_TO_J5` = 18.0. The bridge's underside is 12.0 mm from the J5 barrel. The plug box of A7 on J5's upper port clears every part of the carrier by at least `RUN_CLEAR` (1.5 mm) over the whole q5 range checked in R5. |
+| R1a | Owner, 2026-12-15: 12 mm of air stays; the plug box clears the carrier by 1.18 mm, accepted in place of R1's `RUN_CLEAR`. The check holds it to 1.15. |
 | R2 | Rest pose, `q5 = 0`: both tabs touch their J2 plate, 0 mm gap, 0 overlap. At `q5` one degree toward tool-up: clear. One degree toward tool-down: overlap. Which sign of q5 is tool-down is taken from the built model and stated. |
 | R3 | Rest pose, `q3 = 180`: the ring's pad touches `rs10p_j2`, 0 mm gap, 0 overlap. At `q3 = 179`: clear. At `q3 = 181`: overlap. |
 | R4 | `wrist_j6_carrier` and `wrist_j5_rest_ring` are each one valid solid. The ring passes the bracket's floor, walls and both plug shrouds with no overlap when seated. |

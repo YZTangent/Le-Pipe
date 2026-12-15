@@ -1736,6 +1736,9 @@ commit 60eb749.
     in `export_wrist.py`'s output, not `export_arm.txt`; `TAB_Z0` is written from the forearm body (same 25.5).
     Rerun after these: `j5_sweep_check` (exit 1, FAILURES: 1), `loads`, both exports. Then `arm.py` (7 poses, 0 clashes)
     and the other 16 checks were rerun on 46c19da: all exit 0, every record came out byte for byte as committed.
+  - Owner, 2026-12-15: "12mm is fine". The 12 mm of air stays; the plug box's far corners pass 1.18 mm under the bridge
+    (40.5 - sqrt(38.5^2 + 8^2); 1.20 at the nearest 5 deg step), under RUN_CLEAR. `j5_sweep_check` holds the plug to
+    `PLUG_CLEAR` = 1.15 and was rerun: exit 0, FAILURES: 0. Nothing else rerun (a check's limit and a comment only).
   - Not done: nothing sized or load-checked (tabs, the 35 mm struts, the J2 plates' round ends, the longer legs); the
     TPU's squash under the forearm is not modelled, so "level" is nominal; no cable beyond the plug box; renders and
     README not regenerated (README: wrist to fingertips 237.6 and reach "about 670" were already stale: 228.4 on main,
@@ -1752,6 +1755,5 @@ commit 60eb749.
 - Rack-and-pinion gripper (2026-12-06; 2026-12-13): at full open the jaws and the carriages' ends meet the end walls
   of the carrier's end cups (rigid, no TPU); nothing but the pads meeting stops them closed. MGN7C carriage sizes in
   lib/mgn7c_linear_guide.py are still from memory, and the fingers now hang on its four M2 threads alone.
-- Rest stops (2026-12-13): a plug on J5's upper port has 1.20 mm to the carrier, wanted 1.5 (`j5_sweep_check` fails on
-  it); with the forearm fully folded the carrier's tabs meet the fork once the shoulder is about 40 deg from rest;
+- Rest stops (2026-12-13): a plug on J5's upper port has 1.18 mm to the carrier (accepted by the owner, 2026-12-15); with the forearm fully folded the carrier's tabs meet the fork once the shoulder is about 40 deg from rest;
   the cable from J5's upper port to J6 and the gripper motor is not routed; the ring is not keyed on the barrel.

@@ -113,7 +113,7 @@ WRIST_BRACKET_HX = RS00_R  # 28.5: the wrist bracket is 57 mm wide, walls and fl
 # Between the J5 barrel and J6's rear cap: 12 mm of air (owner's figure, 2026-12-13: for a bent XT30 (2+2) plug on J5's
 # upper port, J5_PLUG_H = 10 off the barrel; 3.5 before, and nothing could be plugged there) and the 6 mm bridge of the
 # carrier that J6's rear cap bolts to. The plug's far corners pass 1.2 mm under the bridge, not RUN_CLEAR:
-# checks/j5_sweep_check.py fails on that; 12.3 would give 1.5.
+# accepted by the owner, 2026-12-15 (12.3 would give 1.5); checks/j5_sweep_check.py holds it to 1.15.
 J6_BRIDGE_T = 6.0
 J6_GAP_TO_J5 = 12.0 + J6_BRIDGE_T  # 18.0 (9.5 before)
 J6_FACE_Z = RS00_R + J6_GAP_TO_J5 + EL05_BODY_L  # 90.5 along the tool axis from J5 (82.0 before)
