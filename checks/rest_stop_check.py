@@ -2,8 +2,8 @@
 
 - wrist_j6_carrier and wrist_j5_rest_ring are each one valid solid;
 - the ring, seated, cuts into neither the J5 motor nor the bracket;
-- rest pose: both tabs of the carrier touch their J2 plate (0 mm, no overlap); with q5 one degree toward tool-up
-  they are clear, one degree toward tool-down they cut in (q5 > 0 is tool-down: params.frames turns +Z toward +X);
+- rest pose: the carrier's tab touches the J2 motor (0 mm, no overlap); with q5 one degree toward tool-up
+  it is clear, one degree toward tool-down it cuts in (q5 > 0 is tool-down: params.frames turns +Z toward +X);
 - rest pose: the ring's pad touches the J2 motor (0 mm, no overlap); at q3 = 179 it is clear, at 181 it cuts in.
 """
 import sys
@@ -17,7 +17,7 @@ import lib.robstride_rs10p  # noqa: F401
 
 TOUCH, CUT = 1e-3, 0.01  # mm, mm3: at or under these two parts touch without cutting in
 CARRIER, RING = "wrist_j6_carrier", "wrist_j5_rest_ring"
-PLATES = ("upper_arm_plate_j2_motor", "upper_arm_plate_j2_pivot")
+TAB_ON = ("rs10p_j2",)  # what the carrier's tab lands on (owner, 2026-12-15: the J2 motor; the J2 plates before)
 out, fails = [], 0
 
 
@@ -59,10 +59,10 @@ if RING in rest:
         gap, cut = gap_cut(rest[RING], rest[other])
         expect(cut <= CUT, f"{RING} seated ~ {other}: gap {gap:.3f} mm, overlap {cut:.2f} mm3")
 
-out.append("tabs on the J2 plates, rest pose (gap mm / overlap mm3):")
+out.append("carrier's tab on the J2 motor, rest pose (gap mm / overlap mm3):")
 for q5, want in ((-1, "clear"), (0, "touch"), (1, "cut")):
     by = parts_at(q5=q5)
-    for plate in PLATES:
+    for plate in TAB_ON:
         gap, cut = gap_cut(by[CARRIER], by[plate])
         expect(verdict(gap, cut, want), f"q5 {q5:3d}: {CARRIER} ~ {plate}: {gap:.3f} / {cut:.2f} (wanted: {want})")
 

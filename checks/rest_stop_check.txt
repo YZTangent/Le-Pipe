@@ -1,14 +1,11 @@
-ok   wrist_j6_carrier: solids=1 valid=True volume 71790.1 mm3
+ok   wrist_j6_carrier: solids=1 valid=True volume 68674.4 mm3
 ok   wrist_j5_rest_ring: solids=1 valid=True volume 13008.5 mm3
 ok   wrist_j5_rest_ring seated ~ rs00_j5: gap 0.000 mm, overlap 0.00 mm3
 ok   wrist_j5_rest_ring seated ~ wrist_j5_bracket: gap 2.549 mm, overlap 0.00 mm3
-tabs on the J2 plates, rest pose (gap mm / overlap mm3):
-ok   q5  -1: wrist_j6_carrier ~ upper_arm_plate_j2_motor: 0.912 / 0.00 (wanted: clear)
-ok   q5  -1: wrist_j6_carrier ~ upper_arm_plate_j2_pivot: 0.912 / 0.00 (wanted: clear)
-ok   q5   0: wrist_j6_carrier ~ upper_arm_plate_j2_motor: 0.000 / 0.00 (wanted: touch)
-ok   q5   0: wrist_j6_carrier ~ upper_arm_plate_j2_pivot: 0.000 / 0.00 (wanted: touch)
-ok   q5   1: wrist_j6_carrier ~ upper_arm_plate_j2_motor: 0.000 / 79.49 (wanted: cut)
-ok   q5   1: wrist_j6_carrier ~ upper_arm_plate_j2_pivot: 0.000 / 79.49 (wanted: cut)
+carrier's tab on the J2 motor, rest pose (gap mm / overlap mm3):
+ok   q5  -1: wrist_j6_carrier ~ rs10p_j2: 1.039 / 0.00 (wanted: clear)
+ok   q5   0: wrist_j6_carrier ~ rs10p_j2: 0.000 / 0.00 (wanted: touch)
+ok   q5   1: wrist_j6_carrier ~ rs10p_j2: 0.000 / 115.70 (wanted: cut)
 ring's pad on the J2 motor, rest pose (gap mm / overlap mm3):
 ok   q3 179: wrist_j5_rest_ring ~ rs10p_j2: 3.765 / 0.00 (wanted: clear)
 ok   q3 180: wrist_j5_rest_ring ~ rs10p_j2: 0.000 / 0.00 (wanted: touch)

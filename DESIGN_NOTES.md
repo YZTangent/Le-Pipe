@@ -1739,6 +1739,24 @@ commit 60eb749.
   - Owner, 2026-12-15: "12mm is fine". The 12 mm of air stays; the plug box's far corners pass 1.18 mm under the bridge
     (40.5 - sqrt(38.5^2 + 8^2); 1.20 at the nearest 5 deg step), under RUN_CLEAR. `j5_sweep_check` holds the plug to
     `PLUG_CLEAR` = 1.15 and was rerun: exit 0, FAILURES: 0. Nothing else rerun (a check's limit and a comment only).
+  - Owner, 2026-12-15, from renders of four cases (no tab; the two tabs above; two tabs off the bridge onto the J2 plates;
+    one centre tongue onto the J2 motor): **the centre tongue**. It replaces the two tabs and everything said of them
+    above. Why: with the forearm folded and the shoulder lifted, both plate-landing shapes met the fork 50 deg up from
+    rest (the fork's stop ears are in the plates' own width; moving the tabs inside the fork's walls only halved the
+    overlap), the tongue at 90, no tab at 100.
+    `wrist._rest_tab`: profile from the bridge's underside (x 19 .. 30) down to a foot at x 43 .. 57, z from 25.5, over
+    y -13 .. 10, cut to the J2 motor's barrel (R 28.5 about x = 66.5): contact on about 3.5 mm of arc (x 53.8 .. 57,
+    arithmetic) by 23 mm. Nothing lands on the J2 plates; both rest stops bear on the J2 motor's casing.
+    Rerun on this, all of it: `arm.py` 7 poses, 0 clashes; all 17 checks exit 0. `rest_stop_check` FAILURES: 0: tab on
+    `rs10p_j2` at q5 = 0: 0.000 mm, 0.00 mm3; q5 -1: 1.039 clear; q5 +1: 115.70 mm3; ring as before. `j5_sweep_check`
+    FAILURES: 0: home clear -110 .. 90 (from 95 the tongue cuts `forearm_lid`, 161 mm3), rest -110 .. 0, plug 1.20.
+    `j2_stop_check`, forearm folded: q2 -30 as main (4.96), -15: 3.27 mm, -5: 0.23 mm, 0: 484.90 mm3 cut (main: 4.96,
+    4.96, 4.50). `j2_range_check`: under 1.5 mm to the ears 397 (main 362). `rest_contact`: 0.00 mm carrier and ring
+    to `rs10p_j2`. Volumes against main: `wrist_j6_carrier` 50862.42 to 68674.45, ring 13008.47 new, nothing else.
+    `loads`: moving mass 3204 g (3173), J2 in 'reach' 8.98 N.m (8.77), payload at reach 0.76 kg (0.80). fastener_check
+    FAILURES: 0, 178 screws. Exports written again. A plug on J2's port that faces away from the arm (y 20.6 .. 25.8,
+    15 mm off the barrel) is 10.75 mm from the tongue (measured on the prototype, same shape). Renders of the four
+    cases were shown to the owner; they are not in the repository.
   - Not done: nothing sized or load-checked (tabs, the 35 mm struts, the J2 plates' round ends, the longer legs); the
     TPU's squash under the forearm is not modelled, so "level" is nominal; no cable beyond the plug box; renders and
     README not regenerated (README: wrist to fingertips 237.6 and reach "about 670" were already stale: 228.4 on main,
@@ -1755,5 +1773,5 @@ commit 60eb749.
 - Rack-and-pinion gripper (2026-12-06; 2026-12-13): at full open the jaws and the carriages' ends meet the end walls
   of the carrier's end cups (rigid, no TPU); nothing but the pads meeting stops them closed. MGN7C carriage sizes in
   lib/mgn7c_linear_guide.py are still from memory, and the fingers now hang on its four M2 threads alone.
-- Rest stops (2026-12-13): a plug on J5's upper port has 1.18 mm to the carrier (accepted by the owner, 2026-12-15); with the forearm fully folded the carrier's tabs meet the fork once the shoulder is about 40 deg from rest;
+- Rest stops (2026-12-13): a plug on J5's upper port has 1.18 mm to the carrier (accepted by the owner, 2026-12-15); with the forearm fully folded the carrier's tab meets the fork once the shoulder is 90 deg up from rest (0.23 mm at 85; without a tab 100); the tab's contact on the J2 motor is about 3.5 mm of arc;
   the cable from J5's upper port to J6 and the gripper motor is not routed; the ring is not keyed on the barrel.

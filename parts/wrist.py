@@ -54,14 +54,16 @@ LEG_T = 8.0  # 8 mm legs (fits 7 mm wide 608 bearing + 0.9 mm outer retention li
 CA_X = 22.0  # half width, and radius of the leg lobes
 CA_GAP = P.RUN_CLEAR
 J6_SEAT_R = 23.0  # EL05 body radius (46 mm OD)
-# Rest tabs (owner, 2026-12-13): a strut off each leg, toward the upper arm (+X), with a foot stepped in onto the J2 plate.
-# In the rest pose the J2 axis is at x = ELBOW_OFFSET, z = 0 of this frame, and the foot hooks the front of the plate's
-# round end (links.R_LOBE), so the tool's weight (q5 > 0) presses it on. Every point of the foot, which is inside the
-# bracket's width, is TAB_Z0 or more along the tool axis: at q5 = 90 it lies beside the forearm body, RUN_CLEAR off it.
+# Rest tab (owner, 2026-12-15, picked from renders of four cases): one tongue off the bridge, toward the upper arm (+X),
+# between the J2 plates, hooked on the front of the J2 motor's barrel. In the rest pose the J2 axis is at x = ELBOW_OFFSET,
+# z = 0 of this frame, so the tool's weight (q5 > 0) presses the tongue on. The two tabs of 2026-12-13, one off each leg
+# onto the J2 plates, met the turret fork 50 deg up from rest with the forearm folded (the fork's stop ears are in the
+# plates' own width); this one is clear to 80 and meets it at 90 (without a tab: 100).
+# Every point of the tongue is TAB_Z0 or more along the tool axis: at q5 = 90 it lies beside the forearm, RUN_CLEAR off it.
 TAB_Z0 = K.FA_BODY_T / 2 + P.RUN_CLEAR  # 25.5
-TAB_X0, TAB_X1 = 43.0, 57.0  # foot; its corner nearest the J5 axis is 50 mm out, the bracket floor's corner 47.5
-TAB_ROOT_X, TAB_ROOT_Z = 12.0, 12.0  # the strut's lower inner corner, inside the leg
-TAB_FOOT_Y = K.UA_SEAT + 0.5  # 28.0: the foot's inner face; the plate's round end is full height over |y| 27.5 .. 33.5
+TAB_X0, TAB_X1 = 43.0, 57.0  # the foot; its corner nearest the J5 axis is 50 mm out (the bracket floor's corner 47.5, the ring's pad 39)
+TAB_ROOT_X, TAB_KNEE_X = 19.0, 30.0  # on the bridge's underside: the root clears J6's rear screw heads (to x = 18.3), the slope down to the foot starts at the knee
+TAB_Y = (-13.0, 10.0)  # the ring's width on -Y; on +Y it stops 10.6 short of a plug on J2's port that faces away from the arm (y 20.6 .. 25.8)
 CA_Y_NEG = Y_NEG - WALL_T - CA_GAP  # -34.55, inner face of the drive leg
 CA_Y_POS = Y_POS + WALL_POS_T + CA_GAP  # +34.55, inner face of the bearing leg
 # Screw holes, cap-head recesses and the insert bore take their sizes from fasteners.py (owner, 2026-12-04: M3 holes 3.1, heads 5.8, insert bore 3.8).
@@ -219,25 +221,16 @@ def j5_rest_ring():
     return part - K._cyl_y(P.RS10P_R, -w - 1, w + 1, P.ELBOW_OFFSET, a)  # the J2 motor's barrel in the rest pose
 
 
-def _rest_tabs(zb1):
-    """The two rest tabs of j6_carrier (J5 output frame), up to the bridge's top face zb1 so they lie on the bed with it."""
-    strut = Polygon((TAB_ROOT_X, TAB_ROOT_Z), (TAB_X0, TAB_Z0), (TAB_X1, TAB_Z0), (TAB_X1, zb1), (TAB_ROOT_X, zb1), align=None)
-    foot = Polygon((TAB_X0, TAB_Z0), (TAB_X1, TAB_Z0), (TAB_X1, zb1), (TAB_X0, zb1), align=None)
-    d = 6.0 * math.sqrt(2)  # the legs' 45 deg outside corner, carried along the strut
-    tabs = None
-    for y_in, s in ((CA_Y_NEG, -1), (CA_Y_POS, 1)):
-        tab = K._prism(strut, y_in, y_in + s * LEG_T) + K._prism(foot, s * TAB_FOOT_Y, y_in)
-        tab = tab - Pos(TAB_X1 / 2, y_in + s * LEG_T, zb1) * Rot(45, 0, 0) * Box(TAB_X1 + 2, d, d)
-        tabs = tab if tabs is None else tabs + tab
-    # The J2 plates' round end in the rest pose: the feet's contact face. Cut over the struts' width too, which leaves
-    # them 1 mm or more off the plates' chamfer.
-    y = CA_Y_POS + LEG_T + 1
-    return tabs - K._cyl_y(K.R_LOBE, -y, y, P.ELBOW_OFFSET, 0.0)
+def _rest_tab(zb1):
+    """The rest tab of j6_carrier (J5 output frame): a tongue from the bridge (top face zb1) down to a foot cut to the J2 motor's barrel."""
+    zb0 = zb1 - P.J6_BRIDGE_T
+    profile = Polygon((TAB_ROOT_X, zb0), (TAB_KNEE_X, zb0), (TAB_X0, TAB_Z0), (TAB_X1, TAB_Z0), (TAB_X1, zb1), (TAB_ROOT_X, zb1), align=None)
+    return K._prism(profile, *TAB_Y) - K._cyl_y(P.RS10P_R, TAB_Y[0] - 1, TAB_Y[1] + 1, P.ELBOW_OFFSET, 0.0)  # the J2 motor's barrel in the rest pose
 
 
 def j6_carrier():
-    """U on J5's output: a leg each side of the bracket, the bridge J6's rear cap bolts to, and a rest tab on each leg
-    (_rest_tabs). Frame: J5 axis along Y through the origin, tool axis +Z. Printed bridge down."""
+    """U on J5's output: a leg each side of the bracket, the bridge J6's rear cap bolts to, and the rest tab under the bridge
+    (_rest_tab). Frame: J5 axis along Y through the origin, tool axis +Z. Printed bridge down."""
     zb0 = P.J6_FACE_Z - P.EL05_BODY_L - P.J6_BRIDGE_T  # underside of the bridge
     zb1 = zb0 + P.J6_BRIDGE_T  # J6 rear cap sits here
     y_lo, y_hi = CA_Y_NEG - LEG_T, CA_Y_POS + LEG_T
@@ -249,7 +242,7 @@ def j6_carrier():
         d = 6.0 * math.sqrt(2)  # outside corner of the U, 45 deg like the J4 joint
         part = part - Pos(0, y_in + s * LEG_T, zb1) * Rot(45, 0, 0) * Box(2 * CA_X + 2, d, d)
     part = K._round_corners(part, [(-CA_X, zb1, -1, 1), (CA_X, zb1, 1, 1)])
-    part = part + _rest_tabs(zb1)
+    part = part + _rest_tab(zb1)
     # Round seat under the J6 motor: same diameter as the EL05 body, so its rear face lands fully and flush.
     part = part + K._cyl_z(J6_SEAT_R, zb0, zb1)
     for st in _j5_rotor_seats():  # through the leg to 1 mm past its inside face, counterbore to 1 mm past the outside face
