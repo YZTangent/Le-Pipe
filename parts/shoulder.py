@@ -1,12 +1,12 @@
 """Base and turret: table to the J2 axis (owner decisions of 2026-11-21 / 22). A needle thrust bearing
 sits between J1's front face and the turret fork. Print-and-try: nothing here is sized for load.
 
-base_sleeve : sleeve round the J1 motor, square outside with rounded vertical edges and a round bore,
+base_sleeve : sleeve round the J1 motor, an octagon outside (60 x 70) with a round bore,
               open underneath, with an inward flange on top. The motor
               goes in from below and hangs from its front face on the flange (6 M3 cap screws);
               its rear cap touches nothing. The flange's top is a pocket for the bearing's lower
               washer and needle cage. Windows on +/-X for the plugs, open to the bottom edge. The
-              sleeve is 80 x 80 outside; its foot, 80 x 160, bolts to an 80 x 20 profile (12 x M4).
+              foot, 60 x 150, bolts to a 60 x 20 profile (10 x M4).
 AXK3552 + 2 x AS3552 : bought parts, drawn as plain rings.
 j1_spacer   : on the J1 rotor (three lugs in its pockets), up through the flange and the bearing; its upper part centres the
               cage and the upper washer. links.rs00_thrust_spacer: one print for J1 and J4, 0.1 mm short of the stack.
@@ -32,7 +32,7 @@ Assembly order:
 
 import math
 
-from build123d import Box, Circle, Cylinder, Ellipse, Face, Line, Polygon, Pos, Rectangle, RectangleRounded, Rot, ThreePointArc, Wire, extrude, fillet
+from build123d import Box, Circle, Cylinder, Ellipse, EllipticalCenterArc, Face, Line, Polygon, Pos, Rectangle, RectangleRounded, Rot, ThreePointArc, Wire, chamfer, extrude, fillet
 
 import fasteners as F
 from parts import links as K
@@ -42,13 +42,12 @@ from parts import wrist as W
 # --- Base sleeve (world frame: table at z = 0, J1 axis = Z, plugs on +/-X)
 CUP_FIT = 0.15  # air round the J1 barrel
 CUP_R_IN = P.RS00_R + CUP_FIT
-# Outside (owner, 2026-12-06): an 80 x 80 square, the width of an 80 x 20 profile (was 65.3: a 4 mm wall at the
-# middle of each side; a square, not a circle, since 2026-11-22 so the ribs stand square on its flat +/-Y faces).
-CUP_R_OUT = 40.0  # half the sleeve's side
-CUP_WALL = CUP_R_OUT - CUP_R_IN  # 11.35 at the middle of each side
-# 3 mm, as the fork's floor above it. It was 11 so that a folded wrist could pass the corners at any J1 angle; the
-# 80 mm sleeve is in that wrist's way whatever the radius, and the 'folded' pose is dropped (owner, 2026-12-06).
-SLEEVE_CORNER_R = 3.0
+# Outside (owner, 2026-12-15: "smaller and not to be so fat", picked from five renders): an octagon, 60 across X, the
+# width of a 60 x 20 profile, and 70 along Y, so the ribs stand square on its flat +/-Y faces. It was an 80 x 80
+# square with R3 corners (2026-12-06), on an 80 x 20 profile. The chamfer is not the owner's figure.
+SLEEVE_HX, SLEEVE_HY = 30.0, 35.0  # half the sleeve's size across and along the profile
+SLEEVE_CHAMFER = 12.0  # the four vertical corners: 8.8 mm of wall there
+SLEEVE_WALL_X = SLEEVE_HX - CUP_R_IN  # 1.35 at the middle of the +/-X sides (the plug windows are in them); 6.35 on +/-Y
 ROTOR_BORE_R = 18.5  # 37 mm hole in the flange round the J1 rotor (35 mm) and the spacer
 POCKET_R = P.THRUST_POCKET_D / 2.0  # 26.05
 # The pocket's rim stops one running clearance under the fork: it holds the lower washer and
@@ -61,22 +60,23 @@ WINDOW_W = 20.0  # plug window
 WINDOW_TOP = P.J1_STATOR_Z - 33.1  # 21.0 above the table (plugs sit at 5.9 .. 13.6)
 # Foot (owner, 2026-11-21): a rectangle with rounded corners, as wide (X) as the sleeve, so it only sticks out on
 # +/-Y and the plug windows on +/-X open straight off its edge.
-# Owner, 2026-12-06: it sits on an 80 x 20 profile lying along Y, whose four slots are 20 mm apart (x = +/-10, +/-30).
-# M4 cap screws, heads sunk FOOT_HEAD_SINK. On each side: the two screws beside the rib, 60 mm apart and 10 mm
-# from the foot's long edges, and a row of four further out, 20 mm apart. The three Y figures below (first row,
-# second row, foot's end) are not the owner's.
-FLANGE_D = 2 * CUP_R_OUT  # 80, along X
-FOOT_ROW_Y = (50.0, 70.0)  # the row of two beside the rib (10 mm outside the sleeve), the row of four (20 mm further)
-FLANGE_L = 2 * (FOOT_ROW_Y[1] + 10.0)  # 160, along Y: 10 mm from the outer row to the end
+# Owner, 2026-12-15: it sits on a 60 x 20 profile lying along Y, whose three slots are 20 mm apart (x = 0, +/-20), or
+# on a 40 x 20 lying across under each end (the two rows are 20 mm apart). It was an 80 x 20 (2026-12-06).
+# M4 cap screws, heads sunk FOOT_HEAD_SINK. On each side: two screws beside the rib, 40 mm apart and 10 mm
+# from the foot's long edges, then the rib's toe, then a row of three further out, 20 mm apart. The three Y figures
+# below (first row, second row, foot's end) are not the owner's.
+FLANGE_D = 2 * SLEEVE_HX  # 60, along X
+FOOT_ROW_Y = (SLEEVE_HY + 10.0, SLEEVE_HY + 30.0)  # 45, 65: the row of two beside the rib (10 mm outside the sleeve), the row of three (20 mm further)
+FLANGE_L = 2 * (FOOT_ROW_Y[1] + 10.0)  # 150, along Y: 10 mm from the outer row to the end
 FLANGE_CORNER_R = 8.0
-FOOT_ROW_X = ((-30.0, 30.0), (-30.0, -10.0, 10.0, 30.0))
+FOOT_ROW_X = ((-20.0, 20.0), (-20.0, 0.0, 20.0))
 # Hole and counterbore sizes: fasteners.py (F.M4: 4.1 and 7.2; 4.4 and 7.6 as first drawn on 2026-12-06).
 FOOT_HEAD_SINK = 3.2  # owner (not F.M4.sink, 4.2). An M4 cap head is 4 mm tall, so it stands 0.8 mm above the foot; 4.8 mm of foot under it.
 # One wide rib per side (owner, 2026-11-22), square on the sleeve's +/-Y face, between the two screws of the
-# first row. It stops 10 mm short of the second row, whose inner two screws are in line with it (it ran to the
+# first row. It stops 10 mm short of the second row, whose middle screw is in line with it (it ran to the
 # foot's end before).
 RIB_W, RIB_TOP = 24.0, 40.0
-RIB_TOE = FOOT_ROW_Y[1] - 10.0  # 60
+RIB_TOE = FOOT_ROW_Y[1] - 10.0  # 55
 
 # --- Turret fork (J2 frame: J2 axis along Y through the origin, Z up, J1 axis = Z)
 FORK_IN = K.PIVOT_IN  # 37.0, inner faces of the walls
@@ -107,7 +107,7 @@ def _j1_stator_seats():
 
 
 def _foot_seats():
-    """The foot's twelve M4 cap screws into the profile's slots: heads sunk FOOT_HEAD_SINK into the foot's top face."""
+    """The foot's ten M4 cap screws into the profile's slots: heads sunk FOOT_HEAD_SINK into the foot's top face."""
     return [F.seat((x, sy * y, P.BASE_FOOT_T - FOOT_HEAD_SINK), (0, 0, 1)) for xs, y in zip(FOOT_ROW_X, FOOT_ROW_Y) for x in xs for sy in (-1, 1)]
 
 
@@ -124,9 +124,9 @@ def _j2_rotor_seats():
 def base_sleeve():
     foot, z_face, z_seat = P.BASE_FOOT_T, P.J1_STATOR_Z, P.J1_SEAT_Z
     z_rim = z_seat + POCKET_DEPTH
-    part = extrude(RectangleRounded(2 * CUP_R_OUT, 2 * CUP_R_OUT, SLEEVE_CORNER_R), z_rim)
+    part = extrude(chamfer(Rectangle(2 * SLEEVE_HX, 2 * SLEEVE_HY).vertices(), SLEEVE_CHAMFER), z_rim)
     part = part + extrude(RectangleRounded(FLANGE_D, FLANGE_L, FLANGE_CORNER_R), foot)
-    rib = Polygon((CUP_R_OUT - 0.5, foot), (RIB_TOE, foot), (CUP_R_OUT - 0.5, RIB_TOP), align=None)
+    rib = Polygon((SLEEVE_HY - 0.5, foot), (RIB_TOE, foot), (SLEEVE_HY - 0.5, RIB_TOP), align=None)
     rib = K._prism(rib, -RIB_W / 2, RIB_W / 2)  # in the (x, z) plane, pointing along +X
     for ang in (90, 270):  # onto the +Y and -Y faces
         part = part + Rot(0, 0, ang) * rib
@@ -134,7 +134,7 @@ def base_sleeve():
     part = part - K._cyl_z(ROTOR_BORE_R, z_face - 1, z_rim + 1)
     part = part - K._cyl_z(POCKET_R, z_seat, z_rim + 1)  # bearing pocket
     for s in (-1, 1):  # plug windows, open to the bottom edge
-        part = part - Pos(s * (CUP_R_IN + CUP_WALL / 2), 0, WINDOW_TOP / 2 - 0.5) * Box(CUP_WALL + 4, WINDOW_W, WINDOW_TOP + 1)
+        part = part - Pos(s * (CUP_R_IN + SLEEVE_WALL_X / 2), 0, WINDOW_TOP / 2 - 0.5) * Box(SLEEVE_WALL_X + 4, WINDOW_W, WINDOW_TOP + 1)
     for st in _j1_stator_seats():  # through hole to 1 mm below the stator face, counterbore to 0.5 above the pocket floor, scallop in the rim
         part = part - st * F.clearance(F.M3, P.J1_SEAT_T - F.M3.sink + 1) - st * F.counterbore(F.M3, above=0.5)
         part = part - Pos(st.position.X, st.position.Y, (z_seat + z_rim) / 2 + 0.5) * Cylinder(CAP_ACCESS_R, POCKET_DEPTH + 1)
@@ -154,7 +154,7 @@ def j1_spacer():
 # each plate (between its round end and its tongue) lands flat on the top of a pad, 0.0 mm. Every side of a pad is
 # vertical and it stands on the print bed (the fork prints floor down), so nothing overhangs. The flank, not the
 # tongue's edge: the tongue's straight edge starts 42.7 mm from the axis, where the J6 carrier hangs when the arm
-# is folded. The floor is 78 x 90 and the walls stand on its full length, so from the side they cover the pads.
+# is folded. The floor is 65 x 90 and the walls stand on its full length, so from the side they cover the pads.
 STOP_Y_IN = K.UA_SEAT  # 27.5: inner face of the J2 plates; the body and the motor are inside that
 STOP_X_IN = 22.0  # inner face of an ear, on the fork's floor; the pad's lowest point is then 35.9 mm from the axis (plates' round end: 32.5)
 STOP_END_MARGIN = 0.3  # the pad stops this far short of the plate's neck fillet
@@ -171,10 +171,12 @@ def _stop_flank():
     return ang, x0, z0, x_end
 
 
-# Owner, 2026-12-06: 39.0, so the fork's floor is 78 x 90, and the floor runs that far over its whole width (it was
-# 57 with the ears standing past its ends). The plates' neck fillet starts at 39.36; the pad stops 0.36 short of it.
-STOP_X_OUT = 39.0  # outer face of an ear = end of the fork's floor
+# Owner, 2026-12-15: 32.5, so the fork's floor is 65 x 90 and a pad is 10.5 mm long (2026-12-06: 39.0, 78 x 90, 17 mm;
+# before that 57 with the ears standing past its ends). The floor runs that far over its whole width. The plates' neck
+# fillet starts at 39.36.
+STOP_X_OUT = 32.5  # outer face of an ear = end of the fork's floor
 assert STOP_X_OUT <= _stop_flank()[3] - STOP_END_MARGIN, "the pad would run into the plate's neck fillet"
+assert STOP_X_OUT > FORK_LOBE, "the walls' flare needs the floor to end outside the round end"
 
 
 STOP_CORNER_R = 3.0  # the floor's four corners, and from them up and round the outer edge of each wall (owner, 2026-12-06: 3, R6 was "quite something")
@@ -197,7 +199,11 @@ def _stop_wall(arch=None):
     arch: "tangent"   a bend of STOP_BEND_R, then straight to the R21 round end (as built);
           "tombstone" the same with the round end at the J2 plates' own radius (32.5), so wall and plate share one arc;
           "ellipse"   half an ellipse from end to end, its top where the R21 round end's was;
-          "bell"      the R21 round end, flaring out to the ends in a hollow curve."""
+          "bell"      the R21 round end, flaring out to the ends in a hollow curve: a quarter ellipse from the round
+                      end's side, where it is vertical, to the pad's top at the floor's end, where it is level
+                      (owner, 2026-12-16: vertical tangent at the round end, no straight; picked from five renders.
+                      It was one arc, level at the end, that met the round end wherever it touched it: at 78 mm
+                      nearly at its side, at 65 well under it, so the outline necked in)."""
     arch = arch or FORK_ARCH
     x, z = STOP_X_OUT, _stop_top(STOP_X_OUT)
     if arch == "ellipse":
@@ -205,17 +211,11 @@ def _stop_wall(arch=None):
         return foot + ((Pos(0, z) * Ellipse(x, FORK_LOBE - z)) & (Pos(0, z + 100) * Rectangle(400, 200)))
     if arch == "bell":
         r = FORK_LOBE
-        rc = (x * x + z * z - r * r) / (2 * (r - z))  # hollow arc: leaves the end level, touches the round end
-        cz = z + rc  # its centre is (x, cz)
-        tx, tz = r * x / (r + rc), r * cz / (r + rc)  # where it touches the round end
-        a_end = math.atan2(-cz, -x)
-        a_end = a_end - 2 * math.pi if a_end > 0 else a_end
-        a_mid = (-math.pi / 2 + a_end) / 2
-        mid = lambda sx: (sx * (x + rc * math.cos(a_mid)), cz + rc * math.sin(a_mid))  # noqa: E731
+        # Quarter ellipses centred level with the J2 axis over the floor's ends: semi-axes x - r across, -z down.
         edges = [
             Line((-x, Z_FLOOR0), (x, Z_FLOOR0)), Line((x, Z_FLOOR0), (x, z)),
-            ThreePointArc((x, z), mid(1), (tx, tz)), ThreePointArc((tx, tz), (0, r), (-tx, tz)),
-            ThreePointArc((-tx, tz), mid(-1), (-x, z)), Line((-x, z), (-x, Z_FLOOR0)),
+            EllipticalCenterArc((x, 0), x - r, -z, 180, arc_size=90), ThreePointArc((r, 0), (0, r), (-r, 0)),
+            EllipticalCenterArc((-x, 0), x - r, -z, 270, arc_size=90), Line((-x, z), (-x, Z_FLOOR0)),
         ]
         face = Face(Wire(edges))
         return fillet([v for v in face.vertices() if abs(abs(v.X) - x) < 0.01 and abs(v.Y - z) < 0.01], BELL_CORNER_R)

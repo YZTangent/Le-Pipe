@@ -1611,6 +1611,44 @@ commit 60eb749.
     overlap `upper_arm_body`, hidden in MuJoCo only because link2/link3 are parent-child).
   - sim/checks.txt, pick_place.txt, showcase.txt and tcp_6dof.txt all pass; stills, viewer screenshot and all
     three videos re-rendered.
+- 2026-12-15 / 16, fork floor 65, quarter-ellipse bell, base on a 60 x 20 profile (owner; branch
+  `fork-65-base-2060`, base `main` d61e863; `docs/changes/2026-12-16-fork-65-base-2060-requirement-plan.md`).
+  Replaces, in the 2026-12-06 / 07 J2-stops entry: the 78 mm floor, the 80 x 80 sleeve, the foot's screw layout and
+  the bell's arc. Each was picked by the owner from renders of several options.
+  - `turret_fork`: `STOP_X_OUT` 39.0 -> 32.5 (owner: "go down from 78 to 65"), floor 65 x 90. `STOP_X_IN` stays 22:
+    the pads only shorten. Each pad's top is 9.0 mm long, 87.8 mm2 (was 14.7 mm, 143.2 mm2): 10.5 mm less the
+    1.5 mm the wall's R6 end corner takes, as before. Volume 104.6 cm3 (124.7), 93 g (111).
+  - Bell (owner: "don't taper the bell shape in"; "The tangent line should be vertical, not create an actual
+    vertical line"; "green" of five): each flare is a quarter ellipse, centre level with the J2 axis over the
+    floor's end, semi-axes 11.5 (`STOP_X_OUT - FORK_LOBE`) and 25.93 (down to the pad's top there). Measured on
+    the outline: tangent 90.000 deg at (+/-21, 0), no line between the round end and the R6 corner, which takes
+    over from the ellipse at x = 29.57. The old arc was level at the end and met the round end wherever it
+    touched it: at 65 that was 7.4 mm under its side, so the outline necked in.
+  - `base_sleeve` (owner: "smaller and not to be so fat"; "D" of five): an octagon 60 (X) x 70 (Y), 12 mm corner
+    chamfers (`SLEEVE_HX`, `SLEEVE_HY`, `SLEEVE_CHAMFER`; `CUP_R_OUT`, `CUP_WALL`, `SLEEVE_CORNER_R` are gone). Wall
+    at mid-side 1.35 mm on +/-X, 6.35 on +/-Y, 8.8 at the chamfers (11.35 all round before). Foot 60 x 150.
+    Bore, pocket, stator seats, windows, height, rib width and top unchanged; rib toe at y = 55. Volume 141.7 cm3
+    (296.2), 126 g (263).
+  - Foot screws (owner: "three holes on the outer side, the strength rib, and then two holes on the inside ...
+    each side should take a 2040 side by side or take a 2060 underneath the entire block"): per side two at
+    x = +/-20, y = 45 and three at x = 0, +/-20, y = 65. 10 x M4 (12). The rows are 20 mm apart, so a 40 x 20
+    lying across under each end also fits; read from the owner's sentence, not confirmed.
+  - Results on the branch: `arm.py` 0 clashes; all 15 checks exit 0. `j2_stop_check`: plates on the fork
+    0.000 mm / 0 mm3 at q2 = -90 and +90, 0.260 clear at +/-89, 20.34 mm3 in at +/-91 (38.25: shorter pads);
+    fork against the rest of the upper arm 4.96 mm over the whole sweep (3.83 at +/-90 before, upper_arm_body);
+    folded forearm at q2 = 0: 4.96 (4.50, el05_j6); fork to base_sleeve 1.50 at every q1. `j2_range_check`:
+    ears 17.4 cm3 (37.8); positions under 1.5 mm from the ears 328 (362), the ears alone in the way 0 (2).
+    `fastener_check` FAILURES: 0, base_to_profile 10 of 10. `loads`: link 0 453.1 g (590.5), link 1 113.6 g
+    (131.6), moving 3155 g (3173). No other check's record changed.
+  - Written: `exports/stl/turret_fork.stl`, `base_sleeve.stl`, `exports/step/arm_home.step`, `export_arm.txt`,
+    `bom_fasteners.txt`; `BOM.md` (10 M4, 10 T-nuts, 60 x 20 profile). Renders redone: the ten `arm_*.png`
+    (clean_*.py, 2400 x 1600, --distance 1150, white) and the six `j1thrust_*.png` (j1_stack_view.py,
+    j1_stack_exploded.py, base_view.py; presets guessed from the names, the commands were not on record).
+  - Not done, not checked: nothing sized for load (the 1.35 mm walls, the shorter pads, the foot on ten
+    screws); the J1 plugs now stand past the sleeve's outline (30 mm; the mated plug is taken as 8 mm past
+    the 28.5 barrel in lib/robstride_rs00.py, marked UNVERIFIED there; mated plugs are not in the clash list);
+    `sim/` not rebuilt: its meshes, MJCF, URDF, masses and videos are main's; `export_wrist.py` not run (nothing
+    of the wrist changed); no review pass.
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the

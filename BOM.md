@@ -54,7 +54,7 @@ Lengths are not declared in code (only head clearance is checked in `fastener_ch
 
 | Size | Qty | Notes |
 |---|---:|---|
-| M4 SHCS (length to suit, e.g. M4 × 8 or M4 × 10) | 12 | `base_to_profile` — `base_sleeve` foot (4.8 mm under head) into M4 T-nuts in 20-series profile |
+| M4 SHCS (length to suit, e.g. M4 × 8 or M4 × 10) | 10 | `base_to_profile` — `base_sleeve` foot (4.8 mm under head) into M4 T-nuts in 20-series profile |
 
 ### Heat-Set Inserts & Nuts
 
@@ -63,7 +63,7 @@ Lengths are not declared in code (only head clearance is checked in `fastener_ch
 | M3 × 5 heat-set brass insert | 4.0 mm OD × 5 mm long (pressed into 3.8 mm bore) | 27 | `ua_pivot_j2` (1), `ua_pivot_j3` (1), `ua_lid` (6), `fa_lid` (6), `j5_pivot` (1), wrist accessory pads (12: 4 used by D405 mount, 8 spare; 15 min without pads) |
 | M2 × 5 heat-set brass insert | 3.0 mm OD × 5 mm long (pressed into 2.9 mm bore) | 8 | `rail` (8), in the `grip_carrier` arms |
 | M3 hex nut | DIN 934 (5.5 mm AF × 2.4 mm thick) | 35 | `ua_plate_j2_motor` (4), `ua_plate_j2_pivot` (4), `ua_plate_j3_motor` (4), `ua_plate_j3_pivot` (4), `roll_end_legs` (8), `j5_bracket_legs` (8), `ring_side` (3) |
-| M4 T-nut | 20-series aluminium extrusion slot | 12 | `base_to_profile` |
+| M4 T-nut | 20-series aluminium extrusion slot | 10 | `base_to_profile` |
 
 ---
 
@@ -71,7 +71,7 @@ Lengths are not declared in code (only head clearance is checked in `fastener_ch
 
 | Item | Spec | Qty | Notes |
 |---|---|---:|---|
-| 80 × 20 aluminium extrusion | 20-series profile (4 slots at 20 mm pitch along Y); length to suit rig/bench | 1 | Bolts to `base_sleeve` foot (`80 × 160 mm`) |
+| 60 × 20 aluminium extrusion | 20-series profile (3 slots at 20 mm pitch) lying along Y under the whole foot; or two 40 × 20 lying across, one under each end of the foot (rows 20 mm apart); length to suit rig/bench | 1 (or 2) | Bolts to `base_sleeve` foot (`60 × 150 mm`) |
 | 2 mm rubber sheet / grip pad | Cut to 24.4 × 12 mm (or print `grip_pad.stl` in TPU) | 2 | Flush fingertip pads |
 | PETG filament | — | — | Structural printed parts |
 | TPU filament (optional) | — | — | optional `grip_pad.stl` (×2) |
