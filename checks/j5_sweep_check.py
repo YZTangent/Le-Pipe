@@ -3,8 +3,8 @@ upper port against the carrier. Writes j5_sweep_check.txt.
 
 The plug is a box (owner's assumed size, not measured; no cable): 2 x PLUG_HALF_W across, as long as the shroud,
 J5_PLUG_H off the barrel, on the port that points along the tool axis at q5 = 0.
-Wanted: home pose clear over q5 = -90 .. 90; rest pose clear over q5 = -90 .. 0 (the tab stops it at 0, see
-rest_stop_check.py); the plug at least PLUG_CLEAR from the carrier over q5 = -90 .. 90 (judged once: plug and carrier
+Wanted: home pose clear over q5 = -90 .. params.J5_DOWN_MAX (75); rest pose clear over q5 = -90 .. 0 (the tab stops it at 0, see
+rest_stop_check.py); the plug at least PLUG_CLEAR from the carrier over the home pose's range (judged once: plug and carrier
 are both on the wrist, so their distance depends on q5 alone).
 """
 import multiprocessing
@@ -22,7 +22,7 @@ import lib.robstride_rs10p  # noqa: F401
 
 TURNS_WITH_J5 = ("wrist_j6_carrier", "wrist_j5_spacer", "wrist_j5_pivot_sleeve", "el05_", "grip_", "d405_", "mgn7")
 STEP, FAR = 5, 110
-WANTED = {"home": (-90, 90), "rest": (-90, 0)}
+WANTED = {"home": (-90, int(P.J5_DOWN_MAX)), "rest": (-90, 0)}  # tool down to params.J5_DOWN_MAX; in rest the tab stops it at 0
 CUT = 0.5  # mm3, as arm.check_clashes
 # Owner, 2026-12-15: 12 mm of air under the bridge stays ("12mm is fine"), so the plug's far corners pass 1.18 mm under it
 # (40.5 - sqrt(38.5^2 + 8^2); 1.20 at the nearest 5 deg step), not RUN_CLEAR. The limit sits just under that.

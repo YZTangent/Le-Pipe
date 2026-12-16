@@ -41,10 +41,12 @@ for dz in (0, 2, 5, 10, 20, 30, 40, 50, 60):
 
 # Legs and walls level (owner, 2026-12-09): over the legs' width the bracket's outer skin is one plane at |y| = BR_LEG_OUT
 # from the legs up into the walls: no step or chamfer at z = 0, no pocket at the legs' top corners.
+# Since 2026-12-16 a 1 mm bevel runs round the whole outline (owner), so the outermost 1 mm of the legs' width (|x| 23 .. 24)
+# is bevel, not plane: the corner probes stand 0.1 mm inside the bevel's inner edge (|x| = 22.9; 23.9 before).
 fails = 0
 out.append("-- wrist_j5_bracket outer skin over the legs' width, wanted |y| = %.3f" % wrist.BR_LEG_OUT)
 for s, side in ((-1, "-Y"), (1, "+Y")):
-    for x, z in ((0.0, -2.0), (0.0, 0.25), (0.0, 0.75), (20.0, 0.75), (23.9, 1.15), (-23.9, 1.15), (23.9, 3.0), (0.0, 6.0)):
+    for x, z in ((0.0, -2.0), (0.0, 0.25), (0.0, 0.75), (20.0, 0.75), (22.9, 1.15), (-22.9, 1.15), (22.9, 3.0), (0.0, 6.0)):
         inside = bracket.is_inside(Vector(x, s * (wrist.BR_LEG_OUT - 0.02), z))
         outside = not bracket.is_inside(Vector(x, s * (wrist.BR_LEG_OUT + 0.02), z))
         ok = inside and outside

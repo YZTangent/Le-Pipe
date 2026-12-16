@@ -13,7 +13,7 @@ Assembly order (Option A: U-bracket J4-J5 + U-bracket J5-J6 with 608 bearing):
 
 import math
 
-from build123d import Box, Circle, Plane, Polygon, Pos, Rot, extrude, fillet, loft, offset
+from build123d import Box, Circle, Face, Line, Plane, Polygon, Pos, Rot, ThreePointArc, Wire, extrude, loft, offset
 
 import fasteners as F
 from parts import links as K
@@ -30,11 +30,6 @@ Y_POS = Y_NEG + P.RS00_BODY_L  # +25.55, J5 rear cap
 WALL_T = 7.5  # -Y wall on J5's front face
 WALL_POS_T = 7.5  # +Y wall on J5's rear cap (7 before: owner, 2026-11-29, level with the leg under it)
 BR_LOBE = P.RS00_R + P.WALL  # 32.5, wall lobe radius (owner, 2026-12-16: 4 mm outside the motor, as the J2 / J3 plates' round ends are; 28.5 before). The walls widen from the 57 mm floor to it
-BR_BASE_HX = P.WRIST_BRACKET_HX  # floor half width: same 57 mm as the walls, straight sides
-# Owner, 2026-11-29: the floor's two lower edges along the body chamfer onto the 55 mm body (45 deg, from the 57 mm sides in to
-# the body's own faces). Before: rounded in to the legs' width, which left the body's end face showing beside the legs.
-BR_FOOT_CHAMFER = BR_BASE_HX - K.FA_BODY_T / 2  # 4.5 on the 48 mm body (1.0 on the 55 mm one)
-BR_NECK_R = 3.0  # fillet between each leg's side faces and the blend under the walls
 BR_BLEND_H = 6.0  # height over which the floor's underside opens out from the body's section (the walls' outer faces are 5.55 out)
 BR_EDGE_BEVEL = 1.0  # 45 deg bevel round the outer outline of each wall
 BR_LEG_OUT = K.FA_BODY_W / 2 + K.ROLL_LEG_T  # 33.05: outer face of the two legs on the 55 mm forearm body, level with both walls (28.5 on the 46 mm body)
@@ -58,11 +53,8 @@ J6_SEAT_R = 23.0  # EL05 body radius (46 mm OD)
 # z = 0 of this frame, so the tool's weight (q5 > 0) presses the tongue on. The two tabs of 2026-12-13, one off each leg
 # onto the J2 plates, met the turret fork 50 deg up from rest with the forearm folded (the fork's stop ears are in the
 # plates' own width); this one is clear to 80 and meets it at 90 (without a tab: 100).
-# Every point of the tongue is TAB_Z0 or more along the tool axis: at q5 = 90 it lies beside the forearm, RUN_CLEAR off it.
-TAB_Z0 = K.FA_BODY_T / 2 + P.RUN_CLEAR  # 25.5
-TAB_X0, TAB_X1 = 43.0, 57.0  # the foot; its corner nearest the J5 axis is 50 mm out (the bracket floor's corner 47.5, the walls' rest blocks 35.0)
-TAB_ROOT_X, TAB_KNEE_X = 19.0, 30.0  # on the bridge's underside: the root clears J6's rear screw heads (to x = 18.3), the slope down to the foot starts at the knee
-TAB_Y = (-13.0, 10.0)  # 13 on -Y (the TPU ring's width, when there was one); on +Y it stops 10.6 short of a plug on J2's port that faces away from the arm (y 20.6 .. 25.8)
+TAB_T = 10.0  # the block's two 45 deg faces are this far apart along the bridge (7.1 mm square to them)
+TAB_Y = (-12.0, 12.0)  # 24 mm wide, centred; a plug on J2's port that faces away from the arm is at y 20.6 .. 25.8
 CA_Y_NEG = Y_NEG - WALL_T - CA_GAP  # -34.55, inner face of the drive leg
 CA_Y_POS = Y_POS + WALL_POS_T + CA_GAP  # +34.55, inner face of the bearing leg
 # Screw holes, cap-head recesses and the insert bore take their sizes from fasteners.py (owner, 2026-12-04: M3 holes 3.1, heads 5.8, insert bore 3.8).
@@ -75,6 +67,7 @@ J5_PIVOT_INSERT_L = 5  # owner, 2026-12-07: all inserts 5 mm
 
 
 def _arc(cx, cy, r):
+    """Points round a circle, every 5 deg (parts/shoulder.py draws the fork's outline with it)."""
     return [(cx + r * math.cos(math.radians(a)), cy + r * math.sin(math.radians(a))) for a in range(0, 360, 5)]
 
 
@@ -131,8 +124,8 @@ def j5_bracket():
     cable drops through the middle into the body. Printed on its side, lid face up.
 
     Built as two crossed extrusions so every edge is a clean line or arc:
-    the U seen along X (inside fillets) and the outline seen along Y (round lobe about the
-    J5 axis, straight 57 mm sides, the two lower corners chamfered in to the body's width). The walls' outer
+    the U seen along X (inside fillets) and the outline seen along Y (round end about the
+    J5 axis, one arc each side from it down to the legs' top corners). The walls' outer
     faces are level with the legs' (owner, 2026-12-09), so the ends are not cut.
     """
     a, top = P.J4_TO_J5, P.WRIST_FLOOR_T
@@ -148,15 +141,23 @@ def j5_bracket():
     pts += [(y_in, z1), (y_out, z1), (y_out, z0 + cn)]
     pts = [q for i, q in enumerate(pts) if q != pts[i - 1]]  # a cut of zero length leaves the same point twice
     u_shape = Rot(0, 0, 90) * K._prism(Polygon(*pts, align=None), -BR_LOBE - 1, BR_LOBE + 1)
-    # Outline in (x, z)
-    # (historic) Lower corners were rounded with BR_FOOT_R, like the J4 end piece's plate (owner, 2026-11-22: clean up the
-    # corner; this replaces a cone on the floor's four corners, which met the 45 deg end cuts in facets).
-    fc = BR_FOOT_CHAMFER
-    hull = K._hull(_arc(0, a, BR_LOBE) + [(sx * (BR_BASE_HX - fc), z0) for sx in (-1, 1)] + [(sx * BR_BASE_HX, z0 + fc) for sx in (-1, 1)])
-    outline = Polygon(*hull, align=None) + Pos(0, a) * Circle(BR_LOBE)
+    # Outline in (x, z) (owner, 2026-12-16): the round end about the J5 axis and, from where it ends, one arc each side down
+    # to the top corner of the legs (the dovetail blocks under the floor), tangent to the round end and to the leg's side
+    # face: no straight side, no corner. Drawn as one wire. (Before: straight 57 mm sides, the two lower corners chamfered
+    # in to the body's width, then with the 32.5 mm round end straight tapers up to it.)
+    w = K.J4_JOINT_X  # 24: the legs' half width = the body's
+    rho = (w**2 + a**2 - BR_LOBE**2) / (2 * (BR_LOBE - w))  # 70.6: the side arcs' radius, centre at (+/-(w + rho), 0)
+    k = BR_LOBE / (BR_LOBE + rho)
+    tx, tz = k * (w + rho), a - k * a  # (29.8, 28.1): where a side arc leaves the round end, on the line between the two centres
+    a_mid = (math.pi + math.atan2(tz, tx - (w + rho))) / 2.0  # half way along a side arc, seen from its centre
+    mx, mz = w + rho + rho * math.cos(a_mid), rho * math.sin(a_mid)
+    outline = Face(Wire([
+        ThreePointArc((w, z0), (mx, mz), (tx, tz)), ThreePointArc((tx, tz), (0, a + BR_LOBE), (-tx, tz)),
+        ThreePointArc((-tx, tz), (-mx, mz), (-w, z0)), Line((-w, z0), (w, z0)),
+    ]))
     # Limit by the outline, with a 45 deg bevel round the outer outline of each wall (sides and lobe).
     c = BR_EDGE_BEVEL
-    full, small = outline.faces()[0], offset(outline, amount=-c).faces()[0]
+    full, small = outline, offset(outline, amount=-c).faces()[0]
     cap_neg = Pos(0, y_out + c, 0) * Rot(90, 0, 0) * loft([full, Pos(0, 0, c) * small])
     cap_pos = Pos(0, yp_out, 0) * Rot(90, 0, 0) * loft([small, Pos(0, 0, c) * full])
     part = u_shape & (K._prism(outline, y_out + c, yp_out - c) + cap_neg + cap_pos)
@@ -183,17 +184,22 @@ def j5_bracket():
         if abs(leg) > abs(wall) + 1e-6:
             wedge = Polygon((wall, z0), (leg, z0), (wall, z0 + abs(leg) - abs(wall)), align=None)
             part = part + extrude(Plane.YZ * wedge, K.J4_JOINT_X, both=True)
-    # Owner, 2026-11-29: fillet in the inside corner each side of a leg, where its side face meets the 45 deg blend under
-    # the wall. Seen square on the wall it is an arc of BR_NECK_R from the leg's side to the blend's top edge; it is a plain
-    # prism along Y (an edge fillet between those two faces fails in the kernel), so it runs back into the blend.
-    w, r = K.J4_JOINT_X, BR_NECK_R
-    for wall in (y_out, yp_out):
-        zc = z0 + abs(wall) - K.FA_BODY_W / 2  # where the blend meets this wall's outer face
-        arc = [(w + r - r * math.cos(math.radians(t)), zc - r + r * math.sin(math.radians(t))) for t in range(0, 91, 10)]
-        for sx in (-1, 1):
-            pts_f = [(sx * x, z) for x, z in [(w, zc)] + arc]
-            fill = Polygon(*(pts_f if sx > 0 else pts_f[::-1]), align=None)  # same winding both sides: it decides which way the prism goes
-            part = part + K._prism(fill, math.copysign(K.FA_BODY_W / 2, wall), wall)
+    # (The fillet each side of a leg under the walls, owner 2026-11-29, went with the 57 mm floor: the outline now meets the legs' side faces.)
+    # Owner, 2026-12-16: the walls' edge bevel carries on round the legs, so each outer face (wall and leg, one plane) has
+    # one bevel all round its outline: round end, side arcs, the leg's two sides and its rounded lower end.
+    ov, rc = K.J4_JOINT_OV, K.PLATE_CORNER_R
+    d = rc * (1 - math.sqrt(0.5))  # a lower corner's arc, half way round, is this far in from the corner along x and z
+    whole = Face(Wire([
+        Line((w, -ov + rc), (w, z0)), ThreePointArc((w, z0), (mx, mz), (tx, tz)), ThreePointArc((tx, tz), (0, a + BR_LOBE), (-tx, tz)),
+        ThreePointArc((-tx, tz), (-mx, mz), (-w, z0)), Line((-w, z0), (-w, -ov + rc)), ThreePointArc((-w, -ov + rc), (-w + d, -ov + d), (-w + rc, -ov)),
+        Line((-w + rc, -ov), (w - rc, -ov)), ThreePointArc((w - rc, -ov), (w - d, -ov + d), (w, -ov + rc)),
+    ]))
+    inner = offset(whole, amount=-c).faces()[0]
+    part = part & (
+        K._prism(whole, y_out + c, yp_out - c)
+        + Pos(0, y_out + c, 0) * Rot(90, 0, 0) * loft([whole, Pos(0, 0, c) * inner])
+        + Pos(0, yp_out, 0) * Rot(90, 0, 0) * loft([inner, Pos(0, 0, c) * whole])
+    )
     # Slot through the floor for the plug that points down. The plug sits y_a .. y_b along J5's axis;
     # the slot is centred on the floor and long enough to reach PLUG_SLOT_END past it.
     y_b = Y_NEG - RS00.CONNECTOR_SHROUD_Z_MIN  # 22.4: far edge of the plug's shroud (y_a = 16.1)
@@ -214,9 +220,16 @@ def j5_bracket():
 
 
 def _rest_tab(zb1):
-    """The rest tab of j6_carrier (J5 output frame): a tongue from the bridge (top face zb1) down to a foot cut to the J2 motor's barrel."""
+    """The rest tab of j6_carrier (J5 output frame): a 45 deg block from the bridge's end down to the J2 motor's barrel,
+    which cuts its end (owner, 2026-12-16: "a nice 45 degree block from the bridge", no square corner at the bottom,
+    landing higher on the J2 motor). Its front face starts on the bridge's top face zb1 at the edge of the round seat under
+    the J6 motor (J6_SEAT_R, 1 mm past the bridge's end), so the seat's edge lies in the block's top and does not show through
+    the 45 deg face."""
     zb0 = zb1 - P.J6_BRIDGE_T
-    profile = Polygon((TAB_ROOT_X, zb0), (TAB_KNEE_X, zb0), (TAB_X0, TAB_Z0), (TAB_X1, TAB_Z0), (TAB_X1, zb1), (TAB_ROOT_X, zb1), align=None)
+    far = P.ELBOW_OFFSET  # past the barrel's nearest point: the barrel cuts the block off before that
+    x0 = J6_SEAT_R  # 23: where the front face leaves the top
+    front, back = x0 + zb1, x0 + zb1 - TAB_T  # x + z along the two 45 deg faces
+    profile = Polygon((back - zb0, zb0), (far, back - far), (far, front - far), (x0, zb1), (back - zb0, zb1), align=None)
     return K._prism(profile, *TAB_Y) - K._cyl_y(P.RS10P_R, TAB_Y[0] - 1, TAB_Y[1] + 1, P.ELBOW_OFFSET, 0.0)  # the J2 motor's barrel in the rest pose
 
 

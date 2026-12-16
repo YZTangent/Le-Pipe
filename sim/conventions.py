@@ -26,7 +26,8 @@ DEG = math.pi / 180.0
 MM = 1e-3
 
 # --- Owner: joint ranges in the model's joint values, deg
-RANGE_DEG = {1: (-210, 210), 2: (0, 180), 3: (0, 270), 4: (-90, 90), 5: (-90, 90), 6: (-90, 90)}
+# (J5's upper end is params.J5_DOWN_MAX since 2026-12-16: the rest tab meets the forearm beyond it; 90 before.)
+RANGE_DEG = {1: (-210, 210), 2: (0, 180), 3: (0, 270), 4: (-90, 90), 5: (-90, P.J5_DOWN_MAX), 6: (-90, 90)}
 # Joint axis in the child link's frame. J3 is -Y: the model's J3 opens the fold (q3 = 180 - s3).
 AXIS = {1: (0, 0, 1), 2: (0, 1, 0), 3: (0, -1, 0), 4: (0, 0, 1), 5: (0, 1, 0), 6: (0, 0, 1)}
 FRAME = {0: "L0", 1: "L1", 2: "L2", 3: "L3", 4: "L4", 5: "L5", 6: "L6"}

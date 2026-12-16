@@ -107,7 +107,7 @@ ELBOW_OFFSET = (RS10P_R + WALL) + RUN_CLEAR + (RS00_R + WALL)  # 66.5
 
 # --- J5: RS00 wrist pitch, across the forearm, 51.1 mm body centred on Y = 0 as J2 / J3 (owner, 2026-12-09; was overall length with the rotor centred, -25.05), rotor on -Y
 J5_STATOR_Y = -RS00_BODY_L / 2.0  # -25.55
-WRIST_BRACKET_HX = RS00_R  # 28.5: the wrist bracket is 57 mm wide, walls and floor alike (owner), the motors' diameter
+WRIST_BRACKET_HX = RS00_R  # 28.5 (historic: the wrist bracket was 57 mm wide, walls and floor alike; since 2026-12-16 its walls' round end is 32.5 and its floor the body's 48)
 
 # --- J6: EL05 tool roll, in line, right after the J5 barrel.
 # Between the J5 barrel and J6's rear cap: 12 mm of air (owner's figure, 2026-12-13: for a bent XT30 (2+2) plug on J5's
@@ -147,13 +147,18 @@ JAW_OPEN_MM = 105.0  # owner: at least 105 (Maker Arm opens 104.8)
 
 J5_AXIS_TO_RAIL = J6_FACE_Z + RAIL_PLANE_Z  # 155.9 (147.4 before)
 
+# Owner, 2026-12-16: J5 pitches the tool down (q5 > 0) to 75 deg, not 90: the rest tab on the J6 carrier, a 45 deg block
+# that lands high on the J2 motor, comes round to the J5 bracket's floor and the forearm's lid (1.5 mm clear at 76 deg,
+# touching at 80). Tool up (q5 < 0) is free to -90.
+J5_DOWN_MAX = 75.0
+
 POSES = {
     # q2 = 0 is upper arm straight up; q3 = 0 is forearm in line with the upper arm.
     "home": dict(q1=0, q2=0, q3=90, q4=0, q5=0, q6=0),
     "reach": dict(q1=0, q2=90, q3=0, q4=0, q5=0, q6=0),
     "work": dict(q1=30, q2=30, q3=80, q4=0, q5=40, q6=0),
     "wrist_up": dict(q1=0, q2=0, q3=90, q4=0, q5=-90, q6=0),
-    "wrist_down": dict(q1=0, q2=0, q3=90, q4=0, q5=90, q6=0),
+    "wrist_down": dict(q1=0, q2=0, q3=90, q4=0, q5=J5_DOWN_MAX, q6=0),
     "rolled": dict(q1=0, q2=0, q3=90, q4=90, q5=60, q6=90),
     # 'folded' (q2 = 0, q3 = 180: forearm hanging in front of the base) was dropped by the owner on 2026-12-06:
     # the gripper there is inside the 80 mm base sleeve.

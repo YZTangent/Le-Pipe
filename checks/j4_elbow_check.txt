@@ -5,8 +5,7 @@ forearm_roll_spacer        solids=1 valid=True volume=   7.3 cm3  z   24.0..  33
 forearm_roll_end_j4        solids=1 valid=True volume=  47.4 cm3  z   34.0..  81.0  x  -24.0..  24.0  y  -33.1..  33.1
 forearm_body               solids=1 valid=True volume= 126.9 cm3  z   41.0.. 179.0  x  -24.0..  24.0  y  -27.5..  27.5
 forearm_lid                solids=1 valid=True volume=  18.5 cm3  z   41.0.. 179.0  x   12.0..  24.0  y  -20.5..  20.5
-wrist_j5_bracket           solids=1 valid=True volume=  87.4 cm3  z  139.0.. 248.5  x  -28.5..  28.5  y  -33.1..  33.1
-wrist_j5_rest_ring         solids=1 valid=True volume=  13.0 cm3  z  189.5.. 250.5  x  -30.5..  38.6  y  -13.0..  13.0
+wrist_j5_bracket           solids=1 valid=True volume=  89.7 cm3  z  139.0.. 252.5  x  -32.5..  34.0  y  -33.1..  33.1
 rs00_j4                    solids=1 valid=True volume= 128.5 cm3  z  -26.1..  26.0  x  -28.5..  28.5  y  -28.5..  28.5
 rs00_j5                    solids=1 valid=True volume= 128.5 cm3  z  191.5.. 248.5  x  -28.5..  28.5  y  -26.6..  25.6
 overlapping pairs: 0

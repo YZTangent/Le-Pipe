@@ -33,7 +33,7 @@ J3_MAX = 180  # sim angle: the arm straight, where J3's hard stop is (owner, 202
 NEAR_BOX = 250.0  # mm: the tool reaches 238 mm from the J5 axis, so a turned wrist can arrive from that far
 FIXED = ("base_", "as3552_j1", "axk3552_j1", "rs00_j1", "j1_shuttle", "turret_", "j1_spacer", "j2_spacer", "upper_arm_", "rs10p_j2", "rs10p_j3")
 J3_JOINT = (("forearm_j3_spacer", "forearm_elbow_housing"), ("rs10p_j3", "upper_arm_sleeve_j3"))  # touch by design; the motor model does not turn its rotor
-WRISTS = [w for w in itertools.product((-90, 0, 90), (-90, 0, 90), (0, 90)) if w != (0, 0, 0)]  # J6 = -90 is J6 = 90 with the jaws swapped
+WRISTS = [w for w in itertools.product((-90, 0, 90), (-90, 0, int(P.J5_DOWN_MAX)), (0, 90)) if w != (0, 0, 0)]  # J6 = -90 is J6 = 90 with the jaws swapped
 
 at_j2 = Pos(0, 0, P.J2_AXIS_Z)
 old_fork = shoulder.turret_fork(stops=False)
@@ -165,7 +165,7 @@ for s2, s3 in near_points:
             close.append((s2, s3, wrist, gap, who, vol, arm_at.stopped_anyway()))
     print(f"wrist done at J2 {s2} J3 {s3}", flush=True)
 
-out.append(f"1. wrist straight: {len(grid)} positions. 2. wrist turned (J4 and J5 each -90 / 0 / 90, J6 0 / 90): {len(near_points)} positions x {len(WRISTS)} = {n_wrist}.")
+out.append(f"1. wrist straight: {len(grid)} positions. 2. wrist turned (J4 -90 / 0 / 90, J5 -90 / 0 / {int(P.J5_DOWN_MAX)}, J6 0 / 90): {len(near_points)} positions x {len(WRISTS)} = {n_wrist}.")
 measured = sorted(r for r in rows if r[0] < 1e8)
 out.append(f"   positions with a moving part within 15 mm (box) of the ears, so measured exactly: {len(measured)} of {len(rows)}")
 out.append("   ten smallest gaps to the ears (mm, J2, J3, part):")
