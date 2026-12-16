@@ -10,7 +10,6 @@ l5 = Pos(0, 0, P.J4_TO_J5)
 
 offsets = {
     "wrist_j5_bracket": Pos(0, 0, -45),
-    "wrist_j5_rest_ring": Pos(0, 0, 0),  # stays on the J5 motor's barrel
     "wrist_j6_carrier": Pos(0, 0, 52),
     "wrist_j5_spacer": Pos(0, -35, 0),
     "wrist_j5_pivot_sleeve": Pos(0, -28, 52),  # with the lifted carrier, inside its +Y leg: it goes into the 608 from inside

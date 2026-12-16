@@ -1,7 +1,7 @@
 """Static loads: what each joint holds against gravity in every pose. Writes checks/loads.txt.
 
 Masses: motors from their spec sheets (lib/*_spec.json); printed parts = model volume x PETG
-density x SOLID_FRACTION (a guess, not a slicer number), but for wrist_j5_rest_ring, counted as solid TPU; rail and carriages from the HIWIN
+density x SOLID_FRACTION (a guess, not a slicer number); rail and carriages from the HIWIN
 catalogue as remembered. Not counted: screws, nuts, bearings, cables, plugs.
 Joint k holds every part on link k and beyond. Arm still, gravity along -Z, no friction.
 """
@@ -20,7 +20,6 @@ import lib.robstride_rs10p  # noqa: F401
 
 G = 9.81
 PETG = 1.27e-6  # kg / mm3
-TPU = 1.21e-6  # kg / mm3, printed solid (wrist_j5_rest_ring)
 SOLID_FRACTION = 0.7  # guess: thick walls, some infill
 MOTOR = {  # kind: (kg, centre of mass z in the motor's frame, rated N.m, peak N.m)  from lib/*_spec.json
     "rs00": (0.310, -24.5, 5.0, 14.0),
@@ -53,8 +52,6 @@ def part_mass(label: str, shape) -> float:
         return AXK_CAGE_KG
     if label.startswith("as3552"):  # J1: a steel washer
         return shape.volume * STEEL
-    if label == "wrist_j5_rest_ring":
-        return shape.volume * TPU
     return shape.volume * PETG * SOLID_FRACTION
 
 
@@ -124,7 +121,7 @@ def moment(mass_list: list, first_link: int, origin: Vector, payload: float, tip
 def main() -> list:
     out = []
     items = local_items()
-    out.append(f"Assumed: PETG {PETG * 1e6:.2f} g/cm3 x {SOLID_FRACTION} solid (wrist_j5_rest_ring: TPU {TPU * 1e6:.2f} g/cm3, solid); no screws, nuts, bearings or cables.")
+    out.append(f"Assumed: PETG {PETG * 1e6:.2f} g/cm3 x {SOLID_FRACTION} solid; no screws, nuts, bearings or cables.")
     out.append("")
     out.append("Masses (g)")
     home = masses(P.POSES["home"], items)

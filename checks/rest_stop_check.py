@@ -1,10 +1,10 @@
-"""Rest stops at the wrist (owner, 2026-12-13; the tab as of 2026-12-15). Writes rest_stop_check.txt.
+"""Rest stops at the wrist (owner, 2026-12-13; the tab as of 2026-12-15, the bracket's blocks as of 2026-12-16).
+Writes rest_stop_check.txt.
 
-- wrist_j6_carrier and wrist_j5_rest_ring are each one valid solid;
-- the ring, seated, cuts into neither the J5 motor nor the bracket;
+- wrist_j6_carrier and wrist_j5_bracket are each one valid solid;
 - rest pose: the carrier's tab touches the J2 motor (0 mm, no overlap); with q5 one degree toward tool-up
   it is clear, one degree toward tool-down it cuts in (q5 > 0 is tool-down: params.frames turns +Z toward +X);
-- rest pose: the ring's pad touches the J2 motor (0 mm, no overlap); at q3 = 179 it is clear, at 181 it cuts in.
+- rest pose: the bracket's two rest blocks touch the J2 plates (0 mm, no overlap); at q3 = 179 they are clear, at 181 they cut in.
 """
 import sys
 
@@ -16,8 +16,9 @@ import lib.robstride_rs00  # noqa: F401
 import lib.robstride_rs10p  # noqa: F401
 
 TOUCH, CUT = 1e-3, 0.01  # mm, mm3: at or under these two parts touch without cutting in
-CARRIER, RING = "wrist_j6_carrier", "wrist_j5_rest_ring"
-LANDS_ON = "rs10p_j2"  # what the ring's pad and the carrier's tab land on (the tab: owner, 2026-12-15; the J2 plates before)
+CARRIER, BRACKET = "wrist_j6_carrier", "wrist_j5_bracket"
+PLATES = ("upper_arm_plate_j2_motor", "upper_arm_plate_j2_pivot")  # what the bracket's blocks land on
+LANDS_ON = "rs10p_j2"  # what the carrier's tab lands on (owner, 2026-12-15; the J2 plates before)
 out, fails = [], 0
 
 
@@ -48,16 +49,9 @@ def verdict(gap, cut, want):
 
 
 rest = parts_at()
-for name in (CARRIER, RING):
-    if name not in rest:
-        expect(False, f"{name}: no such part")
-        continue
-    s = rest[name]
-    expect(len(s.solids()) == 1 and s.is_valid, f"{name}: solids={len(s.solids())} valid={s.is_valid} volume {s.volume:.1f} mm3")
-if RING in rest:
-    for other in ("rs00_j5", "wrist_j5_bracket"):
-        gap, cut = gap_cut(rest[RING], rest[other])
-        expect(cut <= CUT, f"{RING} seated ~ {other}: gap {gap:.3f} mm, overlap {cut:.2f} mm3")
+for name in (CARRIER, BRACKET):
+    part = rest[name]
+    expect(len(part.solids()) == 1 and part.is_valid, f"{name}: solids={len(part.solids())} valid={part.is_valid} volume {part.volume:.1f} mm3")
 
 out.append("carrier's tab on the J2 motor, rest pose (gap mm / overlap mm3):")
 for q5, want in ((-1, "clear"), (0, "touch"), (1, "cut")):
@@ -65,14 +59,12 @@ for q5, want in ((-1, "clear"), (0, "touch"), (1, "cut")):
     gap, cut = gap_cut(by[CARRIER], by[LANDS_ON])
     expect(verdict(gap, cut, want), f"q5 {q5:3d}: {CARRIER} ~ {LANDS_ON}: {gap:.3f} / {cut:.2f} (wanted: {want})")
 
-out.append("ring's pad on the J2 motor, rest pose (gap mm / overlap mm3):")
+out.append("bracket's rest blocks on the J2 plates, rest pose (gap mm / overlap mm3):")
 for q3, want in ((179, "clear"), (180, "touch"), (181, "cut")):
     by = parts_at(q3=q3)
-    if RING not in by:
-        expect(False, f"q3 {q3}: {RING}: no such part")
-        continue
-    gap, cut = gap_cut(by[RING], by[LANDS_ON])
-    expect(verdict(gap, cut, want), f"q3 {q3}: {RING} ~ {LANDS_ON}: {gap:.3f} / {cut:.2f} (wanted: {want})")
+    for plate in PLATES:
+        gap, cut = gap_cut(by[BRACKET], by[plate])
+        expect(verdict(gap, cut, want), f"q3 {q3}: {BRACKET} ~ {plate}: {gap:.3f} / {cut:.2f} (wanted: {want})")
 
 out.append(f"FAILURES: {fails}")
 print("\n".join(out))

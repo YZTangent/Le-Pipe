@@ -3,7 +3,7 @@
 Assembly order (Option A: U-bracket J4-J5 + U-bracket J5-J6 with 608 bearing):
 1. j5_bracket: slide its two legs down onto the dovetails of the turning forearm body's upper end (4 x M3 into nuts each side).
    The cable for J5 comes up through the body's end and the slot in the bracket's floor; plug its bent head in from below.
-2. Slide the TPU rest ring onto the J5 barrel, pad toward the lid side (+X). Spring the bracket walls ~1 mm and seat the J5 motor (its rotor stands 1 mm proud; owner: no entry channel);
+2. Spring the bracket walls ~1 mm and seat the J5 motor (its rotor stands 1 mm proud; owner: no entry channel);
    bolt -Y stator (6 x M3) and +Y rear cap (4 x M3).
 3. Sit j5_spacer (loose, no screws of its own) on the J5 output, inside the -Y wall's hole; its three lugs drop into the rotor's three pockets.
 4. Press 608 bearing (8x22x7) into j6_carrier's +Y leg bore (against outer 0.9 mm lip), then the pivot sleeve into the 608 from inside, collar against the inner race; bolt J6 motor onto bridge.
@@ -29,7 +29,7 @@ Y_POS = Y_NEG + P.RS00_BODY_L  # +25.55, J5 rear cap
 # J5's body is centred (owner, 2026-12-09), so both walls' outer faces are at 33.05, level with the legs under them.
 WALL_T = 7.5  # -Y wall on J5's front face
 WALL_POS_T = 7.5  # +Y wall on J5's rear cap (7 before: owner, 2026-11-29, level with the leg under it)
-BR_LOBE = P.WRIST_BRACKET_HX  # 28.5, wall lobe radius (J5 stator bolts on r = 25: 0.6 mm rim outside their 5.8 mm recesses)
+BR_LOBE = P.RS00_R + P.WALL  # 32.5, wall lobe radius (owner, 2026-12-16: 4 mm outside the motor, as the J2 / J3 plates' round ends are; 28.5 before). The walls widen from the 57 mm floor to it
 BR_BASE_HX = P.WRIST_BRACKET_HX  # floor half width: same 57 mm as the walls, straight sides
 # Owner, 2026-11-29: the floor's two lower edges along the body chamfer onto the 55 mm body (45 deg, from the 57 mm sides in to
 # the body's own faces). Before: rounded in to the legs' width, which left the body's end face showing beside the legs.
@@ -42,12 +42,11 @@ PLUG_SLOT_W = 2 * P.PLUG_HALF_W + 4.0  # 20: slot through the floor for J5's ben
 PLUG_SLOT_END = 2.0  # the slot runs this far past the plug's far edge, and as far the other way (owner: centred, as long as needed)
 PLUG_SLOT_R = 3.0  # its corner radius
 BR_IN_FILLET = 2.5  # wall-to-base fillet on the motor side (the J5 barrel is 3 mm above the base)
-# Rest ring (owner, 2026-12-13): TPU, slid onto the J5 motor's barrel before the motor goes into the bracket. A thin band
-# with one pad that lands on the J2 motor's barrel when the forearm is folded onto the upper arm (q3 = 180), so the
-# forearm lies level. Nothing keys it: it is turned by hand until the pad faces the upper arm (+X at q4 = 0).
-RING_T = 2.0  # band; the bracket's floor is SADDLE = 3.0 under the barrel
-RING_HALF_W = 13.0  # y -13 .. 13: the plug shrouds start at y = 16.1
-RING_PAD_HALF = 8.0  # the pad's half width, along the forearm
+# Rest blocks (owner, 2026-12-16): a block on each wall's round end, on the side that faces the upper arm (+X at q4 = 0).
+# Folded onto the upper arm (q3 = 180) the two blocks land on the J2 plates' round ends, so the forearm lies level: the
+# J5 joint rests on the J2 plates, printed part on printed part. (2026-12-13 .. 15 a TPU ring on the J5 barrel did this,
+# on the J2 motor; owner: no rubber, and it had to be turned by hand to face the upper arm.)
+BLOCK_HALF = 8.0  # half length along the forearm; the face is flat and meets the plate's round end along a line
 
 # --- J6 carrier (frame: J5 axis along Y through the origin, tool axis = +Z)
 LEG_T = 8.0  # 8 mm legs (fits 7 mm wide 608 bearing + 0.9 mm outer retention lip)
@@ -61,9 +60,9 @@ J6_SEAT_R = 23.0  # EL05 body radius (46 mm OD)
 # plates' own width); this one is clear to 80 and meets it at 90 (without a tab: 100).
 # Every point of the tongue is TAB_Z0 or more along the tool axis: at q5 = 90 it lies beside the forearm, RUN_CLEAR off it.
 TAB_Z0 = K.FA_BODY_T / 2 + P.RUN_CLEAR  # 25.5
-TAB_X0, TAB_X1 = 43.0, 57.0  # the foot; its corner nearest the J5 axis is 50 mm out (the bracket floor's corner 47.5, the ring's pad 39)
+TAB_X0, TAB_X1 = 43.0, 57.0  # the foot; its corner nearest the J5 axis is 50 mm out (the bracket floor's corner 47.5, the walls' rest blocks 35.0)
 TAB_ROOT_X, TAB_KNEE_X = 19.0, 30.0  # on the bridge's underside: the root clears J6's rear screw heads (to x = 18.3), the slope down to the foot starts at the knee
-TAB_Y = (-13.0, 10.0)  # the ring's width on -Y; on +Y it stops 10.6 short of a plug on J2's port that faces away from the arm (y 20.6 .. 25.8)
+TAB_Y = (-13.0, 10.0)  # 13 on -Y (the TPU ring's width, when there was one); on +Y it stops 10.6 short of a plug on J2's port that faces away from the arm (y 20.6 .. 25.8)
 CA_Y_NEG = Y_NEG - WALL_T - CA_GAP  # -34.55, inner face of the drive leg
 CA_Y_POS = Y_POS + WALL_POS_T + CA_GAP  # +34.55, inner face of the bearing leg
 # Screw holes, cap-head recesses and the insert bore take their sizes from fasteners.py (owner, 2026-12-04: M3 holes 3.1, heads 5.8, insert bore 3.8).
@@ -200,6 +199,10 @@ def j5_bracket():
     y_b = Y_NEG - RS00.CONNECTOR_SHROUD_Z_MIN  # 22.4: far edge of the plug's shroud (y_a = 16.1)
     half_l = y_b + PLUG_SLOT_END
     part = part - extrude(K.RectangleRounded(PLUG_SLOT_W, 2 * half_l, PLUG_SLOT_R), top + 1)  # from the floor's underside up: the legs below are not cut
+    # Rest blocks: from inside each wall's round end out to where the J2 plates' round end stands in the rest pose.
+    x_face = P.ELBOW_OFFSET - K.R_LOBE  # 34.0: RUN_CLEAR outside the walls' round end
+    for wa, wb in ((y_out, y_in), (yp_in, yp_out)):
+        part = part + Pos(x_face / 2, (wa + wb) / 2, a) * Box(x_face, abs(wb - wa), 2 * BLOCK_HALF)
     part = part - K._cyl_y(19.0, y_in + 1, y_out - 1, 0, a)  # the spacer passes through here
     for st in _j5_stator_seats():  # through the wall to 1 mm past the stator face, counterbore to 1 mm past the outside face
         part = part - st * F.clearance(F.M3, WALL_T - J5_WALL_SINK + 1) - st * F.counterbore(F.M3, sink=J5_WALL_SINK)
@@ -208,17 +211,6 @@ def j5_bracket():
     # M3 heat-set insert for the pivot sleeve's screw: through bore, to 1 mm past the wall's inside face
     part = part - _j5_pivot_mouth(a) * F.insert_bore(J5_PIVOT_INSERT_L, open_to=WALL_POS_T + 1)
     return part
-
-
-def j5_rest_ring():
-    """TPU ring on the J5 barrel, in the wrist frame L4 (J5 axis along Y at z = J4_TO_J5). Its pad, on +X, reaches the J2
-    motor's barrel in the rest pose (ELBOW_OFFSET away) and stops RUN_CLEAR short of the carrier bridge's underside."""
-    a, w = P.J4_TO_J5, RING_HALF_W
-    r_pad = P.J6_FACE_Z - P.EL05_BODY_L - P.J6_BRIDGE_T - P.RUN_CLEAR  # 39.0
-    pad = K._cyl_y(r_pad, -w, w, 0, a) & (Pos(r_pad / 2, 0, a) * Box(r_pad, 2 * w, 2 * RING_PAD_HALF))
-    part = K._cyl_y(P.RS00_R + RING_T, -w, w, 0, a) + pad
-    part = part - K._cyl_y(P.RS00_R, -w - 1, w + 1, 0, a)  # the J5 barrel
-    return part - K._cyl_y(P.RS10P_R, -w - 1, w + 1, P.ELBOW_OFFSET, a)  # the J2 motor's barrel in the rest pose
 
 
 def _rest_tab(zb1):
@@ -277,10 +269,7 @@ def j5_pivot_sleeve():
 
 def j5_bracket_parts() -> list:
     """In the wrist frame L4 (fixed to J5's body): the turning forearm body's upper end face."""
-    return [
-        ("wrist_j5_bracket", j5_bracket(), "DarkOrange"),
-        ("wrist_j5_rest_ring", j5_rest_ring(), "Black"),  # TPU; on the J5 motor, which is fixed to the bracket
-    ]
+    return [("wrist_j5_bracket", j5_bracket(), "DarkOrange")]
 
 
 def j6_carrier_parts() -> list:

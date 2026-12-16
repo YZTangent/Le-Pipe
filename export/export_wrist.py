@@ -17,7 +17,6 @@ jobs = {
     "wrist_j5_bracket": (wrist.j5_bracket(), Rot(0, -90, 0)),  # on its side, lid face (+X) up: legs, floor and walls all lie in the layers (owner)
     "wrist_j6_carrier": (wrist.j6_carrier(), Rot(180, 0, 0)),  # J6 bridge on the bed, legs up
     "wrist_j5_spacer": (wrist.j5_spacer(), Rot(90, 0, 0)),  # disc flat, carrier face on the bed, lugs up
-    "wrist_j5_rest_ring": (wrist.j5_rest_ring(), Rot(90, 0, 0)),  # TPU; axis upright (not the owner's choice)
 }
 
 for label, (solid, rot) in jobs.items():
@@ -29,5 +28,5 @@ for label, (solid, rot) in jobs.items():
     ok = export_stl(s, path, tolerance=0.01, angular_tolerance=0.1)
     print(
         f"{label:24s} ok={ok} valid={s.is_valid} size={bb.size.X:.1f} x {bb.size.Y:.1f} x {bb.size.Z:.1f} "
-        f"zmin={bb.min.Z:.2f} bytes={os.path.getsize(path)}" + ("  (TPU)" if label == "wrist_j5_rest_ring" else "")
+        f"zmin={bb.min.Z:.2f} bytes={os.path.getsize(path)}"
     )
