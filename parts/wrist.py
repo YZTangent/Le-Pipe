@@ -48,12 +48,17 @@ LEG_T = 8.0  # 8 mm legs (fits 7 mm wide 608 bearing + 0.9 mm outer retention li
 CA_X = 22.0  # half width, and radius of the leg lobes
 CA_GAP = P.RUN_CLEAR
 J6_SEAT_R = 23.0  # EL05 body radius (46 mm OD)
-# Rest tab (owner, 2026-12-15, picked from renders of four cases): one tongue off the bridge, toward the upper arm (+X),
-# between the J2 plates, hooked on the front of the J2 motor's barrel. In the rest pose the J2 axis is at x = ELBOW_OFFSET,
-# z = 0 of this frame, so the tool's weight (q5 > 0) presses the tongue on. The two tabs of 2026-12-13, one off each leg
-# onto the J2 plates, met the turret fork 50 deg up from rest with the forearm folded (the fork's stop ears are in the
-# plates' own width); this one is clear to 80 and meets it at 90 (without a tab: 100).
-TAB_T = 10.0  # the block's two 45 deg faces are this far apart along the bridge (7.1 mm square to them)
+# Rest tab (owner, 2026-12-15 / 16): one strap off the bridge's end, toward the upper arm (+X), between the J2 plates: level
+# with the bridge and as thick, then bent 45 deg down to the J2 motor's barrel, which cuts its end. In the rest pose the J2
+# axis is at x = ELBOW_OFFSET, z = 0 of this frame, so the tool's weight (q5 > 0) presses the tab on.
+# Every point of it is TAB_Z0 or more along the tool axis, so at q5 = 90 it lies beside the forearm, RUN_CLEAR off it: that
+# sets how far out the bend is. (A 45 deg block straight from the bridge's end landed higher on the motor and looked
+# better, but met the bracket's floor at q5 = 80: the top-down pick in sim/ needs more.)
+# No sharp inside corner (owner: stress points): the bend is two arcs about one centre, and the strap's sides run into the
+# bridge's end face through TAB_ROOT_R fillets.
+TAB_Z0 = K.FA_BODY_T / 2 + P.RUN_CLEAR  # 25.5
+TAB_BEND_R = 6.0  # inside radius of the bend; outside it is this + the bridge's thickness
+TAB_ROOT_R = 6.0
 TAB_Y = (-12.0, 12.0)  # 24 mm wide, centred; a plug on J2's port that faces away from the arm is at y 20.6 .. 25.8
 CA_Y_NEG = Y_NEG - WALL_T - CA_GAP  # -34.55, inner face of the drive leg
 CA_Y_POS = Y_POS + WALL_POS_T + CA_GAP  # +34.55, inner face of the bearing leg
@@ -220,17 +225,26 @@ def j5_bracket():
 
 
 def _rest_tab(zb1):
-    """The rest tab of j6_carrier (J5 output frame): a 45 deg block from the bridge's end down to the J2 motor's barrel,
-    which cuts its end (owner, 2026-12-16: "a nice 45 degree block from the bridge", no square corner at the bottom,
-    landing higher on the J2 motor). Its front face starts on the bridge's top face zb1 at the edge of the round seat under
-    the J6 motor (J6_SEAT_R, 1 mm past the bridge's end), so the seat's edge lies in the block's top and does not show through
-    the 45 deg face."""
-    zb0 = zb1 - P.J6_BRIDGE_T
-    far = P.ELBOW_OFFSET  # past the barrel's nearest point: the barrel cuts the block off before that
-    x0 = J6_SEAT_R  # 23: where the front face leaves the top
-    front, back = x0 + zb1, x0 + zb1 - TAB_T  # x + z along the two 45 deg faces
-    profile = Polygon((back - zb0, zb0), (far, back - far), (far, front - far), (x0, zb1), (back - zb0, zb1), align=None)
-    return K._prism(profile, *TAB_Y) - K._cyl_y(P.RS10P_R, TAB_Y[0] - 1, TAB_Y[1] + 1, P.ELBOW_OFFSET, 0.0)  # the J2 motor's barrel in the rest pose
+    """The rest tab of j6_carrier (J5 output frame; the bridge's top face is zb1). See TAB_Z0."""
+    t, ri = P.J6_BRIDGE_T, TAB_BEND_R
+    zb0, ro, h = zb1 - t, ri + t, math.sqrt(0.5)
+    # The strap's lower 45 deg face is the line x + z = low; it meets the J2 motor's barrel at z = TAB_Z0, its lowest point.
+    low = P.ELBOW_OFFSET - math.sqrt(P.RS10P_R**2 - TAB_Z0**2) + TAB_Z0  # 79.3
+    cx, cz = low - ri / h - zb0 + ri, zb0 - ri  # the bend's centre: ri under the bridge's underside, ri off the lower face
+    m = (math.cos(math.radians(67.5)), math.sin(math.radians(67.5)))  # half way round the bend, seen from its centre
+    far = P.ELBOW_OFFSET  # inside the barrel: it cuts the strap off before that
+    x_in = CA_X - 3.0  # the strap starts inside the bridge
+    profile = Face(Wire([
+        Line((x_in, zb0), (cx, zb0)), ThreePointArc((cx, zb0), (cx + ri * m[0], cz + ri * m[1]), (cx + ri * h, cz + ri * h)),
+        Line((cx + ri * h, cz + ri * h), (far, low - far)), Line((far, low - far), (far, low + t / h - far)), Line((far, low + t / h - far), (cx + ro * h, cz + ro * h)),
+        ThreePointArc((cx + ro * h, cz + ro * h), (cx + ro * m[0], cz + ro * m[1]), (cx, zb1)), Line((cx, zb1), (x_in, zb1)), Line((x_in, zb1), (x_in, zb0)),
+    ]))
+    tab = K._prism(profile, *TAB_Y)
+    r = TAB_ROOT_R
+    for y, sy in ((TAB_Y[0], -1), (TAB_Y[1], 1)):  # root fillets, seen from above: the strap's side into the bridge's end face
+        corner = Pos(CA_X + r / 2, y + sy * r / 2, (zb0 + zb1) / 2) * Box(r, r, t)
+        tab = tab + (corner - Pos(CA_X + r, y + sy * r, 0) * K._cyl_z(r, zb0 - 1, zb1 + 1))
+    return tab - K._cyl_y(P.RS10P_R, TAB_Y[0] - r - 1, TAB_Y[1] + r + 1, P.ELBOW_OFFSET, 0.0)  # the J2 motor's barrel in the rest pose
 
 
 def j6_carrier():
