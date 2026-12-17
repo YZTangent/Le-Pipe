@@ -259,18 +259,71 @@ THRUST_SPACER_GUIDE_R = 17.45  # 34.9 mm: centres the cage and the upper washer 
 # loose. The pull is also an axial load on the motor's own bearing; nothing here is sized for it.
 THRUST_SPACER_SHORT = 0.1
 
+# --- Hard stops at J1 and J4: a dog on this spacer (owner, 2026-12-15 / 16; docs/changes/2026-12-17-joint-stops-j1-j3-j4-requirement-plan.md).
+# Nothing sized for load; every figure is the agent's unless marked. z below is from the rotor's face (the spacer's frame). The
+# plate the motor hangs from is z -1.0 .. 4.0 (stator face to bearing seat) at both joints, its bore r 18.5.
+# J4 (+/-90): the dog runs in a pocket through the elbow housing's plate and lands on the pocket's two ends.
+# J1 (+/-210): the base sleeve's bore is opened to a ring all round, with one fixed block in the plate's lower half; the dog runs in
+# the upper half, over the block, and pushes a loose shuttle (shoulder.j1_shuttle) onto the block: 720 - dog - block - 2 x shuttle = 420.
+# Hand sums (not checked): the stops hold about 6 N.m at J4 and 3 N.m at J1 before PETG (50 MPa) crushes; the RS00's peak is 14 N.m.
+# The lower washer loses its seat from r 18.5 to DOG_POCKET_R (its needle track starts at 19.5): over 210 deg at J4, all round at J1.
+DOG_R = 20.0  # the spacer is r 17.0
+DOG_HALF = 15.0  # deg each side of its middle where it leaves the spacer: 8.8 mm across there
+DOG_TIP_HALF_W = 3.6  # owner: the dog tapers inwards, long side on the spacer. 7.2 mm across at its tip
+DOG_Z = (1.6, 3.6)  # upper half of the plate; 0.4 under the lower washer
+# Middle of the dog on the spacer, deg from its +X (the rotor's screws are at 30 + 60 k). Owner: J1's fixed block is on +Y of the base
+# sleeve (6.35 mm wall and the rib; +X has 1.35 mm over a plug window). One print, so J4's pocket is about +Y of the housing too.
+DOG_AT = 90.0
+DOG_POCKET_R = 20.5  # 1.6 mm of plate left to the stator screws' counterbores (r 22.1)
+DOG_PLATE_Z = (-1.0, 4.0)
+J4_HALF_RANGE = 90.0
+
+
+def _wedge(a0, a1, za, zb, r=70.0):
+    """Prism over the angles a0 .. a1 (deg, a0 < a1 < a0 + 360) about Z, from za to zb."""
+    n = max(2, int(math.ceil((a1 - a0) / 10.0)) + 1)
+    pts = [(0.0, 0.0)] + [(r * math.cos(math.radians(a0 + (a1 - a0) * k / (n - 1))), r * math.sin(math.radians(a0 + (a1 - a0) * k / (n - 1)))) for k in range(n)]
+    return Pos(0, 0, za) * extrude(Polygon(*pts, align=None), zb - za)
+
+
+def _sector(r0, r1, a0, a1, za, zb):
+    """Piece of a ring: radii r0 .. r1, angles a0 .. a1, z za .. zb."""
+    return (_cyl_z(r1, za, zb) - _cyl_z(r0, za - 1, zb + 1)) & _wedge(a0, a1, za, zb)
+
+
+def dog_strip(r0, r1, za, zb):
+    """The dog's plan about +X, cut to the radii r0 .. r1 and z za .. zb: the strip between its two flanks, which run straight from
+    the spacer (DOG_HALF at r 17.0) to the tip (DOG_TIP_HALF_W at DOG_R) and on. Every face that meets a flank (J4's pocket ends,
+    J1's shuttle and block ends) is cut with this same strip, so the two lie flat on each other."""
+    x0, y0 = THRUST_SPACER_R * math.cos(math.radians(DOG_HALF)), THRUST_SPACER_R * math.sin(math.radians(DOG_HALF))
+    x1, y1 = math.sqrt(DOG_R**2 - DOG_TIP_HALF_W**2), DOG_TIP_HALF_W
+    y = lambda x: y0 + (y1 - y0) / (x1 - x0) * (x - x0)  # noqa: E731
+    xa, xb = 12.0, 24.0
+    strip = Pos(0, 0, za) * extrude(Polygon((xa, -y(xa)), (xb, -y(xb)), (xb, y(xb)), (xa, y(xa)), align=None), zb - za)
+    return (_cyl_z(r1, za, zb) - _cyl_z(r0, za - 1, zb + 1)) & strip
+
+
+def _j4_dog_pocket():
+    """What the dog sweeps from q4 = -90 to +90, out to DOG_POCKET_R, in the forearm's frame: a piece of ring and, at each end, the dog's own strip."""
+    r0, za, zb = CAP_BORE_R - 0.5, DOG_PLATE_Z[0] - 0.5, DOG_PLATE_Z[1] + 0.5
+    cut = _sector(r0, DOG_POCKET_R, -J4_HALF_RANGE, J4_HALF_RANGE, za, zb)
+    for q in (-J4_HALF_RANGE, J4_HALF_RANGE):
+        cut = cut + Rot(0, 0, q) * dog_strip(r0, DOG_POCKET_R, za, zb)
+    return Pos(0, 0, P.J4_ROTOR_Z) * Rot(0, 0, DOG_AT) * cut
+
 
 def rs00_thrust_spacer():
     """Drawn on the rotor's face (z = 0, +Z out of the motor, to the part bolted on): stepped, 34 mm up to the top of
     the lower washer, 34.9 mm in the cage and the upper washer; three lugs under it in the rotor's pockets
-    (rs00_rotor_lugs); six M3 holes. Its top is THRUST_SPACER_SHORT below the top of the upper washer."""
+    (rs00_rotor_lugs); six M3 holes. Its top is THRUST_SPACER_SHORT below the top of the upper washer. One dog on its side, at DOG_AT:
+    the hard stop of J1 and J4 (see DOG_R)."""
     top = P.J1_SPACER_T - THRUST_SPACER_SHORT  # 7.9
     z_step = P.J1_SPACER_T - (P.THRUST_STACK - P.AS3552_T)  # 5.0, top of the lower washer
     part = _cyl_z(THRUST_SPACER_R, 0.0, z_step) + _cyl_z(THRUST_SPACER_GUIDE_R, z_step, top)
     part = rs00_rotor_lugs(part, Pos(0, 0, 0))
     for x, y in _ring(6, 13.5, 30):  # the rotor's six M3 holes
         part = part - Pos(x, y, top / 2) * Cylinder(F.M3.clear_d / 2, top + 2)
-    return part
+    return part + Rot(0, 0, DOG_AT) * dog_strip(THRUST_SPACER_R - 0.2, DOG_R, *DOG_Z)  # the stop dog (J1 and J4)
 
 
 def _cyl_x(radius, xa, xb, y, z):
@@ -788,6 +841,47 @@ def _j3_rotor_seats():
     return [_seat_y(e + x, -y_face + RS10P_ROTOR_HEAD_SINK, z, -1) for x, z in _ring(6, 13.5, 30)]
 
 
+# --- Hard stops at J3 (owner, 2026-12-16: J3 0 .. 180, that is q3 = 180 folded .. 0 straight; as J2's pads on the fork: part of the
+# print, PETG on PETG). Four pads on the block's face toward J3, one beside each cheek for each end: the upper arm's two J3 plates
+# land on them. A pad is a box less the plates at J3_STEPS angles from its limit, so what is left meets a plate at the limit and
+# nowhere before; it stays inside the cheeks' outline and J3_SWEEP_R off the J3 axis. Nothing sized for load.
+J3_FOLD, J3_OPEN = 180.0, 0.0
+J3_PAD_Y = (UA_SEAT + 1.0, ELBOW_IN + 0.5)  # 28.5 .. 37.5: 1 mm off the upper arm's body, fused into the cheek (37.0)
+J3_SWEEP_R = R_LOBE + P.RUN_CLEAR  # 34.0: round the plates' lobes and the J3 motor
+J3_PAD_REACH = 11.0  # pads end this far off the block's face (x = HOUSING_HX): no feather edge along the keep-out circle
+J3_SIDE_AIR = 2.0  # a pad is also cut where a plate's outside face passes, this far out in y: it never runs beside a plate
+J3_STEPS = (0, 0.5, 1, 1.5, 2, 3, 4, 5, 7, 9, 12, 15, 20, 25, 30, 40, 50, 60, 75, 90)
+_J3_CACHE = {}
+
+
+def ua_j3_plates(q3):
+    """The upper arm's two J3 plates in the forearm's frame at q3."""
+    if "plates" not in _J3_CACHE:
+        _J3_CACHE["plates"] = [s for label, s, _ in upper_arm_parts() if label.startswith("upper_arm_plate_j3")]
+    at = Pos(P.ELBOW_OFFSET, 0, 0) * Rot(0, -q3, 0) * Pos(0, 0, -P.UPPER_ARM_L)
+    return [at * s for s in _J3_CACHE["plates"]]
+
+
+def j3_pads():
+    if "pads" in _J3_CACHE:
+        return _J3_CACHE["pads"]
+    hx, e = HOUSING_HX, P.ELBOW_OFFSET
+    silhouette = _prism(_housing_outline(), -60, 60)
+    keep_out = _cyl_y(J3_SWEEP_R, -60, 60, e, 0.0)
+    out = None
+    for limit, away, z0, z1 in ((J3_FOLD, -1, 6.0, P.J4_CUP_H), (J3_OPEN, 1, -45.0, -4.0)):
+        plates = [pl for d in J3_STEPS for pl in ua_j3_plates(limit + away * d)]
+        for s in (-1, 1):
+            ya, yb = sorted((s * J3_PAD_Y[0], s * J3_PAD_Y[1]))
+            pad = Pos(hx - 0.5 + (J3_PAD_REACH + 0.5) / 2, (ya + yb) / 2, (z0 + z1) / 2) * Box(J3_PAD_REACH + 0.5, yb - ya, z1 - z0)
+            pad = (pad & silhouette) - keep_out
+            for pl in plates:
+                pad = pad - pl - Pos(0, s * J3_SIDE_AIR, 0) * pl
+            out = pad if out is None else out + pad
+    _J3_CACHE["pads"] = out
+    return out
+
+
 def _elbow_housing():
     """One part from the J3 axis to J4: two cheeks straddling the upper arm (drive side -Y: 6 x M4 into the
     J3 rotor through a loose spacer; +Y: the 608), and between them, clear of the upper arm's sweep, a block
@@ -824,6 +918,8 @@ def _elbow_housing():
         y_head = -st.position.Y
         part = part - st * F.clearance(F.M4, y_head - y_in + 1) - st * F.counterbore(F.M4, sink=RS10P_ROTOR_HEAD_SINK, above=y_out - y_head - RS10P_ROTOR_HEAD_SINK + 1)
     part = b608_seat(part, e, 0.0, y_out)
+    part = part - _j4_dog_pocket()  # J4's hard stop: the spacer's dog runs in it
+    part = part + j3_pads()  # J3's hard stops
     return part
 
 

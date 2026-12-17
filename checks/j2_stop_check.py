@@ -17,7 +17,7 @@ import lib.robstride_rs10p  # noqa: F401
 
 out = []
 FORK_SIDE = ("turret_", "j1_spacer", "j2_spacer", "as3552_j1_upper")
-BASE = ("base_", "rs00_j1", "axk3552_j1", "as3552_j1_lower")  # under the fork; listed on their own at the end
+BASE = ("base_", "rs00_j1", "axk3552_j1", "as3552_j1_lower", "j1_shuttle")  # under the fork; listed on their own at the end
 PLATES = ("upper_arm_plate_j2_motor", "upper_arm_plate_j2_pivot")
 
 

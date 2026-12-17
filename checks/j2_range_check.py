@@ -1,7 +1,8 @@
 """Do the J2 end stops (the four ears on the turret fork) get in the arm's way inside its joint ranges?
 Writes j2_range_check.txt.
 
-Ranges (owner, 2026-11-27, sim angles, 0 = rest pose): J1 -210..210, J2 0..180, J3 0..270, J4, J5, J6 -90..90.
+Ranges (owner, 2026-11-27, sim angles, 0 = rest pose): J1 -210..210, J2 0..180, J3 0..270, J4, J5, J6 -90..90;
+J3 0..180 since 2026-12-16 (hard stops in the elbow housing, links.j3_pads).
 CAD angles: q2 = s2 - 90, q3 = 180 - s3, the others equal.
 
 "Ears" here is exactly the material the stops add: turret_fork() minus turret_fork(stops=False).
@@ -28,8 +29,9 @@ import lib.robstride_rs00  # noqa: F401
 import lib.robstride_rs10p  # noqa: F401
 
 STEP = 10  # deg, J2 and J3
+J3_MAX = 180  # sim angle: the arm straight, where J3's hard stop is (owner, 2026-12-16: J3 0 .. 180; the grid ran to 270 before)
 NEAR_BOX = 250.0  # mm: the tool reaches 238 mm from the J5 axis, so a turned wrist can arrive from that far
-FIXED = ("base_", "as3552_j1", "axk3552_j1", "rs00_j1", "turret_", "j1_spacer", "j2_spacer", "upper_arm_", "rs10p_j2", "rs10p_j3")
+FIXED = ("base_", "as3552_j1", "axk3552_j1", "rs00_j1", "j1_shuttle", "turret_", "j1_spacer", "j2_spacer", "upper_arm_", "rs10p_j2", "rs10p_j3")
 J3_JOINT = (("forearm_j3_spacer", "forearm_elbow_housing"), ("rs10p_j3", "upper_arm_sleeve_j3"))  # touch by design; the motor model does not turn its rotor
 WRISTS = [w for w in itertools.product((-90, 0, 90), (-90, 0, 90), (0, 90)) if w != (0, 0, 0)]  # J6 = -90 is J6 = 90 with the jaws swapped
 
@@ -41,7 +43,7 @@ eb = ears.bounding_box()
 ears_box = (tuple(eb.min), tuple(eb.max))
 out = [
     f"ears: {len(ears.solids())} solids, {ears.volume / 1000:.1f} cm3 added to the fork",
-    f"grid: J2 0..180 and J3 0..270 in {STEP} deg steps (sim angles), J1 = 0; clearance wanted {P.RUN_CLEAR} mm",
+    f"grid: J2 0..180 and J3 0..{J3_MAX} in {STEP} deg steps (sim angles), J1 = 0; clearance wanted {P.RUN_CLEAR} mm",
 ]
 
 # Every part is built once, at all joints zero, and then moved with the frame it rides on. Its box in a new
@@ -141,7 +143,7 @@ for it in test.items:
 out.append(f"self-test: seven parts placed here against arm.py's 'rolled' pose, largest volume not shared {worst:.3f} mm3 (0 = same place)")
 
 rows, close, near_points = [], [], []
-grid = [(s2, s3) for s2 in range(0, 181, STEP) for s3 in range(0, 271, STEP)]
+grid = [(s2, s3) for s2 in range(0, 181, STEP) for s3 in range(0, J3_MAX + 1, STEP)]
 for s2, s3 in grid:
     arm_at = Placed(s2, s3)
     gap, who, vol, bg = arm_at.ears_against()
@@ -176,7 +178,7 @@ for s2, s3, wrist, gap, who, vol, why in close:
     out.append(f"     J2 {s2:3d}  J3 {s3:3d}  wrist {wrist}: gap {gap:.2f}, overlap {vol:.1f} mm3, {who}; " + (f"also {why}" if why else "NOTHING ELSE IN THE WAY"))
 
 out.append("4. J1 (base parts against the ears, mm):")
-base = [solid for label, solid, _, _ in STOCK if label.startswith(("base_", "rs00_j1", "axk3552_j1", "as3552_j1_lower"))]
+base = [solid for label, solid, _, _ in STOCK if label.startswith(("base_", "rs00_j1", "axk3552_j1", "as3552_j1_lower", "j1_shuttle"))]
 for q1 in range(0, 181, 15):
     turned = P.frames(q1=q1)["L1"] * ears
     d, who = min((turned.distance_to(p), p.label) for p in base)

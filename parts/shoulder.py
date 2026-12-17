@@ -140,7 +140,50 @@ def base_sleeve():
         part = part - Pos(st.position.X, st.position.Y, (z_seat + z_rim) / 2 + 0.5) * Cylinder(CAP_ACCESS_R, POCKET_DEPTH + 1)
     for st in _foot_seats():  # M4 cap screws into the profile's slots: through the foot to 1 mm below it, counterbore to 1 mm above it
         part = part - st * F.clearance(F.M4, foot - FOOT_HEAD_SINK + 1) - st * F.counterbore(F.M4, sink=FOOT_HEAD_SINK)
+    # J1's hard stop (see links.DOG_R): the bore opened to a ring all round, less the fixed block in the plate's lower half.
+    at, pz = Pos(0, 0, P.J1_ROTOR_Z), K.DOG_PLATE_Z
+    part = part - at * (K._cyl_z(K.DOG_POCKET_R, pz[0] - 0.5, pz[1] + 0.5) - K._cyl_z(ROTOR_BORE_R - 0.5, pz[0] - 1, pz[1] + 1))
+    return part + at * _j1_block()
+
+
+# --- J1 hard stop, +/-210 (owner, 2026-12-15 / 16; nothing sized for load). links.DOG_R has the principle. In the spacer's frame.
+J1_BLOCK_HALF = 35.0  # fixed block, about links.DOG_AT (+Y: owner)
+J1_BLOCK_Z = (K.DOG_PLATE_Z[0], 1.2)  # lower half of the plate; the dog passes 0.4 above it
+J1_SHUTTLE_ARC = 100.0
+J1_TRAVEL = 720.0 - 2 * K.DOG_HALF - 2 * J1_BLOCK_HALF - 2 * J1_SHUTTLE_ARC  # 420
+SHUTTLE_R = (18.8, 20.2)  # in the ring r 18.5 .. 20.5
+SHUTTLE_IN_R = 17.3  # its upper part reaches in over the rotor, so the dog meets 2.7 mm of it
+assert J1_TRAVEL == 420.0
+
+
+def _j1_block():
+    """The fixed block. Its two ends are flanks of the dog's strip, so the shuttle's ends fit dog and block alike."""
+    r0, r1, inner = ROTOR_BORE_R, K.DOG_POCKET_R + 0.5, J1_BLOCK_HALF - K.DOG_HALF
+    part = K._sector(r0, r1, -inner, inner, *J1_BLOCK_Z)
+    for q in (-inner, inner):
+        part = part + Rot(0, 0, q) * K.dog_strip(r0, r1, *J1_BLOCK_Z)
+    return Rot(0, 0, K.DOG_AT) * part
+
+
+def j1_shuttle():
+    """Loose piece in the base sleeve's ring, drawn about +X in the spacer's frame. It lies on J1's stator face. Each end is cut
+    to the dog's flank. Goes in after the J1 motor is screwed up into the sleeve, before the spacer and the lower washer."""
+    reach = K.DOG_HALF + J1_SHUTTLE_ARC / 2
+    part = K._sector(SHUTTLE_R[0], SHUTTLE_R[1], -reach, reach, K.DOG_PLATE_Z[0] + 0.1, K.DOG_Z[1])
+    part = part + K._sector(SHUTTLE_IN_R, SHUTTLE_R[0] + 0.2, -reach, reach, 0.3, K.DOG_Z[1])
+    for q in (-reach, reach):
+        part = part - Rot(0, 0, q) * K.dog_strip(10.0, 30.0, K.DOG_PLATE_Z[0] - 1, K.DOG_Z[1] + 1)
     return part
+
+
+def j1_shuttle_angle(q1):
+    """Where the shuttle's middle sits (deg, base frame) once the dog has pushed it; opposite the block when the dog is not on it."""
+    reach = K.DOG_HALF + J1_SHUTTLE_ARC / 2
+    if q1 + reach > 180.0:
+        return K.DOG_AT + q1 + reach
+    if q1 - reach < -180.0:
+        return K.DOG_AT + q1 - reach
+    return K.DOG_AT + 180.0
 
 
 def j1_spacer():
@@ -287,6 +330,7 @@ def base_parts() -> list:
         ("base_sleeve", base_sleeve(), "LightSteelBlue"),
         ("as3552_j1_lower", _washer(z, z + P.AS3552_T), "Silver"),
         ("axk3552_j1", _washer(z + P.AS3552_T, z + P.AS3552_T + P.AXK3552_T), "Goldenrod"),
+        ("j1_shuttle", Pos(0, 0, P.J1_ROTOR_Z) * Rot(0, 0, j1_shuttle_angle(0.0)) * j1_shuttle(), "Peru"),  # loose; drawn opposite the block
     ]
 
 

@@ -1,4 +1,4 @@
-ok   J1 spacer: valid=True solids=1 volume 7292.38 mm3, z -1.00 .. 8.90 in the motor's frame (rotor face at 1.00)
+ok   J1 spacer: valid=True solids=1 volume 7340.74 mm3, z -1.00 .. 8.90 in the motor's frame (rotor face at 1.00)
 ok   J1 spacer vs motor, as designed: overlap 0.000 mm3
 ok   J1 spacer vs motor, turned 60 deg: overlap 336.330 mm3 (must be > 0: the features only fit where meant)
 ok   J1 features: 3 solids (want 3), volume 334.65 mm3, reach 2.00 mm past the face, smallest gap to the motor 0.200 mm (drawn 0.2)
@@ -16,7 +16,7 @@ ok   J3 spacer vs motor, turned 60 deg: overlap 38.802 mm3 (must be > 0: the fea
 ok   J3 features: 4 solids (want 4), volume 761.71 mm3, reach 3.00 mm past the face, smallest gap to the motor 0.200 mm (drawn 0.2)
 ok   J3 disc to the rotor's face: 0.000 mm (seated: the features do not bottom)
 ok   J3 screws: 6 pins down the rotor's tapped holes, worst overlap with the spacer 0.000, with the motor 0.000 mm3
-ok   J4 spacer: valid=True solids=1 volume 7292.38 mm3, z -1.00 .. 8.90 in the motor's frame (rotor face at 1.00)
+ok   J4 spacer: valid=True solids=1 volume 7340.74 mm3, z -1.00 .. 8.90 in the motor's frame (rotor face at 1.00)
 ok   J4 spacer vs motor, as designed: overlap 0.000 mm3
 ok   J4 spacer vs motor, turned 60 deg: overlap 336.330 mm3 (must be > 0: the features only fit where meant)
 ok   J4 features: 3 solids (want 3), volume 334.65 mm3, reach 2.00 mm past the face, smallest gap to the motor 0.200 mm (drawn 0.2)
