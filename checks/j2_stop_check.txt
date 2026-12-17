@@ -39,7 +39,7 @@ folded forearm (q3 = 180), fork against everything but the two J2 plates:
   q2   -5:   4.96 upper_arm_sleeve_j2; overlap 0.00 
   q2    0:   4.96 upper_arm_sleeve_j2; overlap 0.00 
 fork against the base parts:
-  q1   0: rs00_j1 8.00; base_sleeve 1.50; as3552_j1_lower 3.00; axk3552_j1 1.00
-  q1  30: rs00_j1 8.00; base_sleeve 1.50; as3552_j1_lower 3.00; axk3552_j1 1.00
-  q1  45: rs00_j1 8.00; base_sleeve 1.50; as3552_j1_lower 3.00; axk3552_j1 1.00
-  q1  90: rs00_j1 8.00; base_sleeve 1.50; as3552_j1_lower 3.00; axk3552_j1 1.00
+  q1   0: rs00_j1 8.00; base_sleeve 1.50; as3552_j1_lower 3.00; axk3552_j1 1.00; j1_shuttle 4.40
+  q1  30: rs00_j1 8.00; base_sleeve 1.50; as3552_j1_lower 3.00; axk3552_j1 1.00; j1_shuttle 4.40
+  q1  45: rs00_j1 8.00; base_sleeve 1.50; as3552_j1_lower 3.00; axk3552_j1 1.00; j1_shuttle 4.40
+  q1  90: rs00_j1 8.00; base_sleeve 1.50; as3552_j1_lower 3.00; axk3552_j1 1.00; j1_shuttle 4.40

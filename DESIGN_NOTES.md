@@ -1649,6 +1649,31 @@ commit 60eb749.
     the 28.5 barrel in lib/robstride_rs00.py, marked UNVERIFIED there; mated plugs are not in the clash list);
     `sim/` not rebuilt: its meshes, MJCF, URDF, masses and videos are main's; `export_wrist.py` not run (nothing
     of the wrist changed); no review pass.
+- 2026-12-15 .. 17, hard stops at J1, J3 and J4 (branch `joint-stops-j1-j3-j4`, base main a15ddbc; requirement and plan
+  docs/changes/2026-12-17-joint-stops-j1-j3-j4-requirement-plan.md). Owner: "hardware blocks so that each joint can't go
+  beyond its range of motion ... J1 and J4 should be done with the spacer"; the dog tapers inwards; J1 keeps +/-210 with a
+  loose shuttle, its fixed block on +Y; one spacer print for J1 and J4; J3 0 .. 180 ("no need to go beyond that"; 0 .. 270
+  before); J5 and J6 left for later. Every figure is the agent's; nothing is sized for load.
+  - links.rs00_thrust_spacer: one dog at 90 deg, r 17 .. 20, 8.8 mm across at the spacer and 7.2 at its tip, z 1.6 .. 3.6
+    above the rotor face (7292.4 -> 7340.7 mm3).
+  - J4 (+/-90): pocket through the elbow housing's plate, r 18.5 .. 20.5, what the dog sweeps, ends cut to the dog's flanks.
+  - J1 (+/-210): base sleeve's bore opened to r 20.5 all round; fixed block 70 deg about +Y in the plate's lower half; the
+    dog passes 0.4 mm over it; new loose part j1_shuttle (100 deg), 720 - 30 - 70 - 200 = 420 (141685 -> 140550 mm3).
+  - J3 (q3 180 and 0): four pads on the elbow housing's block face beside the cheeks, cut to the sweep of the upper arm's two
+    J3 plates (housing 170.1 -> 172.7 cm3, 151 -> 154 g). The fold end had no contact before.
+  - checks/joint_stop_check.py (new): FAILURES: 0. At every limit 0.000 mm / 0 overlap; one degree inside clear (J4 0.288,
+    J1 shuttle to block 0.291, J3 0.169 mm); one degree past overlap (1.01, 1.09, 26.4 and 12.0 mm3).
+  - arm.py: 7 poses, 0 clashes. The 15 older checks exit 0. Records changed: elbow_housing_mass, loads (moving mass 3155 ->
+    3157 g), spacer_fit_check (volume), fastener_check (42 parts), skeleton_check (sizes, j1_shuttle), j4_elbow_check
+    (seat under the lower washer 937 -> 799 mm2; housing to J3 plate 0.00 at q3 = 0, the stop), j2_stop_check and
+    j2_range_check (j1_shuttle listed with the base; j2_range_check's grid now J3 0 .. 180, the ears alone in the way: 0).
+  - Looked at renders/jointstop_j1_top.png, jointstop_j4_top.png, jointstop_j3_cut_side.png (views/joint_stop_*.py).
+  - Not done / known: hand sums only, not checked: the stops hold about 3 N.m at J1 and 6 N.m at J4 before PETG crushes
+    (RS00 peak 14 N.m); nothing limits the speed or torque a motor meets a stop with. The lower washer has no seat from r 18.5
+    to 20.5 (needle track from 19.5) over 210 deg at J4 and all round at J1. The dog's flank is 29 deg off radial, so a stop
+    load pushes the mating face outward at about 0.55 of it; at J1 that is the loose shuttle against the ring's wall. Print
+    orientation and overhangs of the dog (3 mm) and of the housing's lower pads not looked at. sim/ is stale (meshes, and
+    conventions.RANGE_DEG still has J3 0 .. 270); docs/adr/0001 quotes that range. BOM.md untouched (no bought part).
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the

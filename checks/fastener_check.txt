@@ -1,4 +1,4 @@
-arm at home: 41 parts, 7 motors, 36 joints, 176 screws, 124 motor holes
+arm at home: 42 parts, 7 motors, 36 joints, 176 screws, 124 motor holes
 sizes: M2 hole 2.4 head 3.8 x 2.0 in a 4.4 x 2.2 counterbore; M3 hole 3.1 head 5.5 x 3.0 in a 5.8 x 3.2 counterbore; M4 hole 4.1 head 7.0 x 4.0 in a 7.2 x 4.2 counterbore; M4 countersunk hole 4.1 head 8.0 x 2.3, countersink 8.0 x 90 deg; insert bores M3 3.8, M2 2.9, blind depth L + 0.5; washer M3 0.5 thick (from memory; no joint uses one)
 threaded holes (motors and the two MGN7C carriages): 16 of 23 hole groups are drawn in the models (as tap-drill holes; probed on each hole's axis). Not drawn: el05_grip stator_rear, el05_j6 stator_rear, rs00_j1 stator_rear, rs00_j4 stator_rear, rs00_j5 stator_rear, rs10p_j2 stator_rear, rs10p_j3 stator_rear: a screw into one of those is tested against the lib's figures alone, with no geometry behind them
 -- 1. declarations
