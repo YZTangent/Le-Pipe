@@ -51,7 +51,27 @@ R_OUT = P.EL05_R  # ring is flush with the motors
 Z_BOSS = P.GRIP_BOSS_H
 Z_TOP = P.GRIP_GAP_TO_J6  # gripper motor's rear cap; top of the ring
 Z_DISC = Z_TOP - 0.5  # top of the disc
-Z_RING_LOW = Z_BOSS + 0.5  # ring stops 1.5 mm above J6's fixed front face
+Z_RING_LOW = Z_BOSS + 0.5  # ring stops 0.5 mm above the disc's stop flange (4.5 above J6's fixed front face)
+
+# --- J6 hard stop, +/-180 (owner, 2026-12-17: for end seeking, not load bearing; a small printed shuttle, as little bought
+# hardware as possible; docs/changes/2026-12-17-wrist-stops-j5-j6-requirement-plan.md). Every figure is the agent's.
+# Fixed: one M3 x 6 set screw in J6's front stator hole at STOP_HOLE, STOP_SCREW_PROUD proud. Under the disc a flange, flush with
+# the motors' barrel, with an open step all round its underside and one short pocket above the step. The shuttle is an L-section
+# block lying on J6's face: its foot runs in the step and meets the screw, its tongue sits in the pocket, which carries it round.
+# The disc passes over the screw. Travel = (360 - foot - screw) + (pocket - tongue) = 360.
+# Hand sum, not checked: about 300 N on 4 mm2 faces at the EL05's 6 N.m peak (72 MPa; 22 at the 1.8 N.m rated).
+STOP_HOLE = E.STATOR_FRONT_MOUNT_ANGLES_DEG[1]  # 67.5 deg
+STOP_SCREW_PROUD = 1.5  # the screw's own size is fasteners.M3.d
+STOP_FLANGE_R, STOP_FLANGE_Z0 = P.EL05_R, 0.5  # up to Z_BOSS
+STOP_R_IN = 17.85  # inner wall of the step and of the pocket
+STOP_STEP_TOP = 1.7
+STOP_POCKET_R1, STOP_POCKET_TOP = 21.15, 3.1  # 1.85 mm of flange outside the pocket, 0.9 over it
+SHUTTLE_HALF = 10.0  # deg, foot and tongue alike
+SHUTTLE_FOOT_R, SHUTTLE_FOOT_Z = (18.0, 22.4), (0.15, 1.55)
+SHUTTLE_TONGUE_R, SHUTTLE_TONGUE_Z = (18.0, 21.0), (1.55, 2.95)
+STOP_SCREW_HALF = math.degrees(math.asin(F.M3.d / 2 / E.STATOR_FRONT_MOUNT_RADIUS))  # 4.145: the screw's centre from a flat radial end touching it
+SHUTTLE_PLAY = SHUTTLE_HALF + STOP_SCREW_HALF  # 14.145: the tongue's travel each way in the pocket, so the whole is +/-180
+STOP_POCKET_AT = STOP_HOLE + 180.0  # middle of the pocket at q6 = 0
 Z_SIDE = (Z_RING_LOW + Z_TOP) / 2  # side screws at the ring's mid height
 
 # Accessory pads
@@ -100,6 +120,7 @@ def pad_insert_mouths():
 def j6_disc():
     """On the J6 rotor. A boss the size of the rotor keeps the disc clear of J6's fixed front face."""
     part = K._cyl_z(E.ROTOR_FLANGE_RADIUS, 0.0, Z_BOSS) + K._cyl_z(R_DISC, Z_BOSS, Z_DISC)
+    part = part + (K._cyl_z(STOP_FLANGE_R, STOP_FLANGE_Z0, Z_BOSS) - K._cyl_z(E.ROTOR_FLANGE_RADIUS - 0.5, STOP_FLANGE_Z0 - 1, Z_BOSS + 1))  # stop flange
     for st in _ring_rear_seats():  # scallops in the rim, full height, so the ring's four screw heads clear the disc
         part = part - _hole(F.M3.cbore_d / 2 + HEAD_STEP, Z_BOSS, Z_DISC + 1, st.position.X, st.position.Y)
     for st in _disc_rotor_seats():  # 3 x M4 into the rotor (tip limit 2.7; thread 2.8 / 3.0): hole to 1 mm below the disc, head recess to 1 mm above it
@@ -111,7 +132,26 @@ def j6_disc():
         z0 = Z_SIDE - NUT_HALF_H  # the nut rests on its lower corner at the screw's height
         slot = Pos(NUT_R + NUT_T / 2, 0, (z0 + Z_DISC + 1) / 2) * Box(NUT_T, NUT_W, Z_DISC + 1 - z0)
         part = part - Rot(0, 0, a) * slot
-    return part
+    # J6's hard stop: the step all round under the flange, and the shuttle's pocket.
+    part = part - (K._cyl_z(STOP_FLANGE_R + 2, STOP_FLANGE_Z0 - 1, STOP_STEP_TOP) - K._cyl_z(STOP_R_IN, STOP_FLANGE_Z0 - 2, STOP_STEP_TOP + 1))
+    half = SHUTTLE_HALF + SHUTTLE_PLAY
+    return part - Rot(0, 0, STOP_POCKET_AT) * K._sector(STOP_R_IN, STOP_POCKET_R1, -half, half, STOP_STEP_TOP - 0.5, STOP_POCKET_TOP)
+
+
+def j6_shuttle():
+    """Loose printed piece of J6's hard stop, drawn about +X in the J6 output frame: 4.7 x 7.8 x 2.8 mm. It is laid in the disc's
+    pocket before the disc goes onto the rotor."""
+    return K._sector(*SHUTTLE_FOOT_R, -SHUTTLE_HALF, SHUTTLE_HALF, *SHUTTLE_FOOT_Z) + K._sector(*SHUTTLE_TONGUE_R, -SHUTTLE_HALF, SHUTTLE_HALF, SHUTTLE_TONGUE_Z[0] - 0.01, SHUTTLE_TONGUE_Z[1])
+
+
+def j6_shuttle_angle(q6):
+    """The shuttle's middle, in the frame of J6's body, once the pocket's end has pushed it; the pocket's middle at q6 = 0."""
+    return STOP_POCKET_AT + q6 + (-SHUTTLE_PLAY if q6 > 0 else SHUTTLE_PLAY if q6 < 0 else 0)
+
+
+def j6_stop_screw():
+    """The part of the M3 x 6 set screw that stands proud of J6's front face (fixed to J6's body; z = 0 at that face)."""
+    return Rot(0, 0, STOP_HOLE) * _hole(F.M3.d / 2, 0.0, STOP_SCREW_PROUD, E.STATOR_FRONT_MOUNT_RADIUS, 0)
 
 
 def _pad(sign):
@@ -143,7 +183,7 @@ def ring():
 
 def j6_parts() -> list:
     """In the J6 output frame (z = 0 at the J6 rotor face, +Z along the tool axis)."""
-    return [("grip_j6_disc", j6_disc(), "Tomato"), ("grip_ring", ring(), "Goldenrod")]
+    return [("grip_j6_disc", j6_disc(), "Tomato"), ("grip_ring", ring(), "Goldenrod"), ("j6_shuttle", Rot(0, 0, STOP_POCKET_AT) * j6_shuttle(), "Peru")]  # the shuttle: loose, drawn in the middle of its pocket
 
 
 def j6_joints() -> list:

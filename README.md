@@ -14,7 +14,7 @@ A 3D-printed 6-axis robot arm with RobStride actuators, a spherical wrist and a 
 | Actuators | RobStride RS00 at J1, J4, J5; RS10P at J2, J3; EL05 at J6 and the gripper |
 | Upper arm | 220 mm (J2 axis to J3 axis) |
 | Forearm | 220 mm (J3 axis to J5 axis), with a 66.5 mm elbow offset |
-| Wrist to fingertips | 236.9 mm (J5 axis to fingertips) |
+| Wrist to fingertips | 239.9 mm (J5 axis to fingertips) |
 | Reach | about 680 mm from the shoulder axis to the fingertips, fully extended |
 | Payload | about 0.77 kg at full reach on the shoulder motor's rated torque, with the camera fitted (static estimate from the CAD; screws and cables not counted) |
 | Moving mass | about 3.2 kg (same estimate) |
@@ -58,7 +58,7 @@ A 3D-printed 6-axis robot arm with RobStride actuators, a spherical wrist and a 
 - **Folds flat.** The forearm is offset 66.5 mm from the elbow axis, in the plane of motion, so it lies flat on the upper arm when folded.
 - **Tray-and-plate links.** Each link body is a hollow, ribbed tray with a screw-on lid and cable openings at both ends. Printed side plates carry the motors and bearings; the bodies never touch the actuators.
 - **Sliding dovetails.** The side plates and the first wrist bracket slide onto the link bodies along dovetails, and the elbow plates slide onto the roll motor's cup the same way. Four screws into nuts pocketed inside lock each one, so the screws only hold the joint shut.
-- **Printed end stops.** J1 (±210°), J2 (0–180°), J3 (0–180°) and J4 (±90°) run into printed stops: pads on the shoulder fork and in the elbow housing, and a dog on the spacer under each thrust bearing (at J1 with a loose shuttle, for more than one turn). J5 and J6 have none yet. Untested, and not sized for the motors' torque.
+- **Printed end stops.** Every joint runs into a hard stop, meant for finding the ends of travel gently, not for taking the motors' full torque: J1 ±210°, J2 0–180°, J3 0–180°, J4 ±90°, J5 ±120°, J6 ±180°. Pads on the shoulder fork and in the elbow housing; a dog on the spacer under each thrust bearing (at J1 with a loose shuttle, for more than one turn); tabs under the wrist carrier's bridge; and at J6 a small loose shuttle between a set screw in the motor's face and a pocket in the disc. Untested.
 - **Roll motor at the elbow.** The forearm roll motor (J4) sits in a cup between the elbow plates, and the whole forearm turns on it. A needle thrust bearing on a printed cap on the motor's face takes the forearm's bending load. The base joint uses the same bearing.
 - **Two-bracket wrist.** Two U-shaped brackets hold the pitch and roll motors, so all three wrist axes meet at one point. The first slides straight onto the forearm body on dovetails, and the pitch motor's plug sits in a slot in its floor.
 - **Bolt-on accessories.** The ring that joins the gripper to the wrist carries two flat pads that turn with the gripper. A wrist camera mount bolts to the upper one.

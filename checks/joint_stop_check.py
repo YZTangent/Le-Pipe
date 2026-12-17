@@ -3,7 +3,9 @@
 - the changed and new parts are one valid solid each;
 - J4 +/-90: the spacer's dog on the ends of the elbow housing's pocket;
 - J1 +/-210: the dog on the loose shuttle, the shuttle on the base sleeve's fixed block;
-- J3 q3 = 180 and 0: the upper arm's two J3 plates on the elbow housing's pads.
+- J3 q3 = 180 and 0: the upper arm's two J3 plates on the elbow housing's pads;
+- J5 +/-120: the J5 bracket on the tabs under the J6 carrier's bridge;
+- J6 +/-180: the loose shuttle on the set screw in J6's face and on the end of its pocket in the disc.
 At each limit the faces touch (0 mm) without cutting in; one degree inside they are clear, one degree past they cut in.
 Gaps are B-Rep distances, overlaps volumes of the common solid, of the pairs named. FAILURES counts what is not so.
 """
@@ -99,6 +101,49 @@ for q in (180, 165, 150, 120, 90, 60, 30, 15, 0):
     place = Pos(P.ELBOW_OFFSET, 0, 0) * Rot(0, -q, 0) * Pos(0, 0, -P.UPPER_ARM_L)
     worst = max(((vol(pads, place * s), label) for label, s in ua), key=lambda t: t[0])
     say(f"    q3 {q:5.1f}: {judge(f'J3 pads sweep q3 {q} {worst[1]}', 1, worst[0], 'free').split(' / ')[1]} {worst[1]}")
+
+# --- J5 and J6 (docs/changes/2026-12-17-wrist-stops-j5-j6-requirement-plan.md)
+from parts import gripper as G, wrist as W  # noqa: E402
+from checks import j5_sweep_check as C5  # noqa: E402
+
+lim = W.J5_HALF_RANGE
+say(f"J5: tabs under the J6 carrier's bridge, limits +/-{lim:g}")
+carrier = solid("wrist_j6_carrier", W.j6_carrier())
+tabs = W._j5_tabs()
+say(f"  tabs: {len(tabs.solids())} solids, {tabs.volume / 1000:.2f} cm3")
+j5m = P.j5_motor_at() * rs00
+body = [(label, Pos(0, 0, -P.WRIST_BASE_Z) * s) for label, s, _ in K.forearm_roll_parts() if label in ("forearm_body", "forearm_lid")]
+for q in (-lim - 1, -lim, -lim + 1, -lim + 2.5, -lim + 8, -90, -60, -30, 0, 30, 60, 90, lim - 8, lim - 2.5, lim - 1, lim, lim + 1):
+    br = W.j5_bracket_at(q)
+    want = "cut" if abs(q) > lim else "touch" if abs(q) == lim else "clear"
+    place = Rot(0, -q, 0) * Pos(0, 0, -P.J4_TO_J5)
+    say(f"  q5 {q:7.1f}: carrier~bracket {judge(f'J5 q5 {q} carrier~bracket', carrier.distance_to(br), vol(carrier, br), want)}; carrier~rs00_j5 {judge(f'J5 q5 {q} carrier~motor', 1, vol(carrier, place * j5m), 'free')}")
+for q in (-lim, lim):
+    place = Rot(0, -q, 0) * Pos(0, 0, -P.J4_TO_J5)
+    say(f"  q5 {q:7.1f}: " + "; ".join(f"carrier~{label} {judge(f'J5 q5 {q} carrier~{label}', carrier.distance_to(place * s), vol(carrier, place * s), 'free')}" for label, s in body))
+    _, _, found, _ = C5.at(("home", int(q)))
+    say(f"  q5 {q:7.1f}, home pose, everything on J5's output against everything else: " + ("no overlap" if not found else "; ".join(found)))
+    if found:
+        fails.append(f"J5 q5 {q} home pose: " + "; ".join(found))
+
+say(f"J6: screw at {G.STOP_HOLE:g} deg, {G.STOP_SCREW_PROUD:g} proud; shuttle +/-{G.SHUTTLE_HALF:g} deg; pocket +/-{G.SHUTTLE_HALF + G.SHUTTLE_PLAY:.3f} deg about {G.STOP_POCKET_AT:g}; limits +/-180")
+disc = solid("grip_j6_disc", G.j6_disc())
+ring = solid("grip_ring", G.ring())
+sh0 = solid("j6_shuttle", G.j6_shuttle())
+bb = sh0.bounding_box()
+say(f"  shuttle box {bb.size.X:.1f} x {bb.size.Y:.1f} x {bb.size.Z:.1f} mm")
+screw, el05 = G.j6_stop_screw(), arm._el05_no_pins()
+say(f"  disc~ring {judge('J6 disc~ring', disc.distance_to(ring), vol(disc, ring), 'free')}; disc~el05_j6 {judge('J6 disc~el05', 1, vol(disc, el05), 'free')}; ring~screw {judge('J6 ring~screw', ring.distance_to(screw), vol(ring, screw), 'clear')}")
+for q in (-181, -180, -179, -135, -90, -45, 0, 45, 90, 135, 179, 180, 181):
+    sh, d = Rot(0, 0, G.j6_shuttle_angle(q)) * sh0, Rot(0, 0, q) * disc
+    want = "cut" if abs(q) > 180 else "touch" if abs(q) == 180 else "clear"
+    row = [
+        f"shuttle~screw {judge(f'J6 q6 {q} shuttle~screw', sh.distance_to(screw), vol(sh, screw), want)}",
+        f"shuttle~disc {judge(f'J6 q6 {q} shuttle~disc', sh.distance_to(d), vol(sh, d), 'touch' if q else 'free')}",
+        f"disc~screw {judge(f'J6 q6 {q} disc~screw', d.distance_to(screw), vol(d, screw), 'clear')}",
+        f"shuttle~el05_j6 {judge(f'J6 q6 {q} shuttle~el05', sh.distance_to(el05), vol(sh, el05), 'clear')}",
+    ]
+    say(f"  q6 {q:5d} (shuttle at {G.j6_shuttle_angle(q) % 360:6.1f}): " + "; ".join(row))
 
 say(f"FAILURES: {len(fails)}")
 for f in fails:

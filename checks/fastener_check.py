@@ -93,7 +93,7 @@ PIN_OVER = 0.3  # mm: in a blind bore the pin is this much longer than the inser
 PROBE_R, PROBE_L, PROBE_PAST = 0.5, 0.6, 0.3  # mm: pin tried on the axis past a bore's bottom: plastic there is a blind bore. If the axis is open, a second pin of the bore's own width (less PIN_SLACK) there tells relieved from through
 TUBE_GAP, TUBE_WALL = 0.1, 0.3  # mm: tube round a screw (outside its hole) along which plastic and air are measured
 HOLE_ARC_MIN = math.pi  # rad: a cylindrical face counts as a hole only if it wraps more than this (fillets do not)
-NOT_PRINTED = ("as3552_j1_lower", "axk3552_j1", "as3552_j1_upper", "axk3552_j4", "mgn7_rail", "mgn7c_carriage_a", "mgn7c_carriage_b", "d405_camera_stand_in", "grip_pad_a", "grip_pad_b")  # bought parts drawn as envelopes: their own holes are not ours to account for
+NOT_PRINTED = ("as3552_j1_lower", "axk3552_j1", "as3552_j1_upper", "axk3552_j4", "mgn7_rail", "mgn7c_carriage_a", "mgn7c_carriage_b", "d405_camera_stand_in", "grip_pad_a", "grip_pad_b", "j6_stop_screw")  # bought parts drawn as envelopes: their own holes are not ours to account for
 
 out, fails = [], 0
 

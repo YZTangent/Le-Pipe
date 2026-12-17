@@ -1,8 +1,8 @@
 J2 axis height            : 117.8 mm
 J4 rotor face (from J3)   : 21.0 mm
 Wrist frame -> J5 axis    : 41.0 mm
-J5 axis -> rail seat      : 155.9 mm
-J5 axis -> fingertips     : 236.9 mm
+J5 axis -> rail seat      : 158.9 mm
+J5 axis -> fingertips     : 239.9 mm
 Elbow offset              : 66.5 mm
 base_sleeve                  solids=1 valid=True size=60.0 x 150.0 x 61.6
 as3552_j1_lower              solids=1 valid=True size=52.0 x 52.0 x 1.0
@@ -31,8 +31,10 @@ wrist_j5_bracket             solids=1 valid=True size=66.5 x 66.1 x 113.5
 wrist_j6_carrier             solids=1 valid=True size=46.0 x 85.1 x 68.5
 wrist_j5_spacer              solids=1 valid=True size=34.0 x 10.0 x 34.0
 wrist_j5_pivot_sleeve        solids=1 valid=True size=12.0 x 8.2 x 12.0
-grip_j6_disc                 solids=1 valid=True size=33.0 x 33.0 x 8.5
+j6_stop_screw                solids=1 valid=True size=3.0 x 3.0 x 1.5
+grip_j6_disc                 solids=1 valid=True size=46.0 x 46.0 x 11.5
 grip_ring                    solids=1 valid=True size=58.0 x 46.0 x 30.0
+j6_shuttle                   solids=1 valid=True size=8.1 x 6.7 x 2.8
 d405_mount                   solids=1 valid=True size=59.6 x 45.5 x 56.0
 d405_camera_stand_in         solids=1 valid=True size=46.1 x 42.0 x 32.6
 grip_carrier                 solids=1 valid=True size=170.0 x 50.0 x 29.8

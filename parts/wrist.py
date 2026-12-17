@@ -16,6 +16,7 @@ import math
 from build123d import Box, Circle, Face, Line, Plane, Polygon, Pos, Rot, ThreePointArc, Wire, extrude, loft, offset
 
 import fasteners as F
+from parts import gripper as G
 from parts import links as K
 import params as P
 import lib.robstride_rs00 as RS00
@@ -230,6 +231,44 @@ def j5_bracket():
     return part
 
 
+# --- J5 hard stops, +/-120 (owner, 2026-12-17: for end seeking, "a very clean 120 degrees on both ends", tabs inside the carrier's
+# U; docs/changes/2026-12-17-wrist-stops-j5-j6-requirement-plan.md). Two tabs under the bridge, one over each wall of the J5 bracket
+# and on to the carrier's leg. A tab is a block less the bracket at J5_STEPS angles short of each limit, so what is left meets the
+# bracket's shoulder at the limit and nowhere before. Nothing sized for load; every figure is the agent's.
+# At the limits the carrier is 0.5 mm from the forearm's body / lid (shown to the owner). Folded in the rest pose J5 reaches +35 only.
+J5_HALF_RANGE = 120.0
+J5_TAB_Z0 = 25.0  # the raw blocks start this far from the J5 axis; the keep-out and the bracket's sweep decide the rest
+J5_SIDE_AIR = 2.5  # the bracket is also cut out this far either way along the J5 axis: a tab never runs along a wall's face
+J5_STEPS = (0, 0.5, 1, 1.5, 2, 3, 4, 5, 7, 9, 12, 15, 20, 25, 30, 40, 50, 60, 75, 90, 105, 120)
+_J5_CACHE = {}
+
+
+def j5_bracket_at(q5):
+    """j5_bracket seen from the J5 output frame at q5."""
+    if "bracket" not in _J5_CACHE:
+        _J5_CACHE["bracket"] = j5_bracket()
+    return Rot(0, -q5, 0) * Pos(0, 0, -P.J4_TO_J5) * _J5_CACHE["bracket"]
+
+
+def _j5_tabs():
+    if "tabs" in _J5_CACHE:
+        return _J5_CACHE["tabs"]
+    zb0 = P.J6_FACE_Z - P.EL05_BODY_L - P.J6_BRIDGE_T
+    # Nothing of a tab inside this: RUN_CLEAR outside the far corners of the bracket's rest blocks.
+    keep_out = K._cyl_y(math.hypot(P.ELBOW_OFFSET - K.R_LOBE, BLOCK_HALF) + P.RUN_CLEAR, -60, 60, 0.0, 0.0)
+    raw = None
+    for ya, yb in ((CA_Y_NEG - 0.5, Y_NEG), (Y_POS, CA_Y_POS + 0.5)):
+        box = Pos(0, (ya + yb) / 2, (J5_TAB_Z0 + zb0 + 0.5) / 2) * Box(2 * CA_X, yb - ya, zb0 + 0.5 - J5_TAB_Z0)
+        raw = box if raw is None else raw + box
+    raw = raw - keep_out
+    b = j5_bracket_at(0.0)
+    fat = b + Pos(0, J5_SIDE_AIR, 0) * b + Pos(0, -J5_SIDE_AIR, 0) * b
+    for q in sorted({sg * (J5_HALF_RANGE - d) for sg in (-1, 1) for d in J5_STEPS}):
+        raw = raw - Rot(0, -q, 0) * fat
+    _J5_CACHE["tabs"] = raw
+    return raw
+
+
 def j6_carrier():
     """U on J5's output: a leg each side of the bracket and the bridge J6's rear cap bolts to. Frame: J5 axis along Y
     through the origin, tool axis +Z. Printed bridge down. (A rest tab off the bridge, 2026-12-15 / 16, is parked on branch
@@ -254,6 +293,11 @@ def j6_carrier():
     part = part - K._cyl_y(9.0, CA_Y_POS + 6.5, y_hi + 1, 0, 0)
     for st in _j6_rear_seats():  # through the bridge to 1 mm past its top, counterbore to the underside
         part = part - st * F.clearance(F.M3, P.J6_BRIDGE_T - F.M3.sink + 1) - st * F.counterbore(F.M3, above=0.0)
+    # J5's hard stops. The bracket at each limit is also cut out of the carrier itself: a sliver off the bridge's lower edges,
+    # which glanced on the bracket at 119.5, so that the tabs' faces are what lands.
+    part = part + _j5_tabs()
+    for q in (-J5_HALF_RANGE, J5_HALF_RANGE):
+        part = part - j5_bracket_at(q)
     return part
 
 
@@ -288,6 +332,7 @@ def j6_carrier_parts() -> list:
         ("wrist_j6_carrier", j6_carrier(), "Goldenrod"),
         ("wrist_j5_spacer", j5_spacer(), "Peru"),
         ("wrist_j5_pivot_sleeve", j5_pivot_sleeve(), "DarkOrange"),
+        ("j6_stop_screw", Pos(0, 0, P.J6_FACE_Z) * G.j6_stop_screw(), "Silver"),  # bought: M3 x 6 set screw in J6's front face (J6's hard stop, parts/gripper.py)
     ]
 
 
