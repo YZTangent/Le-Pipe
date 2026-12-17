@@ -26,8 +26,7 @@ DEG = math.pi / 180.0
 MM = 1e-3
 
 # --- Owner: joint ranges in the model's joint values, deg
-# (J5's upper end is params.J5_DOWN_MAX since 2026-12-16: the rest tab meets the forearm beyond it; 90 before.)
-RANGE_DEG = {1: (-210, 210), 2: (0, 180), 3: (0, 270), 4: (-90, 90), 5: (-90, P.J5_DOWN_MAX), 6: (-90, 90)}
+RANGE_DEG = {1: (-210, 210), 2: (0, 180), 3: (0, 270), 4: (-90, 90), 5: (-90, 90), 6: (-90, 90)}
 # Joint axis in the child link's frame. J3 is -Y: the model's J3 opens the fold (q3 = 180 - s3).
 AXIS = {1: (0, 0, 1), 2: (0, 1, 0), 3: (0, -1, 0), 4: (0, 0, 1), 5: (0, 1, 0), 6: (0, 0, 1)}
 FRAME = {0: "L0", 1: "L1", 2: "L2", 3: "L3", 4: "L4", 5: "L5", 6: "L6"}
@@ -35,13 +34,14 @@ JOINT_MOTOR = {1: "rs00", 2: "rs10p", 3: "rs10p", 4: "rs00", 5: "rs00", 6: "el05
 JAW_STROKE = GM.STROKE * MM  # 0.0525 m per jaw
 
 
-# --- Rest stops (owner, 2026-12-13 / 15). With all joints at 0 (the rest pose) these two pairs of parts meet by design
-# (0 mm in the CAD; in the model they touch or stand just clear, and press together once gravity acts): the TPU ring on
-# J5 and the J6 carrier's tab both land on the J2 motor's barrel. Each pair is written in alphabetical order, which
-# is_rest_stop relies on. The same parts can also meet where they should not (the carrier's leg on the motor with J4
-# rolled, the tab driven into the barrel by J5), so a contact counts as a rest stop only with J3, J4 and J5 within
-# REST_STOP_JOINT of 0 and no deeper than REST_STOP_PRESS.
-REST_STOPS = (("rs10p_j2", "wrist_j5_rest_ring"), ("rs10p_j2", "wrist_j6_carrier"))
+# --- Rest stops (owner, 2026-12-13 .. 16). With all joints at 0 (the rest pose) these pairs of parts meet by design
+# (0 mm in the CAD; in the model they touch or stand just clear, and press together once gravity acts): the J5 bracket's
+# two rest blocks land on the J2 plates' round ends, the J6 carrier's tab on the J2 motor's barrel. Each pair is written in
+# alphabetical order, which is_rest_stop relies on. The same parts can also meet where they should not, so a contact
+# counts as a rest stop only with J3, J4 and J5 within REST_STOP_JOINT of 0 and no deeper than REST_STOP_PRESS.
+REST_STOPS = (("upper_arm_plate_j2_motor", "wrist_j5_bracket"), ("upper_arm_plate_j2_pivot", "wrist_j5_bracket"), ("rs10p_j2", "wrist_j6_carrier"))
+# What each stopped part lands on is round about the J2 axis: its radius, mm (build_model.py cuts the part's convex pieces back to it).
+REST_STOP_RADIUS = {"wrist_j5_bracket": P.RS10P_R + P.WALL, "wrist_j6_carrier": P.RS10P_R}  # the plates' round end (links.R_LOBE), the motor's barrel
 REST_STOP_GAP = 0.1 * MM  # with the joints placed at exactly 0, each stop is within this of its barrel, in or out
 REST_STOP_JOINT = 1.0 * DEG
 REST_STOP_PRESS = 0.5 * MM  # (the tab sits 0.1 mm in with the motors off)

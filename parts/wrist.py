@@ -58,7 +58,7 @@ J6_SEAT_R = 23.0  # EL05 body radius (46 mm OD)
 # bridge's end face through TAB_ROOT_R fillets.
 TAB_Z0 = K.FA_BODY_T / 2 + P.RUN_CLEAR  # 25.5
 TAB_BEND_R = 6.0  # inside radius of the bend; outside it is this + the bridge's thickness
-TAB_ROOT_R = 6.0
+TAB_ROOT_R = 6.0  # fillet, seen from above, between the strap's sides and the bridge's end face
 TAB_Y = (-12.0, 12.0)  # 24 mm wide, centred; a plug on J2's port that faces away from the arm is at y 20.6 .. 25.8
 CA_Y_NEG = Y_NEG - WALL_T - CA_GAP  # -34.55, inner face of the drive leg
 CA_Y_POS = Y_POS + WALL_POS_T + CA_GAP  # +34.55, inner face of the bearing leg
@@ -241,8 +241,8 @@ def _rest_tab(zb1):
     ]))
     tab = K._prism(profile, *TAB_Y)
     r = TAB_ROOT_R
-    for y, sy in ((TAB_Y[0], -1), (TAB_Y[1], 1)):  # root fillets, seen from above: the strap's side into the bridge's end face
-        corner = Pos(CA_X + r / 2, y + sy * r / 2, (zb0 + zb1) / 2) * Box(r, r, t)
+    for y, sy in ((TAB_Y[0], -1), (TAB_Y[1], 1)):  # root fillets, seen from above: the strap's side into the bridge's flat end face
+        corner = Pos(CA_X + r / 2 - 0.5, y + sy * r / 2, (zb0 + zb1) / 2) * Box(r + 1.0, r, t)  # 1 mm into the bridge
         tab = tab + (corner - Pos(CA_X + r, y + sy * r, 0) * K._cyl_z(r, zb0 - 1, zb1 + 1))
     return tab - K._cyl_y(P.RS10P_R, TAB_Y[0] - r - 1, TAB_Y[1] + r + 1, P.ELBOW_OFFSET, 0.0)  # the J2 motor's barrel in the rest pose
 
@@ -260,7 +260,9 @@ def j6_carrier():
         part = part + _fillet_x(CA_X, y_in, zb0, r, -s, -1)
         d = 6.0 * math.sqrt(2)  # outside corner of the U, 45 deg like the J4 joint
         part = part - Pos(0, y_in + s * LEG_T, zb1) * Rot(45, 0, 0) * Box(2 * CA_X + 2, d, d)
-    part = K._round_corners(part, [(-CA_X, zb1, -1, 1), (CA_X, zb1, 1, 1)])
+    # The bridge's top edge is rounded on the side away from the upper arm only: on the +X side the rest tab leaves a flat end
+    # face, which its root fillets run into (2026-12-16; both edges were rounded, and a fillet against a rounded edge does not close).
+    part = K._round_corners(part, [(-CA_X, zb1, -1, 1)])
     part = part + _rest_tab(zb1)
     # Round seat under the J6 motor: same diameter as the EL05 body, so its rear face lands fully and flush.
     part = part + K._cyl_z(J6_SEAT_R, zb0, zb1)

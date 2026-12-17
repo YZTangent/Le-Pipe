@@ -16,7 +16,7 @@ video: sim/renders/tcp_6dof.mp4 (1243 frames)
   ok    2/6  TCP Y translation: orientation held within 0.10 deg (allowed 2)
   ok    3/6  TCP Z translation: orientation held within 0.08 deg (allowed 2)
   ok    4/6  TCP roll: TCP pinned within 0.09 mm (allowed 3)
-  ok    5/6  TCP pitch: TCP pinned within 0.34 mm (allowed 3)
+  ok    5/6  TCP pitch: TCP pinned within 0.33 mm (allowed 3)
   ok    6/6  TCP yaw: TCP pinned within 0.25 mm (allowed 3)
   ok    6-DOF cone+roll: TCP pinned within 0.46 mm (allowed 3)
   ok    6-DOF cone+roll: all six joints moved; swing deg: 46.6 38.7 56.9 92.1 58.3 68.8

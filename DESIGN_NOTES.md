@@ -1789,6 +1789,43 @@ commit 60eb749.
     README not regenerated (README: wrist to fingertips 237.6 and reach "about 670" were already stale: 228.4 on main,
     236.9 now; payload 0.8, moving mass 3.1 kg); `BOM.md` untouched; nothing printed.
 
+- 2026-12-16, branch `rest-stops` (rebased onto `main` a15ddbc, the 65 mm fork): the rest stops redone (owner). This
+  replaces the TPU ring and the centre tongue of the 2026-12-13 entry above; the bridge's 12 mm of air stays.
+  - Owner: "i dont like the rubber feet. the fact that we have to align it is bad"; the J5 joint is to rest on the J2
+    plates. Looked at and not taken: elbow offset 61.0 (bracket lands on the plates, 0 clashes, but a 10 mm plug on
+    J4's J3-side port then cuts the J3 motor; scratch branch, deleted); a uniform 9.5 mm TPU ring (the bracket's floor
+    is 3.0 under the barrel).
+  - `wrist_j5_bracket`: walls' round end 32.5 (28.5), "by that size" the J2 / J3 plates stand outside their motors (4);
+    from where the round end stops, one arc each side (R 70.6, tangent at both ends) down to the legs' top corners, so
+    the floor is the body's 48 wide (57); the 1 mm edge bevel runs round walls and legs as one outline; a rest block on
+    each wall, 1.5 proud of the round end, 16 long, flat face, lands on the J2 plate's round end at q3 = 180.
+    `checks/assembly_check.py`'s three corner probes per side moved from |x| 23.9 to 22.9: 23 .. 24 is now bevel.
+  - `wrist_j6_carrier`, rest tab (`wrist._rest_tab`): a strap 24 wide off the bridge's end, level and 6 thick, then a
+    45 deg run to the J2 motor's barrel, which cuts its end; the bend is two arcs about one centre (R 6 / 12); 6 mm
+    fillets, seen from above, from its sides into the bridge's end face, and for those the bridge's top edge on that
+    side is no longer rounded (the far edge is). On the way: a 45 deg block straight from the bridge's end (owner liked
+    it; it landed higher on the motor) met the bracket's floor at q5 = 80 in every pose, and with J5 limited to 75 the
+    three motions in `sim/` had no solution (the top-down pick 26 mm short), so the bend sits as far out as q5 = 90
+    needs (every point 25.5 or more along the tool axis). The first root fillets, drawn against the then rounded edge,
+    left the part a valid solid that meshed open; `sim/` fell back to the carrier's hull and four of its checks
+    failed. `checks/rest_stop_check.py` now tests that carrier and bracket mesh closed.
+  - Built on these shapes: `arm.py` 7 poses, 0 clashes; all 17 checks exit 0. `rest_stop_check` FAILURES: 0 (tab on
+    `rs10p_j2` at q5 = 0: 0.000 mm, 0.00 mm3, 1.039 clear at -1; blocks on both J2 plates at q3 = 180: 0.000, 0.00,
+    3.840 clear at 179; both parts mesh closed). `j5_sweep_check` FAILURES: 0: home clear -110 .. 90 (1.50 mm to
+    `forearm_lid` at 90), rest -110 .. 0, plug 1.20. `j2_stop_check`, forearm folded: q2 -5: 2.01 mm, q2 0: 94.78 mm3
+    cut (main: 4.96 clear at both): the tab costs the last 10 deg of the folded lift. Volumes against main:
+    `wrist_j5_bracket` 87395.25 to 89741.67, `wrist_j6_carrier` 50862.42 to 63273.40, nothing else; no TPU part.
+    `loads`: moving mass 3168 g (3155), J2 in 'reach' 8.90 N.m (8.77), payload at reach 0.77 kg (0.80).
+    `assembly_check` (not judged): the J5 rotor cuts up to 321 mm3 of the taller walls on the way down (219 on main);
+    walls sprung, as before. Exports written; `wrist_j5_rest_ring.stl` deleted.
+  - `sim/`: rest stops are the bracket's blocks on the two J2 plates and the tab on `rs10p_j2`
+    (`conventions.REST_STOPS`, `REST_STOP_RADIUS`). Model written again (48 parts, 333 collision pieces, 3167.7 g),
+    `verify.py` ALL CHECKS PASS (stops +0.089 / +0.089 / +0.011 mm at exactly 0; motors off: J1..J5 within 0.07 deg, the
+    tab bearing; J6 still not held), `pick_place`, `showcase`, `tcp_6dof` PASS with their videos, stills rendered.
+  - Not done: nothing sized or load-checked (the strap is a 6 mm cantilever about 40 mm long; its contact on the motor
+    about 8 mm of arc, arithmetic); nothing holds J6; no cable beyond the plug box; top-level `renders/` and the
+    README's pictures not regenerated; `BOM.md` untouched; nothing printed. Not reviewed.
+
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
   rectangular one): J2's and J3's body-facing plugs point at the body's end wall, outside its cable opening (2026-12-02: the body's ends now stand 12.5 mm off the barrels, the plug sits in that gap);
@@ -1800,5 +1837,7 @@ commit 60eb749.
 - Rack-and-pinion gripper (2026-12-06; 2026-12-13): at full open the jaws and the carriages' ends meet the end walls
   of the carrier's end cups (rigid, no TPU); nothing but the pads meeting stops them closed. MGN7C carriage sizes in
   lib/mgn7c_linear_guide.py are still from memory, and the fingers now hang on its four M2 threads alone.
-- Rest stops (2026-12-13): a plug on J5's upper port has 1.18 mm to the carrier (accepted by the owner, 2026-12-15); with the forearm fully folded the carrier's tab meets the fork once the shoulder is 90 deg up from rest (0.23 mm at 85; without a tab 100); the tab's contact on the J2 motor is about 3.5 mm of arc;
-  nothing holds J6 (tool roll) at 0 when unpowered but the motor's friction (sim C6d: it turns); the cable from J5's upper port to J6 and the gripper motor is not routed; the ring is not keyed on the barrel.
+- Rest stops (2026-12-16): a plug on J5's upper port has 1.18 mm to the carrier (accepted by the owner, 2026-12-15); with
+  the forearm fully folded the carrier's tab meets the fork once the shoulder is 90 deg up from rest (2.01 mm at 85;
+  without a tab 100); nothing holds J6 (tool roll) at 0 when unpowered but the motor's friction (sim C6d: it turns); the
+  cable from J5's upper port to J6 and the gripper motor is not routed; the tab and the blocks are not sized.

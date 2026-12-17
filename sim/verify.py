@@ -254,7 +254,7 @@ def main():
     held = {part: sum(part in pair for pair in on_stop) for _, part in REST_STOPS}
     speed = float(np.abs(d.qvel[:5]).max())
     check(max(abs(x) for x in q[:5]) < 0.5 and speed < 1e-3 and held["wrist_j6_carrier"] > 0 and not other,
-          "J1..J5 after 3 s, deg: " + " ".join(f"{x:+.2f}" for x in q[:5]) + f"  (each within 0.5)  speed {speed:.1e} rad/s  contact points on the stops: " + ", ".join(f"{p} {n}" for p, n in held.items()) + " (the tab must bear; J3 is at its own limit, so the ring need not)" + (f"  OTHER CONTACT {sorted(other)}" if other else ""))
+          "J1..J5 after 3 s, deg: " + " ".join(f"{x:+.2f}" for x in q[:5]) + f"  (each within 0.5)  speed {speed:.1e} rad/s  contact points on the stops: " + ", ".join(f"{p} {n}" for p, n in held.items()) + " (the tab must bear; J3 is at its own limit, so the bracket's blocks need not)" + (f"  OTHER CONTACT {sorted(other)}" if other else ""))
     say(f"      J6 (tool roll) is NOT held by any stop: {q[5]:+.2f} deg after 3 s and turning at {abs(float(d.qvel[5])):.1e} rad/s. The camera and its mount sit above")
     say("      the roll axis in this pose; in the model only friction, which is not modelled, would keep the roll at 0. Reported, not judged.")
     say()

@@ -43,7 +43,7 @@ from parts import gripper_rack as GM  # noqa: E402
 
 sys.path.insert(0, SIM)
 from conventions import (  # noqa: E402
-    AXIS, DEG, FRAME, JAW_STROKE, JOINT_MOTOR, MM, PINION_M_PER_RAD, PINION_MAX, RANGE_DEG, REST_STOPS, cad_angles, loads_masses, mat, sim_angles,
+    AXIS, DEG, FRAME, JAW_STROKE, JOINT_MOTOR, MM, PINION_M_PER_RAD, PINION_MAX, RANGE_DEG, REST_STOP_RADIUS, cad_angles, loads_masses, mat, sim_angles,
 )
 
 # --- Actuators. kp, kv, armature from the `mujoco` block of lib/*_spec.json; peak torque as the limit.
@@ -186,8 +186,8 @@ def convex_pieces(mesh: trimesh.Trimesh, label: str, cache: str) -> list:
 def trim_to_barrel(piece: trimesh.Trimesh, point: np.ndarray, axis: np.ndarray, radius: float) -> trimesh.Trimesh:
     """A rest stop's convex piece, cut back to planes tangent to the barrel it lands on (axis through `point`).
 
-    The ring's pad and the carrier's tab are hollowed to the J2 motor's barrel; a convex piece fills the hollow and
-    would sit up to 0.6 mm inside the barrel in the rest pose. Each cut is tangent at the piece's deepest point, so
+    The carrier's tab is cut to the J2 motor's barrel (and the bracket's blocks stand on the J2 plates' round ends); a convex
+    piece fills such a hollow and would sit inside the round in the rest pose. Each cut is tangent at the piece's deepest point, so
     what is left reaches the barrel there at most (it touches or stands just clear). Tested at the piece's vertices,
     face centres and edge midpoints; a piece still inside after 12 cuts (one or two are needed) is an error."""
     for _ in range(12):
@@ -244,10 +244,8 @@ def build():
     frames0 = body_frames(f0)
     rest = body_frames(P.frames(**cad_angles([0, 0, 0, 0, 0, 0])))
 
-    # Rest stops: the J2 motor's barrel (axis = J2's, along L2's Y) in the rest pose, in each stopped part's body frame.
-    barrel_at, barrel_parts = mat(P.frames(**cad_angles([0, 0, 0, 0, 0, 0]))["L2"]), {b for a, b in REST_STOPS if a == "rs10p_j2"}
-    if len(barrel_parts) != len(REST_STOPS):
-        raise ValueError("build_model.py trims rest stops against the J2 motor's barrel only: conventions.REST_STOPS names another")
+    # Rest stops: the J2 axis (L2's Y) in the rest pose; what the stops land on is round about it (conventions.REST_STOP_RADIUS).
+    barrel_at = mat(P.frames(**cad_angles([0, 0, 0, 0, 0, 0]))["L2"])
 
     model = {b: dict(visual=[], collision=[], inertia=[], boxes=[]) for b in BODIES}
     report, trimmed = [], []
@@ -262,10 +260,10 @@ def build():
             pieces = []
             if not label.startswith(NO_COLLISION):
                 pieces = convex_pieces(mesh, label, cache)
-                if label in barrel_parts:
+                if label in REST_STOP_RADIUS:
                     to_body = np.linalg.inv(mat(rest[body])) @ barrel_at
                     before = [p.volume for p in pieces]
-                    pieces = [trim_to_barrel(p, to_body[:3, 3], to_body[:3, 1], P.RS10P_R * MM) for p in pieces]
+                    pieces = [trim_to_barrel(p, to_body[:3, 3], to_body[:3, 1], REST_STOP_RADIUS[label] * MM) for p in pieces]
                     trimmed += [f"{label}_c{k} {v0 * 1e9:.1f} -> {p.volume * 1e9:.1f} mm3" for k, (v0, p) in enumerate(zip(before, pieces)) if abs(v0 - p.volume) > 1e-15]
                 for k, piece in enumerate(pieces):
                     name = f"{label}_c{k}"
@@ -301,7 +299,7 @@ def build():
         f"moving mass (all but base): {moving * 1000:.1f} g   (part list: {cad_moving * 1000:.1f}; checks/loads.txt as committed: {loads_masses()[0]:g})",
         f"gripper: rack and pinion, jaw travel = {PINION_M_PER_RAD / MM:g} mm per rad of pinion turn (exact in the MJCF and in the URDF's mimic)",
         f"pinion turn closed -> open: {PINION_MAX / DEG:.2f} deg",
-        "rest stops' collision pieces cut back to the J2 motor's barrel: " + ("; ".join(trimmed) or "none"),
+        "rest stops' collision pieces cut back to what they land on (round about the J2 axis): " + ("; ".join(trimmed) or "none"),
         "",
     ] + report
     open(os.path.join(SIM, "build_model.txt"), "w").write("\n".join(lines) + "\n")

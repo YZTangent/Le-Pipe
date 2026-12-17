@@ -1,12 +1,18 @@
 """Rest stops at the wrist (owner, 2026-12-13; the tab as of 2026-12-15, the bracket's blocks as of 2026-12-16).
 Writes rest_stop_check.txt.
 
-- wrist_j6_carrier and wrist_j5_bracket are each one valid solid;
+- wrist_j6_carrier and wrist_j5_bracket are each one valid solid, and each meshes to a closed surface (a part can be a valid
+  solid and still mesh open, as the carrier did with root fillets drawn against a rounded edge: sim/ then fell back to its hull);
 - rest pose: the carrier's tab touches the J2 motor (0 mm, no overlap); with q5 one degree toward tool-up
   it is clear, one degree toward tool-down it cuts in (q5 > 0 is tool-down: params.frames turns +Z toward +X);
 - rest pose: the bracket's two rest blocks touch the J2 plates (0 mm, no overlap); at q3 = 179 they are clear, at 181 they cut in.
 """
+import os
 import sys
+import tempfile
+
+import trimesh
+from build123d import export_stl
 
 import arm
 import params as P
@@ -52,6 +58,11 @@ rest = parts_at()
 for name in (CARRIER, BRACKET):
     part = rest[name]
     expect(len(part.solids()) == 1 and part.is_valid, f"{name}: solids={len(part.solids())} valid={part.is_valid} volume {part.volume:.1f} mm3")
+    with tempfile.TemporaryDirectory() as tmp:
+        export_stl(part, os.path.join(tmp, "part.stl"), tolerance=0.05, angular_tolerance=0.3)  # sim/build_model.py's tolerances
+        mesh = trimesh.load(os.path.join(tmp, "part.stl"), force="mesh")
+    mesh.merge_vertices()
+    expect(mesh.is_volume, f"{name}: meshes to a closed surface: {mesh.is_volume} ({len(mesh.faces)} triangles)")
 
 out.append("carrier's tab on the J2 motor, rest pose (gap mm / overlap mm3):")
 for q5, want in ((-1, "clear"), (0, "touch"), (1, "cut")):

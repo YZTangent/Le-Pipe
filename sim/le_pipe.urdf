@@ -12,20 +12,19 @@
   <material name="color5"><color rgba="0.804 0.522 0.247 1"/></material>
   <material name="color6"><color rgba="0.275 0.51 0.706 1"/></material>
   <material name="color7"><color rgba="0.184 0.31 0.31 1"/></material>
-  <material name="color8"><color rgba="0 0 0 1"/></material>
-  <material name="color9"><color rgba="0.439 0.502 0.565 1"/></material>
-  <material name="color10"><color rgba="1 0.388 0.278 1"/></material>
-  <material name="color11"><color rgba="0.235 0.702 0.443 1"/></material>
-  <material name="color12"><color rgba="0.863 0.863 0.863 1"/></material>
-  <material name="color13"><color rgba="0.663 0.663 0.663 1"/></material>
-  <material name="color14"><color rgba="0.18 0.545 0.341 1"/></material>
-  <material name="color15"><color rgba="0.576 0.439 0.859 1"/></material>
-  <material name="color16"><color rgba="0.698 0.133 0.133 1"/></material>
+  <material name="color8"><color rgba="0.439 0.502 0.565 1"/></material>
+  <material name="color9"><color rgba="1 0.388 0.278 1"/></material>
+  <material name="color10"><color rgba="0.235 0.702 0.443 1"/></material>
+  <material name="color11"><color rgba="0.863 0.863 0.863 1"/></material>
+  <material name="color12"><color rgba="0.663 0.663 0.663 1"/></material>
+  <material name="color13"><color rgba="0.18 0.545 0.341 1"/></material>
+  <material name="color14"><color rgba="0.576 0.439 0.859 1"/></material>
+  <material name="color15"><color rgba="0.698 0.133 0.133 1"/></material>
   <link name="base">
     <inertial>
-      <origin xyz="-1.55338107e-07 1.3501764e-06 0.0289534682" rpy="0 0 0"/>
-      <mass value="0.590476"/>
-      <inertia ixx="0.000596829547" ixy="4.04924727e-08" ixz="-1.1246595e-08" iyy="0.000419544866" iyz="1.59240806e-08" izz="0.000652369943"/>
+      <origin xyz="-2.02279566e-07 1.75963007e-06 0.0285973407" rpy="0 0 0"/>
+      <mass value="0.453077"/>
+      <inertia ixx="0.00037995778" ixy="4.04924353e-08" ixz="-1.1213543e-08" iyy="0.000242759448" iyz="1.56401589e-08" izz="0.000351443182"/>
     </inertial>
     <visual name="base_sleeve"><geometry><mesh filename="meshes/visual/base_sleeve.stl"/></geometry><material name="color0"/></visual>
     <visual name="as3552_j1_lower"><geometry><mesh filename="meshes/visual/as3552_j1_lower.stl"/></geometry><material name="color1"/></visual>
@@ -65,9 +64,9 @@
   </link>
   <link name="link1">
     <inertial>
-      <origin xyz="1.71391034e-12 -0.00182321067 0.0801465251" rpy="0 0 0"/>
-      <mass value="0.131554"/>
-      <inertia ixx="0.000181835955" ixy="3.39629193e-10" ixz="-5.59126818e-15" iyy="0.00010695816" iyz="9.03828739e-06" izz="0.000188917298"/>
+      <origin xyz="-3.18504285e-07 -0.00211082193 0.0809646095" rpy="0 0 0"/>
+      <mass value="0.113635"/>
+      <inertia ixx="0.000162058577" ixy="3.52271282e-10" ixz="1.04203392e-09" iyy="8.23998078e-05" iyz="8.84250167e-06" izz="0.00014825634"/>
     </inertial>
     <visual name="turret_fork"><geometry><mesh filename="meshes/visual/turret_fork.stl"/></geometry><material name="color4"/></visual>
     <visual name="j1_spacer"><geometry><mesh filename="meshes/visual/j1_spacer.stl"/></geometry><material name="color5"/></visual>
@@ -254,16 +253,15 @@
   </link>
   <link name="link4">
     <inertial>
-      <origin xyz="0.000189735452 0.000284671408 -0.001998454" rpy="0 0 0"/>
-      <mass value="0.581353"/>
-      <inertia ixx="0.00257172847" ixy="4.70027508e-08" ixz="-8.04812269e-06" iyy="0.00250616692" iyz="-7.10412493e-06" izz="0.000338175006"/>
+      <origin xyz="-2.93096535e-05 0.000291029556 -0.0025991195" rpy="0 0 0"/>
+      <mass value="0.567699"/>
+      <inertia ixx="0.00256181085" ixy="1.07593292e-08" ixz="-2.57864311e-06" iyy="0.00248447468" iyz="-7.19236096e-06" izz="0.000331709725"/>
     </inertial>
     <visual name="forearm_roll_spacer"><geometry><mesh filename="meshes/visual/forearm_roll_spacer.stl"/></geometry><material name="color5"/></visual>
     <visual name="forearm_roll_end_j4"><geometry><mesh filename="meshes/visual/forearm_roll_end_j4.stl"/></geometry><material name="color4"/></visual>
     <visual name="forearm_body"><geometry><mesh filename="meshes/visual/forearm_body.stl"/></geometry><material name="color0"/></visual>
     <visual name="forearm_lid"><geometry><mesh filename="meshes/visual/forearm_lid.stl"/></geometry><material name="color6"/></visual>
     <visual name="wrist_j5_bracket"><geometry><mesh filename="meshes/visual/wrist_j5_bracket.stl"/></geometry><material name="color4"/></visual>
-    <visual name="wrist_j5_rest_ring"><geometry><mesh filename="meshes/visual/wrist_j5_rest_ring.stl"/></geometry><material name="color8"/></visual>
     <visual name="rs00_j5"><geometry><mesh filename="meshes/visual/rs00_j5.stl"/></geometry><material name="color3"/></visual>
     <collision name="forearm_roll_end_j4_c0"><geometry><mesh filename="meshes/collision/forearm_roll_end_j4_c0.stl"/></geometry></collision>
     <collision name="forearm_roll_end_j4_c1"><geometry><mesh filename="meshes/collision/forearm_roll_end_j4_c1.stl"/></geometry></collision>
@@ -302,28 +300,18 @@
     <collision name="wrist_j5_bracket_c7"><geometry><mesh filename="meshes/collision/wrist_j5_bracket_c7.stl"/></geometry></collision>
     <collision name="wrist_j5_bracket_c8"><geometry><mesh filename="meshes/collision/wrist_j5_bracket_c8.stl"/></geometry></collision>
     <collision name="wrist_j5_bracket_c9"><geometry><mesh filename="meshes/collision/wrist_j5_bracket_c9.stl"/></geometry></collision>
-    <collision name="wrist_j5_rest_ring_c0"><geometry><mesh filename="meshes/collision/wrist_j5_rest_ring_c0.stl"/></geometry></collision>
-    <collision name="wrist_j5_rest_ring_c1"><geometry><mesh filename="meshes/collision/wrist_j5_rest_ring_c1.stl"/></geometry></collision>
-    <collision name="wrist_j5_rest_ring_c2"><geometry><mesh filename="meshes/collision/wrist_j5_rest_ring_c2.stl"/></geometry></collision>
-    <collision name="wrist_j5_rest_ring_c3"><geometry><mesh filename="meshes/collision/wrist_j5_rest_ring_c3.stl"/></geometry></collision>
-    <collision name="wrist_j5_rest_ring_c4"><geometry><mesh filename="meshes/collision/wrist_j5_rest_ring_c4.stl"/></geometry></collision>
-    <collision name="wrist_j5_rest_ring_c5"><geometry><mesh filename="meshes/collision/wrist_j5_rest_ring_c5.stl"/></geometry></collision>
-    <collision name="wrist_j5_rest_ring_c6"><geometry><mesh filename="meshes/collision/wrist_j5_rest_ring_c6.stl"/></geometry></collision>
-    <collision name="wrist_j5_rest_ring_c7"><geometry><mesh filename="meshes/collision/wrist_j5_rest_ring_c7.stl"/></geometry></collision>
-    <collision name="wrist_j5_rest_ring_c8"><geometry><mesh filename="meshes/collision/wrist_j5_rest_ring_c8.stl"/></geometry></collision>
-    <collision name="wrist_j5_rest_ring_c9"><geometry><mesh filename="meshes/collision/wrist_j5_rest_ring_c9.stl"/></geometry></collision>
     <collision name="rs00_j5_c0"><geometry><mesh filename="meshes/collision/rs00_j5_c0.stl"/></geometry></collision>
   </link>
   <link name="link5">
     <inertial>
-      <origin xyz="0.00148174187 -0.000789742592 0.0584985493" rpy="0 0 0"/>
-      <mass value="0.309841"/>
-      <inertia ixx="0.000270452181" ixy="3.38482834e-07" ixz="9.71685606e-06" iyy="0.000234373532" iyz="-1.52425331e-05" izz="0.000157062426"/>
+      <origin xyz="0.000742062575 -0.000749759017 0.0588510041" rpy="0 0 0"/>
+      <mass value="0.305039"/>
+      <inertia ixx="0.000267903703" ixy="-1.60879571e-07" ixz="4.75338433e-06" iyy="0.000221105201" iyz="-1.49931577e-05" izz="0.000146433471"/>
     </inertial>
     <visual name="wrist_j6_carrier"><geometry><mesh filename="meshes/visual/wrist_j6_carrier.stl"/></geometry><material name="color2"/></visual>
     <visual name="wrist_j5_spacer"><geometry><mesh filename="meshes/visual/wrist_j5_spacer.stl"/></geometry><material name="color5"/></visual>
     <visual name="wrist_j5_pivot_sleeve"><geometry><mesh filename="meshes/visual/wrist_j5_pivot_sleeve.stl"/></geometry><material name="color4"/></visual>
-    <visual name="el05_j6"><geometry><mesh filename="meshes/visual/el05_j6.stl"/></geometry><material name="color9"/></visual>
+    <visual name="el05_j6"><geometry><mesh filename="meshes/visual/el05_j6.stl"/></geometry><material name="color8"/></visual>
     <collision name="wrist_j6_carrier_c0"><geometry><mesh filename="meshes/collision/wrist_j6_carrier_c0.stl"/></geometry></collision>
     <collision name="wrist_j6_carrier_c1"><geometry><mesh filename="meshes/collision/wrist_j6_carrier_c1.stl"/></geometry></collision>
     <collision name="wrist_j6_carrier_c2"><geometry><mesh filename="meshes/collision/wrist_j6_carrier_c2.stl"/></geometry></collision>
@@ -362,13 +350,13 @@
       <mass value="0.417424"/>
       <inertia ixx="0.000394750365" ixy="-2.67661438e-07" ixz="9.03690878e-06" iyy="0.000424144807" iyz="5.0786056e-07" izz="0.000560033104"/>
     </inertial>
-    <visual name="grip_j6_disc"><geometry><mesh filename="meshes/visual/grip_j6_disc.stl"/></geometry><material name="color10"/></visual>
+    <visual name="grip_j6_disc"><geometry><mesh filename="meshes/visual/grip_j6_disc.stl"/></geometry><material name="color9"/></visual>
     <visual name="grip_ring"><geometry><mesh filename="meshes/visual/grip_ring.stl"/></geometry><material name="color2"/></visual>
-    <visual name="d405_mount"><geometry><mesh filename="meshes/visual/d405_mount.stl"/></geometry><material name="color11"/></visual>
-    <visual name="d405_camera_stand_in"><geometry><mesh filename="meshes/visual/d405_camera_stand_in.stl"/></geometry><material name="color12"/></visual>
+    <visual name="d405_mount"><geometry><mesh filename="meshes/visual/d405_mount.stl"/></geometry><material name="color10"/></visual>
+    <visual name="d405_camera_stand_in"><geometry><mesh filename="meshes/visual/d405_camera_stand_in.stl"/></geometry><material name="color11"/></visual>
     <visual name="grip_carrier"><geometry><mesh filename="meshes/visual/grip_carrier.stl"/></geometry><material name="color6"/></visual>
     <visual name="mgn7_rail"><geometry><mesh filename="meshes/visual/mgn7_rail.stl"/></geometry><material name="color1"/></visual>
-    <visual name="el05_grip"><geometry><mesh filename="meshes/visual/el05_grip.stl"/></geometry><material name="color9"/></visual>
+    <visual name="el05_grip"><geometry><mesh filename="meshes/visual/el05_grip.stl"/></geometry><material name="color8"/></visual>
     <collision name="grip_j6_disc_c0"><geometry><mesh filename="meshes/collision/grip_j6_disc_c0.stl"/></geometry></collision>
     <collision name="grip_j6_disc_c1"><geometry><mesh filename="meshes/collision/grip_j6_disc_c1.stl"/></geometry></collision>
     <collision name="grip_j6_disc_c2"><geometry><mesh filename="meshes/collision/grip_j6_disc_c2.stl"/></geometry></collision>
@@ -419,10 +407,10 @@
       <mass value="0.0394693"/>
       <inertia ixx="2.26692544e-05" ixy="-1.01034485e-06" ixz="5.77800534e-07" iyy="2.62406658e-05" iyz="-1.37555319e-06" izz="1.03805691e-05"/>
     </inertial>
-    <visual name="mgn7c_carriage_a"><geometry><mesh filename="meshes/visual/mgn7c_carriage_a.stl"/></geometry><material name="color13"/></visual>
-    <visual name="grip_rack_block_a"><geometry><mesh filename="meshes/visual/grip_rack_block_a.stl"/></geometry><material name="color14"/></visual>
-    <visual name="grip_finger_a"><geometry><mesh filename="meshes/visual/grip_finger_a.stl"/></geometry><material name="color15"/></visual>
-    <visual name="grip_pad_a"><geometry><mesh filename="meshes/visual/grip_pad_a.stl"/></geometry><material name="color16"/></visual>
+    <visual name="mgn7c_carriage_a"><geometry><mesh filename="meshes/visual/mgn7c_carriage_a.stl"/></geometry><material name="color12"/></visual>
+    <visual name="grip_rack_block_a"><geometry><mesh filename="meshes/visual/grip_rack_block_a.stl"/></geometry><material name="color13"/></visual>
+    <visual name="grip_finger_a"><geometry><mesh filename="meshes/visual/grip_finger_a.stl"/></geometry><material name="color14"/></visual>
+    <visual name="grip_pad_a"><geometry><mesh filename="meshes/visual/grip_pad_a.stl"/></geometry><material name="color15"/></visual>
     <collision name="mgn7c_carriage_a_c0"><geometry><mesh filename="meshes/collision/mgn7c_carriage_a_c0.stl"/></geometry></collision>
     <collision name="mgn7c_carriage_a_c1"><geometry><mesh filename="meshes/collision/mgn7c_carriage_a_c1.stl"/></geometry></collision>
     <collision name="mgn7c_carriage_a_c2"><geometry><mesh filename="meshes/collision/mgn7c_carriage_a_c2.stl"/></geometry></collision>
@@ -451,10 +439,10 @@
       <mass value="0.0394693"/>
       <inertia ixx="2.26692544e-05" ixy="-1.01034485e-06" ixz="5.77800534e-07" iyy="2.62406658e-05" iyz="-1.37555319e-06" izz="1.03805691e-05"/>
     </inertial>
-    <visual name="mgn7c_carriage_b"><geometry><mesh filename="meshes/visual/mgn7c_carriage_b.stl"/></geometry><material name="color13"/></visual>
-    <visual name="grip_rack_block_b"><geometry><mesh filename="meshes/visual/grip_rack_block_b.stl"/></geometry><material name="color14"/></visual>
-    <visual name="grip_finger_b"><geometry><mesh filename="meshes/visual/grip_finger_b.stl"/></geometry><material name="color15"/></visual>
-    <visual name="grip_pad_b"><geometry><mesh filename="meshes/visual/grip_pad_b.stl"/></geometry><material name="color16"/></visual>
+    <visual name="mgn7c_carriage_b"><geometry><mesh filename="meshes/visual/mgn7c_carriage_b.stl"/></geometry><material name="color12"/></visual>
+    <visual name="grip_rack_block_b"><geometry><mesh filename="meshes/visual/grip_rack_block_b.stl"/></geometry><material name="color13"/></visual>
+    <visual name="grip_finger_b"><geometry><mesh filename="meshes/visual/grip_finger_b.stl"/></geometry><material name="color14"/></visual>
+    <visual name="grip_pad_b"><geometry><mesh filename="meshes/visual/grip_pad_b.stl"/></geometry><material name="color15"/></visual>
     <collision name="mgn7c_carriage_b_c0"><geometry><mesh filename="meshes/collision/mgn7c_carriage_b_c0.stl"/></geometry></collision>
     <collision name="mgn7c_carriage_b_c1"><geometry><mesh filename="meshes/collision/mgn7c_carriage_b_c1.stl"/></geometry></collision>
     <collision name="mgn7c_carriage_b_c2"><geometry><mesh filename="meshes/collision/mgn7c_carriage_b_c2.stl"/></geometry></collision>
@@ -483,7 +471,7 @@
       <mass value="0.00436094"/>
       <inertia ixx="2.8175331e-07" ixy="-9.38518157e-14" ixz="-5.45806152e-13" iyy="2.81739474e-07" iyz="1.17673167e-12" izz="4.84567826e-07"/>
     </inertial>
-    <visual name="grip_pinion"><geometry><mesh filename="meshes/visual/grip_pinion.stl"/></geometry><material name="color10"/></visual>
+    <visual name="grip_pinion"><geometry><mesh filename="meshes/visual/grip_pinion.stl"/></geometry><material name="color9"/></visual>
   </link>
   <link name="tcp"/>
   <joint name="joint1" type="revolute">
