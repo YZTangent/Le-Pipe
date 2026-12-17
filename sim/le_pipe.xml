@@ -349,15 +349,6 @@
     <mesh name="d405_mount_c9" file="collision/d405_mount_c9.stl"/>
     <mesh name="d405_camera_stand_in_c0" file="collision/d405_camera_stand_in_c0.stl"/>
     <mesh name="grip_carrier_c0" file="collision/grip_carrier_c0.stl"/>
-    <mesh name="grip_carrier_c1" file="collision/grip_carrier_c1.stl"/>
-    <mesh name="grip_carrier_c2" file="collision/grip_carrier_c2.stl"/>
-    <mesh name="grip_carrier_c3" file="collision/grip_carrier_c3.stl"/>
-    <mesh name="grip_carrier_c4" file="collision/grip_carrier_c4.stl"/>
-    <mesh name="grip_carrier_c5" file="collision/grip_carrier_c5.stl"/>
-    <mesh name="grip_carrier_c6" file="collision/grip_carrier_c6.stl"/>
-    <mesh name="grip_carrier_c7" file="collision/grip_carrier_c7.stl"/>
-    <mesh name="grip_carrier_c8" file="collision/grip_carrier_c8.stl"/>
-    <mesh name="grip_carrier_c9" file="collision/grip_carrier_c9.stl"/>
     <mesh name="mgn7_rail_c0" file="collision/mgn7_rail_c0.stl"/>
     <mesh name="el05_grip_c0" file="collision/el05_grip_c0.stl"/>
     <mesh name="mgn7c_carriage_a" file="visual/mgn7c_carriage_a.stl"/>
@@ -723,7 +714,7 @@
                 <geom class="collision" mesh="el05_j6_c0"/>
                 <body name="link6" pos="0 0 0.0905" quat="1 0 0 0">
                   <joint name="joint6" class="el05" axis="0 0 1" range="-1.57079633 1.57079633"/>
-                  <inertial pos="-0.0113782896 6.02334522e-05 0.0369789714" mass="0.417424" fullinertia="0.000394750365 0.000424144807 0.000560033104 -2.67661438e-07 9.03690878e-06 5.0786056e-07"/>
+                  <inertial pos="-0.0111706864 5.91348696e-05 0.0380639287" mass="0.425179" fullinertia="0.000371728511 0.000447565177 0.000520025051 -2.62441695e-07 3.88322157e-06 5.35139509e-07"/>
                   <geom class="visual" mesh="grip_j6_disc" rgba="1 0.388 0.278 1"/>
                   <geom class="visual" mesh="grip_ring" rgba="0.855 0.647 0.125 1"/>
                   <geom class="visual" mesh="d405_mount" rgba="0.235 0.702 0.443 1"/>
@@ -763,15 +754,6 @@
                   <geom class="collision" mesh="d405_mount_c9"/>
                   <geom class="collision" mesh="d405_camera_stand_in_c0"/>
                   <geom class="collision" mesh="grip_carrier_c0"/>
-                  <geom class="collision" mesh="grip_carrier_c1"/>
-                  <geom class="collision" mesh="grip_carrier_c2"/>
-                  <geom class="collision" mesh="grip_carrier_c3"/>
-                  <geom class="collision" mesh="grip_carrier_c4"/>
-                  <geom class="collision" mesh="grip_carrier_c5"/>
-                  <geom class="collision" mesh="grip_carrier_c6"/>
-                  <geom class="collision" mesh="grip_carrier_c7"/>
-                  <geom class="collision" mesh="grip_carrier_c8"/>
-                  <geom class="collision" mesh="grip_carrier_c9"/>
                   <geom class="collision" mesh="mgn7_rail_c0"/>
                   <geom class="collision" mesh="el05_grip_c0"/>
                   <site name="tcp" pos="0 0 0.1404" quat="0.707106781 0 0 0.707106781" size="0.004" rgba="1 0 0 0.5" group="4"/>

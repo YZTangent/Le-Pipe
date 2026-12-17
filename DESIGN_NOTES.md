@@ -1850,6 +1850,9 @@ commit 60eb749.
     rerun in full there: `arm.py` 7 poses, 0 clashes; all 18 checks exit 0 (`joint_stop_check` FAILURES: 0 too);
     exports; `sim/` build, `verify.py` ALL CHECKS PASS, the three motions PASS, stills. Same figures; moving mass 3165 g
     (main 3157). Volumes against f2b10c6: the same two parts only.
+    Merged to main on the owner's word ("just rebase and merge, run after") as 7454aa1, on 993d587 (trough gripper
+    carrier), and rerun in full after: `arm.py` 0 clashes; all 18 checks exit 0; exports; `sim/` build, `verify.py` ALL
+    CHECKS PASS, the three motions PASS, stills. Moving mass 3172 g, payload at reach 0.77 kg.
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
