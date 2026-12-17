@@ -13,9 +13,9 @@ Alternative to the crank-slider mechanism in parts/gripper_mech.py:
 - The gripper finger bolts directly onto the MGN7C carriage THROUGH the unified rack-slider
   block using 4 x M2x8 SHCS (2.8 mm finger seat + 3.0 mm block web + 2.2 mm into the
   carriage's 2.5 mm M2 threads). The unified block has only 4 x M2 clearance through-holes.
-- Two guide blocks on grip_carrier, one behind each rack at the pinion (GUIDE_GAP behind the
-  rack's back; owner, 2026-12-12), take the gear's separating force so the racks cannot bend
-  away from the pinion or skip.
+- grip_carrier is a trough (owner, 2026-12-17): floor end to end, and behind each rack a wall GUIDE_GAP
+  from its back (owner, 2026-12-12), as tall as the racks, from one end to the other and round the ring.
+  The walls take the gear's separating force so the racks cannot bend away from the pinion or skip.
 - Each arm ends in an end cup, part of grip_carrier (owner, 2026-12-13; after the reBot rail cap):
   floor, end wall and two cheeks round the jaw at full opening, 37 mm wide. No separate cap, no screw.
 
@@ -27,19 +27,17 @@ import math
 
 from bd_warehouse.gear import RackGear, SpurGear
 from build123d import (
+    Axis,
     Box,
     Cylinder,
-    Face,
-    Line,
     Mode,
     Plane,
     Polygon,
     Pos,
     RectangleRounded,
     Rot,
-    ThreePointArc,
-    Wire,
     extrude,
+    fillet,
 )
 
 import fasteners as F
@@ -96,13 +94,11 @@ ARM_HALF_W = 5.0  # 10 mm wide rail arms (MGN7 rail is 7 mm wide; clears rack ti
 X_ARM_UP = R_BORE  # 16.5 mm: rail arms step up right at the carrier ring bore
 X_STOP = RAIL_L / 2.0  # 80.0 mm: the rail's ends; a jaw's outer face at full opening
 
-# Guide blocks behind the racks, fairing, nubs (owner, 2026-12-12 / 13; docs/changes/2026-12-13-rack-guides-end-blocks-requirement-plan.md)
-GUIDE_GAP = 0.2  # owner: running gap between a rack's back and the guide block behind it
-GUIDE_HALF_L = 4.5  # guide block's half length along the rail (not the owner's): the level pair of motor screw recesses have their edges at 7.94 - 2.9 = 5.04, so 0.54 mm of plate is left each side (for MOTOR_ANGLE = -90: work it out again if the motor is clocked again). The jaws never reach the blocks: everything of a jaw lies within |y| <= 16.0
-FAIR_X = 45.0  # where the fairing meets the arm's side (not the owner's: where the straight taper ended before 2026-12-13)
-# Fairing: seen from above, an arc tangent to the ring and to the arm's side (owner: "a nice curve", tangent to both). Its radius follows from FAIR_X: the centre is at
-# (FAIR_X, ARM_HALF_W + r) and R_RING + r from the motor's axis, so FAIR_X^2 + (ARM_HALF_W + r)^2 = (R_RING + r)^2
-FAIR_R = (FAIR_X**2 - (R_RING**2 - ARM_HALF_W**2)) / (2.0 * (R_RING - ARM_HALF_W))  # 35.625
+# Trough (owner, 2026-12-17: the end caps "extend all the way to the center and wrap around the central circle"; floor and cheeks, the cheeks as tall as the racks between
+# the cups and the ring; for guarding the racks and pinion, one body, and the racks' backs carried over the whole stroke). Prototype: the sizes are not the owner's, but GUIDE_GAP
+GUIDE_GAP = 0.2  # owner (2026-12-12): running gap between a rack's back and the wall behind it
+TROUGH_FAIR_R = 8.0  # seen from above: the rounding where the trough's straight sides meet the ring's circle
+WELL_WALL_MIN = 0.8  # a motor screw's access well nearer than this to the trough's inside face is opened into the trough (the two level pairs: 0.07 mm would be left)
 
 # Unified slider-block & finger geometry (32 mm width: midpoint between 24 mm rack seat and 40 mm old finger)
 BLOCK_HALF_L = G.CAR_L / 2.0  # 11.25 mm
@@ -146,6 +142,12 @@ END_WALL_T = 5.0  # the end wall along the rail, x 80 .. 85: the jaw lands flat 
 CUP_GAP = 0.5  # air between a jaw's side and a cheek (the cheeks do not guide)
 CUP_CHEEK_T = 2.0  # a cheek's thickness: the cup is 2 x (0.5 + 2.0) = 5 mm wider than the jaw, 37 mm
 CUP_L = 2.0 * BLOCK_HALF_L  # 22.5: the cheeks and the floor reach as far in from the end wall as the jaw is long
+# Owner, 2026-12-17 (sizes not the owner's): the cheeks come down in two rounds, slots through the floor, bell mouths on the wells that open into the trough
+CUP_SWEEP_R = (Z_BLOCK1 + FINGER_SEAT - Z_GEAR1) / 2.0  # 9.1: half the drop from the cup's top to the low wall's, so the two quarter rounds meet upright with no straight between
+WELL_BELL_R = 2.5  # rounding of a well's mouth on the trough's face: mouth 5.8 + 2 x 2.5 = 10.8 wide; 5.08 of flat face left between the two wells of a pair
+LIGHT_Y = (7.0, 14.2)  # a slot's sides: 2.0 from the arm (5.0) and 2.0 from the wall (16.2)
+LIGHT_X = ((27.0, 42.0), (45.0, 60.0), (63.0, 78.0))  # three slots a side, 15 long, 3 mm ribs between; from 4 mm outside the motor (R 23) to 2 mm short of the end wall
+LIGHT_R = 3.5  # a slot's corner rounding
 Z_END_TOP = Z_BLOCK1 + FINGER_SEAT  # 29.8: the cup's top, where the finger's flat outer face ends (the rack block's and the finger's outer face are flat from Z_GEAR0 to here)
 
 
@@ -157,6 +159,10 @@ def pinion_angle_deg(opening: float) -> float:
 
 def _cyl(r, z0, z1, x=0.0, y=0.0):
     return Pos(x, y, (z0 + z1) / 2.0) * Cylinder(r, z1 - z0)
+
+
+def _cyl_y(r, x, z, y0, y1):
+    return Pos(x, (y0 + y1) / 2.0, z) * Rot(90, 0, 0) * Cylinder(r, y1 - y0)
 
 
 def _box(x0, x1, y0, y1, z0, z1):
@@ -214,61 +220,75 @@ def _finger_seats():
     return [F.seat((x, y, Z_BLOCK1 + FINGER_M2_SEAT), (0, 0, 1)) for x, y in G.CAR_HOLES_XY]
 
 
-def _carrier_plan():
-    """The ring plate's outline seen from above: the ring's circle, and on each side a strip as wide as the arms (+/-ARM_HALF_W) out to FAIR_X, joined to the circle by four arcs
-    of radius FAIR_R, each tangent to the circle and to the strip's side (owner, 2026-12-12). Until 2026-12-13 straight tapers from (0, +/-R_RING) to
-    (+/-FAIR_X, +/-ARM_HALF_W): each of those lines left the ring's circle where the arc now touches it and ended where the arc ends, so the new outline is the old
-    one less the four slivers between chord and arc. Drawn as one wire (the circle fused with the tapers less the arcs' discs gave three faces and an invalid solid:
-    the curves only touch). The strip's ends at +/-FAIR_X are square: they lie inside the arms."""
-    w, r = ARM_HALF_W, FAIR_R
-    k = R_RING / (R_RING + r)
-    tx, ty = k * FAIR_X, k * (w + r)  # where an arc touches the ring: on the line from the motor's axis to the arc's centre (FAIR_X, w + r)
-    a_mid = (-math.pi / 2 + math.atan2(ty - (w + r), tx - FAIR_X)) / 2.0  # half way round the arc, seen from its centre: it starts straight below the centre, on the arm's side
-    mx, my = FAIR_X + r * math.cos(a_mid), w + r + r * math.sin(a_mid)
-
-    def arc(sx, sy):
-        return ThreePointArc((sx * FAIR_X, sy * w), (sx * mx, sy * my), (sx * tx, sy * ty))
-
-    return Face(Wire([
-        Line((FAIR_X, -w), (FAIR_X, w)), arc(1, 1), ThreePointArc((tx, ty), (0, R_RING), (-tx, ty)), arc(-1, 1),
-        Line((-FAIR_X, w), (-FAIR_X, -w)), arc(-1, -1), ThreePointArc((-tx, -ty), (0, -R_RING), (tx, -ty)), arc(1, -1),
-    ]))
+def _trough_body():
+    """Floor and low walls of grip_carrier, one outline seen from above: a strip as wide as the end cups (their outer faces carried on), end to end, and the ring's circle,
+    the four corners where they meet rounded TROUGH_FAIR_R. Solid from the motor's face up to the racks' top, less the trough the racks and jaws run in: GUIDE_GAP behind
+    each rack's back, from the ring plate's top up, as long as the rail. So the floor is the ring plate's thickness everywhere, and behind each rack stands a wall that
+    runs from one end wall to the other and fills the ring's circle outside the trough."""
+    hw_in = BLOCK_HALF_W + GUIDE_GAP
+    hw_out = BLOCK_HALF_W + CUP_GAP + CUP_CHEEK_T
+    x1 = X_STOP + END_WALL_T
+    outer = _rounded_box(-x1, x1, -hw_out, hw_out, 0, Z_GEAR1, JAW_CORNER_R + CUP_GAP + CUP_CHEEK_T) + _cyl(R_RING, 0, Z_GEAR1)
+    xj = math.sqrt(R_RING**2 - hw_out**2)  # where the strip's side leaves the ring's circle
+    corners = [e for e in outer.edges().filter_by(Axis.Z) if abs(abs(e.center().X) - xj) < 0.01 and abs(abs(e.center().Y) - hw_out) < 0.01]
+    assert len(corners) == 4, len(corners)
+    outer = fillet(corners, TROUGH_FAIR_R)
+    return outer - _rounded_box(-X_STOP, X_STOP, -hw_in, hw_in, Z_RING, Z_GEAR1 + 1.0, JAW_CORNER_R + GUIDE_GAP)
 
 
 def _end_cup():
     """End cup at the +X end, part of grip_carrier (after the owner's reference cap): a floor as thick as the ring plate, an end wall whose face at X_STOP the jaw
     (rack block, finger) and the carriage land flat on at full opening, and a cheek CUP_GAP outside each side of the jaw, up to where the finger's flat sides end.
-    Open on top and towards the mechanism. Upright corners rounded round the jaw's own (JAW_CORNER_R), inside and out."""
+    Open on top and towards the mechanism. Upright corners rounded round the jaw's own (JAW_CORNER_R), inside and out. Its floor and the foot of its cheeks lie in the trough body (_trough_body)."""
     hw_in = BLOCK_HALF_W + CUP_GAP
     hw_out = hw_in + CUP_CHEEK_T
     x0, x1 = X_STOP - CUP_L, X_STOP + END_WALL_T
     outer = _rounded_box(x0 - 20.0, x1, -hw_out, hw_out, 0, Z_END_TOP, JAW_CORNER_R + CUP_GAP + CUP_CHEEK_T)
     inner = _rounded_box(x0 - 21.0, X_STOP, -hw_in, hw_in, Z_RING, Z_END_TOP + 1.0, JAW_CORNER_R + CUP_GAP)
-    return (outer - inner) & _box(x0, x1 + 1.0, -hw_out - 1.0, hw_out + 1.0, -1.0, Z_END_TOP + 1.0)
+    cup = (outer - inner) & _box(x0, x1 + 1.0, -hw_out - 1.0, hw_out + 1.0, Z_GEAR1 - 1.0, Z_END_TOP + 1.0)
+    # The cheeks come down onto the low walls in two quarter rounds of CUP_SWEEP_R, seen from the side (owner, 2026-12-17: "lower onto the rack blocks with fillets"):
+    # the top corner rounded off, then a hollow round standing on the low wall, CUP_SWEEP_R further in than the cheek was. Upright where they meet, level at both ends.
+    r = CUP_SWEEP_R
+    cup = cup - (_box(x0 - 1.0, x0 + r, -hw_out - 1.0, hw_out + 1.0, Z_END_TOP - r, Z_END_TOP + 1.0) - _cyl_y(r, x0 + r, Z_END_TOP - r, -hw_out - 2.0, hw_out + 2.0))
+    for s in (-1, 1):
+        y0, y1 = sorted((s * hw_in, s * hw_out))
+        cup = cup + (_box(x0 - r, x0, y0, y1, Z_GEAR1, Z_GEAR1 + r) - _cyl_y(r, x0 - r, Z_GEAR1 + r, y0 - 1.0, y1 + 1.0))
+    return cup
 
 
 def carrier():
-    """Low-profile ring on motor front face + slender rail arms + a guide block behind each rack + an end cup round each end of the rail, which the jaw stands in at full opening."""
-    part = extrude(_carrier_plan(), Z_RING, dir=(0, 0, 1))
+    """A trough on the motor's front face (floor, a low wall behind each rack from end to end and round the ring) + slender rail arms + an end cup round each end of the rail, which the jaw stands in at full opening."""
+    part = _trough_body()
 
-    # Rail arms stepping up to Z_SEAT at R_BORE, and an end cup round each end of the rail (_end_cup)
+    # Lightening slots through the floor (owner, 2026-12-17), between each arm and each wall, outside the motor
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            for xa, xb in LIGHT_X:
+                (x0, x1), (y0, y1) = sorted((sx * xa, sx * xb)), sorted((sy * LIGHT_Y[0], sy * LIGHT_Y[1]))
+                part = part - _rounded_box(x0, x1, y0, y1, -1.0, Z_RING + 1.0, LIGHT_R)
+
+    # Rail arms stepping up to Z_SEAT at R_BORE, and the upper part of an end cup round each end of the rail (_end_cup)
     cup = _end_cup()
     for s in (-1, 1):
         x0, x1 = sorted((s * X_ARM_UP, s * X_STOP))
         part = part + _box(x0, x1, -ARM_HALF_W, ARM_HALF_W, 0, Z_SEAT) + Rot(0, 0, 0 if s > 0 else 180) * cup
 
-    # Guide blocks: from GUIDE_GAP behind each rack's back out to the ring's outline, from the ring plate up to the racks' top. Added before the bore and the
-    # motor screws' recesses are cut, so those cut through whatever of a block stands in them (the bore, 1 mm above the plate, takes a 0.3 mm notch out of each block's foot: the pinion's flange stands 0.5 mm above the plate there)
-    for s in (-1, 1):
-        y0, y1 = sorted((s * (BLOCK_HALF_W + GUIDE_GAP), s * (R_RING + 1.0)))
-        part = part + (_box(-GUIDE_HALF_L, GUIDE_HALF_L, y0, y1, Z_RING, Z_GEAR1) & _cyl(R_RING, Z_RING - 1.0, Z_GEAR1 + 1.0))
-
     # Center bore for the pinion's flange (R_FLANGE, 0.5 mm clear all round)
     part = part - _cyl(R_BORE, -1, Z_RING + 1)
 
     # 8 x M3 stator front mounting holes (clocked by MOTOR_ANGLE; full tool access from above)
-    for st in _carrier_seats():  # hole to 1 mm below the ring; counterbore up to 1 mm above the rail seat, through whatever stands over it
+    hw_in, r_well = BLOCK_HALF_W + GUIDE_GAP, F.M3.cbore_d / 2.0
+    for st in _carrier_seats():  # hole to 1 mm below the ring; counterbore up to 1 mm above the rail seat, through whatever stands over it: in the walls a well down to the screw
         part = part - st * F.clearance(F.M3, Z_RING - F.M3.sink + 1) - st * F.counterbore(F.M3, above=Z_SEAT + 1 - Z_RING)
+        x, y = st.position.X, st.position.Y
+        if abs(y) > hw_in and abs(y) - r_well < hw_in + WELL_WALL_MIN:  # a well that would leave a sliver towards the trough is opened into it, the well's width
+            y0, y1 = sorted((math.copysign(hw_in - 0.5, y), y))
+            part = part - _box(x - r_well, x + r_well, y0, y1, Z_RING, Z_SEAT + 1)
+            for s in (-1, 1):  # bell mouth (owner, 2026-12-17): the opening's two corners on the trough's face rounded WELL_BELL_R
+                xe, yf = x + s * r_well, math.copysign(hw_in, y)
+                xc, yc = xe + s * WELL_BELL_R, yf + math.copysign(WELL_BELL_R, y)
+                (bx0, bx1), (by0, by1) = sorted((xe, xc)), sorted((yf, yc))
+                part = part - (_box(bx0, bx1, by0, by1, Z_RING, Z_SEAT + 1) - _cyl(WELL_BELL_R, Z_RING - 1.0, Z_SEAT + 2.0, xc, yc))
 
     # MGN7 rail: an M2 heat-set insert under each screw, pressed in from the rail seat; below it a relief hole of the
     # screw's clearance size through to the underside (kept from when the rail's screws were M2x10 and ran 2 mm past the bore's bottom; an M2x8's tip stops at the bore's bottom)
@@ -276,6 +296,7 @@ def carrier():
         part = part - mouth * F.insert_bore(RAIL_INSERT_L, size=F.M2) - mouth * F.clearance(F.M2, Z_SEAT + 1)
 
     return part
+
 
 
 def pinion():
