@@ -672,7 +672,8 @@ def _lid_joint(name, lid_label, z0, z1):
 # --- Forearm (fixed to the J3 output). Frame: forearm axis = Z, J3 axis at x = +ELBOW_OFFSET.
 ELBOW_IN = PIVOT_IN  # 37.0, inner face of the elbow plates
 ELBOW_OV = 36.0  # as long as the J4 joint's legs (owner: 45 looked far too big next to them)
-J4_JOINT_T = 7.0  # plate of the turning body's J4 end piece (owner, 2026-12-11: 7, so the body starts 41 mm from J3 as the upper arm's does from J2; 3.8 mm under the six rotor screws' heads. 8 from 2026-12-02 (4.8 under), 6 before (2.8))
+J4_JOINT_T = 12.0  # plate of the turning body's J4 end piece (owner, 2026-12-17: 12, the 5 mm the housing's top came down by (P.ELBOW_LOBE_R), so the body still starts 41 mm from J3 as the upper arm's does from J2. 7 from 2026-12-11, 8 from 2026-12-02, 6 before)
+ROLL_END_UNDER_HEAD = 4.5  # plate left under the six rotor screws' heads (owner, 2026-12-17; 3.8 before): M3x16 then has 3.6 mm in the rotor's thread tightened (4.3 before; 3.0 wanted, 5.0 allowed), and the heads sit in wells 7.5 deep
 J4_JOINT_OV = SEAT_L  # 40: how far their two legs run along the body
 J4_JOINT_X = UA_HW  # 24.0, half width of the two legs: the body's whole side face (21.5 before 2026-12-02)
 ELBOW_LOBE_DRIVE = 23.0  # elbow drive plate: round end, 46 mm (the six M4 heads on the J3 rotor need 35; owner: a little bigger than 42)
@@ -782,7 +783,7 @@ def _j4_mount():
 # the 90 and the 75"): 8 mm cheeks, 90 mm across the fork; a 45 deg step down to 75 mm; 75 tapering to 65 at the far end.
 ELBOW_HOUSING = True  # False: the cup and the two dovetailed plates, as on main
 HOUSING_CHEEK_T = 8.0  # owner: each cheek, outside the upper arm (plates were 6): the 608 and its lip, or 3.8 mm under the M4 heads
-HOUSING_LOBE_R = R_LOBE  # 32.5: round end on the J3 axis, both sides alike (plates were 23 and 19)
+HOUSING_LOBE_R = P.ELBOW_LOBE_R  # 27.5 (owner, 2026-12-17: 55 mm, 10 less than the upper arm's plates; R_LOBE until then): round end on the J3 axis, both sides alike (plates were 23 and 19)
 HOUSING_HX = P.ELBOW_OFFSET - R_LOBE - P.RUN_CLEAR  # 32.5: the block between the cheeks ends here, 1.5 mm clear of the upper arm's plate lobes
 HOUSING_CORNER_R = 6.0  # the block's four corners in the side view
 HOUSING_CHAMFER = 2.0  # 45 deg round each cheek's outside face, as the upper arm's motor plates
@@ -1010,8 +1011,8 @@ def add_roll_legs(part, ov, clip=None, under_r=0.0, foot=True):
 
 
 def _roll_end_rotor_seats():
-    """J4 rotor: six M3 cap screws on its 27 mm circle, heads in counterbores in the plate's body-side face (z = 0 in _roll_end's frame)."""
-    return [F.seat((x, y, F.M3.sink), (0, 0, -1)) for x, y in _ring(6, 13.5, 30)]
+    """J4 rotor: six M3 cap screws on its 27 mm circle, heads in wells in the plate's body-side face (z = 0 in _roll_end's frame), ROLL_END_UNDER_HEAD of plate under them."""
+    return [F.seat((x, y, J4_JOINT_T - ROLL_END_UNDER_HEAD), (0, 0, -1)) for x, y in _ring(6, 13.5, 30)]
 
 
 def _roll_end_at():
@@ -1037,15 +1038,15 @@ def _roll_end(ov):
     Plate: a 57 mm square with corners rounded about the same centres as the body's own corners
     (owner: the body's corners stood 1.5 mm proud of a round plate); it covers the body's end
     face and the 57 mm circle over the bearing, and the legs' outer faces are flush with it.
-    Six M3 cap screws into the rotor's 27 mm circle, heads in round counterbores on the body side
+    Six M3 cap screws into the rotor's 27 mm circle, heads in round wells (t - ROLL_END_UNDER_HEAD deep) on the body side
     (owner, 2026-11-22: round, now that the wrist end is a different part and needs no nuts here)."""
     t = J4_JOINT_T
     # 48 x 66.1: the body's section over its seat (square corners, owner 2026-12-02; was 55 with R6), plus the two legs on +/-Y.
     # The legs are as wide as the plate, so there is no fillet at their feet.
     outline = Rectangle(FA_BODY_T, FA_BODY_W + 2 * ROLL_LEG_T)
     part = add_roll_legs(extrude(outline, t), ov, foot=False)
-    for st in _roll_end_rotor_seats():  # through the plate to 1 mm past its far face; counterbore to 1 mm past the body-side face
-        part = part - st * F.clearance(F.M3, t + 1 - F.M3.sink) - st * F.counterbore(F.M3)
+    for st in _roll_end_rotor_seats():  # through the plate to 1 mm past its far face; well to 1 mm past the body-side face
+        part = part - st * F.clearance(F.M3, ROLL_END_UNDER_HEAD + 1) - st * F.counterbore(F.M3, sink=t - ROLL_END_UNDER_HEAD)
     return part
 
 

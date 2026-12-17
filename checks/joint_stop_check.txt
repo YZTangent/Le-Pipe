@@ -3,7 +3,7 @@ parts
   rs00_thrust_spacer: solids=1 valid=True volume 7.34 cm3
   base_sleeve: solids=1 valid=True volume 140.55 cm3
   j1_shuttle: solids=1 valid=True volume 0.39 cm3
-  forearm_elbow_housing: solids=1 valid=True volume 172.70 cm3
+  forearm_elbow_housing: solids=1 valid=True volume 144.13 cm3
 J4: dog +/-15 deg at the spacer, +/-3.6 mm at r 20, z 1.6 .. 3.6, at 90 deg on the spacer; pocket to r 20.5
   q4  -91: spacer~housing 0.000 / 1.01; spacer~rs00_j4 1.000 / 0.00; spacer~bearing 1.000 / 0.00
   q4  -90: spacer~housing 0.000 / 0.00; spacer~rs00_j4 1.000 / 0.00; spacer~bearing 1.000 / 0.00
@@ -29,8 +29,8 @@ J1: block +/-35 deg about 90, z -1 .. 1.2; shuttle 100 deg; travel 420 deg
   q1  210 (shuttle at  365.0): spacer~shuttle 0.000 / 0.00; shuttle~sleeve 0.000 / 0.00; spacer~sleeve 1.000 / 0.00; shuttle~rs00_j1 1.000 / 0.00; shuttle~washer 1.000 / 0.00; spacer~rs00_j1 1.000 / 0.00
   q1  211 (shuttle at  366.0): spacer~shuttle 0.000 / 0.00; shuttle~sleeve 0.000 / 1.09; spacer~sleeve 1.000 / 0.00; shuttle~rs00_j1 1.000 / 0.00; shuttle~washer 1.000 / 0.00; spacer~rs00_j1 1.000 / 0.00
 J3: fold stop q3 = 180, open stop q3 = 0; pads |y| 28.5 .. 37.5
-  pads: 4 solids, 3.89 cm3, x 32.0 .. 42.6, z -26.4 .. 32.5
-  q3  181.0: plate_j3_motor~housing 0.000 / 26.39; plate_j3_pivot~housing 0.000 / 26.39
+  pads: 4 solids, 2.69 cm3, x 32.0 .. 41.5, z -22.0 .. 27.5
+  q3  181.0: plate_j3_motor~housing 0.000 / 15.40; plate_j3_pivot~housing 0.000 / 15.40
   q3  180.0: plate_j3_motor~housing 0.000 / 0.00; plate_j3_pivot~housing 0.000 / 0.00
   q3  179.0: plate_j3_motor~housing 0.169 / 0.00; plate_j3_pivot~housing 0.169 / 0.00
   q3  177.5: plate_j3_motor~housing 0.405 / 0.00; plate_j3_pivot~housing 0.405 / 0.00
@@ -42,7 +42,7 @@ J3: fold stop q3 = 180, open stop q3 = 0; pads |y| 28.5 .. 37.5
   q3    2.5: plate_j3_motor~housing 0.405 / 0.00; plate_j3_pivot~housing 0.405 / 0.00
   q3    1.0: plate_j3_motor~housing 0.169 / 0.00; plate_j3_pivot~housing 0.169 / 0.00
   q3    0.0: plate_j3_motor~housing 0.000 / 0.00; plate_j3_pivot~housing 0.000 / 0.00
-  q3   -1.0: plate_j3_motor~housing 0.000 / 12.01; plate_j3_pivot~housing 0.000 / 12.01
+  q3   -1.0: plate_j3_motor~housing 0.000 / 5.42; plate_j3_pivot~housing 0.000 / 5.42
   q3 sweep, pads against every upper-arm part and the J3 motor (largest overlap mm3, its part):
     q3 180.0: 0.00 upper_arm_body
     q3 165.0: 0.00 upper_arm_body

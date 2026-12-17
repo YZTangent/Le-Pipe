@@ -22,7 +22,7 @@ showcase: 24 parts; joint values in deg, J1 .. J6
    64.95 s  tool straight down, round a level circle             joints now     0.0   120.4   109.4     0.0    79.0     0.0
    66.30 s  back home                                            joints now     0.0    90.0    90.0     0.0    -0.0     0.0
    67.83 s  home -> rest                                         joints now    -0.0    -0.0     0.0     0.0    -0.0    -0.0
-   68.83 s  rest                                                 joints now     0.0     0.0     0.0    -0.0    -0.0     0.0
+   68.83 s  rest                                                 joints now    -0.0     0.0     0.0    -0.0    -0.0    -0.0
 video: sim/renders/showcase.mp4 (2066 frames)
   ok    J1: went -210.00 ..  210.00 deg of its -210 .. 210
   ok    J2: went   -0.00 ..  180.00 deg of its 0 .. 180
