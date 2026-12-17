@@ -186,8 +186,8 @@ def convex_pieces(mesh: trimesh.Trimesh, label: str, cache: str) -> list:
 def trim_to_barrel(piece: trimesh.Trimesh, point: np.ndarray, axis: np.ndarray, radius: float) -> trimesh.Trimesh:
     """A rest stop's convex piece, cut back to planes tangent to the barrel it lands on (axis through `point`).
 
-    The carrier's tab is cut to the J2 motor's barrel (and the bracket's blocks stand on the J2 plates' round ends); a convex
-    piece fills such a hollow and would sit inside the round in the rest pose. Each cut is tangent at the piece's deepest point, so
+    The bracket's blocks stand on the J2 plates' round ends; a convex piece that bridges a hollow beside a block would sit
+    inside the round in the rest pose. Each cut is tangent at the piece's deepest point, so
     what is left reaches the barrel there at most (it touches or stands just clear). Tested at the piece's vertices,
     face centres and edge midpoints; a piece still inside after 12 cuts (one or two are needed) is an error."""
     for _ in range(12):

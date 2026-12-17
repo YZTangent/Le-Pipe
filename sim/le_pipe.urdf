@@ -253,9 +253,9 @@
   </link>
   <link name="link4">
     <inertial>
-      <origin xyz="-2.93096535e-05 0.000291029556 -0.0025991195" rpy="0 0 0"/>
-      <mass value="0.567699"/>
-      <inertia ixx="0.00256181085" ixy="1.07593292e-08" ixz="-2.57864311e-06" iyy="0.00248447468" iyz="-7.19236096e-06" izz="0.000331709725"/>
+      <origin xyz="-2.87579206e-05 0.000291039544 -0.00259887479" rpy="0 0 0"/>
+      <mass value="0.567706"/>
+      <inertia ixx="0.00256181432" ixy="1.0850932e-08" ixz="-2.59266607e-06" iyy="0.00248448211" iyz="-7.19265809e-06" izz="0.000331717677"/>
     </inertial>
     <visual name="forearm_roll_spacer"><geometry><mesh filename="meshes/visual/forearm_roll_spacer.stl"/></geometry><material name="color5"/></visual>
     <visual name="forearm_roll_end_j4"><geometry><mesh filename="meshes/visual/forearm_roll_end_j4.stl"/></geometry><material name="color4"/></visual>
@@ -304,9 +304,9 @@
   </link>
   <link name="link5">
     <inertial>
-      <origin xyz="0.000742062575 -0.000749759017 0.0588510041" rpy="0 0 0"/>
-      <mass value="0.305039"/>
-      <inertia ixx="0.000267903703" ixy="-1.60879571e-07" ixz="4.75338433e-06" iyy="0.000221105201" iyz="-1.49931577e-05" izz="0.000146433471"/>
+      <origin xyz="1.61855197e-06 -0.000764046782 0.0592259453" rpy="0 0 0"/>
+      <mass value="0.299325"/>
+      <inertia ixx="0.000264968618" ixy="8.00033555e-09" ixz="2.45457101e-09" iyy="0.000209236973" iyz="-1.5079486e-05" izz="0.000136485694"/>
     </inertial>
     <visual name="wrist_j6_carrier"><geometry><mesh filename="meshes/visual/wrist_j6_carrier.stl"/></geometry><material name="color2"/></visual>
     <visual name="wrist_j5_spacer"><geometry><mesh filename="meshes/visual/wrist_j5_spacer.stl"/></geometry><material name="color5"/></visual>

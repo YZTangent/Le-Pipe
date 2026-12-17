@@ -238,25 +238,20 @@ def main():
         check(inside and near and not blocked, f"J{k}: commanded {RANGE_DEG[k][0]:g} -> reached {got[0]:.2f}; commanded {RANGE_DEG[k][1]:g} -> reached {got[1]:.2f}" + ("  CONTACT on the way" if blocked else ""))
     say()
 
-    say("C6d rest pose with the six motors off for 3 s (owner, 2026-12-13: at rest, unpowered, the forearm level and the tool straight forward):")
-    say("      the rest stops and the joints' own limits hold it. No friction is modelled (the joints' small damping aside), so nothing else resists.")
+    say("C6d rest pose with the six motors off for 3 s (owner, 2026-12-13 / 16: at rest, unpowered, the forearm level):")
+    say("      the J5 bracket's rest blocks and the joints' own limits hold J1..J4. No friction is modelled (the joints' small damping aside).")
     m = load("scene.xml")
     d = mujoco.MjData(m)
     set_arm(m, d, [0] * 6)
     m.actuator_gainprm[:6, 0] = 0.0  # position servos: kp ...
     m.actuator_biasprm[:6, 1:3] = 0.0  # ... and their -kp, -kv bias terms: no torque from the six motors
-    other = set()
     for _ in range(1500):
         mujoco.mj_step(m, d)
-        other |= {(a, b) for a, b, *_ in arm_contacts(m, d, rest_stops=True) if "world" not in (a, b)}
     q = [d.qpos[m.joint(f"joint{k}").qposadr[0]] / DEG for k in range(1, 7)]
-    on_stop = [{m.mesh(m.geom_dataid[g]).name.rsplit("_c", 1)[0] for g in (c.geom1, c.geom2)} for c in d.contact[: d.ncon] if is_rest_stop(m, d, c)]
-    held = {part: sum(part in pair for pair in on_stop) for _, part in REST_STOPS}
-    speed = float(np.abs(d.qvel[:5]).max())
-    check(max(abs(x) for x in q[:5]) < 0.5 and speed < 1e-3 and held["wrist_j6_carrier"] > 0 and not other,
-          "J1..J5 after 3 s, deg: " + " ".join(f"{x:+.2f}" for x in q[:5]) + f"  (each within 0.5)  speed {speed:.1e} rad/s  contact points on the stops: " + ", ".join(f"{p} {n}" for p, n in held.items()) + " (the tab must bear; J3 is at its own limit, so the bracket's blocks need not)" + (f"  OTHER CONTACT {sorted(other)}" if other else ""))
-    say(f"      J6 (tool roll) is NOT held by any stop: {q[5]:+.2f} deg after 3 s and turning at {abs(float(d.qvel[5])):.1e} rad/s. The camera and its mount sit above")
-    say("      the roll axis in this pose; in the model only friction, which is not modelled, would keep the roll at 0. Reported, not judged.")
+    speed = float(np.abs(d.qvel[:4]).max())
+    check(max(abs(x) for x in q[:4]) < 0.5 and speed < 1e-3, "J1..J4 after 3 s, deg: " + " ".join(f"{x:+.2f}" for x in q[:4]) + f"  (each within 0.5)  speed {speed:.1e} rad/s")
+    say(f"      J5 (tool pitch) and J6 (tool roll) are NOT held by any stop: {q[4]:+.2f} and {q[5]:+.2f} deg after 3 s. The tool droops until it lies on")
+    say("      something (the rest tab on the J6 carrier that held J5 is parked, 2026-12-17). Reported, not judged.")
     say()
 
     m = models["scene.xml"]

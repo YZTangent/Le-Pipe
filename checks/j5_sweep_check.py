@@ -3,7 +3,7 @@ upper port against the carrier. Writes j5_sweep_check.txt.
 
 The plug is a box (owner's assumed size, not measured; no cable): 2 x PLUG_HALF_W across, as long as the shroud,
 J5_PLUG_H off the barrel, on the port that points along the tool axis at q5 = 0.
-Wanted: home pose clear over q5 = -90 .. 90; rest pose clear over q5 = -90 .. 0 (the tab stops it at 0, see
+Wanted: home pose clear over q5 = -90 .. 90; rest pose clear over q5 = -90 .. 0 (a rest tab on the carrier would stop it at 0: parked, see
 rest_stop_check.py); the plug at least PLUG_CLEAR from the carrier over the home pose's range (judged once: plug and carrier
 are both on the wrist, so their distance depends on q5 alone).
 """

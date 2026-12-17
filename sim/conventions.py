@@ -36,15 +36,15 @@ JAW_STROKE = GM.STROKE * MM  # 0.0525 m per jaw
 
 # --- Rest stops (owner, 2026-12-13 .. 16). With all joints at 0 (the rest pose) these pairs of parts meet by design
 # (0 mm in the CAD; in the model they touch or stand just clear, and press together once gravity acts): the J5 bracket's
-# two rest blocks land on the J2 plates' round ends, the J6 carrier's tab on the J2 motor's barrel. Each pair is written in
+# two rest blocks land on the J2 plates' round ends. (A tab on the J6 carrier for the tool's pitch is parked.) Each pair is written in
 # alphabetical order, which is_rest_stop relies on. The same parts can also meet where they should not, so a contact
 # counts as a rest stop only with J3, J4 and J5 within REST_STOP_JOINT of 0 and no deeper than REST_STOP_PRESS.
-REST_STOPS = (("upper_arm_plate_j2_motor", "wrist_j5_bracket"), ("upper_arm_plate_j2_pivot", "wrist_j5_bracket"), ("rs10p_j2", "wrist_j6_carrier"))
+REST_STOPS = (("upper_arm_plate_j2_motor", "wrist_j5_bracket"), ("upper_arm_plate_j2_pivot", "wrist_j5_bracket"))
 # What each stopped part lands on is round about the J2 axis: its radius, mm (build_model.py cuts the part's convex pieces back to it).
-REST_STOP_RADIUS = {"wrist_j5_bracket": P.RS10P_R + P.WALL, "wrist_j6_carrier": P.RS10P_R}  # the plates' round end (links.R_LOBE), the motor's barrel
+REST_STOP_RADIUS = {"wrist_j5_bracket": P.RS10P_R + P.WALL}  # the plates' round end (links.R_LOBE)
 REST_STOP_GAP = 0.1 * MM  # with the joints placed at exactly 0, each stop is within this of its barrel, in or out
 REST_STOP_JOINT = 1.0 * DEG
-REST_STOP_PRESS = 0.5 * MM  # (the tab sits 0.1 mm in with the motors off)
+REST_STOP_PRESS = 0.5 * MM
 
 
 def is_rest_stop(model, data, contact) -> bool:

@@ -21,7 +21,7 @@ showcase: 24 parts; joint values in deg, J1 .. J6
    54.95 s  to the circle                                        joints now    -0.0   120.4   109.4     0.0    79.0     0.0
    64.95 s  tool straight down, round a level circle             joints now     0.0   120.4   109.4     0.0    79.0     0.0
    66.30 s  back home                                            joints now     0.0    90.0    90.0     0.0    -0.0     0.0
-   67.83 s  home -> rest                                         joints now     0.0    -0.0     0.0     0.0    -0.0    -0.0
+   67.83 s  home -> rest                                         joints now    -0.0    -0.0     0.0     0.0    -0.0    -0.0
    68.83 s  rest                                                 joints now    -0.0     0.0     0.0    -0.0    -0.0     0.0
 video: sim/renders/showcase.mp4 (2066 frames)
   ok    J1: went -210.00 ..  210.00 deg of its -210 .. 210
@@ -33,7 +33,7 @@ video: sim/renders/showcase.mp4 (2066 frames)
   ok    arm touched nothing but the floor under its base and its own rest stops
   ok    motor torque, worst share of peak per joint: 2% 27% 12% 4% 8% 5%
   ok    joints behind their commanded values, worst per joint, deg: 0.21 0.50 0.32 0.27 0.18 0.13
-  ok    cone: fingertips stayed within 0.20 mm of the point (allowed 3)
+  ok    cone: fingertips stayed within 0.19 mm of the point (allowed 3)
   ok    cone: all six joints moved; swing per joint, deg: 46.5 43.6 38.4 46.7 34.9 73.6
   ok    circle: fingertips stayed within 0.15 mm of the 160 mm circle (allowed 3)
         circle: swing per joint, deg: 35.9 43.5 49.6 0.0 7.6 35.8

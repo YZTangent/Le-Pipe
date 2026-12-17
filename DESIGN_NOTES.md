@@ -1826,6 +1826,28 @@ commit 60eb749.
     about 8 mm of arc, arithmetic); nothing holds J6; no cable beyond the plug box; top-level `renders/` and the
     README's pictures not regenerated; `BOM.md` untouched; nothing printed. Not reviewed.
 
+- 2026-12-17, branch `rest-stops`: the J6 rest tab parked, the J5 stopper filleted and bevelled (owner).
+  - Owner: "park J6 for now, im super unsatisfied with the change. lets land J5 first"; "Park only the rest tab for J6".
+    The strap of the 2026-12-16 entry is off `wrist_j6_carrier`, which is the plain U again with the bridge 12 mm off the
+    J5 barrel (both top edges rounded). The tab, its checks and its sim handling are kept on branch `park/j6-rest-tab`
+    (1883ba9). Nothing now holds the tool's pitch (J5) at rest, as on main.
+  - `wrist_j5_bracket`, the rest blocks: "round out the stopper so the connection between the plate and the small
+    extrusion is filleted", then "The outer chamfer breaks at the rest tabs on J5. Fix." The block is drawn into the
+    bracket's outline: a flat face 16 long at 34.0 from the J5 axis and from each of its ends an arc R 3
+    (`BLOCK_FILLET_R`) back onto the round end, tangent to it; the 1 mm bevel follows it. The arc meets the flat face at a
+    corner (an outside one): the block is 1.5 proud, too little for R 3 tangent at both ends. First drawn as a polygon
+    added beside the block, with a 0.25 mm step: lofting the bevel from that outline gave an empty part.
+  - Built: `arm.py` 7 poses, 0 clashes; all 17 checks exit 0. `rest_stop_check` FAILURES: 0 (blocks on both J2 plates at
+    q3 = 180: 0.000 mm, 0.00 mm3; 3.840 clear at 179; 307.17 mm3 at 181; both parts mesh closed). `j5_sweep_check`
+    FAILURES: 0: home clear -110 .. 110, rest -110 .. 35, plug 1.20. `rest_contact`: 0.00 bracket to both J2 plates.
+    Volumes against main a15ddbc: `wrist_j5_bracket` 87395.25 to 89749.67, `wrist_j6_carrier` 50862.42 to 56846.42,
+    nothing else. `loads`: moving mass 3162 g, payload at reach 0.77 kg. Exports written.
+    `sim/`: rest stops are the bracket's blocks on the two J2 plates only; model written again, `verify.py` ALL CHECKS
+    PASS (stops +0.089 mm at exactly 0; motors off 3 s: J1..J4 -0.02 -0.00 +0.31 -0.03 deg; J5 droops to +36 deg, J6
+    -3 deg, reported), `pick_place`, `showcase`, `tcp_6dof` PASS with videos, stills rendered.
+  - Not done: the blocks and the J2 plates' round ends not sized; top-level `renders/` and README pictures not
+    regenerated; nothing printed; not reviewed. All of the above was run before main moved on (see the next commit).
+
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
   rectangular one): J2's and J3's body-facing plugs point at the body's end wall, outside its cable opening (2026-12-02: the body's ends now stand 12.5 mm off the barrels, the plug sits in that gap);
@@ -1837,7 +1859,6 @@ commit 60eb749.
 - Rack-and-pinion gripper (2026-12-06; 2026-12-13): at full open the jaws and the carriages' ends meet the end walls
   of the carrier's end cups (rigid, no TPU); nothing but the pads meeting stops them closed. MGN7C carriage sizes in
   lib/mgn7c_linear_guide.py are still from memory, and the fingers now hang on its four M2 threads alone.
-- Rest stops (2026-12-16): a plug on J5's upper port has 1.18 mm to the carrier (accepted by the owner, 2026-12-15); with
-  the forearm fully folded the carrier's tab meets the fork once the shoulder is 90 deg up from rest (2.01 mm at 85;
-  without a tab 100); nothing holds J6 (tool roll) at 0 when unpowered but the motor's friction (sim C6d: it turns); the
-  cable from J5's upper port to J6 and the gripper motor is not routed; the tab and the blocks are not sized.
+- Rest stops (2026-12-17): a plug on J5's upper port has 1.18 mm to the carrier (accepted by the owner, 2026-12-15);
+  nothing holds J5 (tool pitch) or J6 (tool roll) when unpowered (the J6 carrier's rest tab is parked on
+  `park/j6-rest-tab`); the cable from J5's upper port to J6 and the gripper motor is not routed; the blocks are not sized.

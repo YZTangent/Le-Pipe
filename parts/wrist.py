@@ -42,24 +42,13 @@ BR_IN_FILLET = 2.5  # wall-to-base fillet on the motor side (the J5 barrel is 3 
 # J5 joint rests on the J2 plates, printed part on printed part. (2026-12-13 .. 15 a TPU ring on the J5 barrel did this,
 # on the J2 motor; owner: no rubber, and it had to be turned by hand to face the upper arm.)
 BLOCK_HALF = 8.0  # half length along the forearm; the face is flat and meets the plate's round end along a line
+BLOCK_FILLET_R = 3.0  # owner, 2026-12-17: each end of a block runs into the wall's round end through a fillet, no inside corner
 
 # --- J6 carrier (frame: J5 axis along Y through the origin, tool axis = +Z)
 LEG_T = 8.0  # 8 mm legs (fits 7 mm wide 608 bearing + 0.9 mm outer retention lip)
 CA_X = 22.0  # half width, and radius of the leg lobes
 CA_GAP = P.RUN_CLEAR
 J6_SEAT_R = 23.0  # EL05 body radius (46 mm OD)
-# Rest tab (owner, 2026-12-15 / 16): one strap off the bridge's end, toward the upper arm (+X), between the J2 plates: level
-# with the bridge and as thick, then bent 45 deg down to the J2 motor's barrel, which cuts its end. In the rest pose the J2
-# axis is at x = ELBOW_OFFSET, z = 0 of this frame, so the tool's weight (q5 > 0) presses the tab on.
-# Every point of it is TAB_Z0 or more along the tool axis, so at q5 = 90 it lies beside the forearm, RUN_CLEAR off it: that
-# sets how far out the bend is. (A 45 deg block straight from the bridge's end landed higher on the motor and looked
-# better, but met the bracket's floor at q5 = 80: the top-down pick in sim/ needs more.)
-# No sharp inside corner (owner: stress points): the bend is two arcs about one centre, and the strap's sides run into the
-# bridge's end face through TAB_ROOT_R fillets.
-TAB_Z0 = K.FA_BODY_T / 2 + P.RUN_CLEAR  # 25.5
-TAB_BEND_R = 6.0  # inside radius of the bend; outside it is this + the bridge's thickness
-TAB_ROOT_R = 6.0  # fillet, seen from above, between the strap's sides and the bridge's end face
-TAB_Y = (-12.0, 12.0)  # 24 mm wide, centred; a plug on J2's port that faces away from the arm is at y 20.6 .. 25.8
 CA_Y_NEG = Y_NEG - WALL_T - CA_GAP  # -34.55, inner face of the drive leg
 CA_Y_POS = Y_POS + WALL_POS_T + CA_GAP  # +34.55, inner face of the bearing leg
 # Screw holes, cap-head recesses and the insert bore take their sizes from fasteners.py (owner, 2026-12-04: M3 holes 3.1, heads 5.8, insert bore 3.8).
@@ -193,9 +182,30 @@ def j5_bracket():
     # Owner, 2026-12-16: the walls' edge bevel carries on round the legs, so each outer face (wall and leg, one plane) has
     # one bevel all round its outline: round end, side arcs, the leg's two sides and its rounded lower end.
     ov, rc = K.J4_JOINT_OV, K.PLATE_CORNER_R
+    # Rest blocks (BLOCK_HALF), drawn into this outline so the bevel carries on round them (owner, 2026-12-17): a flat face
+    # where the J2 plates' round end stands in the rest pose, and from each of its ends an arc of BLOCK_FILLET_R back onto
+    # the walls' round end, tangent to it (owner: the block filleted into the plate, no inside corner).
+    x_face = P.ELBOW_OFFSET - K.R_LOBE  # 34.0: RUN_CLEAR outside the walls' round end
+    rf, hb, big = BLOCK_FILLET_R, BLOCK_HALF, BR_LOBE + BLOCK_FILLET_R
+    dist = math.hypot(x_face, hb)  # the fillet's centre (about the J5 axis): rf from the face's end, BR_LOBE + rf from the axis
+    along = (big**2 - rf**2 + dist**2) / (2 * dist)
+    off = math.sqrt(big**2 - along**2)
+    fx, fz = (along * x_face - off * hb) / dist, (along * hb + off * x_face) / dist
+    th_t, th_s = math.atan2(fz, fx), math.atan2(tz - a, tx)  # where the upper fillet touches the round end; where the round end starts
+    on_lobe = lambda th: (BR_LOBE * math.cos(th), a + BR_LOBE * math.sin(th))  # noqa: E731
+    ux, uz = x_face - fx + BR_LOBE * math.cos(th_t) - fx, hb - fz + BR_LOBE * math.sin(th_t) - fz  # from the centre, half way round the fillet
+    k = rf / math.hypot(ux, uz)
+    fmx, fmz = fx + k * ux, fz + k * uz
+    stopper_edges = [
+        ThreePointArc((tx, tz), on_lobe((th_s - th_t) / 2), on_lobe(-th_t)), ThreePointArc(on_lobe(-th_t), (fmx, a - fmz), (x_face, a - hb)),
+        Line((x_face, a - hb), (x_face, a + hb)), ThreePointArc((x_face, a + hb), (fmx, a + fmz), on_lobe(th_t)),
+        ThreePointArc(on_lobe(th_t), on_lobe((th_t + math.pi - th_s) / 2), (-tx, tz)),
+    ]
+    for wa, wb in ((y_out, y_in), (yp_in, yp_out)):  # material for them, cut to the outline below
+        part = part + Pos(x_face / 2, (wa + wb) / 2, a) * Box(x_face, abs(wb - wa), 2 * hb + 4 * rf)
     d = rc * (1 - math.sqrt(0.5))  # a lower corner's arc, half way round, is this far in from the corner along x and z
     whole = Face(Wire([
-        Line((w, -ov + rc), (w, z0)), ThreePointArc((w, z0), (mx, mz), (tx, tz)), ThreePointArc((tx, tz), (0, a + BR_LOBE), (-tx, tz)),
+        Line((w, -ov + rc), (w, z0)), ThreePointArc((w, z0), (mx, mz), (tx, tz)), *stopper_edges,
         ThreePointArc((-tx, tz), (-mx, mz), (-w, z0)), Line((-w, z0), (-w, -ov + rc)), ThreePointArc((-w, -ov + rc), (-w + d, -ov + d), (-w + rc, -ov)),
         Line((-w + rc, -ov), (w - rc, -ov)), ThreePointArc((w - rc, -ov), (w - d, -ov + d), (w, -ov + rc)),
     ]))
@@ -210,10 +220,6 @@ def j5_bracket():
     y_b = Y_NEG - RS00.CONNECTOR_SHROUD_Z_MIN  # 22.4: far edge of the plug's shroud (y_a = 16.1)
     half_l = y_b + PLUG_SLOT_END
     part = part - extrude(K.RectangleRounded(PLUG_SLOT_W, 2 * half_l, PLUG_SLOT_R), top + 1)  # from the floor's underside up: the legs below are not cut
-    # Rest blocks: from inside each wall's round end out to where the J2 plates' round end stands in the rest pose.
-    x_face = P.ELBOW_OFFSET - K.R_LOBE  # 34.0: RUN_CLEAR outside the walls' round end
-    for wa, wb in ((y_out, y_in), (yp_in, yp_out)):
-        part = part + Pos(x_face / 2, (wa + wb) / 2, a) * Box(x_face, abs(wb - wa), 2 * BLOCK_HALF)
     part = part - K._cyl_y(19.0, y_in + 1, y_out - 1, 0, a)  # the spacer passes through here
     for st in _j5_stator_seats():  # through the wall to 1 mm past the stator face, counterbore to 1 mm past the outside face
         part = part - st * F.clearance(F.M3, WALL_T - J5_WALL_SINK + 1) - st * F.counterbore(F.M3, sink=J5_WALL_SINK)
@@ -224,32 +230,10 @@ def j5_bracket():
     return part
 
 
-def _rest_tab(zb1):
-    """The rest tab of j6_carrier (J5 output frame; the bridge's top face is zb1). See TAB_Z0."""
-    t, ri = P.J6_BRIDGE_T, TAB_BEND_R
-    zb0, ro, h = zb1 - t, ri + t, math.sqrt(0.5)
-    # The strap's lower 45 deg face is the line x + z = low; it meets the J2 motor's barrel at z = TAB_Z0, its lowest point.
-    low = P.ELBOW_OFFSET - math.sqrt(P.RS10P_R**2 - TAB_Z0**2) + TAB_Z0  # 79.3
-    cx, cz = low - ri / h - zb0 + ri, zb0 - ri  # the bend's centre: ri under the bridge's underside, ri off the lower face
-    m = (math.cos(math.radians(67.5)), math.sin(math.radians(67.5)))  # half way round the bend, seen from its centre
-    far = P.ELBOW_OFFSET  # inside the barrel: it cuts the strap off before that
-    x_in = CA_X - 3.0  # the strap starts inside the bridge
-    profile = Face(Wire([
-        Line((x_in, zb0), (cx, zb0)), ThreePointArc((cx, zb0), (cx + ri * m[0], cz + ri * m[1]), (cx + ri * h, cz + ri * h)),
-        Line((cx + ri * h, cz + ri * h), (far, low - far)), Line((far, low - far), (far, low + t / h - far)), Line((far, low + t / h - far), (cx + ro * h, cz + ro * h)),
-        ThreePointArc((cx + ro * h, cz + ro * h), (cx + ro * m[0], cz + ro * m[1]), (cx, zb1)), Line((cx, zb1), (x_in, zb1)), Line((x_in, zb1), (x_in, zb0)),
-    ]))
-    tab = K._prism(profile, *TAB_Y)
-    r = TAB_ROOT_R
-    for y, sy in ((TAB_Y[0], -1), (TAB_Y[1], 1)):  # root fillets, seen from above: the strap's side into the bridge's flat end face
-        corner = Pos(CA_X + r / 2 - 0.5, y + sy * r / 2, (zb0 + zb1) / 2) * Box(r + 1.0, r, t)  # 1 mm into the bridge
-        tab = tab + (corner - Pos(CA_X + r, y + sy * r, 0) * K._cyl_z(r, zb0 - 1, zb1 + 1))
-    return tab - K._cyl_y(P.RS10P_R, TAB_Y[0] - r - 1, TAB_Y[1] + r + 1, P.ELBOW_OFFSET, 0.0)  # the J2 motor's barrel in the rest pose
-
-
 def j6_carrier():
-    """U on J5's output: a leg each side of the bracket, the bridge J6's rear cap bolts to, and the rest tab under the bridge
-    (_rest_tab). Frame: J5 axis along Y through the origin, tool axis +Z. Printed bridge down."""
+    """U on J5's output: a leg each side of the bracket and the bridge J6's rear cap bolts to. Frame: J5 axis along Y
+    through the origin, tool axis +Z. Printed bridge down. (A rest tab off the bridge, 2026-12-15 / 16, is parked on branch
+    park/j6-rest-tab: nothing holds the tool's pitch at rest.)"""
     zb0 = P.J6_FACE_Z - P.EL05_BODY_L - P.J6_BRIDGE_T  # underside of the bridge
     zb1 = zb0 + P.J6_BRIDGE_T  # J6 rear cap sits here
     y_lo, y_hi = CA_Y_NEG - LEG_T, CA_Y_POS + LEG_T
@@ -260,10 +244,7 @@ def j6_carrier():
         part = part + _fillet_x(CA_X, y_in, zb0, r, -s, -1)
         d = 6.0 * math.sqrt(2)  # outside corner of the U, 45 deg like the J4 joint
         part = part - Pos(0, y_in + s * LEG_T, zb1) * Rot(45, 0, 0) * Box(2 * CA_X + 2, d, d)
-    # The bridge's top edge is rounded on the side away from the upper arm only: on the +X side the rest tab leaves a flat end
-    # face, which its root fillets run into (2026-12-16; both edges were rounded, and a fillet against a rounded edge does not close).
-    part = K._round_corners(part, [(-CA_X, zb1, -1, 1)])
-    part = part + _rest_tab(zb1)
+    part = K._round_corners(part, [(-CA_X, zb1, -1, 1), (CA_X, zb1, 1, 1)])
     # Round seat under the J6 motor: same diameter as the EL05 body, so its rear face lands fully and flush.
     part = part + K._cyl_z(J6_SEAT_R, zb0, zb1)
     for st in _j5_rotor_seats():  # through the leg to 1 mm past its inside face, counterbore to 1 mm past the outside face
