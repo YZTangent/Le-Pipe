@@ -107,14 +107,16 @@ ELBOW_OFFSET = (RS10P_R + WALL) + RUN_CLEAR + (RS00_R + WALL)  # 66.5
 
 # --- J5: RS00 wrist pitch, across the forearm, 51.1 mm body centred on Y = 0 as J2 / J3 (owner, 2026-12-09; was overall length with the rotor centred, -25.05), rotor on -Y
 J5_STATOR_Y = -RS00_BODY_L / 2.0  # -25.55
-WRIST_BRACKET_HX = RS00_R  # 28.5: the wrist bracket is 57 mm wide, walls and floor alike (owner), the motors' diameter
+WRIST_BRACKET_HX = RS00_R  # 28.5 (historic: the wrist bracket was 57 mm wide, walls and floor alike; since 2026-12-16 its walls' round end is 32.5 and its floor the body's 48)
 
 # --- J6: EL05 tool roll, in line, right after the J5 barrel.
-# Between the J5 barrel and J6's rear cap: 3.5 mm of air (the J5 bracket's lobes swing
-# through it) and the 6 mm bridge of the carrier that J6's rear cap bolts to.
+# Between the J5 barrel and J6's rear cap: 12 mm of air (owner's figure, 2026-12-13: for a bent XT30 (2+2) plug on J5's
+# upper port, J5_PLUG_H = 10 off the barrel; 3.5 before, and nothing could be plugged there) and the 6 mm bridge of the
+# carrier that J6's rear cap bolts to. The plug's far corners pass 1.2 mm under the bridge, not RUN_CLEAR:
+# accepted by the owner, 2026-12-15 (12.3 would give 1.5); checks/j5_sweep_check.py holds it to 1.15.
 J6_BRIDGE_T = 6.0
-J6_GAP_TO_J5 = 3.5 + J6_BRIDGE_T  # 9.5
-J6_FACE_Z = RS00_R + J6_GAP_TO_J5 + EL05_BODY_L  # 82.0 along the tool axis from J5
+J6_GAP_TO_J5 = 12.0 + J6_BRIDGE_T  # 18.0 (9.5 before)
+J6_FACE_Z = RS00_R + J6_GAP_TO_J5 + EL05_BODY_L  # 90.5 along the tool axis from J5 (82.0 before)
 
 # --- Gripper: EL05 in line with the tool axis, right behind the J6 output
 # Between them (owner decision, after the reBot-DevArm gripper connector): a disc on the J6 rotor
@@ -143,7 +145,7 @@ RAIL_PLANE_Z = GRIP_FACE_Z + GRIP_RAIL_SEAT  # 67.9 from the J6 output face
 JAW_L = 70.0  # owner: finger length, jaw block to tip (Maker Arm is 80)
 JAW_OPEN_MM = 105.0  # owner: at least 105 (Maker Arm opens 104.8)
 
-J5_AXIS_TO_RAIL = J6_FACE_Z + RAIL_PLANE_Z  # 149.9
+J5_AXIS_TO_RAIL = J6_FACE_Z + RAIL_PLANE_Z  # 155.9 (147.4 before)
 
 POSES = {
     # q2 = 0 is upper arm straight up; q3 = 0 is forearm in line with the upper arm.

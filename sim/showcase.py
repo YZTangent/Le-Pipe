@@ -14,7 +14,7 @@ Part 2, all six together:
 Then back to rest.
 
 Checked while it runs: every joint reaches both ends of its range, the arm touches neither itself
-nor the floor, no motor reaches its torque limit, and in part 2 the fingertips stay where they
+(its rest stops aside, where it starts and ends) nor the floor, no motor reaches its torque limit, and in part 2 the fingertips stay where they
 should. Control as in pick_place.py (position servos, gravity feed-forward), plus the servos' damping
 term fed forward from the wanted joint speeds.
 """
@@ -31,6 +31,7 @@ import numpy as np
 SIM = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, SIM)
 
+from conventions import is_rest_stop  # noqa: E402
 from pick_place import DEG, HOME, REST, Arm, Video, along, blend  # noqa: E402
 
 SPEED = 110.0 * DEG  # rad/s: fastest any joint is asked to turn in part 1 (ASSUMED; well under the motors' no-load speeds)
@@ -136,10 +137,11 @@ def plan(arm):
 
 
 def touching(model, data):
-    """Body pairs in contact, the base standing on the floor aside."""
+    """Body pairs in contact, the base standing on the floor and the rest stops (conventions.REST_STOPS) aside.
+    The motion starts and ends in the rest pose, on the stops."""
     out = set()
     for c in data.contact[: data.ncon]:
-        if c.dist >= 0:
+        if c.dist >= 0 or is_rest_stop(model, data, c):
             continue
         pair = tuple(sorted(model.body(model.geom_bodyid[g]).name for g in (c.geom1, c.geom2)))
         if pair != ("base", "world"):
@@ -197,7 +199,7 @@ def result(model, data, arm, rec, log=print):
         lo, hi = arm.lo[k] / DEG, arm.hi[k] / DEG
         got_lo, got_hi = rec["lo"][k] / DEG, rec["hi"][k] / DEG
         check(abs(got_lo - lo) < 1.0 and abs(got_hi - hi) < 1.0, f"J{k + 1}: went {got_lo:7.2f} .. {got_hi:7.2f} deg of its {lo:g} .. {hi:g}")
-    check(not rec["hits"], "arm touched nothing but the floor under its base" + (f" (touched: {sorted(rec['hits'])})" if rec["hits"] else ""))
+    check(not rec["hits"], "arm touched nothing but the floor under its base and its own rest stops" + (f" (touched: {sorted(rec['hits'])})" if rec["hits"] else ""))
     check(rec["share"].max() < 0.9, "motor torque, worst share of peak per joint: " + " ".join(f"{x * 100:.0f}%" for x in rec["share"]))
     check(rec["lag"].max() < 3 * DEG, "joints behind their commanded values, worst per joint, deg: " + " ".join(f"{x / DEG:.2f}" for x in rec["lag"]))
     for part in rec["parts"]:

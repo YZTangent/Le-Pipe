@@ -7,9 +7,9 @@
   <material name="color0"><color rgba="0.69 0.769 0.871 1"/></material>
   <material name="color1"><color rgba="0.753 0.753 0.753 1"/></material>
   <material name="color2"><color rgba="0.855 0.647 0.125 1"/></material>
-  <material name="color3"><color rgba="0.412 0.412 0.412 1"/></material>
-  <material name="color4"><color rgba="1 0.549 0 1"/></material>
-  <material name="color5"><color rgba="0.804 0.522 0.247 1"/></material>
+  <material name="color3"><color rgba="0.804 0.522 0.247 1"/></material>
+  <material name="color4"><color rgba="0.412 0.412 0.412 1"/></material>
+  <material name="color5"><color rgba="1 0.549 0 1"/></material>
   <material name="color6"><color rgba="0.275 0.51 0.706 1"/></material>
   <material name="color7"><color rgba="0.184 0.31 0.31 1"/></material>
   <material name="color8"><color rgba="0.439 0.502 0.565 1"/></material>
@@ -22,14 +22,15 @@
   <material name="color15"><color rgba="0.698 0.133 0.133 1"/></material>
   <link name="base">
     <inertial>
-      <origin xyz="-1.55338107e-07 1.3501764e-06 0.0289534682" rpy="0 0 0"/>
-      <mass value="0.590476"/>
-      <inertia ixx="0.000596829547" ixy="4.04924727e-08" ixz="-1.1246595e-08" iyy="0.000419544866" iyz="1.59240806e-08" izz="0.000652369943"/>
+      <origin xyz="-2.32921255e-07 -7.48044712e-06 0.0285568895" rpy="0 0 0"/>
+      <mass value="0.452419"/>
+      <inertia ixx="0.000379347206" ixy="4.06357153e-08" ixz="-1.08308514e-08" iyy="0.000242064761" iyz="1.35496483e-07" izz="0.000351178005"/>
     </inertial>
     <visual name="base_sleeve"><geometry><mesh filename="meshes/visual/base_sleeve.stl"/></geometry><material name="color0"/></visual>
     <visual name="as3552_j1_lower"><geometry><mesh filename="meshes/visual/as3552_j1_lower.stl"/></geometry><material name="color1"/></visual>
     <visual name="axk3552_j1"><geometry><mesh filename="meshes/visual/axk3552_j1.stl"/></geometry><material name="color2"/></visual>
-    <visual name="rs00_j1"><geometry><mesh filename="meshes/visual/rs00_j1.stl"/></geometry><material name="color3"/></visual>
+    <visual name="j1_shuttle"><geometry><mesh filename="meshes/visual/j1_shuttle.stl"/></geometry><material name="color3"/></visual>
+    <visual name="rs00_j1"><geometry><mesh filename="meshes/visual/rs00_j1.stl"/></geometry><material name="color4"/></visual>
     <collision name="base_sleeve_c0"><geometry><mesh filename="meshes/collision/base_sleeve_c0.stl"/></geometry></collision>
     <collision name="base_sleeve_c1"><geometry><mesh filename="meshes/collision/base_sleeve_c1.stl"/></geometry></collision>
     <collision name="base_sleeve_c2"><geometry><mesh filename="meshes/collision/base_sleeve_c2.stl"/></geometry></collision>
@@ -60,18 +61,28 @@
     <collision name="axk3552_j1_c7"><geometry><mesh filename="meshes/collision/axk3552_j1_c7.stl"/></geometry></collision>
     <collision name="axk3552_j1_c8"><geometry><mesh filename="meshes/collision/axk3552_j1_c8.stl"/></geometry></collision>
     <collision name="axk3552_j1_c9"><geometry><mesh filename="meshes/collision/axk3552_j1_c9.stl"/></geometry></collision>
+    <collision name="j1_shuttle_c0"><geometry><mesh filename="meshes/collision/j1_shuttle_c0.stl"/></geometry></collision>
+    <collision name="j1_shuttle_c1"><geometry><mesh filename="meshes/collision/j1_shuttle_c1.stl"/></geometry></collision>
+    <collision name="j1_shuttle_c2"><geometry><mesh filename="meshes/collision/j1_shuttle_c2.stl"/></geometry></collision>
+    <collision name="j1_shuttle_c3"><geometry><mesh filename="meshes/collision/j1_shuttle_c3.stl"/></geometry></collision>
+    <collision name="j1_shuttle_c4"><geometry><mesh filename="meshes/collision/j1_shuttle_c4.stl"/></geometry></collision>
+    <collision name="j1_shuttle_c5"><geometry><mesh filename="meshes/collision/j1_shuttle_c5.stl"/></geometry></collision>
+    <collision name="j1_shuttle_c6"><geometry><mesh filename="meshes/collision/j1_shuttle_c6.stl"/></geometry></collision>
+    <collision name="j1_shuttle_c7"><geometry><mesh filename="meshes/collision/j1_shuttle_c7.stl"/></geometry></collision>
+    <collision name="j1_shuttle_c8"><geometry><mesh filename="meshes/collision/j1_shuttle_c8.stl"/></geometry></collision>
+    <collision name="j1_shuttle_c9"><geometry><mesh filename="meshes/collision/j1_shuttle_c9.stl"/></geometry></collision>
     <collision name="rs00_j1_c0"><geometry><mesh filename="meshes/collision/rs00_j1_c0.stl"/></geometry></collision>
   </link>
   <link name="link1">
     <inertial>
-      <origin xyz="1.71391034e-12 -0.00182321067 0.0801465251" rpy="0 0 0"/>
-      <mass value="0.131554"/>
-      <inertia ixx="0.000181835955" ixy="3.39629193e-10" ixz="-5.59126818e-15" iyy="0.00010695816" iyz="9.03828739e-06" izz="0.000188917298"/>
+      <origin xyz="-3.18383824e-07 -0.0021029954 0.0809558021" rpy="0 0 0"/>
+      <mass value="0.113678"/>
+      <inertia ixx="0.000162100013" ixy="3.51988016e-10" ixz="1.04235268e-09" iyy="8.24233096e-05" iyz="8.86319526e-06" izz="0.000148274647"/>
     </inertial>
-    <visual name="turret_fork"><geometry><mesh filename="meshes/visual/turret_fork.stl"/></geometry><material name="color4"/></visual>
-    <visual name="j1_spacer"><geometry><mesh filename="meshes/visual/j1_spacer.stl"/></geometry><material name="color5"/></visual>
+    <visual name="turret_fork"><geometry><mesh filename="meshes/visual/turret_fork.stl"/></geometry><material name="color5"/></visual>
+    <visual name="j1_spacer"><geometry><mesh filename="meshes/visual/j1_spacer.stl"/></geometry><material name="color3"/></visual>
     <visual name="as3552_j1_upper"><geometry><mesh filename="meshes/visual/as3552_j1_upper.stl"/></geometry><material name="color1"/></visual>
-    <visual name="j2_spacer"><geometry><mesh filename="meshes/visual/j2_spacer.stl"/></geometry><material name="color5"/></visual>
+    <visual name="j2_spacer"><geometry><mesh filename="meshes/visual/j2_spacer.stl"/></geometry><material name="color3"/></visual>
     <collision name="turret_fork_c0"><geometry><mesh filename="meshes/collision/turret_fork_c0.stl"/></geometry></collision>
     <collision name="turret_fork_c1"><geometry><mesh filename="meshes/collision/turret_fork_c1.stl"/></geometry></collision>
     <collision name="turret_fork_c2"><geometry><mesh filename="meshes/collision/turret_fork_c2.stl"/></geometry></collision>
@@ -121,12 +132,12 @@
     </inertial>
     <visual name="upper_arm_body"><geometry><mesh filename="meshes/visual/upper_arm_body.stl"/></geometry><material name="color0"/></visual>
     <visual name="upper_arm_lid"><geometry><mesh filename="meshes/visual/upper_arm_lid.stl"/></geometry><material name="color6"/></visual>
-    <visual name="upper_arm_plate_j2_motor"><geometry><mesh filename="meshes/visual/upper_arm_plate_j2_motor.stl"/></geometry><material name="color4"/></visual>
+    <visual name="upper_arm_plate_j2_motor"><geometry><mesh filename="meshes/visual/upper_arm_plate_j2_motor.stl"/></geometry><material name="color5"/></visual>
     <visual name="upper_arm_plate_j2_pivot"><geometry><mesh filename="meshes/visual/upper_arm_plate_j2_pivot.stl"/></geometry><material name="color2"/></visual>
-    <visual name="upper_arm_plate_j3_motor"><geometry><mesh filename="meshes/visual/upper_arm_plate_j3_motor.stl"/></geometry><material name="color4"/></visual>
+    <visual name="upper_arm_plate_j3_motor"><geometry><mesh filename="meshes/visual/upper_arm_plate_j3_motor.stl"/></geometry><material name="color5"/></visual>
     <visual name="upper_arm_plate_j3_pivot"><geometry><mesh filename="meshes/visual/upper_arm_plate_j3_pivot.stl"/></geometry><material name="color2"/></visual>
-    <visual name="upper_arm_sleeve_j2"><geometry><mesh filename="meshes/visual/upper_arm_sleeve_j2.stl"/></geometry><material name="color5"/></visual>
-    <visual name="upper_arm_sleeve_j3"><geometry><mesh filename="meshes/visual/upper_arm_sleeve_j3.stl"/></geometry><material name="color5"/></visual>
+    <visual name="upper_arm_sleeve_j2"><geometry><mesh filename="meshes/visual/upper_arm_sleeve_j2.stl"/></geometry><material name="color3"/></visual>
+    <visual name="upper_arm_sleeve_j3"><geometry><mesh filename="meshes/visual/upper_arm_sleeve_j3.stl"/></geometry><material name="color3"/></visual>
     <visual name="rs10p_j2"><geometry><mesh filename="meshes/visual/rs10p_j2.stl"/></geometry><material name="color7"/></visual>
     <visual name="rs10p_j3"><geometry><mesh filename="meshes/visual/rs10p_j3.stl"/></geometry><material name="color7"/></visual>
     <collision name="upper_arm_body_c0"><geometry><mesh filename="meshes/collision/upper_arm_body_c0.stl"/></geometry></collision>
@@ -211,14 +222,14 @@
   </link>
   <link name="link3">
     <inertial>
-      <origin xyz="-0.0580108114 -0.000491912649 0.00358754561" rpy="0 0 0"/>
-      <mass value="0.492311"/>
-      <inertia ixx="0.00036994842" ixy="1.41453022e-05" ixz="1.35366046e-05" iyy="0.00046335765" iyz="-8.52708106e-07" izz="0.000563808901"/>
+      <origin xyz="-0.0578395112 -0.000503467393 0.003585658" rpy="0 0 0"/>
+      <mass value="0.494595"/>
+      <inertia ixx="0.000373955022" ixy="1.40408154e-05" ixz="1.29783966e-05" iyy="0.000466134024" iyz="-6.87148291e-07" izz="0.000568682711"/>
     </inertial>
-    <visual name="forearm_elbow_housing"><geometry><mesh filename="meshes/visual/forearm_elbow_housing.stl"/></geometry><material name="color4"/></visual>
-    <visual name="forearm_j3_spacer"><geometry><mesh filename="meshes/visual/forearm_j3_spacer.stl"/></geometry><material name="color5"/></visual>
+    <visual name="forearm_elbow_housing"><geometry><mesh filename="meshes/visual/forearm_elbow_housing.stl"/></geometry><material name="color5"/></visual>
+    <visual name="forearm_j3_spacer"><geometry><mesh filename="meshes/visual/forearm_j3_spacer.stl"/></geometry><material name="color3"/></visual>
     <visual name="axk3552_j4"><geometry><mesh filename="meshes/visual/axk3552_j4.stl"/></geometry><material name="color1"/></visual>
-    <visual name="rs00_j4"><geometry><mesh filename="meshes/visual/rs00_j4.stl"/></geometry><material name="color3"/></visual>
+    <visual name="rs00_j4"><geometry><mesh filename="meshes/visual/rs00_j4.stl"/></geometry><material name="color4"/></visual>
     <collision name="forearm_elbow_housing_c0"><geometry><mesh filename="meshes/collision/forearm_elbow_housing_c0.stl"/></geometry></collision>
     <collision name="forearm_elbow_housing_c1"><geometry><mesh filename="meshes/collision/forearm_elbow_housing_c1.stl"/></geometry></collision>
     <collision name="forearm_elbow_housing_c2"><geometry><mesh filename="meshes/collision/forearm_elbow_housing_c2.stl"/></geometry></collision>
@@ -253,16 +264,16 @@
   </link>
   <link name="link4">
     <inertial>
-      <origin xyz="-5.38829197e-05 0.00029259343 -0.0031950431" rpy="0 0 0"/>
-      <mass value="0.565613"/>
-      <inertia ixx="0.00253579303" ixy="6.68521781e-09" ixz="-1.95832394e-06" iyy="0.00246125958" iyz="-7.30215401e-06" izz="0.000327427083"/>
+      <origin xyz="-2.87557428e-05 0.000292424726 -0.00261006902" rpy="0 0 0"/>
+      <mass value="0.567749"/>
+      <inertia ixx="0.00256276785" ixy="1.08283175e-08" ixz="-2.59248332e-06" iyy="0.00248542173" iyz="-7.07643022e-06" izz="0.000331731964"/>
     </inertial>
-    <visual name="forearm_roll_spacer"><geometry><mesh filename="meshes/visual/forearm_roll_spacer.stl"/></geometry><material name="color5"/></visual>
-    <visual name="forearm_roll_end_j4"><geometry><mesh filename="meshes/visual/forearm_roll_end_j4.stl"/></geometry><material name="color4"/></visual>
+    <visual name="forearm_roll_spacer"><geometry><mesh filename="meshes/visual/forearm_roll_spacer.stl"/></geometry><material name="color3"/></visual>
+    <visual name="forearm_roll_end_j4"><geometry><mesh filename="meshes/visual/forearm_roll_end_j4.stl"/></geometry><material name="color5"/></visual>
     <visual name="forearm_body"><geometry><mesh filename="meshes/visual/forearm_body.stl"/></geometry><material name="color0"/></visual>
     <visual name="forearm_lid"><geometry><mesh filename="meshes/visual/forearm_lid.stl"/></geometry><material name="color6"/></visual>
-    <visual name="wrist_j5_bracket"><geometry><mesh filename="meshes/visual/wrist_j5_bracket.stl"/></geometry><material name="color4"/></visual>
-    <visual name="rs00_j5"><geometry><mesh filename="meshes/visual/rs00_j5.stl"/></geometry><material name="color3"/></visual>
+    <visual name="wrist_j5_bracket"><geometry><mesh filename="meshes/visual/wrist_j5_bracket.stl"/></geometry><material name="color5"/></visual>
+    <visual name="rs00_j5"><geometry><mesh filename="meshes/visual/rs00_j5.stl"/></geometry><material name="color4"/></visual>
     <collision name="forearm_roll_end_j4_c0"><geometry><mesh filename="meshes/collision/forearm_roll_end_j4_c0.stl"/></geometry></collision>
     <collision name="forearm_roll_end_j4_c1"><geometry><mesh filename="meshes/collision/forearm_roll_end_j4_c1.stl"/></geometry></collision>
     <collision name="forearm_roll_end_j4_c2"><geometry><mesh filename="meshes/collision/forearm_roll_end_j4_c2.stl"/></geometry></collision>
@@ -304,13 +315,13 @@
   </link>
   <link name="link5">
     <inertial>
-      <origin xyz="1.64783832e-06 -0.000777893653 0.0521341319" rpy="0 0 0"/>
-      <mass value="0.294006"/>
-      <inertia ixx="0.000225266421" ixy="7.99354237e-09" ixz="3.13680062e-09" iyy="0.00017661531" iyz="-1.32079251e-05" izz="0.000127688602"/>
+      <origin xyz="1.61855197e-06 -0.000764046782 0.0592259453" rpy="0 0 0"/>
+      <mass value="0.299325"/>
+      <inertia ixx="0.000264968618" ixy="8.00033555e-09" ixz="2.45457101e-09" iyy="0.000209236973" iyz="-1.5079486e-05" izz="0.000136485694"/>
     </inertial>
     <visual name="wrist_j6_carrier"><geometry><mesh filename="meshes/visual/wrist_j6_carrier.stl"/></geometry><material name="color2"/></visual>
-    <visual name="wrist_j5_spacer"><geometry><mesh filename="meshes/visual/wrist_j5_spacer.stl"/></geometry><material name="color5"/></visual>
-    <visual name="wrist_j5_pivot_sleeve"><geometry><mesh filename="meshes/visual/wrist_j5_pivot_sleeve.stl"/></geometry><material name="color4"/></visual>
+    <visual name="wrist_j5_spacer"><geometry><mesh filename="meshes/visual/wrist_j5_spacer.stl"/></geometry><material name="color3"/></visual>
+    <visual name="wrist_j5_pivot_sleeve"><geometry><mesh filename="meshes/visual/wrist_j5_pivot_sleeve.stl"/></geometry><material name="color5"/></visual>
     <visual name="el05_j6"><geometry><mesh filename="meshes/visual/el05_j6.stl"/></geometry><material name="color8"/></visual>
     <collision name="wrist_j6_carrier_c0"><geometry><mesh filename="meshes/collision/wrist_j6_carrier_c0.stl"/></geometry></collision>
     <collision name="wrist_j6_carrier_c1"><geometry><mesh filename="meshes/collision/wrist_j6_carrier_c1.stl"/></geometry></collision>
@@ -510,7 +521,7 @@
     <dynamics damping="0.05"/>
   </joint>
   <joint name="joint6" type="revolute">
-    <origin xyz="0 0 0.082" rpy="0 0 0"/>
+    <origin xyz="0 0 0.0905" rpy="0 0 0"/>
     <parent link="link5"/><child link="link6"/>
     <axis xyz="0 0 1"/>
     <limit lower="-1.57079633" upper="1.57079633" effort="6" velocity="45.03"/>

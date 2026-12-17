@@ -4,9 +4,9 @@ dz=  0.0  overlap=    0.00 mm3
 dz=  2.0  overlap=    8.70 mm3
 dz=  5.0  overlap=  100.83 mm3
 dz= 10.0  overlap=  199.66 mm3
-dz= 20.0  overlap=  222.06 mm3
-dz= 30.0  overlap=  218.54 mm3
-dz= 40.0  overlap=   53.08 mm3
+dz= 20.0  overlap=  307.21 mm3
+dz= 30.0  overlap=  321.49 mm3
+dz= 40.0  overlap=  123.58 mm3
 dz= 50.0  overlap=    0.00 mm3
 dz= 60.0  overlap=    0.00 mm3
 -- wrist_j6_carrier lowered along Z over bracket + motor + spacer
@@ -34,16 +34,16 @@ ok   -Y x=   0.0 z=-2.00: solid 0.02 inside the plane=True, air 0.02 outside it=
 ok   -Y x=   0.0 z= 0.25: solid 0.02 inside the plane=True, air 0.02 outside it=True
 ok   -Y x=   0.0 z= 0.75: solid 0.02 inside the plane=True, air 0.02 outside it=True
 ok   -Y x=  20.0 z= 0.75: solid 0.02 inside the plane=True, air 0.02 outside it=True
-ok   -Y x=  23.9 z= 1.15: solid 0.02 inside the plane=True, air 0.02 outside it=True
-ok   -Y x= -23.9 z= 1.15: solid 0.02 inside the plane=True, air 0.02 outside it=True
-ok   -Y x=  23.9 z= 3.00: solid 0.02 inside the plane=True, air 0.02 outside it=True
+ok   -Y x=  22.9 z= 1.15: solid 0.02 inside the plane=True, air 0.02 outside it=True
+ok   -Y x= -22.9 z= 1.15: solid 0.02 inside the plane=True, air 0.02 outside it=True
+ok   -Y x=  22.9 z= 3.00: solid 0.02 inside the plane=True, air 0.02 outside it=True
 ok   -Y x=   0.0 z= 6.00: solid 0.02 inside the plane=True, air 0.02 outside it=True
 ok   +Y x=   0.0 z=-2.00: solid 0.02 inside the plane=True, air 0.02 outside it=True
 ok   +Y x=   0.0 z= 0.25: solid 0.02 inside the plane=True, air 0.02 outside it=True
 ok   +Y x=   0.0 z= 0.75: solid 0.02 inside the plane=True, air 0.02 outside it=True
 ok   +Y x=  20.0 z= 0.75: solid 0.02 inside the plane=True, air 0.02 outside it=True
-ok   +Y x=  23.9 z= 1.15: solid 0.02 inside the plane=True, air 0.02 outside it=True
-ok   +Y x= -23.9 z= 1.15: solid 0.02 inside the plane=True, air 0.02 outside it=True
-ok   +Y x=  23.9 z= 3.00: solid 0.02 inside the plane=True, air 0.02 outside it=True
+ok   +Y x=  22.9 z= 1.15: solid 0.02 inside the plane=True, air 0.02 outside it=True
+ok   +Y x= -22.9 z= 1.15: solid 0.02 inside the plane=True, air 0.02 outside it=True
+ok   +Y x=  22.9 z= 3.00: solid 0.02 inside the plane=True, air 0.02 outside it=True
 ok   +Y x=   0.0 z= 6.00: solid 0.02 inside the plane=True, air 0.02 outside it=True
 FAILURES (outer skin probe only; the overlap rows above are not judged): 0

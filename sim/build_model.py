@@ -43,7 +43,7 @@ from parts import gripper_rack as GM  # noqa: E402
 
 sys.path.insert(0, SIM)
 from conventions import (  # noqa: E402
-    AXIS, DEG, FRAME, JAW_STROKE, JOINT_MOTOR, MM, PINION_M_PER_RAD, PINION_MAX, RANGE_DEG, cad_angles, loads_masses, mat, sim_angles,
+    AXIS, DEG, FRAME, JAW_STROKE, JOINT_MOTOR, MM, PINION_M_PER_RAD, PINION_MAX, RANGE_DEG, REST_STOP_RADIUS, cad_angles, loads_masses, mat, sim_angles,
 )
 
 # --- Actuators. kp, kv, armature from the `mujoco` block of lib/*_spec.json; peak torque as the limit.
@@ -183,6 +183,34 @@ def convex_pieces(mesh: trimesh.Trimesh, label: str, cache: str) -> list:
     return [p for p in pieces if p.volume > 1e-10]  # drop slivers under 0.1 cm3 / 1000
 
 
+def trim_to_barrel(piece: trimesh.Trimesh, point: np.ndarray, axis: np.ndarray, radius: float) -> trimesh.Trimesh:
+    """A rest stop's convex piece, cut back to planes tangent to the barrel it lands on (axis through `point`).
+
+    The bracket's blocks stand on the J2 plates' round ends; a convex piece that bridges a hollow beside a block would sit
+    inside the round in the rest pose. Each cut is tangent at the piece's deepest point, so
+    what is left reaches the barrel there at most (it touches or stands just clear). Tested at the piece's vertices,
+    face centres and edge midpoints; a piece still inside after 12 cuts (one or two are needed) is an error."""
+    for _ in range(12):
+        pts = np.vstack([piece.vertices, piece.triangles_center, piece.vertices[piece.edges_unique].mean(axis=1)])
+        v = pts - point
+        radial = v - np.outer(v @ axis, axis)
+        dist = np.linalg.norm(radial, axis=1)
+        k = int(dist.argmin())
+        if dist[k] > radius - 1e-6:  # within 1 um of the barrel: done
+            break
+        n = radial[k] / dist[k]
+        # the convex piece's part beyond the tangent plane: its vertices there and where its edges cross the plane
+        side = (piece.vertices - point) @ n - radius
+        a, b = piece.edges_unique.T
+        cross = side[a] * side[b] < 0
+        t = side[a][cross] / (side[a][cross] - side[b][cross])
+        on_plane = piece.vertices[a[cross]] + t[:, None] * (piece.vertices[b[cross]] - piece.vertices[a[cross]])
+        piece = trimesh.points.PointCloud(np.vstack([piece.vertices[side >= 0], on_plane])).convex_hull
+    else:
+        raise ValueError("build_model.py could not trim a rest stop's collision piece clear of the barrel in 12 cuts")
+    return piece
+
+
 def inertia_of(mesh: trimesh.Trimesh, kg: float):
     """(centre of mass, 3x3 inertia about it) of the part as a uniform solid of mass kg."""
     solid = mesh if mesh.is_volume else mesh.convex_hull
@@ -216,8 +244,11 @@ def build():
     frames0 = body_frames(f0)
     rest = body_frames(P.frames(**cad_angles([0, 0, 0, 0, 0, 0])))
 
+    # Rest stops: the J2 axis (L2's Y) in the rest pose; what the stops land on is round about it (conventions.REST_STOP_RADIUS).
+    barrel_at = mat(P.frames(**cad_angles([0, 0, 0, 0, 0, 0]))["L2"])
+
     model = {b: dict(visual=[], collision=[], inertia=[], boxes=[]) for b in BODIES}
-    report = []
+    report, trimmed = [], []
     with tempfile.TemporaryDirectory() as tmp:
         for label, body, at, shape, color, kg in parts:
             local = frames0[body].inverse() * at  # part's group frame in its body's frame
@@ -229,6 +260,11 @@ def build():
             pieces = []
             if not label.startswith(NO_COLLISION):
                 pieces = convex_pieces(mesh, label, cache)
+                if label in REST_STOP_RADIUS:
+                    to_body = np.linalg.inv(mat(rest[body])) @ barrel_at
+                    before = [p.volume for p in pieces]
+                    pieces = [trim_to_barrel(p, to_body[:3, 3], to_body[:3, 1], REST_STOP_RADIUS[label] * MM) for p in pieces]
+                    trimmed += [f"{label}_c{k} {v0 * 1e9:.1f} -> {p.volume * 1e9:.1f} mm3" for k, (v0, p) in enumerate(zip(before, pieces)) if abs(v0 - p.volume) > 1e-15]
                 for k, piece in enumerate(pieces):
                     name = f"{label}_c{k}"
                     piece.export(os.path.join(col_dir, name + ".stl"))
@@ -263,6 +299,7 @@ def build():
         f"moving mass (all but base): {moving * 1000:.1f} g   (part list: {cad_moving * 1000:.1f}; checks/loads.txt as committed: {loads_masses()[0]:g})",
         f"gripper: rack and pinion, jaw travel = {PINION_M_PER_RAD / MM:g} mm per rad of pinion turn (exact in the MJCF and in the URDF's mimic)",
         f"pinion turn closed -> open: {PINION_MAX / DEG:.2f} deg",
+        "rest stops' collision pieces cut back to what they land on (round about the J2 axis): " + ("; ".join(trimmed) or "none"),
         "",
     ] + report
     open(os.path.join(SIM, "build_model.txt"), "w").write("\n".join(lines) + "\n")
@@ -271,7 +308,7 @@ def build():
              gripper_in_link6=(np.linalg.inv(mat(f0["L6"])) @ mat(gripper_frame(f0))).tolist(), jaw_stroke_m=JAW_STROKE, range_deg={f"joint{k}": v for k, v in RANGE_DEG.items()}),
         open(os.path.join(SIM, "model_info.json"), "w"), indent=1,
     )
-    print("\n".join(lines[:8]))
+    print("\n".join(lines[:9]))
 
 
 # ---------------------------------------------------------------------------------------------
