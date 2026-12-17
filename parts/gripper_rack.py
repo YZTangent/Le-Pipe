@@ -146,8 +146,11 @@ CUP_L = 2.0 * BLOCK_HALF_L  # 22.5: the cheeks and the floor reach as far in fro
 CUP_SWEEP_R = (Z_BLOCK1 + FINGER_SEAT - Z_GEAR1) / 2.0  # 9.1: half the drop from the cup's top to the low wall's, so the two quarter rounds meet upright with no straight between
 WELL_BELL_R = 2.5  # rounding of a well's mouth on the trough's face: mouth 5.8 + 2 x 2.5 = 10.8 wide; 5.08 of flat face left between the two wells of a pair
 LIGHT_Y = (7.0, 14.2)  # a slot's sides: 2.0 from the arm (5.0) and 2.0 from the wall (16.2)
-LIGHT_X = ((27.0, 42.0), (45.0, 60.0), (63.0, 78.0))  # three slots a side, 15 long, 3 mm ribs between; from 4 mm outside the motor (R 23) to 2 mm short of the end wall
-LIGHT_R = 3.5  # a slot's corner rounding
+LIGHT_X = (27.0, 78.0)  # the row of slots lies within this, centred: from 4 mm outside the motor (R 23) to 2 mm short of the end wall
+LIGHT_ANGLE = -45.0  # deg from +X seen from above: every slot leans like "\" (owner, 2026-12-17: "diagonal holes like \\\"; level slots 15 x 7.2 before). The same lean in all four quarters, so the part is still itself turned 180 deg
+LIGHT_W = 4.0  # a slot's width, round ends
+LIGHT_RIB = 2.0  # rib between two slots, square to them
+LIGHT_N = 6  # slots in each quarter: the row is 49.6 long of the 51 there are
 Z_END_TOP = Z_BLOCK1 + FINGER_SEAT  # 29.8: the cup's top, where the finger's flat outer face ends (the rack block's and the finger's outer face are flat from Z_GEAR0 to here)
 
 
@@ -261,11 +264,19 @@ def carrier():
     part = _trough_body()
 
     # Lightening slots through the floor (owner, 2026-12-17), between each arm and each wall, outside the motor
+    sin_a = abs(math.sin(math.radians(LIGHT_ANGLE)))
+    lc = (LIGHT_Y[1] - LIGHT_Y[0] - LIGHT_W) / sin_a  # between a slot's end centres: the slot just fills LIGHT_Y
+    pitch = (LIGHT_W + LIGHT_RIB) / sin_a  # along the rail
+    slot = Rot(0, 0, LIGHT_ANGLE) * (
+        _box(-lc / 2, lc / 2, -LIGHT_W / 2, LIGHT_W / 2, -1.0, Z_RING + 1.0)
+        + _cyl(LIGHT_W / 2, -1.0, Z_RING + 1.0, -lc / 2)
+        + _cyl(LIGHT_W / 2, -1.0, Z_RING + 1.0, lc / 2)
+    )
+    xm, ym = sum(LIGHT_X) / 2.0, sum(LIGHT_Y) / 2.0
     for sx in (-1, 1):
         for sy in (-1, 1):
-            for xa, xb in LIGHT_X:
-                (x0, x1), (y0, y1) = sorted((sx * xa, sx * xb)), sorted((sy * LIGHT_Y[0], sy * LIGHT_Y[1]))
-                part = part - _rounded_box(x0, x1, y0, y1, -1.0, Z_RING + 1.0, LIGHT_R)
+            for i in range(LIGHT_N):
+                part = part - Pos(sx * (xm + (i - (LIGHT_N - 1) / 2.0) * pitch), sy * ym, 0) * slot
 
     # Rail arms stepping up to Z_SEAT at R_BORE, and the upper part of an end cup round each end of the rail (_end_cup)
     cup = _end_cup()
