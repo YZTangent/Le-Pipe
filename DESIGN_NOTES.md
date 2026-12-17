@@ -1853,6 +1853,37 @@ commit 60eb749.
     Merged to main on the owner's word ("just rebase and merge, run after") as 7454aa1, on 993d587 (trough gripper
     carrier), and rerun in full after: `arm.py` 0 clashes; all 18 checks exit 0; exports; `sim/` build, `verify.py` ALL
     CHECKS PASS, the three motions PASS, stills. Moving mass 3172 g, payload at reach 0.77 kg.
+- 2026-12-17, branch `elbow-lobe-55`: elbow housing's round ends 55 mm, J4 5 mm nearer J3, J4 end piece's plate 12 (owner).
+  - Owner: "make the J4 carrier's plate to J3 smaller ... cut the dia by 10mm (while keeping all others (tangent line to
+    J4 face etc) unchanged), and compensated by adding the 5mm to the J4 to body connector"; from the elbow renders: "yes, J3
+    standing proud is the intended effect". Requirement and plan: `docs/changes/2026-12-17-elbow-lobe-55-requirement-plan.md`.
+  - `params.ELBOW_LOBE_R = 27.5` (new) is both `links.HOUSING_LOBE_R` and `params.J4_CUP_H`: the housing's top stays flat
+    and level with its own round ends (the 2026-12-02 rule), now 27.5 from the J3 axis (32.5). The upper arm's J3 plates
+    keep `R_LOBE` 32.5 and stand 5 mm proud. J4 stator / rotor / end piece from J3: 20 / 21 / 29 (25 / 26 / 34).
+    `links.J4_JOINT_T` 12 (7): forearm body still 41 .. 179, the same solid as on main; J3 to J5 220.
+  - Rotor screws still 6 x M3x16 (owner, from five splits of the 8.1 mm the screw has past the spacer): 4.5 mm of plate under
+    the heads (3.8), wells 7.5 deep (3.2), thread 3.50 drawn / 3.60 tightened (4.20 / 4.30). `links.ROLL_END_UNDER_HEAD`.
+    The 3.0 minimum in `fasteners.py` is still not calculated.
+  - J3's stops (owner: "the most important check is that the 180 degree limit on J3 is still enforced"):
+    `joint_stop_check` FAILURES: 0; at q3 = 180 both plates 0.000 mm / 0 overlap, 0.169 mm clear at 179, cut in at 181, as
+    on main. The pads are smaller, being cut to the housing's outline: fold pad 873 mm3 each (1243), z 6 .. 27.5 (32.5);
+    open pad 473 mm3 (704). Overlap one degree past: 15.40 mm3 at 181 (26.39), 5.42 at -1 (12.01). Contact faces not
+    measured. Not enlarged (not asked). J4's dog and pocket moved together; their rows are unchanged.
+  - `arm.py` 7 poses 0 clashes; all 18 checks exit 0. Records changed: skeleton_check, j4_elbow_check, elbow_housing_mass
+    (housing 128 g, 154 before; J4's plug shroud 15.6 mm below the housing's underside, 10.6 before), loads (moving 3161 g,
+    3172 before; end piece 56 g, 42 before; bending at J4's face up about 2 %, the turning forearm being 5 mm longer),
+    fastener_check, joint_stop_check. j4_elbow_check: the 15 mm plug box on J4's J3 side is 3.08 mm off the J3 motor
+    (0.00 on main).
+  - Exports: `forearm_elbow_housing.stl`, `forearm_roll_end_j4.stl`, `arm_home.step`, `export_arm.txt`. `sim/` rebuilt:
+    verify ALL CHECKS PASS (moving 3160.6 g), pick and place, showcase, TCP 6-DOF PASS; videos and stills redone.
+  - Renders: `views/elbow_view.py` (new: the elbow alone at q3 = 90) -> `elbow_side`, `elbow_iso`; the ten `arm_*`, four
+    `j4elbow_forearm_*`, `jointstop_j3_cut_*`, `jointstop_j4_top` redone on white at their old sizes, the camera distance set
+    so the subject fills the frame as before. The old cameras were not recorded: presets taken from the names
+    (`j4elbow_forearm_under` at azimuth 35, elevation -35). `fluentcad_inspect.py render` uses --azimuth / --elevation only
+    with a --preset that is not one of its own. The `j4elbow_forearm_*` renders on main still showed the two elbow plates
+    of before the housing.
+  - Not done: nothing sized for load (stop pads, the 4.5 mm under the heads); nothing printed; BOM unchanged (same screws);
+    no review pass.
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
