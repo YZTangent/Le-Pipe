@@ -357,9 +357,9 @@
   </link>
   <link name="link6">
     <inertial>
-      <origin xyz="-0.0113782896 6.02334522e-05 0.0369789714" rpy="0 0 0"/>
-      <mass value="0.417424"/>
-      <inertia ixx="0.000394750365" ixy="-2.67661438e-07" ixz="9.03690878e-06" iyy="0.000424144807" iyz="5.0786056e-07" izz="0.000560033104"/>
+      <origin xyz="-0.0111706864 5.91348696e-05 0.0380639287" rpy="0 0 0"/>
+      <mass value="0.425179"/>
+      <inertia ixx="0.000371728511" ixy="-2.62441695e-07" ixz="3.88322157e-06" iyy="0.000447565177" iyz="5.35139509e-07" izz="0.000520025051"/>
     </inertial>
     <visual name="grip_j6_disc"><geometry><mesh filename="meshes/visual/grip_j6_disc.stl"/></geometry><material name="color9"/></visual>
     <visual name="grip_ring"><geometry><mesh filename="meshes/visual/grip_ring.stl"/></geometry><material name="color2"/></visual>
@@ -400,15 +400,6 @@
     <collision name="d405_mount_c9"><geometry><mesh filename="meshes/collision/d405_mount_c9.stl"/></geometry></collision>
     <collision name="d405_camera_stand_in_c0"><geometry><mesh filename="meshes/collision/d405_camera_stand_in_c0.stl"/></geometry></collision>
     <collision name="grip_carrier_c0"><geometry><mesh filename="meshes/collision/grip_carrier_c0.stl"/></geometry></collision>
-    <collision name="grip_carrier_c1"><geometry><mesh filename="meshes/collision/grip_carrier_c1.stl"/></geometry></collision>
-    <collision name="grip_carrier_c2"><geometry><mesh filename="meshes/collision/grip_carrier_c2.stl"/></geometry></collision>
-    <collision name="grip_carrier_c3"><geometry><mesh filename="meshes/collision/grip_carrier_c3.stl"/></geometry></collision>
-    <collision name="grip_carrier_c4"><geometry><mesh filename="meshes/collision/grip_carrier_c4.stl"/></geometry></collision>
-    <collision name="grip_carrier_c5"><geometry><mesh filename="meshes/collision/grip_carrier_c5.stl"/></geometry></collision>
-    <collision name="grip_carrier_c6"><geometry><mesh filename="meshes/collision/grip_carrier_c6.stl"/></geometry></collision>
-    <collision name="grip_carrier_c7"><geometry><mesh filename="meshes/collision/grip_carrier_c7.stl"/></geometry></collision>
-    <collision name="grip_carrier_c8"><geometry><mesh filename="meshes/collision/grip_carrier_c8.stl"/></geometry></collision>
-    <collision name="grip_carrier_c9"><geometry><mesh filename="meshes/collision/grip_carrier_c9.stl"/></geometry></collision>
     <collision name="mgn7_rail_c0"><geometry><mesh filename="meshes/collision/mgn7_rail_c0.stl"/></geometry></collision>
     <collision name="el05_grip_c0"><geometry><mesh filename="meshes/collision/el05_grip_c0.stl"/></geometry></collision>
   </link>
