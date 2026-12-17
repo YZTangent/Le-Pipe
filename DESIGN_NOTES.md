@@ -1846,7 +1846,10 @@ commit 60eb749.
     PASS (stops +0.089 mm at exactly 0; motors off 3 s: J1..J4 -0.02 -0.00 +0.31 -0.03 deg; J5 droops to +36 deg, J6
     -3 deg, reported), `pick_place`, `showcase`, `tcp_6dof` PASS with videos, stills rendered.
   - Not done: the blocks and the J2 plates' round ends not sized; top-level `renders/` and README pictures not
-    regenerated; nothing printed; not reviewed. All of the above was run before main moved on (see the next commit).
+    regenerated; nothing printed; not reviewed. The figures above are from base a15ddbc. Rebased onto main f2b10c6 (hard stops at J1, J3, J4) and
+    rerun in full there: `arm.py` 7 poses, 0 clashes; all 18 checks exit 0 (`joint_stop_check` FAILURES: 0 too);
+    exports; `sim/` build, `verify.py` ALL CHECKS PASS, the three motions PASS, stills. Same figures; moving mass 3165 g
+    (main 3157). Volumes against f2b10c6: the same two parts only.
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the

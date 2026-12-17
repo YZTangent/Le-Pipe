@@ -1,8 +1,8 @@
 ears: 2 solids, 17.4 cm3 added to the fork
-grid: J2 0..180 and J3 0..270 in 10 deg steps (sim angles), J1 = 0; clearance wanted 1.5 mm
+grid: J2 0..180 and J3 0..180 in 10 deg steps (sim angles), J1 = 0; clearance wanted 1.5 mm
 self-test: seven parts placed here against arm.py's 'rolled' pose, largest volume not shared 0.000 mm3 (0 = same place)
-1. wrist straight: 532 positions. 2. wrist turned (J4 and J5 each -90 / 0 / 90, J6 0 / 90): 532 positions x 17 = 9044.
-   positions with a moving part within 15 mm (box) of the ears, so measured exactly: 599 of 9576
+1. wrist straight: 361 positions. 2. wrist turned (J4 and J5 each -90 / 0 / 90, J6 0 / 90): 361 positions x 17 = 6137.
+   positions with a moving part within 15 mm (box) of the ears, so measured exactly: 599 of 6498
    ten smallest gaps to the ears (mm, J2, J3, part):
        0.00  J2   0  J3   0  grip_ring wrist (0, 90, 0)
        0.00  J2   0  J3  10  d405_mount wrist (0, 90, 90)
@@ -22,7 +22,7 @@ self-test: seven parts placed here against arm.py's 'rolled' pose, largest volum
      J2 140  J3   0  wrist (0, 0, 0): gap 0.00, overlap 5968.2 mm3, rs00_j5; also rs00_j5 cuts 2044 mm3 into rs00_j1
      J2 150  J3   0  wrist (0, 0, 0): gap 0.00, overlap 5660.4 mm3, rs00_j5; also rs00_j5 cuts 12317 mm3 into rs00_j1
      J2 160  J3   0  wrist (0, 0, 0): gap 0.00, overlap 4822.7 mm3, rs00_j5; also rs00_j5 cuts 30375 mm3 into rs00_j1
-     J2 170  J3   0  wrist (0, 0, 0): gap 0.00, overlap 4049.1 mm3, rs00_j5; also rs00_j5 cuts 14142 mm3 into base_sleeve
+     J2 170  J3   0  wrist (0, 0, 0): gap 0.00, overlap 4049.1 mm3, rs00_j5; also rs00_j5 cuts 13238 mm3 into base_sleeve
      J2 180  J3   0  wrist (0, 0, 0): gap 0.00, overlap 2328.0 mm3, wrist_j5_bracket; also rs00_j5 cuts 62603 mm3 into rs00_j1
      J2   0  J3   0  wrist (0, 90, 0): gap 0.00, overlap 1340.9 mm3, grip_ring; also el05_j6 cuts 71061 mm3 into rs10p_j2
      J2   0  J3  10  wrist (0, 90, 0): gap 0.00, overlap 282.0 mm3, grip_rack_block_a; also el05_j6 cuts 18258 mm3 into rs10p_j2
@@ -312,11 +312,11 @@ self-test: seven parts placed here against arm.py's 'rolled' pose, largest volum
      J2 170  J3   0  wrist (-90, 0, 90): gap 0.00, overlap 1438.7 mm3, rs00_j5; also rs00_j5 cuts 47553 mm3 into rs00_j1
      J2 170  J3   0  wrist (-90, 90, 0): gap 0.00, overlap 1553.0 mm3, rs00_j5; also rs00_j5 cuts 47553 mm3 into rs00_j1
      J2 170  J3   0  wrist (-90, 90, 90): gap 0.00, overlap 1553.0 mm3, rs00_j5; also rs00_j5 cuts 47553 mm3 into rs00_j1
-     J2 170  J3   0  wrist (0, -90, 0): gap 0.00, overlap 3592.5 mm3, rs00_j5; also rs00_j5 cuts 14142 mm3 into base_sleeve
-     J2 170  J3   0  wrist (0, -90, 90): gap 0.00, overlap 3592.5 mm3, rs00_j5; also rs00_j5 cuts 14142 mm3 into base_sleeve
-     J2 170  J3   0  wrist (0, 0, 90): gap 0.00, overlap 4049.1 mm3, rs00_j5; also rs00_j5 cuts 14142 mm3 into base_sleeve
-     J2 170  J3   0  wrist (0, 90, 0): gap 0.00, overlap 4970.3 mm3, rs00_j5; also rs00_j5 cuts 14142 mm3 into base_sleeve
-     J2 170  J3   0  wrist (0, 90, 90): gap 0.00, overlap 4970.3 mm3, rs00_j5; also rs00_j5 cuts 14142 mm3 into base_sleeve
+     J2 170  J3   0  wrist (0, -90, 0): gap 0.00, overlap 3592.5 mm3, rs00_j5; also rs00_j5 cuts 13238 mm3 into base_sleeve
+     J2 170  J3   0  wrist (0, -90, 90): gap 0.00, overlap 3592.5 mm3, rs00_j5; also rs00_j5 cuts 13238 mm3 into base_sleeve
+     J2 170  J3   0  wrist (0, 0, 90): gap 0.00, overlap 4049.1 mm3, rs00_j5; also rs00_j5 cuts 13238 mm3 into base_sleeve
+     J2 170  J3   0  wrist (0, 90, 0): gap 0.00, overlap 4970.3 mm3, rs00_j5; also rs00_j5 cuts 13238 mm3 into base_sleeve
+     J2 170  J3   0  wrist (0, 90, 90): gap 0.00, overlap 4970.3 mm3, rs00_j5; also rs00_j5 cuts 13238 mm3 into base_sleeve
      J2 170  J3   0  wrist (90, -90, 0): gap 0.00, overlap 1622.4 mm3, rs00_j5; also rs00_j5 cuts 48348 mm3 into rs00_j1
      J2 170  J3   0  wrist (90, -90, 90): gap 0.00, overlap 1622.4 mm3, rs00_j5; also rs00_j5 cuts 48348 mm3 into rs00_j1
      J2 170  J3   0  wrist (90, 0, 0): gap 0.00, overlap 1512.9 mm3, rs00_j5; also rs00_j5 cuts 48348 mm3 into rs00_j1

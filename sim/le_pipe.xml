@@ -20,6 +20,7 @@
     <mesh name="base_sleeve" file="visual/base_sleeve.stl"/>
     <mesh name="as3552_j1_lower" file="visual/as3552_j1_lower.stl"/>
     <mesh name="axk3552_j1" file="visual/axk3552_j1.stl"/>
+    <mesh name="j1_shuttle" file="visual/j1_shuttle.stl"/>
     <mesh name="rs00_j1" file="visual/rs00_j1.stl"/>
     <mesh name="base_sleeve_c0" file="collision/base_sleeve_c0.stl"/>
     <mesh name="base_sleeve_c1" file="collision/base_sleeve_c1.stl"/>
@@ -51,6 +52,16 @@
     <mesh name="axk3552_j1_c7" file="collision/axk3552_j1_c7.stl"/>
     <mesh name="axk3552_j1_c8" file="collision/axk3552_j1_c8.stl"/>
     <mesh name="axk3552_j1_c9" file="collision/axk3552_j1_c9.stl"/>
+    <mesh name="j1_shuttle_c0" file="collision/j1_shuttle_c0.stl"/>
+    <mesh name="j1_shuttle_c1" file="collision/j1_shuttle_c1.stl"/>
+    <mesh name="j1_shuttle_c2" file="collision/j1_shuttle_c2.stl"/>
+    <mesh name="j1_shuttle_c3" file="collision/j1_shuttle_c3.stl"/>
+    <mesh name="j1_shuttle_c4" file="collision/j1_shuttle_c4.stl"/>
+    <mesh name="j1_shuttle_c5" file="collision/j1_shuttle_c5.stl"/>
+    <mesh name="j1_shuttle_c6" file="collision/j1_shuttle_c6.stl"/>
+    <mesh name="j1_shuttle_c7" file="collision/j1_shuttle_c7.stl"/>
+    <mesh name="j1_shuttle_c8" file="collision/j1_shuttle_c8.stl"/>
+    <mesh name="j1_shuttle_c9" file="collision/j1_shuttle_c9.stl"/>
     <mesh name="rs00_j1_c0" file="collision/rs00_j1_c0.stl"/>
     <mesh name="turret_fork" file="visual/turret_fork.stl"/>
     <mesh name="j1_spacer" file="visual/j1_spacer.stl"/>
@@ -401,10 +412,11 @@
   </asset>
   <worldbody>
     <body name="base" childclass="le_pipe">
-      <inertial pos="-2.02279566e-07 1.75963007e-06 0.0285973407" mass="0.453077" fullinertia="0.00037995778 0.000242759448 0.000351443182 4.04924353e-08 -1.1213543e-08 1.56401589e-08"/>
+      <inertial pos="-2.32921255e-07 -7.48044712e-06 0.0285568895" mass="0.452419" fullinertia="0.000379347206 0.000242064761 0.000351178005 4.06357153e-08 -1.08308514e-08 1.35496483e-07"/>
       <geom class="visual" mesh="base_sleeve" rgba="0.69 0.769 0.871 1"/>
       <geom class="visual" mesh="as3552_j1_lower" rgba="0.753 0.753 0.753 1"/>
       <geom class="visual" mesh="axk3552_j1" rgba="0.855 0.647 0.125 1"/>
+      <geom class="visual" mesh="j1_shuttle" rgba="0.804 0.522 0.247 1"/>
       <geom class="visual" mesh="rs00_j1" rgba="0.412 0.412 0.412 1"/>
       <geom class="collision" mesh="base_sleeve_c0"/>
       <geom class="collision" mesh="base_sleeve_c1"/>
@@ -436,10 +448,20 @@
       <geom class="collision" mesh="axk3552_j1_c7"/>
       <geom class="collision" mesh="axk3552_j1_c8"/>
       <geom class="collision" mesh="axk3552_j1_c9"/>
+      <geom class="collision" mesh="j1_shuttle_c0"/>
+      <geom class="collision" mesh="j1_shuttle_c1"/>
+      <geom class="collision" mesh="j1_shuttle_c2"/>
+      <geom class="collision" mesh="j1_shuttle_c3"/>
+      <geom class="collision" mesh="j1_shuttle_c4"/>
+      <geom class="collision" mesh="j1_shuttle_c5"/>
+      <geom class="collision" mesh="j1_shuttle_c6"/>
+      <geom class="collision" mesh="j1_shuttle_c7"/>
+      <geom class="collision" mesh="j1_shuttle_c8"/>
+      <geom class="collision" mesh="j1_shuttle_c9"/>
       <geom class="collision" mesh="rs00_j1_c0"/>
       <body name="link1" pos="0 0 0" quat="1 0 0 0">
         <joint name="joint1" class="rs00" axis="0 0 1" range="-3.66519143 3.66519143"/>
-        <inertial pos="-3.18504285e-07 -0.00211082193 0.0809646095" mass="0.113635" fullinertia="0.000162058577 8.23998078e-05 0.00014825634 3.52271282e-10 1.04203392e-09 8.84250167e-06"/>
+        <inertial pos="-3.18383824e-07 -0.0021029954 0.0809558021" mass="0.113678" fullinertia="0.000162100013 8.24233096e-05 0.000148274647 3.51988016e-10 1.04235268e-09 8.86319526e-06"/>
         <geom class="visual" mesh="turret_fork" rgba="1 0.549 0 1"/>
         <geom class="visual" mesh="j1_spacer" rgba="0.804 0.522 0.247 1"/>
         <geom class="visual" mesh="as3552_j1_upper" rgba="0.753 0.753 0.753 1"/>
@@ -578,7 +600,7 @@
           <geom class="collision" mesh="rs10p_j3_c0"/>
           <body name="link3" pos="0 0 0.22" quat="0 0 1 0">
             <joint name="joint3" class="rs10p" axis="0 -1 0" range="0 4.71238898"/>
-            <inertial pos="-0.0580108114 -0.000491912649 0.00358754561" mass="0.492311" fullinertia="0.00036994842 0.00046335765 0.000563808901 1.41453022e-05 1.35366046e-05 -8.52708106e-07"/>
+            <inertial pos="-0.0578395112 -0.000503467393 0.003585658" mass="0.494595" fullinertia="0.000373955022 0.000466134024 0.000568682711 1.40408154e-05 1.29783966e-05 -6.87148291e-07"/>
             <geom class="visual" mesh="forearm_elbow_housing" rgba="1 0.549 0 1"/>
             <geom class="visual" mesh="forearm_j3_spacer" rgba="0.804 0.522 0.247 1"/>
             <geom class="visual" mesh="axk3552_j4" rgba="0.753 0.753 0.753 1"/>
@@ -616,7 +638,7 @@
             <geom class="collision" mesh="rs00_j4_c0"/>
             <body name="link4" pos="-0.0665 0 0.179" quat="1 0 0 0">
               <joint name="joint4" class="rs00" axis="0 0 1" range="-1.57079633 1.57079633"/>
-              <inertial pos="-2.87579206e-05 0.000291039544 -0.00259887479" mass="0.567706" fullinertia="0.00256181432 0.00248448211 0.000331717677 1.0850932e-08 -2.59266607e-06 -7.19265809e-06"/>
+              <inertial pos="-2.87557428e-05 0.000292424726 -0.00261006902" mass="0.567749" fullinertia="0.00256276785 0.00248542173 0.000331731964 1.08283175e-08 -2.59248332e-06 -7.07643022e-06"/>
               <geom class="visual" mesh="forearm_roll_spacer" rgba="0.804 0.522 0.247 1"/>
               <geom class="visual" mesh="forearm_roll_end_j4" rgba="1 0.549 0 1"/>
               <geom class="visual" mesh="forearm_body" rgba="0.69 0.769 0.871 1"/>
