@@ -1,5 +1,5 @@
-ok   wrist_j6_carrier: solids=1 valid=True volume 56846.4 mm3
-ok   wrist_j6_carrier: meshes to a closed surface: True (4304 triangles)
+ok   wrist_j6_carrier: solids=1 valid=True volume 59551.0 mm3
+ok   wrist_j6_carrier: meshes to a closed surface: True (4616 triangles)
 ok   wrist_j5_bracket: solids=1 valid=True volume 89749.7 mm3
 ok   wrist_j5_bracket: meshes to a closed surface: True (8008 triangles)
 bracket's rest blocks on the J2 plates, rest pose (gap mm / overlap mm3):

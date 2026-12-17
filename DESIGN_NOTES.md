@@ -1884,6 +1884,41 @@ commit 60eb749.
     of before the housing.
   - Not done: nothing sized for load (stop pads, the 4.5 mm under the heads); nothing printed; BOM unchanged (same screws);
     no review pass.
+- 2026-12-17, hard stops at J5 and J6 (branch `wrist-stops-j5-j6`, base main 1a4b833; requirement and plan
+  docs/changes/2026-12-17-wrist-stops-j5-j6-requirement-plan.md). Owner: the stops are for end seeking ("the arm can very
+  gently sweep across the range of motion and stop when there's strong resistance"), not fully load bearing; J5 "a very clean
+  120 degrees on both ends", tabs "inside the U-shape of the J6 bracket"; J6 "i kinda want 180", by a small printed shuttle,
+  as little bought hardware as possible, 2.8 mm tall as drawn. Every figure is the agent's; nothing sized for load.
+  - Why J6 +/-180: with the wrist doing a yaw (J4 90, J5 the yaw, J6 -90) a +/-90 J6 sits on its stop at roll 0 and rolls one
+    way only (worked through params.frames, 2026-12-16).
+  - J5: on main the bare carrier glanced on the bracket at 119.5 (1.49 mm3 in at 120). wrist.j6_carrier: two tabs under the
+    bridge, one over each bracket wall and on to the leg, cut to the bracket's sweep to +/-120, nothing within 36.4 mm of the
+    J5 axis; the bracket at +/-120 also cut out of the carrier (3 mm3 off the bridge's lower edges). 56846 -> 59551 mm3.
+    The bracket is unchanged.
+  - J6: params GRIP_BOSS_H 1 -> 4, GRIP_GAP_TO_J6 9 -> 12, PAD_INSERT_Z + 3: everything on the J6 rotor 3 mm further out
+    (J5 axis to fingertips 236.9 -> 239.9). gripper.j6_disc: flange to r 23 (flush with the barrel) at z 0.5 .. 4, open
+    step under it from r 17.85, pocket +/-24.145 deg at 247.5. New printed j6_shuttle (4.7 x 7.8 x 2.8 mm, loose, in the
+    pocket) and bought j6_stop_screw (M3 x 6 set screw at 67.5 deg, 1.5 proud; drawn as its proud part, placed with the
+    J6 carrier). Travel (360 - 20 - 8.29) + (48.29 - 20) = 360.
+  - checks/joint_stop_check.py (J5 and J6 added): FAILURES: 0. J5: 0.000 mm / 0 at +/-120, 0.339 clear at +/-119, 126.87
+    mm3 at +/-121, 1.5 mm from -112 to 112; home pose at +/-120, everything on J5's output against everything else: no
+    overlap. J6: shuttle on screw and on the pocket's end 0.000 / 0 at +/-180, 0.361 clear at +/-179, 0.65 mm3 at +/-181;
+    disc 0.2 over the screw, shuttle 0.15 off the motor's face.
+  - arm.py: 7 poses, 0 clashes. The 18 checks exit 0. fastener_check first failed its naming lint (a constant named
+    STOP_SCREW_R; now fasteners.M3.d, same size) and passes. Records changed: skeleton_check (lengths, sizes, two parts),
+    loads (moving mass 3161 -> 3167 g, J2 middle case 5.83 -> 5.87 N.m), d405_check (all z + 3), rest_stop_check (carrier
+    volume, triangles), fastener_check (44 parts), j2_range_check (the tool is 3 mm longer: positions within 1.5 mm of the
+    J2 stop ears 352 -> 356; the ears alone in the way 1 -> 2: new at sim J2 60, J3 40, wrist (0, 90, 0), grip_finger_b
+    0.2 mm3 into an ear; the other, J2 110 J3 0 wrist (0, -90, 0), was there on main).
+  - Looked at renders/jointstop_j5_cut_side.png and jointstop_j6.png (views/joint_stop_j5_view.py, joint_stop_j6_view.py).
+  - Not done / known: at q5 = +/-120 the carrier is 0.507 mm from the forearm's body / lid (under RUN_CLEAR; shown to the
+    owner). Folded in the rest pose J5 reaches +35 only (j5_sweep_check), so end seeking is done unfolded. Shuttle faces
+    about 4 mm2: hand sum 72 MPa at the EL05's 6 N.m peak, 22 at 1.8 rated. J6 sweep with the shuttle against the screw is
+    in joint_stop_check only (j6_sweep_check turns the shuttle with the disc and does not pair it with the screw). Cables
+    and a plug on J5's upper port beyond +/-90, and cable twist at J6 +/-180: not looked at. Print orientation of the disc
+    (step and pocket are overhangs flange down) and of the shuttle not chosen. sim/ stale (meshes, lengths; its ranges
+    still J3 0 .. 270, J5 and J6 +/-90). The other J6 drafts (plate and tooth, two pins, ball) stay on explore/wrist-stops,
+    uncommitted.
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the

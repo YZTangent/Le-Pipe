@@ -46,6 +46,7 @@ All bought parts required to build **Le-Pipe**, derived from `arm.py`, `params.p
 
 | Size | Qty | Where used |
 |---|---:|---|
+| M3 × 6 set screw (grub screw) | 1 | `j6_stop_screw` — J6's end stop: in J6's front stator hole at 67.5°, 4.5 mm in (limit 4.7), 1.5 mm proud. Not a declared joint; not in `exports/bom_fasteners.txt` |
 | M4 × 8 countersunk | 3 | `pinion_rotor` (3) — flush in the pinion's 5.5 mm flange; 2.5 mm into the EL05 rotor (limit 2.7) |
 
 ### Unchecked / Length-to-Suit Screws
