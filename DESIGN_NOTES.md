@@ -1996,6 +1996,16 @@ commit 60eb749.
     `renders/j2_stop_arc_*.png` (`views/j2_stop_arc_view.py`).
   - Not done: `README.md` and the arm renders not regenerated; `sim/` not rebuilt; nothing sized for load; the other
     checks that only write rows (no FAILURES line) have not been read through for the same kind of miss.
+- 2026-12-18, branch `housing-corner`: elbow housing's far end corners chamfered 8 mm (owner).
+  - Owner: "chamfer the top of the j4 joint ... at rest position the face is pointing straight up"; the housing's far end face, its
+    two long edges; "lets do a chamfer 8", after renders of 4 / 8 / 12 and of an arc about the J4 axis (R 40.84, the J4 end piece's
+    corners' circle: 0.4 mm off the chamfer) and an R 8 fillet. The cable channel and printed clip of 2026-12-17 (branch
+    `cable-channel`, never merged) are dropped: "the chamfer is enough"; branch deleted.
+  - `links.HOUSING_END_CHAMFER = 8.0` in `_housing_plan()`. Housing 142.5 cm3 (144.4), one valid solid; the cut ends 0.5 mm short
+    of the J4 end piece's corners; 11.7 mm of wall to the motor's bore. Requirement: `docs/changes/2026-12-18-housing-end-chamfer-requirement-plan.md`.
+  - Run on main ed051fc: `arm.py` 7 poses 0 clashes; all 18 checks exit 0. Merged on 8f51178 at the owner's word before the
+    records were redone ("rebase on top of main, merge this in now"): on that tree only the forearm parts were built (same housing).
+  - Not done at this commit: `checks/*.txt`, `exports/` (housing STL, STEP), `renders/` and `sim/` still show the square corners.
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
