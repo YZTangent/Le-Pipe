@@ -1990,6 +1990,8 @@ commit 60eb749.
     were 356; the ears alone in the way 2, as before), `assembly_check`, `fastener_check`, `loads`, `joint_stop_check`,
     `rest_stop_check`, `rest_contact`, `j5_sweep_check` exit 0; `arm.py` 0 clashes in 7 poses. Not rerun: the other
     nine checks (nothing of theirs touches the fork).
+  - Kept by hand (owner, 2026-12-18: some J2/J3 plates with the straight flank are already printed; a one-off, no
+    script writes it): `exports/stl/old/turret_fork_for_straight_flank_plates.stl`, the fork STL of main f0a9817.
   - Written: `exports/stl/turret_fork.stl`, `exports/step/arm_home.step`, `export_arm.txt`. Renders:
     `renders/j2_stop_arc_*.png` (`views/j2_stop_arc_view.py`).
   - Not done: `README.md` and the arm renders not regenerated; `sim/` not rebuilt; nothing sized for load; the other
