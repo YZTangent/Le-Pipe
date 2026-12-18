@@ -199,13 +199,37 @@ def j1_spacer():
 # tongue's edge: the tongue's straight edge starts 42.7 mm from the axis, where the J6 carrier hangs when the arm
 # is folded. The floor is 65 x 90 and the walls stand on its full length, so from the side they cover the pads.
 STOP_Y_IN = K.UA_SEAT  # 27.5: inner face of the J2 plates; the body and the motor are inside that
-STOP_X_IN = 22.0  # inner face of an ear, on the fork's floor; the pad's lowest point is then 35.9 mm from the axis (plates' round end: 32.5)
-STOP_END_MARGIN = 0.3  # the pad stops this far short of the plate's neck fillet
+STOP_X_IN = 22.0  # inner face of an ear, on the fork's floor; the pad's lowest point is then 34.5 mm from the axis (35.9 under the straight flank; plates' round end: 32.5)
+STOP_END_MARGIN = 0.3  # the pad stops this far short of the plate's neck fillet (straight flank) or of the tongue's straight edge (arc)
+# Owner, 2026-12-18: the plates' flank is one arc now (links.PLATE_NECK = "arc", R70.6, 2026-12-17), not a straight
+# line: it lies up to 1.5 mm inside the old flank, so the flat pads no longer met it (1.500 mm of air at q2 = +/-90,
+# found in j2_stop_check.txt after the merge). The pads' tops are that arc: the plate lands on them face to face.
+
+
+def _stop_arc():
+    """The J2 plates' one-arc flank (links.PLATE_NECK "arc" or a radius) with the arm level, in the fork's (x, z):
+    its radius, its centre (x, z), and x where it leaves the round end. It meets the tongue's straight edge at the
+    centre's x."""
+    hw, r = K.UA_HW, K.R_LOBE
+    if K.PLATE_NECK == "spline":
+        raise NotImplementedError("J2 stop pads are drawn for the straight flank and for the one-arc flank, not for the spline")
+    rho = K.plate_neck_arc_r(K.MOTOR_GAP, hw) if K.PLATE_NECK == "arc" else float(K.PLATE_NECK)
+    cx = math.sqrt((r + rho) ** 2 - (hw + rho) ** 2)  # along the link: MOTOR_GAP for "arc"
+    return rho, cx, -(hw + rho), r * cx / (r + rho)
+
+
+def _stop_span():
+    """x from .. to over which the plates' flank (straight, or the arc) runs with the arm level: a pad lies inside it."""
+    if K.PLATE_NECK == "taper":
+        _, x0, _, x_end = _stop_flank()
+        return x0, x_end
+    _, cx, _, x_tan = _stop_arc()
+    return x_tan, cx
 
 
 def _stop_flank():
-    """The J2 plates' flank with the arm level, in the fork's (x, z): slope angle (rad), its tangent point on the
-    round end (x, z), and x where the neck fillet starts."""
+    """The J2 plates' straight flank (links.PLATE_NECK = "taper") with the arm level, in the fork's (x, z): slope
+    angle (rad), its tangent point on the round end (x, z), and x where the neck fillet starts."""
     a, hw, r = K.MOTOR_GAP, K.UA_HW, K.R_LOBE
     ang = math.atan2(a, hw) - math.acos(r / math.hypot(hw, a))  # as links._plate_sketch
     x0, z0 = r * math.sin(ang), -r * math.cos(ang)
@@ -218,7 +242,8 @@ def _stop_flank():
 # before that 57 with the ears standing past its ends). The floor runs that far over its whole width. The plates' neck
 # fillet starts at 39.36.
 STOP_X_OUT = 32.5  # outer face of an ear = end of the fork's floor
-assert STOP_X_OUT <= _stop_flank()[3] - STOP_END_MARGIN, "the pad would run into the plate's neck fillet"
+assert STOP_X_OUT <= _stop_span()[1] - STOP_END_MARGIN, "the pad would run past the end of the plate's flank"
+assert STOP_X_IN >= _stop_span()[0], "the pad would start under the plate's round end"
 assert STOP_X_OUT > FORK_LOBE, "the walls' flare needs the floor to end outside the round end"
 
 
@@ -228,8 +253,11 @@ STOP_BEND_R = 20.0  # in a wall's outline: the bend from the straight end into t
 
 def _stop_top(x):
     """Height of a pad (the plate's flank) at x."""
-    ang, x0, z0, _ = _stop_flank()
-    return z0 + (abs(x) - x0) * math.tan(ang)
+    if K.PLATE_NECK == "taper":
+        ang, x0, z0, _ = _stop_flank()
+        return z0 + (abs(x) - x0) * math.tan(ang)
+    rho, cx, cz, _ = _stop_arc()
+    return cz + math.sqrt(rho * rho - (abs(x) - cx) ** 2)
 
 
 FORK_ARCH = "bell"  # outline of the walls above the pads (owner, 2026-12-07, picked from the four drawn in views/fork_arch_view.py), see _stop_wall
@@ -279,7 +307,14 @@ def _stop_wall(arch=None):
 def _stop_profile(sx):
     """(x, z) outline of one pad block: from the fork's underside up to the plate's flank."""
     pts = [(STOP_X_IN, Z_FLOOR0), (STOP_X_OUT, Z_FLOOR0), (STOP_X_OUT, _stop_top(STOP_X_OUT)), (STOP_X_IN, _stop_top(STOP_X_IN))]
-    return Polygon(*(pts if sx > 0 else [(-x, z) for x, z in reversed(pts)]), align=None)
+    if K.PLATE_NECK == "taper":
+        return Polygon(*(pts if sx > 0 else [(-x, z) for x, z in reversed(pts)]), align=None)
+    x_mid = (STOP_X_IN + STOP_X_OUT) / 2
+    a, b, c, d, m = [(sx * x, z) for x, z in pts + [(x_mid, _stop_top(x_mid))]]  # the top is the plate's own arc, not its chord
+    edges = [Line(a, b), Line(b, c), ThreePointArc(c, m, d), Line(d, a)] if sx > 0 else [Line(a, d), ThreePointArc(d, m, c), Line(c, b), Line(b, a)]
+    face = Face(Wire(edges))  # counter-clockwise on both sides: a mirrored wire run the same way round faces -Z, and K._prism then extrudes it to the wrong side
+    assert face.normal_at().Z > 0, "pad profile faces the wrong way"
+    return face
 
 
 def turret_fork(stops: bool = True, arch: str = None):

@@ -1970,6 +1970,33 @@ commit 60eb749.
   - Not done: `README.md` and the arm renders not regenerated; `sim/` not rebuilt; nothing sized for load; the body
     with the new inside has not been printed; the turret fork's walls keep the straight taper; no review pass.
 
+- 2026-12-18, branch `explore/s-curve-proto`: J2 stop pads on the turret fork follow the plates' one-arc flank (owner).
+  - Found after the merge (main ed051fc): the fork's four J2 stop pads were drawn for the plates' straight flank
+    (`shoulder._stop_flank`). The one-arc outline of 2026-12-17 lies up to 1.5 mm inside it, so the plates no longer
+    met the pads: `j2_stop_check.txt` read 1.500 mm of air at q2 = +/-90 and 1.072 at +/-91 (0.000 and a cut before).
+    The check only wrote those rows and exited 0, so "all checks exit 0" on fe3ba54 .. ed051fc did not cover it. Fork
+    and plates exported in that state (f6c0a54 .. ed051fc) have no working J2 hard stop.
+  - Owner: "update the turret fork so that it still stops at 90". The plates keep the arc.
+  - Now (`shoulder._stop_arc`, `_stop_span`, `_stop_top`, `_stop_profile`): each pad's top is the plates' own arc
+    (R70.63 about (41.00, -94.63) in the fork's x, z with the arm level), so a plate lands on it face to face. Pad top
+    z -26.60 at its inner face, -24.51 at the floor's end (flat pads: -28.33, -25.94). Pads still x 22.0 .. 32.5,
+    vertical sides, standing on the bed. Fork one valid solid, 105.7 cm3 (104.6), 94 g (93). `PLATE_NECK = "taper"`
+    still gives the flat pads; "spline" raises (not drawn).
+  - `checks/j2_stop_check.py` now judges the limit rows and exits 1 on a failure: at +/-90 both plates touch (gap
+    <= 0.005 mm) without cutting in (<= 0.05 mm3); at +/-88, +/-89 clear; at +/-91 cut in. First run on the new pads:
+    FAILURES 2 (the two -X pads were extruded to the wrong side, a mirrored wire; fixed, with an assert on the
+    profile's facing). Then: +/-88 0.462 mm, +/-89 0.238 mm, +/-90 0.000 mm / 0.00 mm3, +/-91 20.93 mm3. FAILURES: 0.
+  - Checked: `j2_stop_check`, `j2_range_check` (ears 18.4 cm3, were 17.4; positions under 1.5 mm from the ears 358,
+    were 356; the ears alone in the way 2, as before), `assembly_check`, `fastener_check`, `loads`, `joint_stop_check`,
+    `rest_stop_check`, `rest_contact`, `j5_sweep_check` exit 0; `arm.py` 0 clashes in 7 poses. Not rerun: the other
+    nine checks (nothing of theirs touches the fork).
+  - Kept by hand (owner, 2026-12-18: some J2/J3 plates with the straight flank are already printed; a one-off, no
+    script writes it): `exports/stl/old/turret_fork_for_straight_flank_plates.stl`, the fork STL of main f0a9817.
+  - Written: `exports/stl/turret_fork.stl`, `exports/step/arm_home.step`, `export_arm.txt`. Renders:
+    `renders/j2_stop_arc_*.png` (`views/j2_stop_arc_view.py`).
+  - Not done: `README.md` and the arm renders not regenerated; `sim/` not rebuilt; nothing sized for load; the other
+    checks that only write rows (no FAILURES line) have not been read through for the same kind of miss.
+
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
   rectangular one): J2's and J3's body-facing plugs point at the body's end wall, outside its cable opening (2026-12-02: the body's ends now stand 12.5 mm off the barrels, the plug sits in that gap);
