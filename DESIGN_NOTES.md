@@ -1944,6 +1944,30 @@ commit 60eb749.
   - Not done: `README.md` and the arm renders not regenerated; `sim/` not rebuilt; nothing sized for load; only the
     upper-arm seat was test printed; no review pass.
 
+- 2026-12-18, branch `explore/s-curve-proto`, rebased on main f0a9817: link body prints without supports inside (owner).
+  - Owner: "a few slopes with an angle thats pretty steep that the slicers will autodraw supports on, lets make all
+    the inner overhangs angled more nicely so they dont need supports". The body prints lid side up.
+  - Measured on the body before (angle from level, 0 = flat ceiling): the cavity's two lid-side corners 45 deg with a
+    1.34 mm level strip above them between the seats (the lid ledge's underside); the 16 nut pockets' roofs 30 deg;
+    a 0.5 mm pocket with a level roof in each end wall, left by the side ribs' notches. Lid bosses' undersides 60.
+  - Now (`links._cavity_solid`, `_nut_roof`; `CAVITY_ROOF = 60`, `NUT_ROOF = 45`, both the agent's figures): between
+    the seats the side walls lean in at 60 deg from the wall to the edge of the lid plug's opening, no level strip;
+    behind the seats the lid-side corners are square (the cavity there is narrower than the opening); a 45 deg gable
+    over each nut pocket, the upper row's ridge cut level 1 mm wide at the lid plug's floor (a full peak would cut
+    0.5 mm into the ledge); rib notches stop at the end walls. Lid bosses unchanged.
+  - Left as it is: the dovetail socket's upper flank, on the outside (about 44 deg at mid-depth, near level where it
+    meets the seat face and the socket floor); it is the shape the owner test printed.
+  - Found on the rebased tree: the elbow housing's four J3 stop pads follow the upper-arm plates' outline, so the
+    one-arc outline changed them: 3.02 cm3 (2.69), x 32.0 .. 43.2 (41.5); housing 144.45 cm3 (144.13).
+    `joint_stop_check` FAILURES: 0. (Commit 9776a41's message says the housing's solid is unchanged: wrong. It was
+    compared after the pads had been built and cached.)
+  - Checked on the rebased tree: all 18 `checks/*.py` exit 0; `arm.py` 0 clashes in 7 poses. Body one valid solid,
+    127.9 cm3 (126.9), 0 overlap with the lid.
+  - Written: `export_arm.py`, `export_wrist.py` (21 + 3 STLs, `arm_home.step`), the dovetail test prints again.
+    Renders: `renders/body_overhangs_section.png`, `renders/scurve_parts_*.png`.
+  - Not done: `README.md` and the arm renders not regenerated; `sim/` not rebuilt; nothing sized for load; the body
+    with the new inside has not been printed; the turret fork's walls keep the straight taper; no review pass.
+
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
   rectangular one): J2's and J3's body-facing plugs point at the body's end wall, outside its cable opening (2026-12-02: the body's ends now stand 12.5 mm off the barrels, the plug sits in that gap);
