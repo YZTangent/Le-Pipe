@@ -176,6 +176,41 @@ def _oct_solid(z0, z1, half_t, half_w, c):
     return Solid.make_loft([_oct_wire(z0, half_t, half_w, c), _oct_wire(z1, half_t, half_w, c)])
 
 
+# Owner, 2026-12-18: the body prints lid side up; nothing inside it is to need supports. Measured on the body before:
+# the cavity's two lid-side corners 45 deg from level with a 1.34 mm level strip above them (the lid ledge's
+# underside), the nut pockets' roofs 30 deg from level. Neither angle below is the owner's figure.
+CAVITY_ROOF = 60.0  # deg from level: the cavity's lid-side corners, from the side wall up to the edge of the lid plug's opening (as the lid bosses' undersides: LID_BOSS_SLOPE off the wall)
+NUT_ROOF = 45.0  # deg from level: gable over each plate-screw nut pocket (the hex's own two upper faces are 30)
+
+
+def _cavity_solid(z0, z1, half_t, half_w, c, top_half):
+    """Cavity prism z0..z1: the two floor corners cut c at 45 deg (they face up); on the lid side the walls lean in at
+    CAVITY_ROOF from half_w to top_half, the lid plug's opening, so no level strip is left under the ledge. Where the
+    cavity is no wider than the opening (behind a seat) the lid-side corners are square."""
+    t, top = half_t, min(half_w, top_half)
+    rise = (half_w - top) * math.tan(math.radians(CAVITY_ROOF))
+    pts = [(-t + c, -half_w), (t - rise, -half_w), (t, -top), (t, top), (t - rise, half_w), (-t + c, half_w), (-t, half_w - c), (-t, -half_w + c)]
+    pts = [q for i, q in enumerate(pts) if math.dist(q, pts[i - 1]) > 1e-9]
+    return Pos(0, 0, z0) * extrude(Polygon(*pts, align=None), z1 - z0)
+
+
+def _nut_roof(size, room, depth, above):
+    """Gable over a F.nut_pocket (same frame: hex corners on X, +X up as printed): from the hex's two upper side
+    corners at NUT_ROOF up to a ridge, cut level `room` above the nut's axis where the ridge would stand higher."""
+    af, r = size.nut_pocket_af, size.nut_pocket_af / math.sqrt(3)
+    k = math.tan(math.radians(NUT_ROOF))
+    ridge = r / 2 + af / 2 * k
+    if ridge <= room:
+        pts = [(r / 2, af / 2), (r / 2, -af / 2), (ridge, 0.0)]  # counter-clockwise: the sketch faces +Z, as the hex does
+    else:
+        w = af / 2 - (room - r / 2) / k
+        pts = [(r / 2, af / 2), (r / 2, -af / 2), (room, -w), (room, w)]
+    roof = Pos(0, 0, -depth) * extrude(Polygon(*pts, align=None), depth + above)
+    bb = roof.bounding_box()
+    assert abs(bb.min.Z + depth) < 1e-6 and abs(bb.max.Z - above) < 1e-6, "nut roof extruded the wrong way"
+    return roof
+
+
 def _round_wire(z, half_t, half_w, r):
     return (Pos(0, 0, z) * RectangleRounded(2 * half_t, 2 * half_w, r)).faces()[0].outer_wire()
 
@@ -510,7 +545,7 @@ def _body(z0, z1, plate_seats):
     hx, hy = UA_BODY_T / 2.0, UA_BODY_W / 2.0
     in_t = hx - WALL_T
     hw_mid, hw_seat = hy - WALL_T, hy - PLATE_WALL  # cavity half width: between the seats, behind a seat
-    corner = BEVEL - 2 * WALL_T + WALL_T * math.sqrt(2)  # inside corners: 45 deg, 4 mm from the rounded edge
+    corner = BEVEL - 2 * WALL_T + WALL_T * math.sqrt(2)  # the two floor corners inside: 45 deg, 4 mm from the rounded edge
     start, end = z0 + WALL_T, z1 - WALL_T
     a, b, mid, length = z0 + SEAT_L, z1 - SEAT_L, (z0 + z1) / 2, z1 - z0
 
@@ -521,7 +556,8 @@ def _body(z0, z1, plate_seats):
         for za, zb in ((z0 - 1, a), (b, z1 + 1)):
             body = body - _dt_pin(s, hy, za, zb, DT_FIT, BODY_DT_H, BODY_DT_ROOT)
     # Cavity: a plain prism, narrower behind the seats (solid wall for the dovetail and the nuts).
-    cavity = _oct_solid(start, a, in_t, hw_seat, corner) + _oct_solid(a, b, in_t, hw_mid, corner) + _oct_solid(b, end, in_t, hw_seat, corner)
+    plug_half = hy - BEVEL - LID_MARGIN - LID_LIP  # 18.5: half width of the lid plug's opening above the cavity
+    cavity = _cavity_solid(start, a, in_t, hw_seat, corner, plug_half) + _cavity_solid(a, b, in_t, hw_mid, corner, plug_half) + _cavity_solid(b, end, in_t, hw_seat, corner, plug_half)
     body = body - cavity
     for z in (z0, z1):  # opening through each end wall, and the wall above it: a U open to the lid face
         body = body - Pos(0, 0, z - WALL_T - 1) * extrude(RectangleRounded(OPEN_L, OPEN_W, OPEN_R), 2 * WALL_T + 2)
@@ -584,10 +620,12 @@ def _body(z0, z1, plate_seats):
         # Pocket from the wall's inside face out to BODY_NUT_Y, two corners along X; cut from 3 mm in front of the wall, so nothing inside stands in the nut's way.
         pocket_at = Location(Plane(origin=(x, s * hw_seat, z), x_dir=(1, 0, 0), z_dir=(0, -s, 0)))
         body = body - pocket_at * F.nut_pocket(F.M3, above=3.0)
+        body = body - pocket_at * _nut_roof(F.M3, in_t - x, F.M3.nut_pocket_h, 3.0)  # no roof under NUT_ROOF; the upper row's ridge stops at the lid plug's floor
     # The lower nuts lie below the side ribs' tops (5 mm in front of the wall): a gap in each side rib beside every one.
     for y in (-RIB_Y, RIB_Y):
         for z in (z0 + SCREW_END, a - SCREW_END, b + SCREW_END, z1 - SCREW_END):
-            body = body - Pos(-in_t + RIB_H / 2 + 0.5, y, z) * Box(RIB_H + 1, RIB_T + 1, RIB_NOTCH)
+            za, zb = max(z - RIB_NOTCH / 2, start), min(z + RIB_NOTCH / 2, end)  # not into the end wall (it left a 0.5 mm pocket there, level roof)
+            body = body - Pos(-in_t + RIB_H / 2 + 0.5, y, (za + zb) / 2) * Box(RIB_H + 1, RIB_T + 1, zb - za)
     # Openings near each end, in the lid and in the floor opposite it (through the cross ribs that cross them).
     # Owner, 2026-12-02: their two corners nearer the body's end (the motor) are square, as the end-wall U's two
     # corners on the lid side now are; the other two keep OPEN_R.
