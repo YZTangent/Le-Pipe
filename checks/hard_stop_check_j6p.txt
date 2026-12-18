@@ -1,0 +1,13 @@
+format: gap mm / overlap mm3 (overlap alone where no gap is given)
+J6 P (two steel pins): grub screw at 67.5 deg, 2.5 proud; 1.5 mm dowel radial in the flange at 247.5, z 1.75; limit +/-173.77 deg; raise 3
+  grip_j6_disc + flange, step all round, dowel bore: solids=1 valid=True volume 9.29 cm3
+  disc~el05_j6 0.00; disc~ring 0.00; ring~grub 2.000 / 0.00; dowel~el05_j6 1.000 / 0.00
+  q6  -174.77: dowel~grub 0.000 / 0.39; disc~grub 0.250 / 0.00
+  q6  -173.77: dowel~grub 0.000 / 0.00; disc~grub 0.250 / 0.00
+  q6  -172.77: dowel~grub 0.360 / 0.00; disc~grub 0.250 / 0.00
+  q6   -90.00: dowel~grub 22.354 / 0.00; disc~grub 0.250 / 0.00
+  q6     0.00: dowel~grub 32.250 / 0.00; disc~grub 0.250 / 0.00
+  q6    90.00: dowel~grub 22.354 / 0.00; disc~grub 0.250 / 0.00
+  q6   172.77: dowel~grub 0.360 / 0.00; disc~grub 0.250 / 0.00
+  q6   173.77: dowel~grub 0.000 / 0.00; disc~grub 0.250 / 0.00
+  q6   174.77: dowel~grub 0.000 / 0.39; disc~grub 0.250 / 0.00

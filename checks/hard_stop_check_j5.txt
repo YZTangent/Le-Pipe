@@ -1,0 +1,25 @@
+format: gap mm / overlap mm3 (overlap alone where no gap is given)
+J5: stop blocks under the bridge over the bracket's two walls, cut to the bracket's sweep; nothing inside r 36.4285; bracket round end r 32.5, bridge underside 40.5 from the J5 axis
+  blocks: 2 solids, 3.45 cm3, x -22.0 .. 22.0, |y| to 35.05, z 34.9 .. 41.0; each solid mm3: 1726, 1726
+  wrist_j6_carrier + stop blocks: solids=1 valid=True volume 59.55 cm3
+  main's carrier against the bracket (gap mm / overlap mm3): q5 118.0: 0.941 / 0.00; q5 119.0: 0.260 / 0.00; q5 119.5: 0.000 / 0.03; q5 120.0: 0.000 / 1.49; q5 -120.0: 0.000 / 1.49
+  material cut off main's carrier at the limits: 2.99 mm3
+  q5 -120.0: carrier~forearm_body 0.507 / 0.00; carrier~forearm_lid 28.249 / 0.00
+  q5  120.0: carrier~forearm_body 1.534 / 0.00; carrier~forearm_lid 0.507 / 0.00
+  q5 -121.00: carrier~bracket 0.000 / 126.87; carrier~rs00_j5 0.00
+  q5 -120.00: carrier~bracket 0.000 / 0.00; carrier~rs00_j5 0.00
+  q5 -119.75: carrier~bracket 0.086 / 0.00; carrier~rs00_j5 0.00
+  q5 -119.00: carrier~bracket 0.339 / 0.00; carrier~rs00_j5 0.00
+  q5 -117.50: carrier~bracket 0.821 / 0.00; carrier~rs00_j5 0.00
+  q5 -112.00: carrier~bracket 1.500 / 0.00; carrier~rs00_j5 0.00
+  q5 -90.00: carrier~bracket 1.500 / 0.00; carrier~rs00_j5 0.00
+  q5 -60.00: carrier~bracket 1.500 / 0.00; carrier~rs00_j5 0.00
+  q5   0.00: carrier~bracket 1.500 / 0.00; carrier~rs00_j5 0.00
+  q5  60.00: carrier~bracket 1.500 / 0.00; carrier~rs00_j5 0.00
+  q5  90.00: carrier~bracket 1.500 / 0.00; carrier~rs00_j5 0.00
+  q5 112.00: carrier~bracket 1.500 / 0.00; carrier~rs00_j5 0.00
+  q5 117.50: carrier~bracket 0.821 / 0.00; carrier~rs00_j5 0.00
+  q5 119.00: carrier~bracket 0.339 / 0.00; carrier~rs00_j5 0.00
+  q5 119.75: carrier~bracket 0.086 / 0.00; carrier~rs00_j5 0.00
+  q5 120.00: carrier~bracket 0.000 / 0.00; carrier~rs00_j5 0.00
+  q5 121.00: carrier~bracket 0.000 / 126.87; carrier~rs00_j5 0.00

@@ -1,0 +1,17 @@
+format: gap mm / overlap mm3 (overlap alone where no gap is given)
+spacer
+  rs00_thrust_spacer + dog: solids=1 valid=True volume 7.34 cm3
+J1: block +/-35 deg, z -1 .. 1.2; shuttle 100 deg; travel 420 deg
+  base_sleeve + ring and block: solids=1 valid=True volume 140.55 cm3
+  j1_shuttle: solids=1 valid=True volume 0.39 cm3
+  q1 -211 (shuttle at -186.0): spacer~shuttle 0.000 / 0.00; shuttle~sleeve 0.000 / 1.09; spacer~sleeve 0.00; shuttle~rs00_j1 0.00; shuttle~washer 0.00
+  q1 -210 (shuttle at -185.0): spacer~shuttle 0.000 / 0.00; shuttle~sleeve 0.000 / 0.00; spacer~sleeve 0.00; shuttle~rs00_j1 0.00; shuttle~washer 0.00
+  q1 -209 (shuttle at -184.0): spacer~shuttle 0.000 / 0.00; shuttle~sleeve 0.291 / 0.00; spacer~sleeve 0.00; shuttle~rs00_j1 0.00; shuttle~washer 0.00
+  q1 -116 (shuttle at  -91.0): spacer~shuttle 0.000 / 0.00; shuttle~sleeve 0.300 / 0.00; spacer~sleeve 0.00; shuttle~rs00_j1 0.00; shuttle~washer 0.00
+  q1 -115 (shuttle at  270.0): spacer~shuttle 0.000 / 0.00; shuttle~sleeve 0.300 / 0.00; spacer~sleeve 0.00; shuttle~rs00_j1 0.00; shuttle~washer 0.00
+  q1    0 (shuttle at  270.0): spacer~shuttle 0.300 / 0.00; shuttle~sleeve 0.300 / 0.00; spacer~sleeve 0.00; shuttle~rs00_j1 0.00; shuttle~washer 0.00
+  q1  115 (shuttle at  270.0): spacer~shuttle 0.000 / 0.00; shuttle~sleeve 0.300 / 0.00; spacer~sleeve 0.00; shuttle~rs00_j1 0.00; shuttle~washer 0.00
+  q1  116 (shuttle at  271.0): spacer~shuttle 0.000 / 0.00; shuttle~sleeve 0.300 / 0.00; spacer~sleeve 0.00; shuttle~rs00_j1 0.00; shuttle~washer 0.00
+  q1  209 (shuttle at  364.0): spacer~shuttle 0.000 / 0.00; shuttle~sleeve 0.291 / 0.00; spacer~sleeve 0.00; shuttle~rs00_j1 0.00; shuttle~washer 0.00
+  q1  210 (shuttle at  365.0): spacer~shuttle 0.000 / 0.00; shuttle~sleeve 0.000 / 0.00; spacer~sleeve 0.00; shuttle~rs00_j1 0.00; shuttle~washer 0.00
+  q1  211 (shuttle at  366.0): spacer~shuttle 0.000 / 0.00; shuttle~sleeve 0.000 / 1.09; spacer~sleeve 0.00; shuttle~rs00_j1 0.00; shuttle~washer 0.00

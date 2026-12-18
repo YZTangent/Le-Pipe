@@ -1,0 +1,18 @@
+format: gap mm / overlap mm3 (overlap alone where no gap is given)
+J6 S (ball): 3 mm ball on r 19.5; plate 2.5, gap 0.3, flange 2.5, grooves 1.4 deep, each 180 deg of ball travel; raise 4.5
+  j6_ball_plate: solids=1 valid=True volume 1.59 cm3
+  grip_j6_disc + flange and groove: solids=1 valid=True volume 10.26 cm3
+  plate~el05_j6 0.000 / 0.00; plate~disc 0.300 / 0.00; disc~el05_j6 0.00; disc~ring 0.150 / 0.00; ring~plate 3.500 / 0.00
+  q6  -181 (ball at  89.0): ball~plate 0.000 / 0.42; ball~disc 0.007 / 0.00; disc~plate 0.00
+  q6  -180 (ball at  90.0): ball~plate 0.007 / 0.00; ball~disc 0.007 / 0.00; disc~plate 0.00
+  q6  -179 (ball at  91.0): ball~plate 0.043 / 0.00; ball~disc 0.007 / 0.00; disc~plate 0.00
+  q6  -135 (ball at 135.0): ball~plate 0.050 / 0.00; ball~disc 0.007 / 0.00; disc~plate 0.00
+  q6   -90 (ball at 180.0): ball~plate 0.050 / 0.00; ball~disc 0.007 / 0.00; disc~plate 0.00
+  q6   -45 (ball at 225.0): ball~plate 0.050 / 0.00; ball~disc 0.007 / 0.00; disc~plate 0.00
+  q6     0 (ball at 180.0): ball~plate 0.050 / 0.00; ball~disc 0.050 / 0.00; disc~plate 0.00
+  q6    45 (ball at 135.0): ball~plate 0.050 / 0.00; ball~disc 0.007 / 0.00; disc~plate 0.00
+  q6    90 (ball at 180.0): ball~plate 0.050 / 0.00; ball~disc 0.007 / 0.00; disc~plate 0.00
+  q6   135 (ball at 225.0): ball~plate 0.050 / 0.00; ball~disc 0.007 / 0.00; disc~plate 0.00
+  q6   179 (ball at 269.0): ball~plate 0.043 / 0.00; ball~disc 0.007 / 0.00; disc~plate 0.00
+  q6   180 (ball at 270.0): ball~plate 0.007 / 0.00; ball~disc 0.007 / 0.00; disc~plate 0.00
+  q6   181 (ball at 271.0): ball~plate 0.000 / 0.42; ball~disc 0.007 / 0.00; disc~plate 0.00

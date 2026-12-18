@@ -1,0 +1,13 @@
+format: gap mm / overlap mm3 (overlap alone where no gap is given)
+J6 A: grub screw at 22.5 deg, 2.5 proud; step from r 19 out through the rim of a flange r 23 (flush with the barrel, no outer wall), z 0.5 .. 4; everything on the rotor 3 further out
+  grip_j6_disc + flange and groove: solids=1 valid=True volume 9.94 cm3
+  disc~el05_j6 0.00; disc~ring 0.00; ring~pin 0.00
+  q6  -91: disc~pin 0.000 / 2.17
+  q6  -90: disc~pin 0.000 / 0.00
+  q6  -89: disc~pin 0.040 / 0.00
+  q6  -45: disc~pin 0.250 / 0.00
+  q6    0: disc~pin 0.250 / 0.00
+  q6   45: disc~pin 0.250 / 0.00
+  q6   89: disc~pin 0.040 / 0.00
+  q6   90: disc~pin 0.000 / 0.00
+  q6   91: disc~pin 0.000 / 2.17

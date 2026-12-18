@@ -1,0 +1,15 @@
+format: gap mm / overlap mm3 (overlap alone where no gap is given)
+J6 B: plate 3 thick with ears to r 29; tooth +/-8 deg under the +X pad; everything on the rotor 3 further out
+  j6_stop_plate: solids=1 valid=True volume 2.38 cm3
+  grip_ring + tooth: solids=1 valid=True volume 20.66 cm3
+  grip_j6_disc on a taller boss: solids=1 valid=True volume 7.27 cm3
+  plate~el05_j6 0.000 / 0.00; plate~disc 0.00; ring~el05_j6 0.00
+  q6  -91: ring~plate 0.000 / 6.20; d405_mount~plate 0.00; d405_camera_stand_in~plate 0.00
+  q6  -90: ring~plate 0.000 / 0.00; d405_mount~plate 0.00; d405_camera_stand_in~plate 0.00
+  q6  -89: ring~plate 0.412 / 0.00; d405_mount~plate 0.00; d405_camera_stand_in~plate 0.00
+  q6  -45: ring~plate 0.600 / 0.00; d405_mount~plate 0.00; d405_camera_stand_in~plate 0.00
+  q6    0: ring~plate 0.600 / 0.00; d405_mount~plate 0.00; d405_camera_stand_in~plate 0.00
+  q6   45: ring~plate 0.600 / 0.00; d405_mount~plate 0.00; d405_camera_stand_in~plate 0.00
+  q6   89: ring~plate 0.412 / 0.00; d405_mount~plate 0.00; d405_camera_stand_in~plate 0.00
+  q6   90: ring~plate 0.000 / 0.00; d405_mount~plate 0.00; d405_camera_stand_in~plate 0.00
+  q6   91: ring~plate 0.000 / 6.20; d405_mount~plate 0.00; d405_camera_stand_in~plate 0.00

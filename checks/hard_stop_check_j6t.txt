@@ -1,0 +1,19 @@
+format: gap mm / overlap mm3 (overlap alone where no gap is given)
+J6 T (printed shuttle): screw at 67.5 deg, 1.5 proud; shuttle +/-10 deg, foot r 18 .. 22.4 z 0.15 .. 1.55, tongue r 18 .. 21 z to 2.95; pocket +/-24.145 deg; raise 3
+  grip_j6_disc + flange, step, pocket: solids=1 valid=True volume 9.75 cm3
+  j6_shuttle: solids=1 valid=True volume 0.07 cm3
+  shuttle box 4.7 x 7.8 x 2.8 mm
+  disc~el05_j6 0.00; disc~ring 0.00; ring~pin 3.000 / 0.00
+  q6  -181 (shuttle at   80.6): shuttle~pin 0.000 / 0.65; shuttle~disc 0.000 / 0.00; disc~pin 0.200 / 0.00; shuttle~el05_j6 0.150 / 0.00
+  q6  -180 (shuttle at   81.6): shuttle~pin 0.000 / 0.00; shuttle~disc 0.000 / 0.00; disc~pin 0.200 / 0.00; shuttle~el05_j6 0.150 / 0.00
+  q6  -179 (shuttle at   82.6): shuttle~pin 0.361 / 0.00; shuttle~disc 0.000 / 0.00; disc~pin 0.200 / 0.00; shuttle~el05_j6 0.150 / 0.00
+  q6  -135 (shuttle at  126.6): shuttle~pin 14.807 / 0.00; shuttle~disc 0.000 / 0.00; disc~pin 0.200 / 0.00; shuttle~el05_j6 0.150 / 0.00
+  q6   -90 (shuttle at  171.6): shuttle~pin 26.935 / 0.00; shuttle~disc 0.000 / 0.00; disc~pin 0.200 / 0.00; shuttle~el05_j6 0.150 / 0.00
+  q6   -45 (shuttle at  216.6): shuttle~pin 34.826 / 0.00; shuttle~disc 0.000 / 0.00; disc~pin 0.200 / 0.00; shuttle~el05_j6 0.150 / 0.00
+  q6     0 (shuttle at  247.5): shuttle~pin 37.103 / 0.00; shuttle~disc 0.150 / 0.00; disc~pin 0.200 / 0.00; shuttle~el05_j6 0.150 / 0.00
+  q6    45 (shuttle at  278.4): shuttle~pin 34.826 / 0.00; shuttle~disc 0.000 / 0.00; disc~pin 0.200 / 0.00; shuttle~el05_j6 0.150 / 0.00
+  q6    90 (shuttle at  323.4): shuttle~pin 26.935 / 0.00; shuttle~disc 0.000 / 0.00; disc~pin 0.200 / 0.00; shuttle~el05_j6 0.150 / 0.00
+  q6   135 (shuttle at    8.4): shuttle~pin 14.807 / 0.00; shuttle~disc 0.000 / 0.00; disc~pin 0.200 / 0.00; shuttle~el05_j6 0.150 / 0.00
+  q6   179 (shuttle at   52.4): shuttle~pin 0.361 / 0.00; shuttle~disc 0.000 / 0.00; disc~pin 0.200 / 0.00; shuttle~el05_j6 0.150 / 0.00
+  q6   180 (shuttle at   53.4): shuttle~pin 0.000 / 0.00; shuttle~disc 0.000 / 0.00; disc~pin 0.200 / 0.00; shuttle~el05_j6 0.150 / 0.00
+  q6   181 (shuttle at   54.4): shuttle~pin 0.000 / 0.65; shuttle~disc 0.000 / 0.00; disc~pin 0.200 / 0.00; shuttle~el05_j6 0.150 / 0.00
