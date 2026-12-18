@@ -896,6 +896,7 @@ HOUSING_CORNER_R = 6.0  # the block's four corners in the side view
 HOUSING_CHAMFER = 2.0  # 45 deg round each cheek's outside face, as the upper arm's motor plates
 HOUSING_J4_HY = 37.5  # owner: 75 mm across round J4, where the step ends
 HOUSING_END_HY = 32.5  # owner: 65 mm across at the far end (3.85 mm wall on the J4 motor there)
+HOUSING_END_CHAMFER = 8.0  # owner, 2026-12-18: the far end's two corners (the end face is the top in the rest pose) cut at 45 deg, 8 mm, the whole height; picked from renders of 4 / 8 / 12 and of an arc about the J4 axis and an R 8 fillet. The cut ends 0.5 mm short of the J4 end piece's corners above it (24.0, 33.05); 11.7 mm of wall left to the motor's bore
 # The 45 deg step from the cheeks' outside faces down to HOUSING_J4_HY starts this far toward J4 from the end of
 # the fork, so the cheek's root (fork's inside corner to the step) is 8.1 mm, no thinner than the cheek.
 HOUSING_STEP_BACK = 3.5
@@ -915,9 +916,10 @@ def _housing_half_width(x):
 
 def _housing_plan(inset=0.0):
     """(x, y) outline seen along the forearm axis: full width along the fork, a 45 deg step down, then straight sides
-    tapering to the far end. inset > 0 moves every side in by that much."""
-    xs = (-HOUSING_HX, HOUSING_STEP_X1, HOUSING_STEP_X0, P.ELBOW_OFFSET + 100)
-    upper = [(x, _housing_half_width(x)) for x in xs]
+    tapering to the far end, whose two corners are cut off HOUSING_END_CHAMFER along the end face and along x. inset > 0 moves every side in by that much."""
+    c = HOUSING_END_CHAMFER
+    xs = (-HOUSING_HX + c, HOUSING_STEP_X1, HOUSING_STEP_X0, P.ELBOW_OFFSET + 100)
+    upper = [(-HOUSING_HX, HOUSING_END_HY - c)] + [(x, _housing_half_width(x)) for x in xs]
     plan = Polygon(*([(x, -y) for x, y in upper] + list(reversed(upper))), align=None)  # counter-clockwise: the face looks along +Z
     return offset(plan, amount=-inset, kind=Kind.INTERSECTION) if inset else plan
 
