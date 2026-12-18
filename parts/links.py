@@ -290,8 +290,9 @@ def _cyl_z(radius, za, zb):
 # --- Locating features on the loose rotor spacers (owner, 2026-12-08: J1 to J4 as J5). They centre and clock the disc
 # on the rotor before the screws go in; the disc's face seats on the rotor, the features do not bottom. Sizes other
 # than J5's lugs are the agent's, approved by the owner as a set. Nothing sized for load: the screws carry the torque.
-LUG_CLEAR = 0.2  # all round: lugs against the RS00 pocket's outline, boss and nubs against the RS10P's bores
+LUG_CLEAR = 0.2  # all round: lugs against the RS00 pocket's outline, nubs against the RS10P's dowel holes
 LUG_H = 2.0  # RS00 pocket is 3.3 deep
+BOSS_D = 15.8  # owner, 2026-12-18 (was RS10P.ROTOR_PILOT_BORE_D - 2 * LUG_CLEAR = 17.6; lib pilot bore unchanged at 18.0)
 BOSS_H = 3.0  # RS10P pilot bore is 18.0 x 5.0, 0.3 chamfer at its mouth
 BOSS_CHAMFER = 0.4
 NUB_H = 2.5  # RS10P dowel holes are 3.0 x 3.5
@@ -315,10 +316,10 @@ def rs00_rotor_lugs(part, face_at):
 
 
 def rs10p_rotor_boss(part, face_at):
-    """`part` plus a centre boss for the RS10P rotor's pilot bore and three nubs for its three dowel holes (27.3 mm
-    circle, 0/120/240 deg, 30 deg from the screws), each LUG_CLEAR smaller in radius. `face_at` as in rs00_rotor_lugs.
-    The boss centres; the nubs clock roughly (0.4 mm play), the screws finally. Fits in 3 of the 6 screw positions."""
-    part = part + face_at * _stud(RS10P.ROTOR_PILOT_BORE_RADIUS - LUG_CLEAR, BOSS_H, BOSS_CHAMFER)
+    """`part` plus a centre boss (BOSS_D dia) for the RS10P rotor's pilot bore and three nubs for its three dowel holes
+    (27.3 mm circle, 0/120/240 deg, 30 deg from the screws, LUG_CLEAR smaller in radius). `face_at` as in
+    rs00_rotor_lugs. Fits in 3 of the 6 screw positions."""
+    part = part + face_at * _stud(BOSS_D / 2, BOSS_H, BOSS_CHAMFER)
     for x, y in RS10P.ROTOR_DOWEL_HOLES_XY:
         part = part + face_at * Pos(x, y, 0) * _stud(RS10P.ROTOR_DOWEL_HOLE_D / 2 - LUG_CLEAR, NUB_H, NUB_CHAMFER)
     return part
