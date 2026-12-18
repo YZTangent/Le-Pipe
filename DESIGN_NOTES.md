@@ -2005,7 +2005,12 @@ commit 60eb749.
     of the J4 end piece's corners; 11.7 mm of wall to the motor's bore. Requirement: `docs/changes/2026-12-18-housing-end-chamfer-requirement-plan.md`.
   - Run on main ed051fc: `arm.py` 7 poses 0 clashes; all 18 checks exit 0. Merged on 8f51178 at the owner's word before the
     records were redone ("rebase on top of main, merge this in now"): on that tree only the forearm parts were built (same housing).
-  - Not done at this commit: `checks/*.txt`, `exports/` (housing STL, STEP), `renders/` and `sim/` still show the square corners.
+  - Records on the merged tree (main c3a61af; reduced run, owner: small changes get `arm.py`, the checks that touch the part, no
+    sim videos): `arm.py` 7 poses 0 clashes; elbow_housing_mass, j4_elbow_check, joint_stop_check (FAILURES: 0), loads exit 0 and
+    their records redone (housing 142.5 cm3, 127 g; moving 3166 g; they also pick up the RS10P spacer's smaller boss, 5.6 cm3, which
+    elbow_housing_mass and j4_elbow_check had not been rerun for). Export: housing STL, STEP, `export_arm.txt`. 19 renders redone.
+  - Not done: the other 14 checks not rerun on the merged tree (all 18 exit 0 on ed051fc with the chamfer); `sim/` still has the
+    square corners (on ed051fc the rebuilt sim's verify and three motions PASS; those files were not kept); no review pass.
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the

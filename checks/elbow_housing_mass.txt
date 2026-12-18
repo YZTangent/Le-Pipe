@@ -1,7 +1,7 @@
 housing (prototype)
-  forearm_elbow_housing: 144.4 cm3, 128 g
-  forearm_j3_spacer: 5.7 cm3, 5 g
-  total: 150.1 cm3, 133 g
+  forearm_elbow_housing: 142.5 cm3, 127 g
+  forearm_j3_spacer: 5.6 cm3, 5 g
+  total: 148.1 cm3, 132 g
 cup + plates (main)
   forearm_j4_mount: 41.0 cm3, 36 g
   forearm_plate_j3_drive: 32.4 cm3, 29 g

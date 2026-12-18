@@ -3,7 +3,7 @@ parts
   rs00_thrust_spacer: solids=1 valid=True volume 7.34 cm3
   base_sleeve: solids=1 valid=True volume 140.55 cm3
   j1_shuttle: solids=1 valid=True volume 0.39 cm3
-  forearm_elbow_housing: solids=1 valid=True volume 144.45 cm3
+  forearm_elbow_housing: solids=1 valid=True volume 142.51 cm3
 J4: dog +/-15 deg at the spacer, +/-3.6 mm at r 20, z 1.6 .. 3.6, at 90 deg on the spacer; pocket to r 20.5
   q4  -91: spacer~housing 0.000 / 1.01; spacer~rs00_j4 1.000 / 0.00; spacer~bearing 1.000 / 0.00
   q4  -90: spacer~housing 0.000 / 0.00; spacer~rs00_j4 1.000 / 0.00; spacer~bearing 1.000 / 0.00
