@@ -1940,7 +1940,9 @@ commit 60eb749.
   - Checked: all 15 `checks/*.py` exit 0; `arm.py` 0 clashes in 7 poses.
   - Written: `exports/stl/link_body.stl`, `upper_arm_plate_motor.stl`, `upper_arm_plate_pivot.stl`,
     `forearm_roll_end_j4.stl`, `wrist_j5_bracket.stl`, `exports/step/arm_home.step`, `export_arm.txt`.
-    Test prints: `export/export_dovetail_coupons.py` -> `exports/stl/test/` (the 0.15 set in `fit_0p15/`).
+    Test prints (pin and socket cut from the pivot plate and the body's side wall, a 40 mm pair and a 12 mm pair)
+    were written by `export/export_dovetail_coupons.py`; script, its view, renders and STLs removed 2026-12-18 (owner:
+    "we dont need them checked in"); they are in the history up to 7241ac3.
   - Not done: `README.md` and the arm renders not regenerated; `sim/` not rebuilt; nothing sized for load; only the
     upper-arm seat was test printed; no review pass.
 
@@ -1963,7 +1965,7 @@ commit 60eb749.
     compared after the pads had been built and cached.)
   - Checked on the rebased tree: all 18 `checks/*.py` exit 0; `arm.py` 0 clashes in 7 poses. Body one valid solid,
     127.9 cm3 (126.9), 0 overlap with the lid.
-  - Written: `export_arm.py`, `export_wrist.py` (21 + 3 STLs, `arm_home.step`), the dovetail test prints again.
+  - Written: `export_arm.py`, `export_wrist.py` (21 + 3 STLs, `arm_home.step`).
     Renders: `renders/body_overhangs_section.png`, `renders/scurve_parts_*.png`.
   - Not done: `README.md` and the arm renders not regenerated; `sim/` not rebuilt; nothing sized for load; the body
     with the new inside has not been printed; the turret fork's walls keep the straight taper; no review pass.
