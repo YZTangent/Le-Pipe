@@ -86,10 +86,11 @@ for where, dt_h, dt_root, screw_x in (
     ("J4 cup", links.DT_H, links.DT_ROOT, links.SCREW_X),
 ):
     tip = dt_root + 2 * dt_h
-    socket_half = tip / 2 + links.DT_FIT * (1 + 2**0.5)
+    flank = "45 deg flanks" if links.DT_FLANK is None else f"S flanks (links.DT_FLANK = {links.DT_FLANK!r})"
+    socket_half = links._dt_pin(1, 0.0, 0.0, 1.0, links.DT_FIT, dt_h, dt_root).bounding_box().max.X  # measured on the socket as it is cut (straight or S flank)
     wall = screw_x - F.M3.clear_d / 2 - socket_half
     out.append(
-        f"{where}: pin (plate): {dt_h:.1f} mm tall, {dt_root:.1f} mm wide where it leaves the plate, {tip:.1f} mm at its tip, 45 deg flanks; "
+        f"{where}: pin (plate): {dt_h:.1f} mm tall, {dt_root:.1f} mm wide where it leaves the plate, {tip:.1f} mm at its tip, {flank}; "
         f"socket: {links.DT_FIT:.2f} mm clear on every face, {2 * socket_half:.2f} mm at its widest, {dt_h + links.DT_FIT:.2f} mm deep; screws at x = +/-{screw_x:.1f}"
     )
     expect(wall >= 1.5, f"{where}: body left between the socket and each screw hole beside it: {wall:.2f} mm (at least 1.5)")

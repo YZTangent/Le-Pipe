@@ -1,0 +1,10 @@
+Dovetail test prints. links.DT_FLANK = 2.2, DT_FIT = 0.1, pin 4.3 deep, 12.0 at the root, 20.6 at the tip
+
+ok   exports/stl/test/dovetail_test_plate_full.stl: 1 solid, valid True, 17308 mm3, 48.0 x 40.0 x 12.3 on the bed
+ok   exports/stl/test/dovetail_test_body_full.stl: 1 solid, valid True, 16094 mm3, 46.0 x 9.5 x 48.0 on the bed
+ok   exports/stl/test/dovetail_test_plate_short.stl: 1 solid, valid True, 5401 mm3, 48.0 x 12.0 x 12.3 on the bed
+ok   exports/stl/test/dovetail_test_body_short.stl: 1 solid, valid True, 4515 mm3, 12.0 x 9.5 x 48.0 on the bed
+
+ok   full: seated overlap 0.0000 mm3; moved 0.5 mm in +X / -X / off the seat it overlaps 59.58 / 59.36 / 123.07 mm3 (held)
+ok   short: seated overlap 0.0000 mm3; moved 0.5 mm in +X / -X / off the seat it overlaps 17.89 / 17.88 / 37.01 mm3 (held)
+FAILURES: 0

@@ -1920,6 +1920,30 @@ commit 60eb749.
     still J3 0 .. 270, J5 and J6 +/-90). The other J6 drafts (plate and tooth, two pins, ball) stay on explore/wrist-stops,
     uncommitted.
 
+- 2026-12-17, branch `explore/s-curve-proto` (base main a15ddbc): S-flanked dovetail and one-arc plate outline (owner).
+  - Owner: "make the dovetail wedge itself more of an s curve instead of a straight edge"; the J2/J3 plates' edge
+    from the round end to the tongue "a curve where the tangents match". Chosen from side-by-side renders
+    (`renders/scurve_*.png`): flank n = 2.2, outline "arc". Fit 0.1 mm after two test prints (0.15 "fits nicely",
+    0.1 "fits wonderfully"); the S flank's overhang accepted as print-and-try.
+  - Dovetail (`links._dt_pin`, `DT_FLANK = 2.2`): each flank is t^n / (t^n + (1-t)^n) with n = 2.2 in place of the
+    45 deg line; it leaves the seat face square and meets the tip face square; 65.6 deg from the pin's axis at
+    mid-depth. Depth, root and tip widths unchanged (4.3 / 12 / 20.6 on the two bodies). `DT_FIT` 0.1 (was 0.15) on
+    every face. Every dovetail goes through `_dt_pin`: both bodies' sockets, the four upper-arm plates, the forearm
+    roll end's legs, the J5 bracket's legs (and the dormant J4 cup and elbow plates). `DT_FLANK = None` gives the
+    straight flank back.
+  - Plate outline (`links._plate_sketch`, `PLATE_NECK = "arc"`): one arc each side, tangent to the 32.5 round end and
+    to the tongue's side, ending at the body's end; R70.6 (leaves the round end at 23.4 deg). It replaces the straight
+    taper and the R15 neck fillet. The same arc as the J5 bracket walls on branch `rest-stops` (a9956ba). The turret
+    fork's walls (`shoulder.py`) keep the straight taper.
+  - `checks/dovetail_check.py`: the socket's width is measured on the socket as cut (it assumed 45 deg flanks):
+    20.80 mm at its widest, 4.40 deep; 4.05 mm of body to each screw hole; 2.10 mm socket floor to nut pocket floor.
+  - Checked: all 15 `checks/*.py` exit 0; `arm.py` 0 clashes in 7 poses.
+  - Written: `exports/stl/link_body.stl`, `upper_arm_plate_motor.stl`, `upper_arm_plate_pivot.stl`,
+    `forearm_roll_end_j4.stl`, `wrist_j5_bracket.stl`, `exports/step/arm_home.step`, `export_arm.txt`.
+    Test prints: `export/export_dovetail_coupons.py` -> `exports/stl/test/` (the 0.15 set in `fit_0p15/`).
+  - Not done: `README.md` and the arm renders not regenerated; `sim/` not rebuilt; nothing sized for load; only the
+    upper-arm seat was test printed; no review pass.
+
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the
   rectangular one): J2's and J3's body-facing plugs point at the body's end wall, outside its cable opening (2026-12-02: the body's ends now stand 12.5 mm off the barrels, the plug sits in that gap);

@@ -17,7 +17,7 @@ counterbore; no countersunk screws (owner, 2026-11-24).
 
 import math
 
-from build123d import Axis, Box, Circle, Cone, Cylinder, Edge, Kind, Location, Plane, Polygon, Pos, Rectangle, RectangleRounded, RegularPolygon, Rot, Solid, Wire, chamfer, extrude, fillet, offset
+from build123d import Axis, Box, Circle, Cone, Cylinder, Edge, Kind, Location, Plane, Polygon, Polyline, Pos, Rectangle, RectangleRounded, RegularPolygon, Rot, Solid, Spline, ThreePointArc, Wire, chamfer, extrude, fillet, make_face, offset
 
 import fasteners as F
 import params as P
@@ -62,7 +62,7 @@ UA_OVERLAP = SEAT_L
 # body has the matching undercut socket cut into its side face, so the body's two overhanging
 # edges are the tails and nothing stands proud of the body.
 DT_H, DT_ROOT = 4.0, 10.0  # pin height and width where it leaves the plate; 45 deg flanks, so 18 mm at its tip (owner: bigger; was 3 / 8 / 14)
-DT_FIT = 0.15  # air between the pin and the socket, on every face
+DT_FIT = 0.1  # air between the pin and the socket, on every face (owner, 2026-12-17, try: 0.15 before; the 0.15 test print "fits nicely")
 # Owner, 2026-11-30 (try): on the two 55 mm bodies the dovetail is slightly larger and the plate screws sit further out
 # to the sides. The J4 cup and the elbow plates keep DT_H, DT_ROOT and SCREW_X: their 34 mm feet have no room (the
 # heads there already keep only 1.5 mm of wall at the foot's edge). The three figures below are not the owner's.
@@ -184,15 +184,53 @@ def _round_solid(z0, z1, half_t, half_w, r):
     return Pos(0, 0, z0) * extrude(RectangleRounded(2 * half_t, 2 * half_w, r), z1 - z0)
 
 
+# Prototype (branch explore/s-curve-proto, owner 2026-12-17): the dovetail's two flanks as an S instead of a straight
+# 45 deg line. Same depth, root and tip widths and fit; the S leaves the seat face square and meets the pin's tip face
+# square. View scripts set this before they build. Looks only so far: no check has been run on an S flank.
+DT_FLANK = 2.2  # owner, 2026-12-17: n = 2.2 (65.6 deg overhang at mid-depth, against 45: print and try). None: straight. "cos": half a cosine wave (as the body's waist blend). A number n > 1: t^n / (t^n + (1-t)^n), n times as steep at mid-depth as the straight flank
+DT_FLANK_N = 24  # points the S is drawn through
+
+
+def _dt_s(t):
+    """The S: 0 at the seat face (t = 0), 1 at the pin's tip (t = 1), level at both ends."""
+    if DT_FLANK == "cos":
+        return (1 - math.cos(math.pi * t)) / 2
+    n = float(DT_FLANK)
+    return t**n / (t**n + (1 - t) ** n)
+
+
+def _dt_s_section(seat, grow, h, root_w):
+    """Section of the S-flanked pin (or, with grow, of its socket: the flank moved out by grow along its own normal)."""
+    n = DT_FLANK_N
+    raw = [(root_w / 2 + h * _dt_s(k / n), seat - h * k / n) for k in range(n + 1)]
+    flank = []
+    for k, (x, y) in enumerate(raw):
+        (xa, ya), (xb, yb) = raw[max(k - 1, 0)], raw[min(k + 1, n)]
+        tx, ty = (0.0, -1.0) if k in (0, n) else (xb - xa, yb - ya)  # square at both ends
+        d = math.hypot(tx, ty)
+        flank.append((x - ty / d * grow, y + tx / d * grow))  # outward: away from the pin's centre plane, toward the seat
+    (x0, _), (x1, _) = flank[0], flank[-1]
+    y_tip, y_top = seat - h - grow, seat + 0.5  # 0.5 past the face: into the plate, or clear of the body
+    right = Spline(*flank, tangents=[(0, -1), (0, -1)])
+    left = Spline(*[(-x, y) for x, y in reversed(flank)], tangents=[(0, 1), (0, 1)])
+    tip = [(x1, seat - h)] + ([(x1, y_tip), (-x1, y_tip)] if grow else []) + [(-x1, seat - h)]
+    top = Polyline((-x0, seat), (-x0, y_top), (x0, y_top), (x0, seat))
+    return make_face([right, Polyline(*tip), left, top])
+
+
 def _dt_pin(s, seat, za, zb, grow=0.0, h=DT_H, root_w=DT_ROOT):
     """Dovetail pin on the plate on side s (+1/-1) of a body face at |y| = seat, along Z from za
     to zb: it leaves the plate root_w wide and widens into the body, h deep. grow > 0 gives the socket
     to cut from the body: every face moved out by grow."""
-    q = grow * math.sqrt(2)
-    root, tip, y_tip = root_w / 2 + q, root_w / 2 + h + grow + q, seat - h - grow
-    # 0.5 past the face: into the plate, or clear of the body
-    pts = [(-tip, y_tip), (tip, y_tip), (root, seat), (root, seat + 0.5), (-root, seat + 0.5), (-root, seat)]
-    pin = Pos(0, 0, za) * extrude(Polygon(*pts, align=None), zb - za)
+    if DT_FLANK is None:
+        q = grow * math.sqrt(2)
+        root, tip, y_tip = root_w / 2 + q, root_w / 2 + h + grow + q, seat - h - grow
+        # 0.5 past the face: into the plate, or clear of the body
+        pts = [(-tip, y_tip), (tip, y_tip), (root, seat), (root, seat + 0.5), (-root, seat + 0.5), (-root, seat)]
+        section = Polygon(*pts, align=None)
+    else:
+        section = _dt_s_section(seat, grow, h, root_w)
+    pin = Pos(0, 0, za) * extrude(section, zb - za)
     return pin if s > 0 else Rot(0, 0, 180) * pin  # the section is symmetric about x = 0
 
 
@@ -344,13 +382,43 @@ def _round_corners(part, corners, r=PLATE_CORNER_R):
     return part
 
 
+# Prototype (branch explore/s-curve-proto, owner 2026-12-17): the outline between a plate's round lobe and its tongue as
+# one curve, tangent to the lobe and to the tongue's straight side, instead of the straight taper and the R15 neck fillet.
+PLATE_NECK = "arc"  # owner, 2026-12-17: "arc", the J5 bracket walls' outline (wrist, branch rest-stops). "taper": straight taper + PLATE_NECK_R fillet (as on main). "arc": one arc that ends at the body's end (z = a). A number r: an arc of that radius; the tongue's straight side then runs on toward the lobe. "spline": a spline from where the taper leaves the lobe today to the body's end
+
+
+def plate_neck_arc_r(a, hw=HW):
+    """Radius of the one arc tangent to the lobe and to the tongue's side that ends at z = a."""
+    return (hw * hw + a * a - R_LOBE * R_LOBE) / (2 * (R_LOBE - hw))
+
+
+def _plate_neck(a, hw):
+    """Right-hand neck curve, from the lobe up to the tongue's side: (edge, its end on the lobe, z where it meets the side)."""
+    if PLATE_NECK == "spline":
+        ang = math.atan2(a, hw) - math.acos(R_LOBE / math.hypot(hw, a))  # where the straight taper leaves the lobe
+        t = (R_LOBE * math.cos(ang), R_LOBE * math.sin(ang))
+        return Spline(t, (hw, a), tangents=[(-math.sin(ang), math.cos(ang)), (0, 1)]), t, a
+    r = plate_neck_arc_r(a, hw) if PLATE_NECK == "arc" else float(PLATE_NECK)
+    cx, cz = hw + r, math.sqrt((R_LOBE + r) ** 2 - (hw + r) ** 2)  # arc's centre: r outside the side, R_LOBE + r from the axis
+    phi = math.atan2(cz, cx)
+    t = (R_LOBE * math.cos(phi), R_LOBE * math.sin(phi))
+    mid = (cx - r * math.cos(phi / 2), cz - r * math.sin(phi / 2))
+    return ThreePointArc(t, mid, (hw, cz)), t, cz
+
+
 def _plate_sketch(a, ov, hw=HW):
-    """Round lobe at the joint axis (origin), tangent taper, tongue from z = a to a + ov."""
-    d = math.hypot(hw, a)
-    ang = math.atan2(a, hw) - math.acos(R_LOBE / d)
-    tx, tz = R_LOBE * math.cos(ang), R_LOBE * math.sin(ang)
-    taper = Polygon((tx, tz), (hw, a), (-hw, a), (-tx, tz), align=None)
-    return Circle(R_LOBE) + taper + Pos(0, a + ov / 2) * Rectangle(2 * hw, ov)
+    """Round lobe at the joint axis (origin), neck (PLATE_NECK), tongue from z = a to a + ov."""
+    tongue = Pos(0, a + ov / 2) * Rectangle(2 * hw, ov)
+    if PLATE_NECK == "taper":
+        d = math.hypot(hw, a)
+        ang = math.atan2(a, hw) - math.acos(R_LOBE / d)
+        tx, tz = R_LOBE * math.cos(ang), R_LOBE * math.sin(ang)
+        taper = Polygon((tx, tz), (hw, a), (-hw, a), (-tx, tz), align=None)
+        return Circle(R_LOBE) + taper + tongue
+    edge, (tx, tz), z_side = _plate_neck(a, hw)
+    mirrored = edge.mirror(Plane.YZ)
+    neck = make_face([edge, Polyline((hw, z_side), (hw, a + 1), (-hw, a + 1), (-hw, z_side)), mirrored, Polyline((-tx, tz), (tx, tz))])
+    return Circle(R_LOBE) + neck + tongue
 
 
 def _plate_seats(s, a, ov, seat, inner, t=PLATE_T, hw=HW):
@@ -370,7 +438,7 @@ def _side_plate(s, a, ov, seat, inner, t=PLATE_T, hw=HW):
         plate = plate - st * F.clearance(F.M3, inner + t - F.M3.sink - seat) - st * F.counterbore(F.M3)
     plate = _round_corners(plate, [(-hw, a + ov, -1, 1), (hw, a + ov, 1, 1)])
     neck = [e for e in plate.edges().filter_by(Axis.Y) if abs(abs(e.center().X) - hw) < 0.05 and abs(e.center().Z - a) < 0.05]
-    return fillet(neck, PLATE_NECK_R) if neck else plate
+    return fillet(neck, PLATE_NECK_R) if neck and PLATE_NECK == "taper" else plate
 
 
 def _slot_x(xa, xb, z, width, length, r, square=0):
