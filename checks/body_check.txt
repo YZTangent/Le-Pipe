@@ -144,6 +144,6 @@ ok   J3: plug against upper_arm_body: overlap 0.0 mm3, clearance 2.50 mm (at lea
 ok   J3: plug against upper_arm_lid: overlap 0.0 mm3, clearance 10.98 mm (at least 1.5)
 ok   J3: plug against upper_arm_plate_j3_motor: overlap 0.0 mm3, clearance 43.22 mm (at least 0.5)
 ok   J3: plug against upper_arm_plate_j3_pivot: overlap 0.0 mm3, clearance 1.05 mm (at least 0.5)
-ok   upper_arm_body and forearm_body are the same solid: volumes 127165.16 / 127165.16, not shared 0.000 mm3 (under 0.01)
+ok   upper_arm_body and forearm_body are the same solid: volumes 127871.02 / 127871.02, not shared 0.000 mm3 (under 0.01)
 ok   upper_arm_lid and forearm_lid are the same solid: volumes 18498.11 / 18498.11, not shared 0.000 mm3 (under 0.01)
 FAILURES: 0
