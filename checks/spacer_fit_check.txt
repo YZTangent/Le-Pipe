@@ -4,16 +4,16 @@ ok   J1 spacer vs motor, turned 60 deg: overlap 336.330 mm3 (must be > 0: the fe
 ok   J1 features: 3 solids (want 3), volume 334.65 mm3, reach 2.00 mm past the face, smallest gap to the motor 0.200 mm (drawn 0.2)
 ok   J1 disc to the rotor's face: 0.000 mm (seated: the features do not bottom)
 ok   J1 screws: 6 pins down the rotor's tapped holes, worst overlap with the spacer 0.000, with the motor 0.000 mm3
-ok   J2 spacer: valid=True solids=1 volume 5695.10 mm3, z -1.50 .. 7.45 in the motor's frame (rotor face at 1.50)
+ok   J2 spacer: valid=True solids=1 volume 5553.89 mm3, z -1.50 .. 7.45 in the motor's frame (rotor face at 1.50)
 ok   J2 spacer vs motor, as designed: overlap 0.000 mm3
 ok   J2 spacer vs motor, turned 60 deg: overlap 38.802 mm3 (must be > 0: the features only fit where meant)
-ok   J2 features: 4 solids (want 4), volume 761.71 mm3, reach 3.00 mm past the face, smallest gap to the motor 0.200 mm (drawn 0.2)
+ok   J2 features: 4 solids (want 4), volume 620.98 mm3, reach 3.00 mm past the face, smallest gap to the motor 0.200 mm (drawn 0.2)
 ok   J2 disc to the rotor's face: 0.000 mm (seated: the features do not bottom)
 ok   J2 screws: 6 pins down the rotor's tapped holes, worst overlap with the spacer 0.000, with the motor 0.000 mm3
-ok   J3 spacer: valid=True solids=1 volume 5695.10 mm3, z -1.50 .. 7.45 in the motor's frame (rotor face at 1.50)
+ok   J3 spacer: valid=True solids=1 volume 5553.89 mm3, z -1.50 .. 7.45 in the motor's frame (rotor face at 1.50)
 ok   J3 spacer vs motor, as designed: overlap 0.000 mm3
 ok   J3 spacer vs motor, turned 60 deg: overlap 38.802 mm3 (must be > 0: the features only fit where meant)
-ok   J3 features: 4 solids (want 4), volume 761.71 mm3, reach 3.00 mm past the face, smallest gap to the motor 0.200 mm (drawn 0.2)
+ok   J3 features: 4 solids (want 4), volume 620.98 mm3, reach 3.00 mm past the face, smallest gap to the motor 0.200 mm (drawn 0.2)
 ok   J3 disc to the rotor's face: 0.000 mm (seated: the features do not bottom)
 ok   J3 screws: 6 pins down the rotor's tapped holes, worst overlap with the spacer 0.000, with the motor 0.000 mm3
 ok   J4 spacer: valid=True solids=1 volume 7340.74 mm3, z -1.00 .. 8.90 in the motor's frame (rotor face at 1.00)
