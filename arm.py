@@ -85,7 +85,7 @@ _LINKS = (
     ("ua", lambda f: f["L2"], links.upper_arm_parts, links.upper_arm_joints),  # carries the J2 motor's body
     ("fa", lambda f: f["L3F"], links.forearm_parts, links.forearm_joints),  # fixed to J3's output
     ("fr", lambda f: f["L4"] * Pos(0, 0, -P.WRIST_BASE_Z), links.forearm_roll_parts, links.forearm_roll_joints),  # on J4's output: L3F turned by q4 about the forearm axis
-    ("w4", lambda f: f["L4"], wrist.j5_bracket_parts, wrist.j5_bracket_joints),  # on the roll body's far end
+    ("w4", lambda f: f["L4"], wrist.j5_plate_parts, wrist.j5_plate_joints),  # the two J5 plates, on the roll body's far end
     ("w5", lambda f: f["L5"], wrist.j6_carrier_parts, wrist.j6_carrier_joints),  # on J5's output
     ("w6", lambda f: f["L6"], _w6_parts, _w6_joints),  # on J6's output
     # Gripper motor's output face; the rail carrier is fixed to that motor, rail turned by GRIP_RAIL_CLOCK. Jaws at params.GRIP_DEFAULT_OPEN (closed).

@@ -2011,6 +2011,55 @@ commit 60eb749.
     elbow_housing_mass and j4_elbow_check had not been rerun for). Export: housing STL, STEP, `export_arm.txt`. 19 renders redone.
   - Not done: the other 14 checks not rerun on the merged tree (all 18 exit 0 on ed051fc with the chamfer); `sim/` still has the
     square corners (on ed051fc the rebuilt sim's verify and three motions PASS; those files were not kept); no review pass.
+- 2026-12-19, branch `split_j5_fork_plates` (base 7d8be38; requirement docs/changes/2026-12-19-split-j5-fork-plates-requirement.md):
+  the J5 bracket split into two plates (owner).
+  - Owner: "split the J5 fork into 2 plates just like the J2J3 plates"; no floor; the outer faces stay where they are ("no need
+    to expand the outer face"); a cup round each end of the motor, its rim "flush with the top of the dovetail" (first asked:
+    2 mm); `sim/` not rebuilt now ("ill rebuild later together with other changes"); no plan document ("skip the plan").
+  - Asked first and dropped: 8 mm flat plates with the cup cut in, as at J2 / J3. The RS00 is 51.1 mm long, so its ends stop
+    1.95 mm short of the 55 mm body's seats (the RS10P, 59.1, stands 2.05 mm past them): a flat plate never reaches it.
+  - `wrist_j5_bracket` is gone. `wrist_j5_plate_motor` (-Y: the spacer's 38 mm hole, 6 x M3 into the stator) and
+    `wrist_j5_plate_pivot` (+Y: 4 x M3 into the rear cap, the pivot sleeve's insert): `wrist.j5_plate_motor()`,
+    `j5_plate_pivot()`, drawn together and parted at the mid-plane. Leg as before (5.55 mm, dovetail pin, 4 x M3;
+    `link_body` unchanged). Wall above the body's end: |y| 23.2 .. 33.05 (9.85 mm); it stands 4.3 mm inward of the leg's seat
+    and sits there on the body's end face. Cup r 29.0 (`wrist.CUP_R`, the 0.5 mm of J2 / J3: the agent's), 2.35 mm deep
+    (`CUP_DEPTH`), rim at |y| = 23.2 (`RIM_Y` = seat less `links.BODY_DT_H`), 7.5 mm of wall behind the motor's end as before;
+    the rim is the wall's whole inside face (the agent's). Outline, rest blocks, screw seats: as they were.
+    Gone with the floor: the plug slot, the 45 deg blend onto the body, the wall-to-floor fillets.
+  - Edge chamfer (owner, on the renders: "the same amount of chamfer as the J2J3 plates", then "can we change this to chamfer
+    also"): `wrist.BR_EDGE_BEVEL` = `links.MOTOR_PLATE_CHAMFER`, 2.0 mm x 45 deg (1.0 before), round the same outline (round end,
+    side arcs, rest blocks, legs), and cut by `chamfer()` on each outside face's outline (`wrist._j5_plate_chamfer`, as
+    `links._ua_plate_chamfer`); two lofts to an inset outline before. Built with it: plates 35.98 and 44.62 cm3, one valid solid
+    each, 0 overlap with the J5 motor, 0.000 mm on both cup floors; the lofted 2 mm plates were 0.34 mm3 more each. Carrier
+    59574.2 mm3, tabs 3501.8 mm3 (cut from the plates, so they changed again). `assembly_check.py`'s outer-skin probes follow
+    the bevel's size (|x| = 21.9; not rerun).
+  - Assembly changed: the cups hold the barrel, so the walls cannot be sprung over the motor. Motor and the two plates go
+    together first (a plate comes off the motor's end along the J5 axis with 0 overlap; lowered between plates in place the
+    motor cuts 354 mm3 at 2 mm), then slide onto the body's dovetails as one. `parts/wrist.py` docstring, README.
+  - Measured with the 1 mm lofted bevel (the tree as first built; none of this rerun with the 2 mm chamfer): plates 36.44 and 45.08 cm3 (bracket 89.76), one valid solid each, 0 overlap with each other, with the J5 motor
+    (0.000 mm on both cup floors) and with the body. The plug box on J5's lower port: 0.81 mm to the pivot plate's rim
+    (1.59 to the bracket), 0 overlap; the box is the owner's assumed size, not a measured plug. Link 4 582.1 -> 574.8 g,
+    moving 3166 -> 3158 g.
+  - `wrist_j6_carrier` is not redrawn but its solid changed, because its stop tabs and limit cuts are cut from the plates:
+    59551.0 -> 59553.6 mm3, tabs 3452.6 -> 3451.7 mm3 (1 mm bevel). J5 stops as before at the limits (0.000 mm at +/-120, clear at +/-119);
+    one degree past they cut 99.49 mm3 (126.87 with the bracket). What on the bracket the difference was is not traced.
+  - Checked with the 1 mm lofted bevel, on base 7d8be38, not rerun since (owner, asked full or reduced rerun: "eh, not needed"):
+    `arm.py` 7 poses, 0 clashes. Exit 0: assembly, body, d405, dovetail, elbow_housing_mass, fastener,
+    j2_range, j2_stop, j4_elbow, j5_sweep, joint, joint_stop (FAILURES: 0), loads, rest_contact, rest_stop, roll, spacer_fit.
+    j6_sweep_check never finished on the split (stopped by hand after more than two hours beside another job): its record is the
+    bracket's. Every `checks/*.txt` in this change is therefore of the 1 mm plates.
+    Changed records: the part's name and count in assembly, dovetail, fastener (45 parts, 37 joints, 176 screws: the eight leg
+    screws are two joints of four, `j5_plate_motor_legs`, `j5_plate_pivot_legs`), j4_elbow, joint, rest_stop, skeleton,
+    spacer_fit; loads (mass); j5_sweep (overlaps of the carrier with the J2 motor outside the rest pose's range, 1 .. 2 mm3
+    more); joint_stop (the +/-121 rows). assembly_check's "motor lowered into the bracket" rows are replaced by the rows above.
+  - Written after the rebase onto main 9aac831, with the 2 mm chamfer: @EXPORTS@
+    `wrist_j5_bracket.stl` deleted (not kept in `old/`: the agent's). Plates' print orientation: outside face on the bed, cup
+    and pin up (the agent's). BOM: joint names only. Renders (new, of the lofted 2 mm build): `wrist_j5_plates_iso`,
+    `wrist_j5_plates_inside` (`views/bracket_view.py`), `wrist_iso` (`views/wrist_view.py`).
+  - Not done: nothing checked with the 2 mm chamfer or on the rebased tree: not `arm.py`, not one of the 18 checks; whether the
+    J5 stops still land at +/-120 with the recut tabs is not known. `sim/` still has `wrist_j5_bracket` (owner); the ten `arm_*`
+    and four `j4elbow_forearm_*` renders still show the bracket; nothing sized for load, and the two walls are now tied only by
+    the motor and the body (stiffness not looked at); nothing printed; no review pass.
 
 ## Open
 - J1/J2 draft, known issues ('folded' clashed with the round flange; clear with the

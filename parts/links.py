@@ -1088,9 +1088,10 @@ def roll_leg_seats(ov):
     return [_seat_y(x, s * (r_out - F.M3.sink), z, s) for s in (-1, 1) for x in (-BODY_SCREW_X, BODY_SCREW_X) for z in (-ov + SCREW_END, -SCREW_END)]
 
 
-def roll_leg_joint(name, head_part, ov, at):
-    """The eight leg screws of a part made with add_roll_legs(part, ov) and placed by `at`: M3 into the nuts in the body's pockets."""
-    seats = roll_leg_seats(ov)
+def roll_leg_joint(name, head_part, ov, at, side=None):
+    """The eight leg screws of a part made with add_roll_legs(part, ov) and placed by `at`: M3 into the nuts in the body's pockets.
+    side = -1 / +1: only the four of the leg on that Y face (the J5 plates: one leg each)."""
+    seats = [st for st in roll_leg_seats(ov) if side is None or st.position.Y * side > 0]
     return F.Joint(name=name, size=F.M3, length=12, seats=tuple(at * st for st in seats), into="nut", head_part=head_part, grip=abs(seats[0].position.Y) - BODY_NUT_Y, nut_part="forearm_body")
 
 
@@ -1224,7 +1225,7 @@ def forearm_joints() -> list:
 
 
 def forearm_roll_joints() -> list:
-    """Every screw of forearm_roll_parts(), in its frame. (The J5 bracket's leg screws into this body: wrist.j5_bracket_joints.)"""
+    """Every screw of forearm_roll_parts(), in its frame. (The J5 plates' leg screws into this body: wrist.j5_plate_joints.)"""
     at = _roll_end_at()
     return [
         F.Joint(name="roll_end_rotor", size=F.M3, length=16, seats=tuple(at * st for st in _roll_end_rotor_seats()), into="thread:rs00 rotor", head_part="forearm_roll_end_j4", pull_in=THRUST_SPACER_SHORT),  # the spacer is drawn THRUST_SPACER_SHORT short of the end piece

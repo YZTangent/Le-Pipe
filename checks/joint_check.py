@@ -62,7 +62,7 @@ out.append(f"pads: side screw's head bore (0 deg, through the +X pad) to the nea
 motor = Pos(0, 0, P.GRIP_FACE_Z) * Rot(0, 0, P.GRIP_MOTOR_CLOCK) * robstride_el05()
 ov = ring & motor
 out.append(f"pads: ring against the gripper motor: overlap {0.0 if ov is None else ov.volume:.3f} mm3")
-b = wrist.j5_bracket()
-bb = b.bounding_box()
-out.append(f"bracket: valid={b.is_valid} solids={len(b.solids())} faces={len(b.faces())} size {bb.size.X:.1f} x {bb.size.Y:.1f} x {bb.size.Z:.1f}")
+for label, b, _ in wrist.j5_plate_parts():  # one bracket until 2026-12-19
+    bb = b.bounding_box()
+    out.append(f"{label}: valid={b.is_valid} solids={len(b.solids())} faces={len(b.faces())} size {bb.size.X:.1f} x {bb.size.Y:.1f} x {bb.size.Z:.1f}")
 open("checks/joint_check.txt", "w").write("\n".join(out) + "\n")

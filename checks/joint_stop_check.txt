@@ -56,7 +56,7 @@ J3: fold stop q3 = 180, open stop q3 = 0; pads |y| 28.5 .. 37.5
 J5: tabs under the J6 carrier's bridge, limits +/-120
   wrist_j6_carrier: solids=1 valid=True volume 59.55 cm3
   tabs: 2 solids, 3.45 cm3
-  q5  -121.0: carrier~bracket 0.000 / 126.87; carrier~rs00_j5 1.000 / 0.00
+  q5  -121.0: carrier~bracket 0.000 / 99.49; carrier~rs00_j5 1.000 / 0.00
   q5  -120.0: carrier~bracket 0.000 / 0.00; carrier~rs00_j5 1.000 / 0.00
   q5  -119.0: carrier~bracket 0.339 / 0.00; carrier~rs00_j5 1.000 / 0.00
   q5  -117.5: carrier~bracket 0.821 / 0.00; carrier~rs00_j5 1.000 / 0.00
@@ -72,7 +72,7 @@ J5: tabs under the J6 carrier's bridge, limits +/-120
   q5   117.5: carrier~bracket 0.821 / 0.00; carrier~rs00_j5 1.000 / 0.00
   q5   119.0: carrier~bracket 0.339 / 0.00; carrier~rs00_j5 1.000 / 0.00
   q5   120.0: carrier~bracket 0.000 / 0.00; carrier~rs00_j5 1.000 / 0.00
-  q5   121.0: carrier~bracket 0.000 / 126.87; carrier~rs00_j5 1.000 / 0.00
+  q5   121.0: carrier~bracket 0.000 / 99.49; carrier~rs00_j5 1.000 / 0.00
   q5  -120.0: carrier~forearm_body 0.507 / 0.00; carrier~forearm_lid 28.249 / 0.00
   q5  -120.0, home pose, everything on J5's output against everything else: no overlap
   q5   120.0: carrier~forearm_body 1.534 / 0.00; carrier~forearm_lid 0.507 / 0.00
