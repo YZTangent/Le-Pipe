@@ -2052,7 +2052,9 @@ commit 60eb749.
     screws are two joints of four, `j5_plate_motor_legs`, `j5_plate_pivot_legs`), j4_elbow, joint, rest_stop, skeleton,
     spacer_fit; loads (mass); j5_sweep (overlaps of the carrier with the J2 motor outside the rest pose's range, 1 .. 2 mm3
     more); joint_stop (the +/-121 rows). assembly_check's "motor lowered into the bracket" rows are replaced by the rows above.
-  - Written after the rebase onto main 9aac831, with the 2 mm chamfer: @EXPORTS@
+  - Written after the rebase onto main 9aac831, with the 2 mm chamfer: `exports/stl/wrist_j5_plate_motor.stl`,
+    `wrist_j5_plate_pivot.stl` (66.5 x 113.5 x 9.85, closed meshes), `wrist_j6_carrier.stl`, `arm_home.step` (52 solids),
+    `export_arm.txt`; `export_arm.py`'s 21 STLs came out byte for byte as on main. `bom_fasteners.txt` is of the first build.
     `wrist_j5_bracket.stl` deleted (not kept in `old/`: the agent's). Plates' print orientation: outside face on the bed, cup
     and pin up (the agent's). BOM: joint names only. Renders (new, of the lofted 2 mm build): `wrist_j5_plates_iso`,
     `wrist_j5_plates_inside` (`views/bracket_view.py`), `wrist_iso` (`views/wrist_view.py`).
