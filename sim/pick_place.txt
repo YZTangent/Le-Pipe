@@ -15,7 +15,7 @@ video: sim/renders/pick_place.mp4 (624 frames)
   ok    cube was lifted: highest centre 107.7 mm
   ok    cube centre 0.1 mm from the mark's centre (allowed 15)
   ok    cube flat on the floor: centre height 19.96 mm, tilt 0.00 deg
-  ok    cube at rest: speed 1.2e-07
+  ok    cube at rest: speed 1.6e-07
   ok    arm not touching the cube
   ok    arm back in the rest pose: largest joint value 0.00 deg
   ok    motor torque, worst share of peak per joint: 1% 14% 9% 0% 6% 1%
