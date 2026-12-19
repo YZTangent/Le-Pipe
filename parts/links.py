@@ -892,7 +892,7 @@ ELBOW_HOUSING = True  # False: the cup and the two dovetailed plates, as on main
 HOUSING_CHEEK_T = 8.0  # owner: each cheek, outside the upper arm (plates were 6): the 608 and its lip, or 3.8 mm under the M4 heads
 HOUSING_LOBE_R = P.ELBOW_LOBE_R  # 27.5 (owner, 2026-12-17: 55 mm, 10 less than the upper arm's plates; R_LOBE until then): round end on the J3 axis, both sides alike (plates were 23 and 19)
 HOUSING_HX = P.ELBOW_OFFSET - R_LOBE - P.RUN_CLEAR  # 32.5: the block between the cheeks ends here, 1.5 mm clear of the upper arm's plate lobes
-HOUSING_CORNER_R = 6.0  # the block's four corners in the side view
+HOUSING_CORNER_R = 6.0  # the block's corners in the side view, but the one where the far end face meets the top (the plate on J4's stator face): square (owner, 2026-12-19)
 HOUSING_CHAMFER = 2.0  # 45 deg round each cheek's outside face, as the upper arm's motor plates
 HOUSING_J4_HY = 37.5  # owner: 75 mm across round J4, where the step ends
 HOUSING_END_HY = 32.5  # owner: 65 mm across at the far end (3.85 mm wall on the J4 motor there)
@@ -935,6 +935,7 @@ def _housing_outline(inset=0.0):
     for cx in (-hx + r, hx - r):
         for cz in (z_lo + r, z_hi - r):
             pts += arc(cx, cz, r - inset)
+    pts.append((-hx + inset, z_hi - inset))  # far end face to the top plate's face: a square corner, no HOUSING_CORNER_R
     return Polygon(*_hull(pts), align=None)
 
 
