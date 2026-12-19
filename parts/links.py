@@ -38,9 +38,9 @@ FA_BODY_W = 55.0  # forearm turning body width (Y)
 # Its end pieces' legs keep their thickness (owner: not to be compromised; 5.5 before, inside the 57 mm circle) and now
 # stand outside the body: the J4 end plate is 55 (X) x 66.1 (Y).
 ROLL_LEG_T = 5.55  # owner, 2026-11-29: level with the J5 bracket's walls (both 33.05 from the axis); 2.35 mm under the M3 heads (2.3 on the old 5.5 mm legs)
-# Radius of the body's four long edges (owner, 2026-11-21: fillets; was a 45 deg bevel this size). Owner, 2026-12-02:
-# only between the seats; over each seat the corners are square, and the radius fades to zero along the tongue's
-# rounded end corner (the edge of the fillet on the side face follows that corner's arc).
+# Leg of the body's four long-edge chamfers (45 deg, owner 2026-12-19: changed back from R6 fillets, 2026-11-21).
+# Owner, 2026-12-02: only between the seats; over each seat the corners are square, and the leg fades to zero along
+# the tongue's rounded end corner (the edge of the chamfer on the side face follows that corner's arc).
 BEVEL = 6.0
 HALF_T = BODY_T / 2.0
 HW = HALF_T - BEVEL  # 17, half width of a 46 mm body's flat side face
@@ -487,21 +487,20 @@ def _slot_x(xa, xb, z, width, length, r, square=0):
 
 
 def _edge_cut_wire(sx, sy, hx, hy, rho, z):
-    """Section at z of what a rounded long edge takes off the corner (sx * hx, sy * hy) of the body: the corner outside
-    an arc of radius rho tangent to both faces, drawn 1 mm past the faces. Same six edges in the same order at any rho."""
+    """Section at z of what a 45 deg chamfered long edge takes off the corner (sx * hx, sy * hy) of the body: the corner
+    outside a 45 deg line with leg rho from each face, drawn 1 mm past the faces. Same six edges in the same order at any rho."""
     cx, cy = sx * hx, sy * hy
-    ox, oy = cx - sx * rho, cy - sy * rho  # arc centre
-    m = rho / math.sqrt(2)
+    ox, oy = cx - sx * rho, cy - sy * rho
     pts = [(ox, cy), (ox, cy + sy), (cx + sx, cy + sy), (cx + sx, oy), (cx, oy)]
     edges = [Edge.make_line((x0, y0, z), (x1, y1, z)) for (x0, y0), (x1, y1) in zip(pts, pts[1:])]
-    edges.append(Edge.make_three_point_arc((cx, oy, z), (ox + sx * m, oy + sy * m, z), (ox, cy, z)))
+    edges.append(Edge.make_line((cx, oy, z), (ox, cy, z)))
     return Wire(edges)
 
 
 def _edge_cutters(hx, hy, a, b):
-    """Cutters that round the body's four long edges between the seats (a .. b) with BEVEL, and fade that radius to
-    zero over the last BEVEL of each seat: at a distance t into the seat the radius is BEVEL - sqrt(BEVEL^2 - t^2), so
-    on the side face the fillet's edge is the arc of the tongue's rounded end corner (owner, 2026-12-02)."""
+    """Cutters that chamfer the body's four long edges between the seats (a .. b) by BEVEL x 45 deg, and fade that leg to
+    zero over the last BEVEL of each seat: at a distance t into the seat the leg is BEVEL - sqrt(BEVEL^2 - t^2), so
+    on the side face the chamfer's edge is the arc of the tongue's rounded end corner (owner, 2026-12-02 / 12-19)."""
     r = BEVEL
     angles = [4.0] + [10.0 * k for k in range(1, 10)]  # 4 deg: 0.015 mm radius, 0.42 mm short of the full fade
     fade = [(r * (1 - math.sin(math.radians(t))), r * (1 - math.cos(math.radians(t)))) for t in angles]  # (distance into the seat, radius), ending at the seat's end with the full radius
@@ -546,7 +545,7 @@ def _body(z0, z1, plate_seats):
     hx, hy = UA_BODY_T / 2.0, UA_BODY_W / 2.0
     in_t = hx - WALL_T
     hw_mid, hw_seat = hy - WALL_T, hy - PLATE_WALL  # cavity half width: between the seats, behind a seat
-    corner = BEVEL - 2 * WALL_T + WALL_T * math.sqrt(2)  # the two floor corners inside: 45 deg, 4 mm from the rounded edge
+    corner = BEVEL - 2 * WALL_T + WALL_T * math.sqrt(2)  # the two floor corners inside: 45 deg, 4 mm from the chamfered edge
     start, end = z0 + WALL_T, z1 - WALL_T
     a, b, mid, length = z0 + SEAT_L, z1 - SEAT_L, (z0 + z1) / 2, z1 - z0
 
@@ -1156,6 +1155,13 @@ def _roll_end(ov):
     # The legs are as wide as the plate, so there is no fillet at their feet.
     outline = Rectangle(FA_BODY_T, FA_BODY_W + 2 * ROLL_LEG_T)
     part = add_roll_legs(extrude(outline, t), ov, foot=False)
+    # Owner, 2026-12-19: MOTOR_PLATE_CHAMFER x 45 deg round both outer +/-Y faces (same as J2/J3/J5 plates),
+    # leaving the bottom bearing-side edge (z = t, forearm z = 29) square; holes not chamfered.
+    y_out = FA_BODY_W / 2 + ROLL_LEG_T
+    for s in (-1, 1):
+        face = max((f for f in part.faces() if abs(f.center().Y - s * y_out) < 1e-6 and abs(abs(f.normal_at().Y) - 1) < 1e-6), key=lambda f: f.area)
+        edges = [e for e in face.outer_wire().edges() if abs(e.center().Z - t) > 1e-6]
+        part = chamfer(edges, MOTOR_PLATE_CHAMFER)
     for st in _roll_end_rotor_seats():  # through the plate to 1 mm past its far face; well to 1 mm past the body-side face
         part = part - st * F.clearance(F.M3, ROLL_END_UNDER_HEAD + 1) - st * F.counterbore(F.M3, sink=t - ROLL_END_UNDER_HEAD)
     return part

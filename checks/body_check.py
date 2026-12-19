@@ -1,8 +1,8 @@
 """Check for the two link bodies. Writes body_check.txt.
 Both bodies are one builder (owner, 2026-11-30) and one print (owner, 2026-12-11); 48 x 55 since 2026-12-02:
 - each is one valid solid, 48 (X) x 55 (Y) all along, nothing proud of that section;
-- over each seat the four corners are square; between the seats the long edges are R6 fillets; over the last 6 mm
-  of a seat the radius is 6 - sqrt(36 - t^2), t mm into that stretch (the tongue's end corner);
+- over each seat the four corners are square; between the seats the long edges are 6 x 45 deg chamfers; over the last 6 mm
+  of a seat the leg is 6 - sqrt(36 - t^2), t mm into that stretch (the tongue's end corner);
 - the cavity wall is at 18.0 behind the two 40 mm seats and at 23.5 between them;
 - the lid runs from end face to end face and lies on the body (no gap, no overlap);
 - each end has an opening in the end wall (a U, closed by a tab on the lid), the floor and the lid; the floor and lid
@@ -49,15 +49,16 @@ IN_MID, IN_SEAT = HY - links.WALL_T, HY - links.PLATE_WALL  # side walls: betwee
 
 
 def corner(solid, name, z, rho, what):
-    """Corner of the section on the floor side (-X, +Y) at z: rounded with rho (0: square)."""
+    """Corner of the section on the floor side (-X, +Y) at z: 45 deg chamfer of leg rho (0: square)."""
     if rho < 0.05:
         got = solid.is_inside(Vector(-HX + 0.15, HY - 0.15, z))
         expect(got, f"{name}: {what}, z = {z:.1f}: point 0.2 mm inside the square corner: inside={got}")
         return
-    for rad, want in ((rho - 0.3, True), (rho + 0.3, False)):
-        d = rad / math.sqrt(2)
-        got = solid.is_inside(Vector(-(HX - rho + d), HY - rho + d, z))
-        expect(got == want, f"{name}: {what}, z = {z:.1f}: point {rad:.2f} mm from the arc centre of an R{rho:.2f} corner: inside={got} (wanted {want})")
+    mx, my = -(HX - rho / 2), HY - rho / 2
+    for off, want in ((-0.3, True), (0.3, False)):
+        d = off / math.sqrt(2)
+        got = solid.is_inside(Vector(mx - d, my + d, z))
+        expect(got == want, f"{name}: {what}, z = {z:.1f}: point {off:+.2f} mm off a {rho:.2f} x 45 deg chamfer: inside={got} (wanted {want})")
 
 
 for name, body, lid, z0, z1 in BODIES:
