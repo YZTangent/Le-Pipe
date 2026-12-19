@@ -1,15 +1,24 @@
-J5 motor Y extent -26.55 .. 25.55; bracket inner faces -25.55 .. 25.55
--- J5 motor lowered along Z into wrist_j5_bracket (dz = height above seat)
+J5 motor Y extent -26.55 .. 25.55; cup floors -25.55 .. 25.55; rims -23.20 .. 23.20 (cups 2.35 deep, r 29.0)
+-- each J5 plate drawn off the J5 motor's end along Y (dy = distance from its seat; 0 wanted in every row)
+dy= 0.00  wrist_j5_plate_motor=    0.00  wrist_j5_plate_pivot=    0.00 mm3
+dy= 1.00  wrist_j5_plate_motor=    0.00  wrist_j5_plate_pivot=    0.00 mm3
+dy= 2.00  wrist_j5_plate_motor=    0.00  wrist_j5_plate_pivot=    0.00 mm3
+dy= 2.35  wrist_j5_plate_motor=    0.00  wrist_j5_plate_pivot=    0.00 mm3
+dy= 3.00  wrist_j5_plate_motor=    0.00  wrist_j5_plate_pivot=    0.00 mm3
+dy= 5.00  wrist_j5_plate_motor=    0.00  wrist_j5_plate_pivot=    0.00 mm3
+dy=10.00  wrist_j5_plate_motor=    0.00  wrist_j5_plate_pivot=    0.00 mm3
+dy=20.00  wrist_j5_plate_motor=    0.00  wrist_j5_plate_pivot=    0.00 mm3
+-- J5 motor lowered along Z between the two plates in place (dz = height above seat; not a way in: the cups' rims are in its way)
 dz=  0.0  overlap=    0.00 mm3
-dz=  2.0  overlap=    8.70 mm3
-dz=  5.0  overlap=  100.83 mm3
-dz= 10.0  overlap=  199.66 mm3
-dz= 20.0  overlap=  307.21 mm3
-dz= 30.0  overlap=  321.49 mm3
-dz= 40.0  overlap=  123.58 mm3
-dz= 50.0  overlap=    0.00 mm3
-dz= 60.0  overlap=    0.00 mm3
--- wrist_j6_carrier lowered along Z over bracket + motor + spacer
+dz=  2.0  overlap=  353.83 mm3
+dz=  5.0  overlap= 1111.92 mm3
+dz= 10.0  overlap= 1368.33 mm3
+dz= 20.0  overlap= 1331.04 mm3
+dz= 30.0  overlap= 1221.81 mm3
+dz= 40.0  overlap=  856.39 mm3
+dz= 50.0  overlap=  546.00 mm3
+dz= 60.0  overlap=   34.45 mm3
+-- wrist_j6_carrier lowered along Z over the J5 plates (the rows' bracket) + motor + spacer
 dz=  0.0  bracket=    0.00  motor=    0.00  spacer=    0.00
 dz=  2.0  bracket=    0.00  motor=    0.00  spacer=    0.00
 dz=  5.0  bracket=    0.00  motor=    0.00  spacer=    0.00
@@ -19,7 +28,7 @@ dz= 30.0  bracket=    0.00  motor=    0.00  spacer=    0.00
 dz= 40.0  bracket=    0.00  motor=    0.00  spacer=    0.00
 dz= 50.0  bracket=    0.00  motor=    0.00  spacer=    0.00
 dz= 60.0  bracket=    0.00  motor=    0.00  spacer=    0.00
--- the pivot sleeve, in the carrier's 608, lowered with it past bracket + motor (its collar fills the gap to the +Y wall: 0 wanted)
+-- the pivot sleeve, in the carrier's 608, lowered with it past the J5 plates (the rows' bracket) + motor (its collar fills the gap to the +Y wall: 0 wanted)
 dz=  0.0  bracket=    0.00  motor=    0.00
 dz=  2.0  bracket=    0.00  motor=    0.00
 dz=  5.0  bracket=    0.00  motor=    0.00
@@ -29,7 +38,7 @@ dz= 30.0  bracket=    0.00  motor=    0.00
 dz= 40.0  bracket=    0.00  motor=    0.00
 dz= 50.0  bracket=    0.00  motor=    0.00
 dz= 60.0  bracket=    0.00  motor=    0.00
--- wrist_j5_bracket outer skin over the legs' width, wanted |y| = 33.050
+-- J5 plates' outer skin over the legs' width, wanted |y| = 33.050
 ok   -Y x=   0.0 z=-2.00: solid 0.02 inside the plane=True, air 0.02 outside it=True
 ok   -Y x=   0.0 z= 0.25: solid 0.02 inside the plane=True, air 0.02 outside it=True
 ok   -Y x=   0.0 z= 0.75: solid 0.02 inside the plane=True, air 0.02 outside it=True

@@ -14,7 +14,9 @@ os.makedirs(OUT, exist_ok=True)
 
 # label -> (solid, rotation that puts the print face down)
 jobs = {
-    "wrist_j5_bracket": (wrist.j5_bracket(), Rot(0, -90, 0)),  # on its side, lid face (+X) up: legs, floor and walls all lie in the layers (owner)
+    # The two J5 plates (owner, 2026-12-19): outside face on the bed, cup and dovetail pin up (the orientation is the agent's, not the owner's).
+    "wrist_j5_plate_motor": (wrist.j5_plate_motor(), Rot(90, 0, 0)),  # its outside face is -Y
+    "wrist_j5_plate_pivot": (wrist.j5_plate_pivot(), Rot(-90, 0, 0)),  # its outside face is +Y
     "wrist_j6_carrier": (wrist.j6_carrier(), Rot(180, 0, 0)),  # J6 bridge on the bed, legs up
     "wrist_j5_spacer": (wrist.j5_spacer(), Rot(90, 0, 0)),  # disc flat, carrier face on the bed, lugs up
 }

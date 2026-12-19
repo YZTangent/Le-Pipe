@@ -10,7 +10,7 @@ pilot bore and three nubs in its dowel holes) against its own motor as the libra
 J1 and J4, and J2 and J3, must each be one and the same solid (one print, two off).
 J1 to J4: the motor stands where params.motor_mounts puts it with every joint at 0. J5: without its quarter turn
 (params.J5_CLOCK); the model does not turn its rotor, and the rotor is turned to where the lugs meet its pockets.
-Sleeve: size, hole and recess radii, overlap with the bracket and the carrier.
+Sleeve: size, hole and recess radii, overlap with the J5 plates and the carrier.
 """
 import sys
 
@@ -88,12 +88,12 @@ bb = sleeve.bounding_box()
 radii = sorted({round(f.radius, 3) for f in sleeve.faces() if f.geom_type == GeomType.CYLINDER})
 out.append(f"sleeve: valid={sleeve.is_valid} solids={len(sleeve.solids())} OD {bb.size.X:.2f} length {bb.size.Y:.2f} Y {bb.min.Y:.2f} .. {bb.max.Y:.2f}")
 out.append(f"sleeve cylinder radii (mm): {radii}")
-bracket = Pos(0, 0, -P.J4_TO_J5) * wrist.j5_bracket()
+bracket = wrist.j5_plates_at(0.0)  # the two J5 plates as one shape (one bracket until 2026-12-19)
 carrier = wrist.j6_carrier()
-out.append(f"sleeve vs bracket: overlap {ov(sleeve, bracket):.3f} mm3, gap {sleeve.distance_to(bracket):.3f} mm")
+out.append(f"sleeve vs J5 plates: overlap {ov(sleeve, bracket):.3f} mm3, gap {sleeve.distance_to(bracket):.3f} mm")
 out.append(f"sleeve vs carrier: overlap {ov(sleeve, carrier):.3f} mm3, gap {sleeve.distance_to(carrier):.3f} mm")
 spacer = wrist.j5_spacer()
-out.append(f"J5 spacer vs bracket: overlap {ov(spacer, bracket):.3f} mm3; spacer vs carrier: overlap {ov(spacer, carrier):.3f} mm3")
+out.append(f"J5 spacer vs J5 plates: overlap {ov(spacer, bracket):.3f} mm3; spacer vs carrier: overlap {ov(spacer, carrier):.3f} mm3")
 open("checks/spacer_fit_check.txt", "w").write("\n".join(out) + "\n")
 print("\n".join(out))
 sys.exit(1 if fails else 0)

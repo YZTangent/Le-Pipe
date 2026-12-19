@@ -4,7 +4,7 @@
 - J4 +/-90: the spacer's dog on the ends of the elbow housing's pocket;
 - J1 +/-210: the dog on the loose shuttle, the shuttle on the base sleeve's fixed block;
 - J3 q3 = 180 and 0: the upper arm's two J3 plates on the elbow housing's pads;
-- J5 +/-120: the J5 bracket on the tabs under the J6 carrier's bridge;
+- J5 +/-120: the two J5 plates on the tabs under the J6 carrier's bridge;
 - J6 +/-180: the loose shuttle on the set screw in J6's face and on the end of its pocket in the disc.
 At each limit the faces touch (0 mm) without cutting in; one degree inside they are clear, one degree past they cut in.
 Gaps are B-Rep distances, overlaps volumes of the common solid, of the pairs named. FAILURES counts what is not so.
@@ -114,7 +114,7 @@ say(f"  tabs: {len(tabs.solids())} solids, {tabs.volume / 1000:.2f} cm3")
 j5m = P.j5_motor_at() * rs00
 body = [(label, Pos(0, 0, -P.WRIST_BASE_Z) * s) for label, s, _ in K.forearm_roll_parts() if label in ("forearm_body", "forearm_lid")]
 for q in (-lim - 1, -lim, -lim + 1, -lim + 2.5, -lim + 8, -90, -60, -30, 0, 30, 60, 90, lim - 8, lim - 2.5, lim - 1, lim, lim + 1):
-    br = W.j5_bracket_at(q)
+    br = W.j5_plates_at(q)  # the two J5 plates as one shape ("bracket" in the rows below: one part until 2026-12-19)
     want = "cut" if abs(q) > lim else "touch" if abs(q) == lim else "clear"
     place = Rot(0, -q, 0) * Pos(0, 0, -P.J4_TO_J5)
     say(f"  q5 {q:7.1f}: carrier~bracket {judge(f'J5 q5 {q} carrier~bracket', carrier.distance_to(br), vol(carrier, br), want)}; carrier~rs00_j5 {judge(f'J5 q5 {q} carrier~motor', 1, vol(carrier, place * j5m), 'free')}")

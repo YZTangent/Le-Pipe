@@ -1,4 +1,4 @@
-"""Render helper: wrist alone (J5 bracket, J6 carrier, spacer) with the J5 and J6 motors."""
+"""Render helper: wrist alone (the two J5 plates, J6 carrier, spacer) with the J5 and J6 motors."""
 from build123d import Color, Compound, Pos, Rot
 
 import params as P
@@ -8,7 +8,7 @@ from lib.robstride_rs00 import robstride_rs00
 
 l5 = Pos(0, 0, P.J4_TO_J5)
 parts = []
-for group, loc in ((wrist.j5_bracket_parts(), Pos(0, 0, 0)), (wrist.j6_carrier_parts(), l5)):
+for group, loc in ((wrist.j5_plate_parts(), Pos(0, 0, 0)), (wrist.j6_carrier_parts(), l5)):
     for label, solid, color in group:
         s = loc * solid
         s.label, s.color = label, Color(color)

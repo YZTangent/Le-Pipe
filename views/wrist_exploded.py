@@ -9,14 +9,15 @@ from lib.robstride_rs00 import robstride_rs00
 l5 = Pos(0, 0, P.J4_TO_J5)
 
 offsets = {
-    "wrist_j5_bracket": Pos(0, 0, -45),
+    "wrist_j5_plate_motor": Pos(0, -30, -45),
+    "wrist_j5_plate_pivot": Pos(0, 30, -45),
     "wrist_j6_carrier": Pos(0, 0, 52),
     "wrist_j5_spacer": Pos(0, -35, 0),
     "wrist_j5_pivot_sleeve": Pos(0, -28, 52),  # with the lifted carrier, inside its +Y leg: it goes into the 608 from inside
 }
 
 parts = []
-for group, loc in ((wrist.j5_bracket_parts(), Pos(0, 0, 0)), (wrist.j6_carrier_parts(), l5)):
+for group, loc in ((wrist.j5_plate_parts(), Pos(0, 0, 0)), (wrist.j6_carrier_parts(), l5)):
     for label, solid, color in group:
         s = offsets[label] * loc * solid
         s.label, s.color = label, Color(color)

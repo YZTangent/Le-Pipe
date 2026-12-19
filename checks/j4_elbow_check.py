@@ -1,5 +1,5 @@
 """Forearm with J4 at the elbow: every part valid and in one piece, no two parts overlapping,
-the gaps that matter round the thrust bearing, and room for J5's bent plug in the bracket's floor.
+the gaps that matter round the thrust bearing, and room for J5's bent plug between the J5 plates (no floor since 2026-12-19) and in the body's open end.
 Writes checks/j4_elbow_check.txt."""
 import os
 
@@ -55,7 +55,7 @@ from parts import wrist  # noqa: E402
 z_axis = P.WRIST_BASE_Z + P.J4_TO_J5
 y_a, y_b = wrist.Y_NEG - RS00.CONNECTOR_SHROUD_Z_MAX, wrist.Y_NEG - RS00.CONNECTOR_SHROUD_Z_MIN
 plug = Pos(0, (y_a + y_b) / 2, z_axis - P.RS00_R - P.J5_PLUG_H / 2) * Box(2 * P.PLUG_HALF_W, y_b - y_a, P.J5_PLUG_H)
-for name in ("wrist_j5_bracket", "forearm_body", "forearm_lid"):
+for name in ("wrist_j5_plate_motor", "wrist_j5_plate_pivot", "forearm_body", "forearm_lid"):
     common = plug & parts[name]
     out.append(f"J5 down plug ({2 * P.PLUG_HALF_W:.0f} x {y_b - y_a:.1f} x {P.J5_PLUG_H:.0f} mm box, y {y_a:.1f} .. {y_b:.1f}) ~ {name}: overlap {0.0 if common is None else common.volume:.1f} mm3, gap {plug.distance_to(parts[name]):.2f} mm")
 out.append(f"J4 rear cap {P.J4_STATOR_Z - P.RS00_BODY_L:.1f}, stator face {P.J4_STATOR_Z:.1f}, rotor face {P.J4_ROTOR_Z:.1f}, bearing seat {P.J4_STATOR_Z + P.J4_CAP_T:.1f}, roll end piece from {P.J4_HUB_Z:.1f}, wrist frame {P.WRIST_BASE_Z:.1f} (mm from the J3 axis along the forearm)")
